@@ -30,6 +30,14 @@ android {
         }
     }
 
+    // Some plugins ship libraries for every ABI. Keep arm64 only, so that
+    // Android does not install the app on phones the AI runtime cannot use.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -1,7 +1,7 @@
 name: toefl_master
 description: "TOEFL MASTER: TOEFL iBT 2026 preparation with an on-device AI coach."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.3
