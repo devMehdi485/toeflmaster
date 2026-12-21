@@ -1,0 +1,593 @@
+{
+  "version": 2,
+  "sets": [
+    {
+      "id": "cr-l1-cafeteria",
+      "type": "listenChooseResponse",
+      "level": 1,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Do you know if the cafeteria is still serving lunch?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l1-cafeteria-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "I think it closes at two, so you have time.",
+            "No, I already had a sandwich.",
+            "It's on the second floor of the library.",
+            "Yes, I'd like some coffee, please."
+          ],
+          "answer": 0,
+          "explanation": "The speaker asks whether lunch is still served; only A answers with a time.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "cr-l1-printer",
+      "type": "listenChooseResponse",
+      "level": 1,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "The printer in the lab is out of paper again."
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l1-printer-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "I'll print it tomorrow morning.",
+            "There's an extra box in the supply closet.",
+            "The lab opens at eight.",
+            "My essay is ten pages long."
+          ],
+          "answer": 1,
+          "explanation": "A statement about a problem invites a solution: B offers one.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "cr-l2-missed-class",
+      "type": "listenChooseResponse",
+      "level": 2,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Weren't you in Professor Kim's seminar this morning?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l2-missed-class-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "No, I had a dentist appointment, actually.",
+            "Yes, the seminar room is downstairs.",
+            "I'd rather take it next semester.",
+            "She teaches economics."
+          ],
+          "answer": 0,
+          "explanation": "The negative question checks a fact; A explains the speaker's absence.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "cr-l2-group-project",
+      "type": "listenChooseResponse",
+      "level": 2,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "Would you mind if I took the introduction for our group report?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l2-group-project-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "Not at all, go ahead.",
+            "Yes, the report is due Friday.",
+            "I didn't mind the movie.",
+            "The introduction was too long."
+          ],
+          "answer": 0,
+          "explanation": "\"Would you mind if…\" is a polite request; \"Not at all\" means permission is granted.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "cr-l3-scholarship",
+      "type": "listenChooseResponse",
+      "level": 3,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "I can't believe the scholarship deadline got pushed back another week."
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l3-scholarship-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "That gives us more time to polish our essays.",
+            "The scholarship pays for tuition.",
+            "I pushed the door, but it was locked.",
+            "Last week was very busy."
+          ],
+          "answer": 0,
+          "explanation": "\"Pushed back\" means postponed; A reacts to having more time.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "cr-l4-presentation",
+      "type": "listenChooseResponse",
+      "level": 4,
+      "title": "Choose a Response",
+      "context": "Listen to the speaker and choose the best response.",
+      "timeLimitSec": 30,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "You're not seriously planning to rewrite the whole presentation the night before, are you?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "cr-l4-presentation-q1",
+          "prompt": "Choose the best response.",
+          "options": [
+            "Only the conclusion — the rest is fine.",
+            "The presentation is in room 12.",
+            "I seriously enjoyed it.",
+            "Yes, I plan to attend the lecture."
+          ],
+          "answer": 0,
+          "explanation": "The speaker expresses doubt; A reassures him by limiting what will be rewritten.",
+          "blocker": "inference",
+          "hint": "Think about what the speaker really wants: information, help, permission or reassurance."
+        }
+      ]
+    },
+    {
+      "id": "lc-l2-housing",
+      "type": "listenConversation",
+      "level": 2,
+      "title": "Changing Dorm Rooms",
+      "context": "Listen to a conversation between a student and a housing officer.",
+      "timeLimitSec": 90,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "Hi, I'd like to ask about changing my dorm room. My roommate and I have really different schedules. He studies late at night, and I have labs at seven in the morning."
+        },
+        {
+          "speaker": "Woman",
+          "text": "I see. Room changes are possible, but requests open in the third week of the semester. Before that, we ask students to try a roommate agreement, where you both write down rules about quiet hours."
+        },
+        {
+          "speaker": "Man",
+          "text": "We haven't done that yet. Is there a form?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "Your resident assistant has it. And if it doesn't work out, come back in week three. Single rooms cost a bit more, though, so a double in a quieter building might suit you better."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lc-l2-housing-q1",
+          "prompt": "What does the officer suggest the student do first?",
+          "options": [
+            "Pay for a single room",
+            "Wait until the end of the semester",
+            "Write a roommate agreement",
+            "Move to another building at once"
+          ],
+          "answer": 2,
+          "explanation": "Before the request period, students are asked to try a roommate agreement.",
+          "blocker": "detailComprehension",
+          "hint": "Listen for what students are asked to do \"before that\"."
+        },
+        {
+          "id": "lc-l2-housing-q2",
+          "prompt": "What does the officer imply about single rooms?",
+          "options": [
+            "They are not available",
+            "They may not be the best choice because of the price",
+            "They are reserved for graduate students",
+            "They are noisier than double rooms"
+          ],
+          "answer": 1,
+          "explanation": "She says singles cost more and a double \"might suit you better\".",
+          "blocker": "inference",
+          "hint": "\"Though\" at the end limits the idea before it."
+        }
+      ]
+    },
+    {
+      "id": "lc-l3-bike",
+      "type": "listenConversation",
+      "level": 3,
+      "title": "A Borrowed Bike",
+      "context": "Listen to a conversation between two friends.",
+      "timeLimitSec": 90,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Hey, thanks again for lending me your bike yesterday. Um, small problem, though."
+        },
+        {
+          "speaker": "Man",
+          "text": "Uh-oh. Don't tell me it got a flat tire."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Worse, I'm afraid. The chain came off on the hill by the stadium, and I couldn't get it back on. I had to walk it home."
+        },
+        {
+          "speaker": "Man",
+          "text": "Oh, that happens all the time with that bike. Honestly, it's no big deal. There's a repair stand outside the student center with free tools."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Then let me at least buy you lunch after we fix it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lc-l3-bike-q1",
+          "prompt": "What happened to the bike?",
+          "options": [
+            "It was stolen near the stadium",
+            "Its tire went flat",
+            "Its chain came off",
+            "Its brakes stopped working"
+          ],
+          "answer": 2,
+          "explanation": "She says \"the chain came off on the hill\". The man guessed a flat tire, but she says it was worse.",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "lc-l3-bike-q2",
+          "prompt": "What will the speakers most likely do next?",
+          "options": [
+            "Buy a new bike",
+            "Fix the bike at the repair stand",
+            "Walk to the stadium",
+            "Call a repair shop"
+          ],
+          "answer": 1,
+          "explanation": "The man mentions the free repair stand, and the woman says \"after we fix it\".",
+          "blocker": "inference",
+          "hint": "Predictions are based on the plan the speakers agree on at the end."
+        }
+      ]
+    },
+    {
+      "id": "lc-l4-research-assistant",
+      "type": "listenConversation",
+      "level": 4,
+      "title": "A Research Assistant Position",
+      "context": "Listen to a conversation between a student and a professor.",
+      "timeLimitSec": 90,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Professor Hale, I saw the posting for a research assistant in your lab. I know it says juniors and seniors, but I'm a sophomore. Is it worth applying?"
+        },
+        {
+          "speaker": "Man",
+          "text": "Well, the requirement is really about statistics. Have you taken Statistical Methods yet?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "I'm taking it now, and I've used R for my own projects."
+        },
+        {
+          "speaker": "Man",
+          "text": "Then send me a short note with a project you've done in R. I can't promise anything, but I'd rather see what you can do than rule you out because of your year."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lc-l4-research-assistant-q1",
+          "prompt": "Why does the student go to see the professor?",
+          "options": [
+            "To ask about a grade in statistics",
+            "To find out whether she can apply despite being a sophomore",
+            "To request a recommendation letter",
+            "To complain about a job posting"
+          ],
+          "answer": 1,
+          "explanation": "She asks whether it is worth applying although the posting says juniors and seniors.",
+          "blocker": "inference"
+        },
+        {
+          "id": "lc-l4-research-assistant-q2",
+          "prompt": "What is the professor's attitude toward her application?",
+          "options": [
+            "Discouraging",
+            "Open but noncommittal",
+            "Certain she will be hired",
+            "Uninterested"
+          ],
+          "answer": 1,
+          "explanation": "He invites her to send a project but says \"I can't promise anything\".",
+          "blocker": "inference",
+          "hint": "Notice the contrast between his invitation and his caution."
+        }
+      ]
+    },
+    {
+      "id": "la-l2-guest-speaker",
+      "type": "listenAnnouncement",
+      "level": 2,
+      "title": "A Changed Room",
+      "context": "Listen to an announcement in a classroom.",
+      "timeLimitSec": 90,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Good morning, everyone. Before we start, a quick change: next Wednesday's review session will not be in this room. Because so many of you signed up, it's moving to the large lecture hall in the Hamilton Building, same time, four o'clock. Please bring your practice exam, since we'll go through the answers together."
+        }
+      ],
+      "questions": [
+        {
+          "id": "la-l2-guest-speaker-q1",
+          "prompt": "What is the main purpose of the announcement?",
+          "options": [
+            "To cancel a review session",
+            "To announce a new location for a session",
+            "To change the time of an exam",
+            "To introduce a guest speaker"
+          ],
+          "answer": 1,
+          "explanation": "The session keeps its time but moves to a larger room.",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "la-l2-guest-speaker-q2",
+          "prompt": "Why is the session moving?",
+          "options": [
+            "The original room is being repaired",
+            "Many students registered",
+            "The exam date changed",
+            "The instructor will be away"
+          ],
+          "answer": 1,
+          "explanation": "\"Because so many of you signed up, it's moving to the large lecture hall.\"",
+          "blocker": "detailComprehension"
+        }
+      ]
+    },
+    {
+      "id": "la-l3-award",
+      "type": "listenAnnouncement",
+      "level": 3,
+      "title": "A Student Achievement",
+      "context": "Listen to an announcement at a department event.",
+      "timeLimitSec": 90,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "Before we close tonight, I'd like to congratulate Priya Natarajan, whose project on low-cost water filters has won this year's national undergraduate engineering prize. Priya built and tested her prototypes in our workshop over two semesters. She'll be presenting her results here next month, and I'd strongly encourage first-year students to come. It's a great example of what you can accomplish with the department's facilities."
+        }
+      ],
+      "questions": [
+        {
+          "id": "la-l3-award-q1",
+          "prompt": "What is the announcement mainly about?",
+          "options": [
+            "A new workshop opening",
+            "A student who won a prize",
+            "A change to the engineering program",
+            "A water shortage on campus"
+          ],
+          "answer": 1,
+          "explanation": "The speaker congratulates Priya on winning a national prize.",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "la-l3-award-q2",
+          "prompt": "Why does the speaker encourage first-year students to attend the presentation?",
+          "options": [
+            "It is required for their course",
+            "It shows what students can achieve with the department's resources",
+            "Priya is looking for team members",
+            "Prizes will be awarded"
+          ],
+          "answer": 1,
+          "explanation": "He calls it \"a great example of what you can accomplish with the department's facilities\".",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "lt-l3-bioluminescence",
+      "type": "listenAcademicTalk",
+      "level": 3,
+      "title": "Bioluminescence in the Deep Sea",
+      "context": "Listen to part of a lecture in a biology class.",
+      "timeLimitSec": 180,
+      "lines": [
+        {
+          "speaker": "Woman",
+          "text": "Today let's look at bioluminescence, the production of light by living organisms. In the deep ocean it's remarkably common. By some estimates, three quarters of animals in the water column can produce light."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Why would that be? Well, below about two hundred meters, sunlight fades quickly. In what we call the mesopelagic zone, light is so dim that producing your own becomes useful. Take the female anglerfish. She doesn't make light herself. Instead, she relies on bacteria living inside a lure on her head to attract prey within striking range."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Other species use light defensively. Some shrimp release a glowing cloud to confuse predators, a bit like an octopus releasing ink. And many fish have light organs on their bellies that match the faint light from above, so a predator looking up doesn't see their outline. We call that counter-illumination."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lt-l3-bioluminescence-q1",
+          "prompt": "What is the talk mainly about?",
+          "options": [
+            "How sunlight reaches the deep ocean",
+            "Why and how deep-sea animals produce light",
+            "The hunting habits of the octopus",
+            "How bacteria are studied"
+          ],
+          "answer": 1,
+          "explanation": "The professor explains why light production is common in the deep sea and gives examples of its uses.",
+          "blocker": "inference"
+        },
+        {
+          "id": "lt-l3-bioluminescence-q2",
+          "prompt": "Why does the professor mention the anglerfish?",
+          "options": [
+            "To illustrate how bacteria help a deep-sea predator",
+            "To explain why shallow-water fish avoid the deep ocean",
+            "To contrast light with camouflage by color",
+            "To show that light evolved for navigation"
+          ],
+          "answer": 0,
+          "explanation": "The anglerfish uses light made by bacteria in its lure to attract prey.",
+          "blocker": "inference",
+          "hint": "The professor introduces the example with \"Take…\": what idea does it support?"
+        },
+        {
+          "id": "lt-l3-bioluminescence-q3",
+          "prompt": "Why does the professor compare the shrimp to an octopus?",
+          "options": [
+            "Both live in the same zone",
+            "Both release something to confuse predators",
+            "Both use bacteria to produce light",
+            "Both hunt at night"
+          ],
+          "answer": 1,
+          "explanation": "The glowing cloud works like ink: a defense that confuses predators.",
+          "blocker": "inference"
+        },
+        {
+          "id": "lt-l3-bioluminescence-q4",
+          "prompt": "What is counter-illumination?",
+          "options": [
+            "Releasing a glowing cloud to escape",
+            "Using belly lights to hide an animal's outline from below",
+            "Attracting prey with a lure",
+            "Moving toward the surface at night"
+          ],
+          "answer": 1,
+          "explanation": "Light organs on the belly match the light from above so predators below cannot see the outline.",
+          "blocker": "detailComprehension"
+        }
+      ]
+    },
+    {
+      "id": "lt-l4-fifteen-minute-city",
+      "type": "listenAcademicTalk",
+      "level": 4,
+      "title": "The Fifteen-Minute City",
+      "context": "Listen to part of a talk in an urban studies class.",
+      "timeLimitSec": 180,
+      "lines": [
+        {
+          "speaker": "Man",
+          "text": "The idea of the fifteen-minute city is simple to state. Residents should be able to reach most daily needs, such as work, school, groceries and health care, within a fifteen-minute walk or bike ride. Several cities have adopted it as a planning goal."
+        },
+        {
+          "speaker": "Man",
+          "text": "Now, supporters point to lower emissions and stronger local businesses. But notice an assumption hidden in the concept. It presumes that jobs can be spread across neighborhoods. For many service jobs that may be realistic. For specialized industries that cluster together, like biotech or finance, it's much harder."
+        },
+        {
+          "speaker": "Man",
+          "text": "There's also a question of fairness. When a neighborhood becomes very convenient, demand for housing there rises, and so do rents. So without housing policy alongside it, the fifteen-minute city can end up serving mainly the people who could already afford to live in well-located areas."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lt-l4-fifteen-minute-city-q1",
+          "prompt": "What is the talk mainly about?",
+          "options": [
+            "The history of city planning",
+            "A planning concept and its limitations",
+            "How to reduce traffic accidents",
+            "Why biotech companies move to suburbs"
+          ],
+          "answer": 1,
+          "explanation": "The speaker defines the concept, then discusses a hidden assumption and a fairness problem.",
+          "blocker": "inference"
+        },
+        {
+          "id": "lt-l4-fifteen-minute-city-q2",
+          "prompt": "According to the speaker, what assumption does the concept make?",
+          "options": [
+            "That everyone owns a bicycle",
+            "That jobs can be spread across neighborhoods",
+            "That rents will fall",
+            "That cities will stop growing"
+          ],
+          "answer": 1,
+          "explanation": "He says it \"presumes that jobs can be spread across neighborhoods\".",
+          "blocker": "detailComprehension",
+          "hint": "Listen for the word \"presumes\"."
+        },
+        {
+          "id": "lt-l4-fifteen-minute-city-q3",
+          "prompt": "Why does the speaker mention biotech and finance?",
+          "options": [
+            "As industries that are hard to spread across neighborhoods",
+            "As the main supporters of the concept",
+            "As examples of local businesses",
+            "To show where rents are highest"
+          ],
+          "answer": 0,
+          "explanation": "They are examples of industries that \"cluster together\".",
+          "blocker": "inference"
+        },
+        {
+          "id": "lt-l4-fifteen-minute-city-q4",
+          "prompt": "What is the speaker's attitude toward the concept?",
+          "options": [
+            "Fully enthusiastic",
+            "Interested but cautious about its effects",
+            "Completely opposed",
+            "Uninterested"
+          ],
+          "answer": 1,
+          "explanation": "He presents its benefits but stresses an assumption and a fairness risk.",
+          "blocker": "inference"
+        }
+      ]
+    }
+  ]
+}

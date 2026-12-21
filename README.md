@@ -1,0 +1,84 @@
+# TOEFL MASTER
+
+An Android app to prepare for the TOEFL iBT in its 2026 format. It trains
+Reading, Listening, Writing and Speaking, adapts the difficulty to each
+learner, estimates a score on the 1–6 band scale with its 0–120 equivalent,
+and corrects Writing and Speaking with an AI coach that runs on the phone.
+
+> TOEFL and TOEFL iBT are registered trademarks of ETS. TOEFL MASTER is an
+> independent educational app, not endorsed or approved by ETS. Scores in the
+> app are pedagogical estimates, not official scores.
+
+## Features
+
+- **Condensed diagnostic** (about 30 min): one or two tasks per skill, then a
+  baseline band per skill, the CEFR level, the main blocker and a 7-day plan.
+- **The 2026 task types**: Complete the Words, Read in Daily Life, Read an
+  Academic Passage, Listen and Choose a Response, conversations,
+  announcements, academic talks, Build a Sentence, Write an Email, Write for
+  an Academic Discussion, Listen and Repeat, Take an Interview.
+- **Two modes**: guided practice (hints, transcripts, an explanation and the
+  blocker after each answer) and timed sections with official timings.
+  Reading and Listening sections run Module 1, then an easier or harder
+  Module 2.
+- **Adaptive levels** 1–5 per skill: +1 at 80 % or more, −1 under 50 %.
+- **AI coach on the device**: Gemma 4 E4B (about 3.7 GB, best feedback) or
+  E2B (about 2.6 GB) through LiteRT-LM. Downloaded once, on Wi-Fi by default,
+  then everything works offline. Feedback comes in three parts: what went
+  well, two or three priority improvements, and a model reformulation. When
+  the model is not installed, a rule-based rubric gives the same three parts.
+- **Score estimate** on the official 1–6 scale, mapped to 0–120 with the
+  published concordance, and the CEFR level.
+- **Progress**: 30-day band curve, levels per skill, session history.
+- Interface in **French and English**, light and dark themes.
+
+## Requirements
+
+- Flutter 3.50 or later (Dart 3.14).
+- Android 11 (API 30) or later on an arm64 phone, which the on-device model
+  runtime requires. 8 GB of RAM is recommended for Gemma 4 E4B.
+- For Speaking, the phone's speech recognition with the English offline pack.
+
+## Run
+
+```sh
+flutter pub get
+dart run build_runner build   # Drift database code
+flutter gen-l10n               # French and English strings
+flutter run
+```
+
+Tests and analysis:
+
+```sh
+flutter analyze
+flutter test
+```
+
+## Project layout
+
+```
+lib/
+  domain/     models, score mapping, adaptive engine, scoring, revision plan
+  data/       Drift database, content bank, settings
+  services/   AI coach (Gemma + rubric fallback), speech (TTS and recognition)
+  state/      Riverpod providers
+  features/   screens: home, practice, tasks, section, diagnostic, coach,
+              stats, settings
+  ui/         theme from the design system, shared widgets, labels
+  l10n/       app_en.arb, app_fr.arb
+assets/content/  question banks (JSON)
+docs/            CONTENT_FORMAT.md: how to add your own questions
+```
+
+## Adding questions
+
+All questions are original. To add a bank, follow
+[docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) and run the content tests.
+
+## Not in this version
+
+- Payments: the plan comparison is shown, the paid plan is marked "coming soon".
+- Reminder notifications: the reminder time is saved but no notification is
+  sent yet.
+- Full-length mock tests.

@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "listenAndRepeat": [
+    {
+      "id": "lr-l1-library-tour",
+      "level": 1,
+      "title": "Library Orientation",
+      "scenario": "You are helping new students on a library tour. Listen to the librarian and repeat what she says. Repeat only once.",
+      "sentences": [
+        "Welcome to the main library.",
+        "The front desk is on your left.",
+        "Quiet study rooms are on the second floor.",
+        "You can borrow up to ten books at a time.",
+        "Please return laptops to the desk before closing time.",
+        "Printers are available near the entrance and cost ten cents per page.",
+        "If you need help finding a source, ask a librarian at the research desk."
+      ]
+    },
+    {
+      "id": "lr-l2-lab-safety",
+      "level": 2,
+      "title": "Lab Safety Briefing",
+      "scenario": "You are training to work as a laboratory assistant. Listen to the supervisor and repeat what he says. Repeat only once.",
+      "sentences": [
+        "Always wear safety glasses in the lab.",
+        "Lab coats are hanging behind the door.",
+        "Never eat or drink near the workbenches.",
+        "Chemical waste goes in the red containers only.",
+        "Report any broken glass to a supervisor immediately.",
+        "The emergency shower is located next to the main exit.",
+        "Before you leave, make sure every burner is switched off and the gas valve is closed."
+      ]
+    },
+    {
+      "id": "lr-l3-museum",
+      "level": 3,
+      "title": "Campus Museum Guide",
+      "scenario": "You are learning to guide visitors at the campus art museum. Listen to the curator and repeat what she says. Repeat only once.",
+      "sentences": [
+        "The museum opened in nineteen fifty-two.",
+        "Most of the paintings here were donated by graduates.",
+        "Photography is allowed, but please turn off your flash.",
+        "The sculpture garden can be reached through the glass doors.",
+        "Our newest exhibition explores how artists have portrayed cities over time.",
+        "Guided tours for school groups must be booked at least two weeks in advance.",
+        "Visitors who would like to support the museum can become members at the information desk near the gift shop."
+      ]
+    }
+  ],
+  "interviews": [
+    {
+      "id": "ti-l2-campus-life",
+      "level": 2,
+      "title": "Campus Life Survey",
+      "scenario": "You have agreed to take part in a survey about student life. A researcher will ask you some questions.",
+      "questions": [
+        "Thank you for joining. To start, can you tell me about the place where you usually study, and why you like it?",
+        "Many students say their first weeks at university were challenging. What was the most difficult part of starting a new school or program for you?",
+        "Some people think universities should require students to live on campus during their first year. Do you agree or disagree? Why?",
+        "Finally, some universities are replacing printed textbooks with digital ones. Do you think this is a good change for students? Why or why not?"
+      ],
+      "modelAnswers": [
+        "I usually study in the small reading room on the top floor of the library. I like it because it's quiet, it has big windows, and the tables are large enough for my notes and laptop. When I study there, I can focus for two or three hours without checking my phone.",
+        "For me, the hardest part was managing my time. In high school, teachers reminded us about every deadline, but at university nobody did. In my first month I almost missed an assignment, so I started using a weekly planner, and that really helped.",
+        "I agree that first-year students should live on campus. It's easier to make friends and join clubs when you live close to other students. For example, I met my study group in my dorm, and we still work together. It also saves time because you don't have to commute.",
+        "I think it's mostly a good change, because digital textbooks are cheaper and you can search them quickly. On the other hand, reading on a screen for a long time can be tiring. So I think universities should offer both formats and let students choose."
+      ]
+    },
+    {
+      "id": "ti-l3-urban-life",
+      "level": 3,
+      "title": "Research Study on Cities",
+      "scenario": "You have agreed to take part in a research study about cities and well-being. You will have a short online interview with a researcher.",
+      "questions": [
+        "Thanks for speaking with me. Think about a city or town you have visited recently. Why did you go there, and what did you notice about it?",
+        "Some people feel energized in busy places, while others find them tiring. How do you usually feel in a crowded place, and why do you think that is?",
+        "Some people argue that small towns offer a better quality of life than big cities. Do you agree? Why or why not?",
+        "Researchers are interested in whether public spaces like libraries and parks make communities stronger. Should cities spend more money on these spaces, even if it means higher taxes? Why or why not?"
+      ],
+      "modelAnswers": [
+        "Last month I visited Lyon to see a friend who studies there. What I noticed most was how easy it was to get around on foot: the old town and the river are close together, and there were lots of small squares where people were sitting outside, even in the evening.",
+        "I usually feel energized in crowded places, at least for a few hours. I think it's because I grew up in a quiet village, so busy streets still feel exciting to me. That said, after a full day in a crowd I need some quiet time to recharge.",
+        "I partly agree. Small towns are often safer and less stressful, and housing is cheaper. However, big cities offer more jobs, universities and cultural events. For a student like me, a city is better right now, but I can imagine moving to a smaller town later.",
+        "I think cities should invest more in these spaces, even with slightly higher taxes. Libraries and parks are free for everyone, so they bring together people who might never meet otherwise. For example, my local library runs language exchanges that helped me improve my English and make new friends."
+      ]
+    },
+    {
+      "id": "ti-l4-scholarship",
+      "level": 4,
+      "title": "Scholarship Interview",
+      "scenario": "You are applying for a study-abroad scholarship. A committee member will ask you some questions in a short online interview.",
+      "questions": [
+        "Thank you for applying. To begin, could you describe a project or activity you are proud of, and what your role in it was?",
+        "Studying abroad often means adapting to unfamiliar situations. Tell me about a time you had to adapt quickly to a change. What did you do?",
+        "Some educators believe that study-abroad programs should be required for all university students. Do you think this is a good idea? Why or why not?",
+        "Many experts argue that international exchanges matter more than ever in a connected world, while others say online collaboration can replace them. What is your view?"
+      ],
+      "modelAnswers": [
+        "I'm proud of a recycling campaign I organized in my residence hall. I was the coordinator, so I recruited volunteers, designed posters, and negotiated with the cleaning staff to add sorting bins on every floor. After one semester, the amount of recycled waste had roughly doubled.",
+        "Last year, two weeks before a group presentation, one of our four members left the course. I suggested that we redistribute her section according to each person's strengths, and I took on the data analysis myself. We finished on time, and the experience taught me to stay calm and plan quickly.",
+        "I don't think it should be required, although I strongly support it. Requiring it could exclude students who have family responsibilities or health issues. Instead, universities should make it easier to participate, for example by offering more scholarships and shorter programs.",
+        "I believe in-person exchanges remain essential. Online collaboration is useful for sharing work, but living in another country teaches you things a video call can't, like how to navigate daily life in another language. Still, online tools are a good first step for students who can't travel."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "@@locale": "en",
+  "appTitle": "TOEFL MASTER",
+  "navHome": "Home",
+  "navPractice": "Practice",
+  "navCoach": "AI Coach",
+  "navStats": "Stats",
+  "navSettings": "Settings",
+  "actionContinue": "Continue",
+  "actionNext": "Next",
+  "actionPrevious": "Previous",
+  "actionSubmit": "Submit",
+  "actionFinish": "Finish",
+  "actionCancel": "Cancel",
+  "actionRetry": "Try again",
+  "actionClose": "Close",
+  "actionStart": "Start",
+  "actionSkip": "Skip",
+  "backToDashboard": "Back to Dashboard",
+  "pedagogicalEstimate": "Pedagogical Estimate",
+  "notOfficial": "Pedagogical Estimate • Not Official",
+  "bandScale": "/ 6.0",
+  "approxTotal": "Approx. {score} / 120 (2026 scale)",
+  "@approxTotal": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "cefrLevel": "CEFR {cefr}",
+  "@cefrLevel": {
+    "placeholders": {
+      "cefr": {
+        "type": "String"
+      }
+    }
+  },
+  "levelN": "Level {level}",
+  "@levelN": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelOutOf5": "Lvl {level}/5",
+  "@levelOutOf5": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptive": "Adaptive",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "quitTitle": "Leave this exercise?",
+  "quitBody": "Your answers will not be saved.",
+  "quitLeave": "Leave",
+  "quitStay": "Stay",
+  "loadError": "The content could not be loaded.",
+  "skillReading": "Reading",
+  "skillListening": "Listening",
+  "skillWriting": "Writing",
+  "skillSpeaking": "Speaking",
+  "taskDescCompleteTheWords": "Fill in the missing letters of words in a paragraph.",
+  "taskDescReadDailyLife": "Short everyday texts: notices, messages, schedules.",
+  "taskDescReadAcademicPassage": "An academic passage of about 200 words, 5 questions.",
+  "taskDescListenChooseResponse": "Hear one sentence and choose the best reply.",
+  "taskDescListenConversation": "A short conversation, 2 questions.",
+  "taskDescListenAnnouncement": "A campus or class announcement, 2 questions.",
+  "taskDescListenAcademicTalk": "A short lecture, 4 questions.",
+  "taskDescBuildSentence": "Put the words in order to make a correct reply.",
+  "taskDescWriteEmail": "Write an email in 7 minutes.",
+  "taskDescAcademicDiscussion": "Join a class discussion in 10 minutes.",
+  "taskDescListenAndRepeat": "Repeat 7 sentences exactly as you hear them.",
+  "taskDescTakeInterview": "Answer 4 interview questions, 45 seconds each.",
+  "blockerTimeManagement": "Time management",
+  "blockerFluency": "Fluency",
+  "blockerArgumentation": "Argumentation",
+  "blockerOrganization": "Organization",
+  "blockerVocabulary": "Vocabulary",
+  "blockerGrammar": "Grammar",
+  "blockerDetailComprehension": "Detail comprehension",
+  "blockerInference": "Inference",
+  "blockerSocialConventions": "Tone and conventions",
+  "blockerIntelligibility": "Intelligibility",
+  "blockerTipTimeManagement": "You run short of time or rush the end. Train with the timer and move on from items that block you.",
+  "blockerTipFluency": "Pauses and fillers cut your answers short. Practise speaking for the full time without stopping.",
+  "blockerTipArgumentation": "State a clear position, then support it with a reason and a concrete example.",
+  "blockerTipOrganization": "Link your ideas with connectors and keep one main idea per sentence.",
+  "blockerTipVocabulary": "Unknown words block your understanding. Learn words in context and reuse synonyms.",
+  "blockerTipGrammar": "Grammar slips lower your accuracy. Check verb forms, agreement and word order.",
+  "blockerTipDetailComprehension": "You miss specific details. Find the exact sentence that answers before choosing.",
+  "blockerTipInference": "Implied meaning trips you up. Ask what the speaker suggests, not only what is said.",
+  "blockerTipSocialConventions": "Match the tone to the reader: a greeting, polite requests and a closing.",
+  "blockerTipIntelligibility": "Some words were not recognised. Speak clearly and keep a steady pace.",
+  "focusTargetedDrill": "Targeted drill",
+  "focusGuidedPractice": "Guided practice",
+  "focusCoachTask": "AI-coached task",
+  "focusTimedSection": "Timed section",
+  "focusReview": "Weekly review",
+  "homeKicker": "TOEFL MASTER • AI Coach",
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helloNoName": "Hello",
+  "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakSemantics": "{count, plural, =1{1-day study streak} other{{count}-day study streak}}",
+  "@streakSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dualScore": "Dual Estimated Score",
+  "noScoreYet": "Take the diagnostic to get your first estimate.",
+  "startFreeTest": "Start Free Test",
+  "planTitle": "7-Day AI Revision Plan",
+  "planDayFocus": "Day {day} • {skill} focus",
+  "@planDayFocus": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "planDone": "Plan complete. Generate a new one from your latest results.",
+  "continueToday": "Continue Today's Session",
+  "newPlan": "Generate a New Plan",
+  "noPlan": "Your plan appears after the diagnostic.",
+  "skillBreakdown": "Skill Breakdown",
+  "viewStats": "View stats",
+  "notAssessed": "Not assessed",
+  "markDayDone": "Mark as done",
+  "planProgress": "7-Day AI Revision Plan progress",
+  "practiceTitle": "Skill Practice",
+  "practiceSubtitle": "Adaptive exercises based on your current level.",
+  "modeGuided": "Guided Practice",
+  "modeTimed": "Timed Section",
+  "guidedHelp": "Hints, transcripts and an explanation after each answer.",
+  "timedHelp": "Official timing. Reading and Listening adapt between Module 1 and Module 2.",
+  "startSection": "Start {skill} Section",
+  "@startSection": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionLength": "About {minutes} min • {items} tasks",
+  "@sectionLength": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      }
+    }
+  },
+  "coachBadge": "AI Coach",
+  "questionOf": "Question {current} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "showHint": "Show Guided Hint",
+  "hint": "Hint",
+  "answerCorrect": "Correct",
+  "answerIncorrect": "Not quite",
+  "explanation": "Explanation",
+  "blockerLabel": "Blocker: {blocker}",
+  "@blockerLabel": {
+    "placeholders": {
+      "blocker": {
+        "type": "String"
+      }
+    }
+  },
+  "checkAnswer": "Check",
+  "seeResults": "See Results",
+  "timeUp": "Time is up. Your answers were submitted.",
+  "timeLeft": "Time left",
+  "completeWordsInstruction": "Fill in the missing letters to complete the text.",
+  "gapSemantics": "Missing letters after {start}",
+  "@gapSemantics": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "playAudio": "Play",
+  "pauseAudio": "Pause",
+  "replayAudio": "Replay",
+  "listenOnce": "Timed mode: you can listen only once.",
+  "speedLabel": "Speed {value}x",
+  "@speedLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewTranscript": "View Transcript (Guided Mode)",
+  "hideTranscript": "Hide transcript",
+  "listenFirst": "Listen to the audio, then answer the questions.",
+  "nowPlaying": "Playing…",
+  "audioDone": "Audio finished",
+  "ttsUnavailable": "Audio playback failed. Check the text-to-speech engine in the phone settings.",
+  "buildSentenceInstruction": "Tap the words in order to complete the reply. One word does not belong.",
+  "clearAnswer": "Clear",
+  "itemOf": "Item {current} of {total}",
+  "@itemOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "yourAnswer": "Your answer",
+  "correctAnswer": "Correct answer",
+  "noAnswer": "No answer",
+  "wordCount": "{count, plural, =1{1 word} other{{count} words}}",
+  "@wordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordTarget": "{count} / {words} words",
+  "@wordTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "draftSaved": "Draft saved locally",
+  "submitToCoach": "Submit for AI Coach Analysis",
+  "emailTo": "To",
+  "emailSubject": "Subject",
+  "inYourEmail": "In your email:",
+  "writeHere": "Start writing…",
+  "professorQuestion": "Professor's question",
+  "classmates": "Classmates",
+  "analysing": "The AI Coach is analysing your answer…",
+  "analysingHint": "On-device analysis can take up to a minute.",
+  "submitEmptyTitle": "Submit a short answer?",
+  "submitEmptyBody": "Your answer is under the suggested length. Short answers score lower.",
+  "repeatInstruction": "Listen to each sentence, then repeat it exactly as you heard it.",
+  "sentenceOf": "Sentence {current} of {total}",
+  "@sentenceOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "listenNow": "Listen…",
+  "recordingTapToFinish": "Recording… Tap to finish",
+  "speakNow": "Speak now",
+  "sttReady": "Local Speech-to-Text Ready",
+  "sttUnavailable": "Speech recognition is unavailable. Allow the microphone and install the English offline speech pack.",
+  "weHeard": "We heard",
+  "missingWords": "Missing words",
+  "nothingHeard": "Nothing was recognised.",
+  "interviewInstruction": "Answer each question as fully as you can. You have 45 seconds per question.",
+  "getReady": "Get ready…",
+  "secondsLeft": "{seconds} s",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatScore": "Score {score} / 5",
+  "@repeatScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "modelAnswer": "Model answer",
+  "resultsTitle": "Results",
+  "pointsOutOf": "{points} / {max}",
+  "@pointsOutOf": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedBand": "Estimated Band",
+  "levelUp": "Level up: next exercises at level {level}.",
+  "@levelUp": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelDown": "Level adjusted to {level} to consolidate.",
+  "@levelDown": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelSame": "Level {level} kept.",
+  "@levelSame": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewAnswers": "Review your answers",
+  "practiseAgain": "Practise Again",
+  "allCorrect": "Every answer is correct.",
+  "feedbackTitle": "AI Coaching Feedback",
+  "onDeviceBadge": "{model} On-Device",
+  "@onDeviceBadge": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesBadge": "Rule-based rubric",
+  "taskScore": "Task score {score} / 5",
+  "@taskScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "criteria": "Criteria",
+  "whatWentWell": "What You Did Well",
+  "priorityImprovements": "Priority Improvements",
+  "modelReformulation": "Model Reformulation",
+  "copy": "Copy",
+  "copied": "Copied",
+  "addToPlan": "Add to 7-Day Revision Plan",
+  "addedToPlan": "Your 7-day plan now targets these priorities.",
+  "coachUnavailable": "The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.",
+  "openSettings": "Open Settings",
+  "feedbackLanguageNote": "Feedback is written in English, the language of the test.",
+  "coachTitle": "AI Coach",
+  "coachIntro": "Corrects your Writing and Speaking with the TOEFL criteria: strengths, 2–3 priorities and a model answer.",
+  "modelReady": "Downloaded & Ready",
+  "modelNotInstalled": "Not downloaded",
+  "modelDownloading": "Downloading… {percent}%",
+  "@modelDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "modelErrorWifi": "Connect to Wi-Fi to download, or turn off \"Wi-Fi only\".",
+  "modelErrorFailed": "Download failed. Check your connection and try again.",
+  "modelErrorDevice": "This phone cannot run the on-device model. The rule-based rubric will correct your answers.",
+  "usingRules": "Until the model is ready, the rule-based rubric corrects your answers.",
+  "coachedTasks": "Coached tasks",
+  "recurringBlockers": "Your recurring blockers",
+  "noBlockers": "No blocker identified yet.",
+  "recentFeedback": "Recent feedback",
+  "noFeedback": "Submit a Writing or Speaking task to get your first feedback.",
+  "downloadModel": "Download Model",
+  "welcomeTitle": "Find your TOEFL level",
+  "welcomeBody": "A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.",
+  "yourName": "Your first name",
+  "diagnosticKicker": "{minutes} MIN CONDENSED",
+  "@diagnosticKicker": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticCardTitle": "Free Diagnostic Test",
+  "diagnosticCardBody": "Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.",
+  "skipForNow": "Skip for now",
+  "plansTitle": "Plans",
+  "planFreeName": "Free Starter",
+  "planFreePrice": "$0",
+  "planFreeFeature1": "Condensed diagnostic",
+  "planFreeFeature2": "Guided and timed practice in all four skills",
+  "planFreeFeature3": "Offline AI Coach on your phone",
+  "planPassName": "Exam Pass",
+  "planPassPrice": "$29 / month",
+  "planPassDuration": "1 to 3 Months",
+  "planPassFeature1": "Full-length timed mock tests",
+  "planPassFeature2": "Larger question banks",
+  "planPassFeature3": "Detailed progress reports",
+  "mostPopular": "Most Popular",
+  "comingSoon": "Coming Soon",
+  "currentPlan": "Current Plan",
+  "diagnosticTitle": "Diagnostic",
+  "partOf": "Part {current} of {total}",
+  "@partOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticSaving": "Calculating your baseline…",
+  "baselineTitle": "Your Baseline",
+  "diagnosticComplete": "Diagnostic Complete",
+  "priorityBlocker": "Priority Blocker",
+  "generatePlan": "Generate My 7-Day AI Plan",
+  "planGenerated": "Your 7-day plan is ready.",
+  "startingLevels": "Starting levels are set for adaptive practice.",
+  "statsTitle": "Progress",
+  "scoreEvolution": "Score Evolution",
+  "last30Days": "Last 30 days",
+  "notEnoughData": "Complete a few sessions to see your curve.",
+  "skillMastery": "Skill Mastery",
+  "recentSessions": "Recent Sessions",
+  "noSessions": "No sessions yet.",
+  "diagnosticTag": "Diagnostic",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "targetBand": "Target {band}",
+  "@targetBand": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSemantics": "Overall band over the last 30 days, latest {band}",
+  "@chartSemantics": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "offlineCoach": "Offline AI Coach",
+  "modelE4bHint": "Best feedback. Suits phones with 8 GB of RAM or more.",
+  "modelE2bHint": "Lighter model for phones with less memory.",
+  "modelSize": "{size} GB",
+  "@modelSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "wifiOnly": "Download on Wi-Fi only",
+  "verifyModel": "Verify",
+  "removeModel": "Remove",
+  "removeModelConfirm": "Remove the model from this phone? You can download it again later.",
+  "preferences": "Preferences",
+  "language": "Language",
+  "languageSystem": "System",
+  "displayName": "First name",
+  "reminderTime": "Daily study reminder",
+  "reminderNote": "Saved for a later version: reminders are not sent yet.",
+  "ruleFallback": "Rule-based fallback",
+  "ruleFallbackHint": "Correct answers with the rubric when the model is unavailable.",
+  "targetScore": "Target band",
+  "about": "About",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "trademark": "TOEFL and TOEFL iBT are registered trademarks of ETS. TOEFL MASTER is an independent educational app, not endorsed or approved by ETS.",
+  "estimateDisclaimer": "Scores are pedagogical estimates, not official TOEFL scores.",
+  "retakeDiagnostic": "Retake the diagnostic",
+  "resetProgress": "Reset progress",
+  "resetConfirm": "Delete every session, level and the revision plan?",
+  "resetAction": "Reset",
+  "moduleLabel": "Module {module}",
+  "@moduleLabel": {
+    "placeholders": {
+      "module": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveEasier": "Adaptive: Easier",
+  "adaptiveHarder": "Adaptive: Harder",
+  "adaptiveSame": "Adaptive: Same level",
+  "moduleComplete": "Module {module} complete",
+  "@moduleComplete": {
+    "placeholders": {
+      "module": {
+        "type": "int"
+      }
+    }
+  },
+  "module2Intro": "Module 2 adapts to how you did in Module 1.",
+  "sectionComplete": "Section complete",
+  "sectionBand": "{skill} section",
+  "@sectionBand": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "showTable": "Show data table",
+  "showChart": "Show chart",
+  "progressHeader": "Progress",
+  "modelChoiceLabel": "Model",
+  "nameNotSet": "Not set",
+  "actionSave": "Save"
+}

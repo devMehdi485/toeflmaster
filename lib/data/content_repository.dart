@@ -1,0 +1,194 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+
+import '../domain/models.dart';
+
+/// The question bank, loaded from the JSON files in `assets/content/`.
+///
+/// The format is documented in `docs/CONTENT_FORMAT.md`, so new banks can be
+/// added without touching code.
+class ContentBank {
+  const ContentBank({
+    required this.completeWords,
+    required this.comprehension,
+    required this.buildSentences,
+    required this.writing,
+    required this.repeats,
+    required this.interviews,
+  });
+
+  final List<CompleteWordsItem> completeWords;
+
+  /// Read in Daily Life, Read an Academic Passage and all Listening sets.
+  final List<ComprehensionSet> comprehension;
+  final List<BuildSentenceItem> buildSentences;
+
+  /// Write an Email and Write for an Academic Discussion.
+  final List<WritingTask> writing;
+  final List<RepeatSet> repeats;
+  final List<InterviewSet> interviews;
+
+  List<ComprehensionSet> setsOf(TaskType type) =>
+      comprehension.where((s) => s.type == type).toList();
+
+  List<WritingTask> writingOf(TaskType type) =>
+      writing.where((t) => t.type == type).toList();
+
+  /// Number of practice items available for a task type.
+  int countOf(TaskType type) => switch (type) {
+    TaskType.completeTheWords => completeWords.length,
+    TaskType.buildSentence => buildSentences.length,
+    TaskType.writeEmail ||
+    TaskType.academicDiscussion => writingOf(type).length,
+    TaskType.listenAndRepeat => repeats.length,
+    TaskType.takeInterview => interviews.length,
+    _ => setsOf(type).length,
+  };
+
+  /// The item closest to [level], preferring ones not in [seenIds].
+  static T pickForLevel<T>(
+    List<T> items,
+    int level, {
+    required int Function(T) levelOf,
+    required String Function(T) idOf,
+    Set<String> seenIds = const {},
+  }) {
+    if (items.isEmpty) {
+      throw StateError('The content bank has no item of this type.');
+    }
+    int distance(T item) => (levelOf(item) - level).abs();
+    final sorted = [...items]
+      ..sort((a, b) {
+        final seenA = seenIds.contains(idOf(a)) ? 1 : 0;
+        final seenB = seenIds.contains(idOf(b)) ? 1 : 0;
+        final bySeen = seenA.compareTo(seenB);
+        if (bySeen != 0) return bySeen;
+        final byDistance = distance(a).compareTo(distance(b));
+        return byDistance != 0 ? byDistance : levelOf(a).compareTo(levelOf(b));
+      });
+    return sorted.first;
+  }
+
+  ComprehensionSet setFor(
+    TaskType type,
+    int level, {
+    Set<String> seen = const {},
+  }) => pickForLevel(
+    setsOf(type),
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+  );
+
+  CompleteWordsItem completeWordsFor(
+    int level, {
+    Set<String> seen = const {},
+  }) => pickForLevel(
+    completeWords,
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+  );
+
+  WritingTask writingFor(
+    TaskType type,
+    int level, {
+    Set<String> seen = const {},
+  }) => pickForLevel(
+    writingOf(type),
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+  );
+
+  RepeatSet repeatFor(int level, {Set<String> seen = const {}}) => pickForLevel(
+    repeats,
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+  );
+
+  InterviewSet interviewFor(int level, {Set<String> seen = const {}}) =>
+      pickForLevel(
+        interviews,
+        level,
+        levelOf: (s) => s.level,
+        idOf: (s) => s.id,
+        seenIds: seen,
+      );
+
+  /// Up to [count] Build a Sentence items near [level], unseen ones first.
+  List<BuildSentenceItem> buildSentencesFor(
+    int level, {
+    int count = 5,
+    Set<String> seen = const {},
+  }) {
+    final sorted = [...buildSentences]
+      ..sort((a, b) {
+        final bySeen = (seen.contains(a.id) ? 1 : 0).compareTo(
+          seen.contains(b.id) ? 1 : 0,
+        );
+        if (bySeen != 0) return bySeen;
+        return (a.level - level).abs().compareTo((b.level - level).abs());
+      });
+    return sorted.take(count).toList();
+  }
+
+  static Future<ContentBank> load([AssetBundle? bundle]) async {
+    final b = bundle ?? rootBundle;
+    Future<Map<String, dynamic>> read(String name) async =>
+        jsonDecode(await b.loadString('assets/content/$name.json'))
+            as Map<String, dynamic>;
+    final files = await Future.wait([
+      read('reading'),
+      read('listening'),
+      read('writing'),
+      read('speaking'),
+    ]);
+    return fromJson(
+      reading: files[0],
+      listening: files[1],
+      writing: files[2],
+      speaking: files[3],
+    );
+  }
+
+  static ContentBank fromJson({
+    required Map<String, dynamic> reading,
+    required Map<String, dynamic> listening,
+    required Map<String, dynamic> writing,
+    required Map<String, dynamic> speaking,
+  }) {
+    List<Map<String, dynamic>> list(Map<String, dynamic> j, String key) =>
+        ((j[key] as List?) ?? const []).cast<Map<String, dynamic>>();
+
+    return ContentBank(
+      completeWords: list(
+        reading,
+        'completeTheWords',
+      ).map(CompleteWordsItem.fromJson).toList(),
+      comprehension: [
+        ...list(reading, 'sets').map(ComprehensionSet.fromJson),
+        ...list(listening, 'sets').map(ComprehensionSet.fromJson),
+      ],
+      buildSentences: list(
+        writing,
+        'buildSentence',
+      ).map(BuildSentenceItem.fromJson).toList(),
+      writing: list(writing, 'tasks').map(WritingTask.fromJson).toList(),
+      repeats: list(
+        speaking,
+        'listenAndRepeat',
+      ).map(RepeatSet.fromJson).toList(),
+      interviews: list(
+        speaking,
+        'interviews',
+      ).map(InterviewSet.fromJson).toList(),
+    );
+  }
+}

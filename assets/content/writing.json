@@ -1,0 +1,322 @@
+{
+  "version": 2,
+  "buildSentence": [
+    {
+      "id": "bs-l1-weekend",
+      "level": 1,
+      "prompt": "What did you do last weekend?",
+      "prefix": "I",
+      "suffix": ".",
+      "answer": [
+        "went",
+        "hiking",
+        "with",
+        "my roommates"
+      ],
+      "distractors": [
+        "go"
+      ],
+      "explanation": "Past events need the past tense \"went\", not \"go\"."
+    },
+    {
+      "id": "bs-l1-library",
+      "level": 1,
+      "prompt": "Where can I find the chemistry textbooks?",
+      "prefix": "They are",
+      "suffix": ".",
+      "answer": [
+        "on",
+        "the third floor",
+        "near",
+        "the study rooms"
+      ],
+      "distractors": [
+        "in"
+      ],
+      "explanation": "\"On the third floor\" is the correct preposition for floors of a building."
+    },
+    {
+      "id": "bs-l2-trip",
+      "level": 2,
+      "prompt": "What was the highlight of your trip?",
+      "prefix": "The",
+      "suffix": ".",
+      "answer": [
+        "museum",
+        "we",
+        "visited",
+        "on the last day",
+        "was",
+        "unforgettable"
+      ],
+      "distractors": [
+        "were"
+      ],
+      "explanation": "The subject is \"the museum\" (singular), so the verb is \"was\". \"We visited on the last day\" describes the museum."
+    },
+    {
+      "id": "bs-l2-class",
+      "level": 2,
+      "prompt": "Why did you switch to the evening section?",
+      "prefix": "Because",
+      "suffix": ".",
+      "answer": [
+        "the morning class",
+        "conflicts",
+        "with",
+        "my part-time job"
+      ],
+      "distractors": [
+        "conflict"
+      ],
+      "explanation": "\"The morning class\" is singular, so the verb takes -s: \"conflicts\"."
+    },
+    {
+      "id": "bs-l3-advisor",
+      "level": 3,
+      "prompt": "Did your advisor approve your schedule?",
+      "prefix": "She",
+      "suffix": ".",
+      "answer": [
+        "asked",
+        "me",
+        "to drop",
+        "one of",
+        "my lab courses"
+      ],
+      "distractors": [
+        "dropping"
+      ],
+      "explanation": "\"Ask someone to do something\" needs the infinitive \"to drop\"."
+    },
+    {
+      "id": "bs-l3-recommend",
+      "level": 3,
+      "prompt": "Which café would you recommend for studying?",
+      "prefix": "I",
+      "suffix": ".",
+      "answer": [
+        "would suggest",
+        "the one",
+        "that",
+        "opened",
+        "near the station"
+      ],
+      "distractors": [
+        "who"
+      ],
+      "explanation": "\"That\" refers to a thing (the café); \"who\" is for people."
+    },
+    {
+      "id": "bs-l4-results",
+      "level": 4,
+      "prompt": "How did the experiment turn out?",
+      "prefix": "The results",
+      "suffix": ".",
+      "answer": [
+        "were",
+        "not",
+        "what",
+        "we",
+        "had expected"
+      ],
+      "distractors": [
+        "did"
+      ],
+      "explanation": "An indirect clause keeps statement order: \"what we had expected\", not a question form."
+    },
+    {
+      "id": "bs-l4-deadline",
+      "level": 4,
+      "prompt": "Do you know when the essay is due?",
+      "prefix": "I",
+      "suffix": ".",
+      "answer": [
+        "am not sure",
+        "whether",
+        "the deadline",
+        "has been",
+        "extended"
+      ],
+      "distractors": [
+        "is"
+      ],
+      "explanation": "After \"I am not sure whether\", use statement word order: \"the deadline has been extended\"."
+    },
+    {
+      "id": "bs-l5-funding",
+      "level": 5,
+      "prompt": "What did the committee decide about the funding?",
+      "prefix": "Had",
+      "suffix": ".",
+      "answer": [
+        "the proposal",
+        "arrived",
+        "earlier,",
+        "it",
+        "would have been",
+        "approved"
+      ],
+      "distractors": [
+        "will"
+      ],
+      "explanation": "An inverted third conditional (\"Had the proposal arrived…\") pairs with \"would have been\"."
+    },
+    {
+      "id": "bs-l5-professor",
+      "level": 5,
+      "prompt": "Is Professor Lin teaching the seminar again?",
+      "prefix": "Not only",
+      "suffix": ".",
+      "answer": [
+        "is",
+        "she",
+        "teaching it,",
+        "but she",
+        "is also",
+        "supervising the projects"
+      ],
+      "distractors": [
+        "does"
+      ],
+      "explanation": "After \"Not only\" at the start, the auxiliary comes before the subject: \"is she teaching\"."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "we-l2-roommate-party",
+      "type": "writeEmail",
+      "level": 2,
+      "title": "Inviting a Classmate",
+      "minWords": 80,
+      "timeLimitSec": 420,
+      "scenario": "Your study group has finished its final project, and you are organizing a small dinner to celebrate. You want to invite Sam, a classmate who helped your group with the data analysis even though Sam was not a member.",
+      "emailTo": "sam.taylor@campus.edu",
+      "emailSubject": "Celebration dinner",
+      "bullets": [
+        "Thank Sam for the help with the project.",
+        "Give details about the dinner.",
+        "Ask Sam to let you know if there are any foods to avoid."
+      ],
+      "modelAnswer": "Hi Sam,\n\nI hope your exams are going well! I wanted to thank you again for helping our group with the data analysis. Your explanation of the regression results saved us hours, and our professor even praised that section of the report.\n\nTo celebrate, we're having a small dinner this Friday at 7 p.m. at Luigi's, the Italian restaurant next to the bookstore. It would mean a lot to all of us if you could join, and the meal is on us.\n\nCould you let me know by Wednesday whether you can come, and if there are any foods you don't eat? I'd like to tell the restaurant in advance.\n\nBest wishes,\nAlex"
+    },
+    {
+      "id": "we-l3-poetry-submission",
+      "type": "writeEmail",
+      "level": 3,
+      "title": "A Problem with an Online Form",
+      "minWords": 90,
+      "timeLimitSec": 420,
+      "scenario": "The campus film club is collecting short films for its spring festival. You tried to upload your film through the club's website, but the upload stopped at 90 percent and you received no confirmation.",
+      "emailTo": "festival@campusfilmclub.org",
+      "emailSubject": "Upload problem with my festival entry",
+      "bullets": [
+        "Explain why you are interested in the festival.",
+        "Describe the problem you had.",
+        "Ask what you should do now."
+      ],
+      "modelAnswer": "Dear Festival Team,\n\nI am a second-year media student, and I was excited to see that this year's festival focuses on documentaries, since my film follows the volunteers who run our campus food bank.\n\nUnfortunately, I had a problem submitting it. Yesterday evening I tried to upload the file through your website three times, but each time the progress bar stopped at 90 percent and I never received a confirmation email. The file is about 800 megabytes, so I wonder whether it exceeds a size limit.\n\nCould you tell me whether any part of my entry was received, and whether I could send the film through a file-sharing link instead? The deadline is on Friday, so I would be grateful for a quick reply.\n\nKind regards,\nJordan Lee"
+    },
+    {
+      "id": "we-l4-complaint-lab",
+      "type": "writeEmail",
+      "level": 4,
+      "title": "Proposing a Solution",
+      "minWords": 100,
+      "timeLimitSec": 420,
+      "scenario": "You are a student representative. Many students have complained that the computer lab in the engineering building closes at 8 p.m., which is too early during the final project period. You are writing to the building manager.",
+      "emailTo": "j.moreno@campus.edu",
+      "emailSubject": "Computer lab hours during the project period",
+      "bullets": [
+        "Describe the problem students are facing.",
+        "Propose a solution.",
+        "Offer to help put the solution in place."
+      ],
+      "modelAnswer": "Dear Ms. Moreno,\n\nI am writing as the student representative for the engineering program about the computer lab's opening hours. During the final project period, many students need the specialized software installed in the lab, but it closes at 8 p.m. As a result, students who attend classes all day have only a few hours to work, and several have told me they are falling behind.\n\nWould it be possible to extend the hours to midnight for the last three weeks of the semester? To keep costs low, the extension could apply only from Monday to Thursday, when demand is highest.\n\nI would be happy to help organize a small team of student volunteers to monitor the lab in the evening, and to collect feedback afterward so we can see whether the change was useful.\n\nThank you for considering this proposal.\n\nSincerely,\nTaylor Kim"
+    },
+    {
+      "id": "wd-l2-online-classes",
+      "type": "academicDiscussion",
+      "level": 2,
+      "title": "Online or In-Person Classes",
+      "minWords": 100,
+      "timeLimitSec": 600,
+      "scenario": "Your professor is teaching a class on education. Write a post responding to the professor's question.",
+      "bullets": [
+        "Express and support your opinion.",
+        "Make a contribution to the discussion in your own words."
+      ],
+      "professor": {
+        "author": "Dr. Benson",
+        "text": "Many universities now offer the same course both online and in person. Some argue that first-year students should be required to attend in person, because the first year is when they build study habits and friendships. Others say students should choose the format that fits their lives. What do you think? Should first-year students be required to take their courses in person? Why or why not?"
+      },
+      "students": [
+        {
+          "author": "Lena",
+          "text": "I think in-person classes should be required in the first year. When I started university, meeting classmates in person helped me form study groups, and I would have felt isolated online."
+        },
+        {
+          "author": "Marco",
+          "text": "I disagree. Many first-year students work or commute long distances. Requiring in-person attendance would make it harder for them to stay in school at all."
+        }
+      ],
+      "modelAnswer": "I understand Marco's concern about students who work or commute, but I believe first-year students should take most of their courses in person, with exceptions for special situations. The first year is when students learn how university works, and much of that learning happens informally. For example, a student who struggles in calculus can stay after class to ask a question or join a study group formed in the classroom, which rarely happens online. Being on campus also makes it harder to postpone work. At the same time, universities could offer an online option for students with jobs or long commutes, so the rule becomes a strong default rather than an absolute requirement."
+    },
+    {
+      "id": "wd-l3-transit",
+      "type": "academicDiscussion",
+      "level": 3,
+      "title": "Public Transportation or Highways",
+      "minWords": 100,
+      "timeLimitSec": 600,
+      "scenario": "Your professor is teaching a class on public policy. Write a post responding to the professor's question.",
+      "bullets": [
+        "Express and support your opinion.",
+        "Make a contribution to the discussion in your own words."
+      ],
+      "professor": {
+        "author": "Dr. Okafor",
+        "text": "As cities grow, governments must decide where to invest limited transportation budgets. Some favor expanding highways to reduce traffic; others favor buses and trains. Should governments prioritize funding for public transportation over highway expansion? Why or why not?"
+      },
+      "students": [
+        {
+          "author": "Hana",
+          "text": "Public transportation should come first. A single train line can carry thousands of people an hour, and it produces far less pollution than the same number of cars."
+        },
+        {
+          "author": "Diego",
+          "text": "I'm not convinced. In many regions people live far from any station, and they depend on roads for work, school and deliveries. Cutting highway funding would hurt them the most."
+        }
+      ],
+      "modelAnswer": "I agree with Hana that public transportation deserves priority, although Diego is right that rural areas still depend on roads. The key point is that new highway lanes in cities rarely solve congestion: they encourage more people to drive, and traffic often returns to the same level within a few years. In contrast, investing in regional rail and dedicated bus lanes moves more commuters reliably while lowering emissions. For example, after my city opened a rapid bus line, my commute became shorter and more predictable. Diego's concern can be addressed by maintaining existing rural roads rather than widening urban highways, so the larger share of new funding should go to transit."
+    },
+    {
+      "id": "wd-l4-automated-grading",
+      "type": "academicDiscussion",
+      "level": 4,
+      "title": "Automated Grading",
+      "minWords": 120,
+      "timeLimitSec": 600,
+      "scenario": "Your professor is teaching a class on technology and society. Write a post responding to the professor's question.",
+      "bullets": [
+        "Express and support your opinion.",
+        "Make a contribution to the discussion in your own words."
+      ],
+      "professor": {
+        "author": "Dr. Reyes",
+        "text": "Several universities are testing software that grades student essays automatically. Supporters say it gives students fast, consistent feedback; critics say it rewards formulaic writing and cannot judge original ideas. Should universities use automated grading for writing assignments? Why or why not?"
+      },
+      "students": [
+        {
+          "author": "Aiko",
+          "text": "Yes. Waiting two weeks for feedback means students forget what they wrote. Instant feedback lets us revise while the assignment is fresh."
+        },
+        {
+          "author": "Sam",
+          "text": "I worry students will learn to write for the machine. If the software rewards certain words or structures, essays will start to sound the same."
+        }
+      ],
+      "modelAnswer": "Both Aiko and Sam raise valid points, and I think the best solution is to use automated grading for drafts but not for final grades. Aiko is right that speed matters: feedback that arrives within minutes is far more likely to be applied than comments that come back weeks later. However, Sam's concern becomes serious when software decides the final mark, because students quickly learn which patterns the system rewards. For instance, an essay packed with transition words might score well even if its argument is weak. If software supports revision while instructors assign final grades, students get fast feedback without being encouraged to write for a machine."
+    }
+  ]
+}

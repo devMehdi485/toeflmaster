@@ -1,0 +1,563 @@
+{
+  "version": 2,
+  "completeTheWords": [
+    {
+      "id": "ctw-l1-1",
+      "level": 1,
+      "title": "Volcanoes",
+      "text": "Volcanoes are openings in the Earth's crust where melted rock reaches the surface. Most o[f] them fo[rm] along t[he] edges o[f] tectonic pla[tes], where o[ne] plate sli[des] beneath ano[ther]. When pres[sure] builds u[p] inside, gas and magma can escape with great force. Some eruptions are quiet, while others send ash high into the sky.",
+      "timeLimitSec": 180
+    },
+    {
+      "id": "ctw-l2-2",
+      "level": 2,
+      "title": "Coffee and Trade",
+      "text": "Coffee was first grown in the highlands of East Africa. From th[ere] it spr[ead] to Ye[men], where tra[ders] began t[o] roast t[he] beans a[nd] brew t[he] drink w[e] know to[day]. By the seventeenth century, coffee houses had opened in many European cities, and they quickly became places for conversation and business. Some historians argue that these meeting places helped new ideas circulate.",
+      "timeLimitSec": 180
+    },
+    {
+      "id": "ctw-l3-3",
+      "level": 3,
+      "title": "Memory and Sleep",
+      "text": "Researchers have long suspected that sleep plays a role in forming memories. In rec[ent] studies, partic[ipants] who sl[ept] after lear[ning] a li[st] of wo[rds] recalled mo[re] of th[em] than th[ose] who sta[yed] awake for the same period. Scientists believe that during deep sleep the brain replays recent experiences and strengthens the connections between neurons. This process may explain why students who sleep well often perform better on exams.",
+      "timeLimitSec": 180
+    },
+    {
+      "id": "ctw-l4-4",
+      "level": 4,
+      "title": "Desert Architecture",
+      "text": "Traditional buildings in hot desert regions often stay remarkably cool without any mechanical air conditioning. Thick wa[lls] made o[f] mud br[ick] absorb he[at] during t[he] day a[nd] release i[t] slowly a[t] night, wh[ich] keeps ind[oor] temperatures stable. Many houses also include tall towers that catch the wind and direct it down into the rooms below. Architects today study these techniques as models for energy-efficient design.",
+      "timeLimitSec": 180
+    }
+  ],
+  "sets": [
+    {
+      "id": "rd-l1-library-notice",
+      "type": "readDailyLife",
+      "level": 1,
+      "title": "Library Notice",
+      "context": "Read a notice.",
+      "timeLimitSec": 120,
+      "lines": [
+        "MAIN LIBRARY — NEW HOURS",
+        "Starting September 4, the Main Library will stay open until midnight, Monday to Thursday. On Saturdays the library will now close at 5 p.m. instead of 6 p.m. Student assistants will staff the front desk after 9 p.m. Questions? Ask at the information desk or email library@campus.edu."
+      ],
+      "questions": [
+        {
+          "id": "rd-l1-library-notice-q1",
+          "prompt": "What is the main purpose of the notice?",
+          "options": [
+            "To announce a change in opening times",
+            "To recruit student assistants",
+            "To explain how to borrow books",
+            "To announce that the library is closing"
+          ],
+          "answer": 0,
+          "explanation": "The title and first sentence present new opening hours. Student assistants are only a detail.",
+          "blocker": "detailComprehension",
+          "hint": "The title often states the purpose of a notice."
+        },
+        {
+          "id": "rd-l1-library-notice-q2",
+          "prompt": "What time will the library close on Saturdays?",
+          "options": [
+            "At midnight",
+            "At 9 p.m.",
+            "At 6 p.m.",
+            "At 5 p.m."
+          ],
+          "answer": 3,
+          "explanation": "The notice says it will \"now close at 5 p.m. instead of 6 p.m.\" 6 p.m. is the old time.",
+          "blocker": "detailComprehension",
+          "hint": "Watch for \"instead of\": it separates the new time from the old one."
+        }
+      ]
+    },
+    {
+      "id": "rd-l2-text-messages",
+      "type": "readDailyLife",
+      "level": 2,
+      "title": "Text Messages",
+      "context": "Read a chain of text messages.",
+      "timeLimitSec": 120,
+      "lines": [
+        "Maya (4:12 PM): Still on for the study group at 6? I booked room 204 in the science building.",
+        "Leo (4:15 PM): Yes! Running a bit behind though — my lab ran over. Can you grab the room key?",
+        "Maya (4:16 PM): No worries, I'll pick it up. Bring your notes from Tuesday's lecture, mine are a mess.",
+        "Leo (4:17 PM): Will do. I owe you one."
+      ],
+      "questions": [
+        {
+          "id": "rd-l2-text-messages-q1",
+          "prompt": "Why does Leo say he is \"running a bit behind\"?",
+          "options": [
+            "He forgot about the study group",
+            "His lab took longer than planned",
+            "He cannot find room 204",
+            "He lost his notes"
+          ],
+          "answer": 1,
+          "explanation": "Leo explains \"my lab ran over\", meaning it lasted longer than expected.",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "rd-l2-text-messages-q2",
+          "prompt": "What does Leo mean when he writes \"I owe you one\"?",
+          "options": [
+            "He needs to borrow money",
+            "He will bring one extra notebook",
+            "He is grateful and will return the favor",
+            "He wants Maya to wait one hour"
+          ],
+          "answer": 2,
+          "explanation": "\"I owe you one\" is an informal way to thank someone and promise to help them later.",
+          "blocker": "vocabulary",
+          "hint": "This is an idiomatic expression: do not read it literally."
+        },
+        {
+          "id": "rd-l2-text-messages-q3",
+          "prompt": "What will Maya probably do next?",
+          "options": [
+            "Cancel the study group",
+            "Collect the room key",
+            "Email the professor",
+            "Rewrite her notes"
+          ],
+          "answer": 1,
+          "explanation": "Maya says \"I'll pick it up\" in reply to Leo asking her to grab the key.",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "rd-l3-shuttle-schedule",
+      "type": "readDailyLife",
+      "level": 3,
+      "title": "Shuttle Schedule",
+      "context": "Read a web page.",
+      "timeLimitSec": 150,
+      "lines": [
+        "Campus Shuttle — Winter Break Service (Dec 20 – Jan 8)",
+        "Route A (Dorms ↔ Main Gate): every 30 min, 7:00 a.m. – 7:00 p.m.",
+        "Route B (Main Gate ↔ City Station): every hour, 8:00 a.m. – 6:00 p.m.",
+        "Route C (Research Park): suspended during the break.",
+        "Holiday closures: no service on Dec 25 and Jan 1. Riders with a valid student ID travel free; all others pay $2 per trip."
+      ],
+      "questions": [
+        {
+          "id": "rd-l3-shuttle-schedule-q1",
+          "prompt": "A visitor without a student ID wants to go from the Main Gate to City Station on December 28 at noon. What is true?",
+          "options": [
+            "The trip is free",
+            "There is no service that day",
+            "The visitor will pay $2",
+            "The visitor must take Route C"
+          ],
+          "answer": 2,
+          "explanation": "Route B runs on Dec 28 between 8 a.m. and 6 p.m., and riders without a student ID pay $2.",
+          "blocker": "detailComprehension",
+          "hint": "Combine two pieces of information: the route times and the fare rule."
+        },
+        {
+          "id": "rd-l3-shuttle-schedule-q2",
+          "prompt": "What can be inferred about the Research Park during the break?",
+          "options": [
+            "It will be closed to the public",
+            "Fewer people are expected to travel there",
+            "It can be reached by Route A",
+            "It has its own parking"
+          ],
+          "answer": 1,
+          "explanation": "Suspending a route during a break suggests low demand. The page does not say the park is closed.",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "rd-l4-email-advisor",
+      "type": "readDailyLife",
+      "level": 4,
+      "title": "Email from an Advisor",
+      "context": "Read an email.",
+      "timeLimitSec": 150,
+      "lines": [
+        "Subject: Re: Course overload request",
+        "Hi Daniel,",
+        "Thanks for sending your plan for next semester. Taking 21 credits is above the 18-credit limit, so it needs the dean's approval. Before I sign the form, I'd like you to drop by during my office hours on Thursday so we can talk through your workload — especially since two of the courses have weekly labs. If you still want to go ahead after that, I'll forward the request with my support.",
+        "Best,",
+        "Dr. Ortiz"
+      ],
+      "questions": [
+        {
+          "id": "rd-l4-email-advisor-q1",
+          "prompt": "Why did Dr. Ortiz write this email?",
+          "options": [
+            "To reject Daniel's request",
+            "To ask Daniel to meet before she supports his request",
+            "To tell Daniel that the dean approved his plan",
+            "To recommend that Daniel drop two labs"
+          ],
+          "answer": 1,
+          "explanation": "She says she would like to talk through his workload \"before I sign the form\" and will then support the request.",
+          "blocker": "inference",
+          "hint": "Look for what she asks Daniel to do, and what happens after."
+        },
+        {
+          "id": "rd-l4-email-advisor-q2",
+          "prompt": "The phrase \"drop by\" is closest in meaning to",
+          "options": [
+            "decline",
+            "visit briefly",
+            "telephone",
+            "leave quickly"
+          ],
+          "answer": 1,
+          "explanation": "\"Drop by\" means to visit informally, here during office hours.",
+          "blocker": "vocabulary"
+        },
+        {
+          "id": "rd-l4-email-advisor-q3",
+          "prompt": "What is suggested about Dr. Ortiz's concern?",
+          "options": [
+            "Daniel's grades are too low",
+            "The labs will make the workload especially heavy",
+            "The dean dislikes overload requests",
+            "Thursday is the deadline"
+          ],
+          "answer": 1,
+          "explanation": "She stresses the workload \"especially since two of the courses have weekly labs\".",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "ra-l2-bees",
+      "type": "readAcademicPassage",
+      "level": 2,
+      "title": "How Honeybees Share Directions",
+      "context": "Read an academic passage.",
+      "timeLimitSec": 360,
+      "lines": [
+        "When a honeybee finds a rich source of nectar, it returns to the hive and performs a series of movements known as the waggle dance. The dance takes place on the vertical surface of the honeycomb, inside the dark hive.",
+        "The angle of the dance relative to straight up tells other bees the direction of the flowers relative to the sun. The length of the waggle run tells them the distance: the longer the run, the farther away the food. Other bees follow the dancer closely, sensing its movements with their antennae because they cannot see well in the dark.",
+        "Researchers have found that bees adjust their dance as the sun moves across the sky during the day, which suggests that they keep track of time."
+      ],
+      "questions": [
+        {
+          "id": "ra-l2-bees-q1",
+          "prompt": "According to paragraph 2, what does the length of the waggle run communicate?",
+          "options": [
+            "The type of flower",
+            "The direction of the sun",
+            "The distance to the food",
+            "The number of bees needed"
+          ],
+          "answer": 2,
+          "explanation": "Paragraph 2 says \"the longer the run, the farther away the food\". The direction comes from the angle, not the length.",
+          "blocker": "detailComprehension",
+          "hint": "The paragraph gives two pieces of information: one from the angle, one from the length."
+        },
+        {
+          "id": "ra-l2-bees-q2",
+          "prompt": "Why do other bees use their antennae to follow the dance?",
+          "options": [
+            "Because the hive is dark",
+            "Because the dancer is very small",
+            "Because they want to taste the nectar",
+            "Because the dance is too fast to watch"
+          ],
+          "answer": 0,
+          "explanation": "The text explains they \"cannot see well in the dark\", so they sense the movements instead.",
+          "blocker": "detailComprehension",
+          "hint": "Find the word \"because\" in paragraph 2."
+        },
+        {
+          "id": "ra-l2-bees-q3",
+          "prompt": "What can be inferred from paragraph 3?",
+          "options": [
+            "Bees only dance in the morning",
+            "Bees have a sense of the time of day",
+            "The sun does not affect bee behavior",
+            "Researchers trained bees to dance"
+          ],
+          "answer": 1,
+          "explanation": "If bees adjust their dance as the sun moves, they must track time.",
+          "blocker": "inference",
+          "hint": "An inference is not written word for word. What must be true if bees adjust to the sun's movement?"
+        },
+        {
+          "id": "ra-l2-bees-q4",
+          "prompt": "The word \"vertical\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "upright",
+            "flat",
+            "wet",
+            "hidden"
+          ],
+          "answer": 0,
+          "explanation": "A vertical surface goes straight up, so \"upright\" is closest.",
+          "blocker": "vocabulary"
+        },
+        {
+          "id": "ra-l2-bees-q5",
+          "prompt": "What is the passage mainly about?",
+          "options": [
+            "How bees produce honey",
+            "How bees communicate the location of food",
+            "Why bees live in dark hives",
+            "How scientists study the sun"
+          ],
+          "answer": 1,
+          "explanation": "All three paragraphs explain how the dance tells other bees where food is.",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "ra-l3-coral",
+      "type": "readAcademicPassage",
+      "level": 3,
+      "title": "Coral Reefs Under Thermal Stress",
+      "context": "Read an academic passage.",
+      "timeLimitSec": 420,
+      "lines": [
+        "Coral reefs cover less than one percent of the ocean floor, yet they support roughly a quarter of all known marine species. Their survival depends on a partnership between coral animals and microscopic algae that live inside their tissues. The algae produce sugars through photosynthesis and pass much of this energy to the coral.",
+        "When water temperatures stay unusually high for several weeks, this partnership breaks down. The stressed coral expels its algae and turns white, a process called bleaching. Bleached coral is not dead, but without its main food source it becomes vulnerable to disease and starvation.",
+        "Not all reefs respond in the same way. Corals in regions where temperatures naturally fluctuate, such as shallow lagoons, often tolerate heat waves better than corals in stable waters. Some scientists therefore propose breeding heat-tolerant corals and transplanting them to damaged reefs, although critics argue that this treats the symptom rather than the cause."
+      ],
+      "questions": [
+        {
+          "id": "ra-l3-coral-q1",
+          "prompt": "What is the main purpose of paragraph 1?",
+          "options": [
+            "To explain why coral reefs are shrinking",
+            "To describe the relationship that keeps coral alive",
+            "To compare coral reefs with other habitats",
+            "To argue that algae are harmful to coral"
+          ],
+          "answer": 1,
+          "explanation": "Paragraph 1 introduces the coral–algae partnership that the rest of the passage builds on.",
+          "blocker": "inference",
+          "hint": "Ask what the paragraph prepares the reader to understand in paragraph 2."
+        },
+        {
+          "id": "ra-l3-coral-q2",
+          "prompt": "According to paragraph 2, bleached coral",
+          "options": [
+            "is already dead",
+            "produces more sugar",
+            "has lost its main food source",
+            "recovers within a few days"
+          ],
+          "answer": 2,
+          "explanation": "Bleached coral \"is not dead\" but is \"without its main food source\". Option A contradicts the text.",
+          "blocker": "detailComprehension",
+          "hint": "Watch for the word \"not\": one option says the opposite of the text."
+        },
+        {
+          "id": "ra-l3-coral-q3",
+          "prompt": "Why does the author mention shallow lagoons?",
+          "options": [
+            "To give an example of places where corals handle heat better",
+            "To show where bleaching first happened",
+            "To explain where algae come from",
+            "To describe where transplanted corals die"
+          ],
+          "answer": 0,
+          "explanation": "Lagoons are introduced with \"such as\" as an example of regions with fluctuating temperatures.",
+          "blocker": "inference",
+          "hint": "\"Such as\" introduces an example of the idea just before it."
+        },
+        {
+          "id": "ra-l3-coral-q4",
+          "prompt": "What do critics think of transplanting heat-tolerant corals?",
+          "options": [
+            "It is too expensive",
+            "It does not address the cause of the problem",
+            "It harms the algae",
+            "It works only in lagoons"
+          ],
+          "answer": 1,
+          "explanation": "Critics say it \"treats the symptom rather than the cause\".",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "ra-l3-coral-q5",
+          "prompt": "The word \"expels\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "absorbs",
+            "forces out",
+            "feeds",
+            "protects"
+          ],
+          "answer": 1,
+          "explanation": "The coral pushes its algae out of its tissues, which is why it turns white.",
+          "blocker": "vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "ra-l4-heat-islands",
+      "type": "readAcademicPassage",
+      "level": 4,
+      "title": "Urban Heat Islands and Green Architecture",
+      "context": "Read an academic passage.",
+      "timeLimitSec": 420,
+      "lines": [
+        "Metropolitan centers routinely record ambient temperatures several degrees higher than surrounding rural landscapes, a phenomenon known as the urban heat island effect. Dark asphalt roadways and dense masonry absorb solar radiation throughout the afternoon and release it slowly after sunset, so that cities cool far less at night than the countryside.",
+        "Whereas conventional tar-and-gravel roofs trap thermal energy and raise indoor cooling demand, vegetated roofs intercept sunlight through layered foliage and lose heat through evapotranspiration, the release of water vapor from plants. Municipal trials have reported markedly lower peak roof-surface temperatures on retrofitted buildings than on neighboring traditional roofs.",
+        "Green roofs are not a universal remedy, however. They add weight that older structures may not support, and in arid climates the irrigation they require can strain limited water supplies. Planners increasingly combine them with reflective pavements and street trees, treating heat mitigation as a property of entire neighborhoods rather than of individual buildings."
+      ],
+      "questions": [
+        {
+          "id": "ra-l4-heat-islands-q1",
+          "prompt": "What is the author's primary purpose in paragraph 2?",
+          "options": [
+            "To list historical materials used in dense urban construction",
+            "To contrast conventional roofing with vegetated cooling systems",
+            "To argue that subsidies for green roofs are insufficient",
+            "To describe how humidity slows down solar absorption"
+          ],
+          "answer": 1,
+          "explanation": "The paragraph opens with \"Whereas\", which sets up a comparison between two roofing approaches.",
+          "blocker": "inference",
+          "hint": "Notice the opening word \"Whereas\": it signals a direct comparison."
+        },
+        {
+          "id": "ra-l4-heat-islands-q2",
+          "prompt": "According to paragraph 1, why do cities cool less at night?",
+          "options": [
+            "Because traffic produces heat after sunset",
+            "Because asphalt and masonry release stored heat slowly",
+            "Because rural areas receive less sunlight",
+            "Because buildings block the wind"
+          ],
+          "answer": 1,
+          "explanation": "These materials absorb radiation in the afternoon and release it slowly after sunset.",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "ra-l4-heat-islands-q3",
+          "prompt": "The word \"intercept\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "reflect",
+            "stop before it arrives",
+            "increase",
+            "measure"
+          ],
+          "answer": 1,
+          "explanation": "Foliage catches sunlight before it reaches the roof.",
+          "blocker": "vocabulary"
+        },
+        {
+          "id": "ra-l4-heat-islands-q4",
+          "prompt": "Which of the following is NOT mentioned as a limitation of green roofs?",
+          "options": [
+            "Their weight",
+            "Their water needs in dry climates",
+            "Their high installation cost",
+            "That they cannot cool a neighborhood alone"
+          ],
+          "answer": 2,
+          "explanation": "Weight and irrigation are named, and paragraph 3 implies roofs alone are not enough. Cost is never mentioned.",
+          "blocker": "detailComprehension",
+          "hint": "For NOT questions, check each option against the text and eliminate those you find."
+        },
+        {
+          "id": "ra-l4-heat-islands-q5",
+          "prompt": "What can be inferred about planners from paragraph 3?",
+          "options": [
+            "They have abandoned green roofs",
+            "They think one building cannot solve the problem alone",
+            "They prefer reflective pavements to trees",
+            "They only work in arid climates"
+          ],
+          "answer": 1,
+          "explanation": "Treating heat as a property of \"entire neighborhoods\" implies one building alone is not enough.",
+          "blocker": "inference"
+        }
+      ]
+    },
+    {
+      "id": "ra-l5-printing",
+      "type": "readAcademicPassage",
+      "level": 5,
+      "title": "Print Culture and the Standardization of Knowledge",
+      "context": "Read an academic passage.",
+      "timeLimitSec": 420,
+      "lines": [
+        "Historians long credited the printing press with an almost immediate standardization of texts across Europe. Because a single compositor could produce hundreds of identical copies, the argument ran, scholars in distant cities could for the first time be confident that they were reading the same words.",
+        "More recent scholarship has complicated this picture. Early printed editions frequently diverged from one another, since compositors corrected errors, introduced new ones, and altered spelling to fit the width of a line. Some print runs were even revised mid-production, so that copies from the same edition differ. Standardization, in this view, was not a property of the technology itself but an aspiration that printers, editors and readers pursued over generations.",
+        "What printing undeniably changed was the scale at which discrepancies could be detected. With more copies in circulation, readers could compare editions side by side, and the errata lists that publishers began to append became a public record of correction. Paradoxically, the abundance of imperfect copies may have done more to foster critical reading than any single authoritative text could have."
+      ],
+      "questions": [
+        {
+          "id": "ra-l5-printing-q1",
+          "prompt": "Which of the following best expresses the essential information of paragraph 2?",
+          "options": [
+            "Printers were careless and produced worthless books.",
+            "Early printing did not automatically create identical texts; standardization developed gradually.",
+            "Compositors deliberately changed texts to mislead scholars.",
+            "Print runs were always revised before publication."
+          ],
+          "answer": 1,
+          "explanation": "The paragraph argues that variation was common and that standardization was a long-term aspiration.",
+          "blocker": "inference",
+          "hint": "Find the sentence that states the paragraph's conclusion, introduced by \"in this view\"."
+        },
+        {
+          "id": "ra-l5-printing-q2",
+          "prompt": "The word \"aspiration\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "achievement",
+            "goal",
+            "obstacle",
+            "habit"
+          ],
+          "answer": 1,
+          "explanation": "An aspiration is something people aim for; the text contrasts it with a property that already exists.",
+          "blocker": "vocabulary"
+        },
+        {
+          "id": "ra-l5-printing-q3",
+          "prompt": "Why does the author describe the effect in paragraph 3 as a paradox?",
+          "options": [
+            "Because imperfect copies encouraged more careful reading",
+            "Because errata lists were rarely published",
+            "Because readers trusted printed books less than manuscripts",
+            "Because printing reduced the number of books"
+          ],
+          "answer": 0,
+          "explanation": "It is unexpected that flawed copies would promote critical reading; that contrast is the paradox.",
+          "blocker": "inference"
+        },
+        {
+          "id": "ra-l5-printing-q4",
+          "prompt": "According to paragraph 3, what did errata lists provide?",
+          "options": [
+            "A summary of each chapter",
+            "A public record of corrections",
+            "A list of authorized printers",
+            "Instructions for compositors"
+          ],
+          "answer": 1,
+          "explanation": "Errata lists \"became a public record of correction\".",
+          "blocker": "detailComprehension"
+        },
+        {
+          "id": "ra-l5-printing-q5",
+          "prompt": "How is the passage organized?",
+          "options": [
+            "A traditional view is presented, then revised by newer research",
+            "Two inventions are compared",
+            "A problem is described and a solution is proposed",
+            "Events are listed in chronological order"
+          ],
+          "answer": 0,
+          "explanation": "Paragraph 1 gives the older view; paragraphs 2 and 3 show how recent scholarship complicates it.",
+          "blocker": "inference"
+        }
+      ]
+    }
+  ]
+}

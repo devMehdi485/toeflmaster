@@ -1,0 +1,337 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/content_repository.dart';
+import '../../domain/adaptive_engine.dart';
+import '../../domain/models.dart';
+import '../../domain/score_mapper.dart';
+import '../../ui/labels.dart';
+import '../../ui/theme.dart';
+import '../../ui/widgets.dart';
+
+/// One answer to show again on the result screen.
+class ReviewItem {
+  const ReviewItem({
+    required this.prompt,
+    required this.correct,
+    this.yourAnswer,
+    this.correctAnswer,
+    this.explanation,
+    this.blocker,
+  });
+
+  final String prompt;
+  final bool correct;
+  final String? yourAnswer;
+  final String? correctAnswer;
+  final String? explanation;
+  final Blocker? blocker;
+}
+
+/// What a finished task hands back: the record to store and the answers.
+class TaskOutcome {
+  const TaskOutcome({required this.record, this.review = const []});
+  final SessionRecord record;
+  final List<ReviewItem> review;
+}
+
+/// The bank item(s) one task runs on.
+sealed class TaskContent {
+  const TaskContent();
+  TaskType get type;
+  int get level;
+  String get title;
+  List<String> get ids;
+
+  /// Expected duration, for section and diagnostic estimates.
+  int get seconds;
+}
+
+class CompleteWordsContent extends TaskContent {
+  const CompleteWordsContent(this.item);
+  final CompleteWordsItem item;
+  @override
+  TaskType get type => TaskType.completeTheWords;
+  @override
+  int get level => item.level;
+  @override
+  String get title => item.title;
+  @override
+  List<String> get ids => [item.id];
+  @override
+  int get seconds => item.timeLimitSec;
+}
+
+/// Reading and Listening sets. Listen and Choose a Response groups several
+/// one-question sets, each with its own audio.
+class ChoiceContent extends TaskContent {
+  const ChoiceContent(this.sets);
+  final List<ComprehensionSet> sets;
+  @override
+  TaskType get type => sets.first.type;
+  @override
+  int get level => sets.first.level;
+  @override
+  String get title => sets.length == 1 ? sets.first.title : type.officialName;
+  @override
+  List<String> get ids => [for (final s in sets) s.id];
+  @override
+  int get seconds => sets.fold(
+    0,
+    (n, set) =>
+        n +
+        set.timeLimitSec +
+        (set.skill == Skill.listening ? _audioSeconds(set) : 0),
+  );
+
+  static int _audioSeconds(ComprehensionSet s) =>
+      (s.lines.fold<int>(0, (n, l) => n + l.text.split(' ').length) / 2.5)
+          .round();
+}
+
+class BuildSentenceContent extends TaskContent {
+  const BuildSentenceContent(this.items, this.level);
+  final List<BuildSentenceItem> items;
+  @override
+  final int level;
+  @override
+  TaskType get type => TaskType.buildSentence;
+  @override
+  String get title => TaskType.buildSentence.officialName;
+  @override
+  List<String> get ids => [for (final i in items) i.id];
+  @override
+  int get seconds => items.length * 36;
+}
+
+class WritingContent extends TaskContent {
+  const WritingContent(this.task);
+  final WritingTask task;
+  @override
+  TaskType get type => task.type;
+  @override
+  int get level => task.level;
+  @override
+  String get title => task.title;
+  @override
+  List<String> get ids => [task.id];
+  @override
+  int get seconds => task.timeLimitSec;
+}
+
+class RepeatContent extends TaskContent {
+  const RepeatContent(this.set);
+  final RepeatSet set;
+  @override
+  TaskType get type => TaskType.listenAndRepeat;
+  @override
+  int get level => set.level;
+  @override
+  String get title => set.title;
+  @override
+  List<String> get ids => [set.id];
+  @override
+  int get seconds =>
+      set.sentences.fold(0, (n, s) => n + RepeatSet.answerSeconds(s) + 6);
+}
+
+class InterviewContent extends TaskContent {
+  const InterviewContent(this.set);
+  final InterviewSet set;
+  @override
+  TaskType get type => TaskType.takeInterview;
+  @override
+  int get level => set.level;
+  @override
+  String get title => set.title;
+  @override
+  List<String> get ids => [set.id];
+  @override
+  int get seconds => set.questions.length * (set.answerSeconds + 10);
+}
+
+TaskContent pickContent(
+  ContentBank bank,
+  TaskType type,
+  int level, {
+  Set<String> seen = const {},
+  int buildSentenceCount = 5,
+}) => switch (type) {
+  TaskType.completeTheWords => CompleteWordsContent(
+    bank.completeWordsFor(level, seen: seen),
+  ),
+  TaskType.buildSentence => BuildSentenceContent(
+    bank.buildSentencesFor(level, count: buildSentenceCount, seen: seen),
+    level,
+  ),
+  TaskType.writeEmail || TaskType.academicDiscussion => WritingContent(
+    bank.writingFor(type, level, seen: seen),
+  ),
+  TaskType.listenAndRepeat => RepeatContent(bank.repeatFor(level, seen: seen)),
+  TaskType.takeInterview => InterviewContent(
+    bank.interviewFor(level, seen: seen),
+  ),
+  TaskType.listenChooseResponse => ChoiceContent(
+    _nearest(bank.setsOf(type), level, seen, count: 4),
+  ),
+  _ => ChoiceContent([bank.setFor(type, level, seen: seen)]),
+};
+
+List<ComprehensionSet> _nearest(
+  List<ComprehensionSet> sets,
+  int level,
+  Set<String> seen, {
+  required int count,
+}) {
+  final sorted = [...sets]
+    ..sort((a, b) {
+      final bySeen = (seen.contains(a.id) ? 1 : 0).compareTo(
+        seen.contains(b.id) ? 1 : 0,
+      );
+      if (bySeen != 0) return bySeen;
+      return (a.level - level).abs().compareTo((b.level - level).abs());
+    });
+  final picked = sorted.take(count).toList()
+    ..sort((a, b) => a.level.compareTo(b.level));
+  return picked;
+}
+
+/// Builds the record for a task scored by right answers.
+SessionRecord objectiveRecord(
+  TaskContent content, {
+  required num correct,
+  required num total,
+  required Iterable<Blocker> missed,
+}) => SessionRecord(
+  type: content.type,
+  title: content.title,
+  level: content.level,
+  band: ScoreMapper.bandFromAccuracy(
+    correct: correct,
+    total: total,
+    level: content.level,
+  ),
+  createdAt: DateTime.now(),
+  points: correct.toDouble(),
+  maxPoints: total.toDouble(),
+  blockers: AdaptiveEngine.dominantBlockers(missed.toList(), limit: 2),
+  contentIds: content.ids,
+);
+
+/// Builds the record for a coached task.
+SessionRecord coachedRecord(TaskContent content, CoachFeedback feedback) =>
+    SessionRecord(
+      type: content.type,
+      title: content.title,
+      level: content.level,
+      band: ScoreMapper.bandFromTaskScore(feedback.taskScore),
+      createdAt: DateTime.now(),
+      points: feedback.taskScore,
+      maxPoints: 5,
+      blockers: <Blocker>{for (final p in feedback.improvements) ?p.blocker}
+          .take(2)
+          .toList(),
+      feedback: feedback,
+      contentIds: content.ids,
+    );
+
+/// Exam bar from the mockups: close button, badge, optional timer.
+class TaskFrame extends StatelessWidget {
+  const TaskFrame({
+    super.key,
+    required this.badge,
+    required this.onQuit,
+    required this.body,
+    this.countdown,
+    this.bottom,
+  });
+
+  final String badge;
+  final VoidCallback onQuit;
+  final Widget body;
+  final Countdown? countdown;
+  final Widget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) onQuit();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          titleSpacing: Space.page,
+          title: Row(
+            children: [
+              CircleIconButton(
+                icon: Icons.close,
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                onPressed: onQuit,
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(child: Center(child: Pill.royal(context, badge))),
+              const SizedBox(width: Space.sm),
+              if (countdown != null)
+                TimerPill(countdown: countdown!)
+              else
+                const SizedBox(width: 40),
+            ],
+          ),
+        ),
+        body: SafeArea(bottom: bottom == null, child: body),
+        bottomNavigationBar: bottom,
+      ),
+    );
+  }
+}
+
+/// Title block at the top of a task: official name and the instruction.
+class TaskIntro extends StatelessWidget {
+  const TaskIntro({super.key, required this.type, required this.instruction});
+  final TaskType type;
+  final String instruction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          type.officialName.toUpperCase(),
+          style: context.text.labelSmall?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: Space.xs),
+        Text(instruction, style: context.text.bodyMedium),
+      ],
+    );
+  }
+}
+
+const optionLetters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/// Common parameters of every task view.
+class TaskViewArgs {
+  const TaskViewArgs({
+    required this.mode,
+    required this.badge,
+    required this.onDone,
+    required this.onQuit,
+    this.onSkip,
+  });
+
+  final PracticeMode mode;
+  final String badge;
+  final ValueChanged<TaskOutcome> onDone;
+  final VoidCallback onQuit;
+
+  /// Moves past a task that cannot run (no microphone) without scoring it.
+  /// Without it, skipping leaves the task like quitting does.
+  final VoidCallback? onSkip;
+
+  VoidCallback get skip => onSkip ?? onQuit;
+
+  bool get guided => mode == PracticeMode.guided;
+}
