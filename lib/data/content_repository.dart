@@ -4,7 +4,8 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../domain/models.dart';
 
-/// The question bank, loaded from the JSON files in `assets/content/`.
+/// The question bank, loaded from the JSON files in `assets/content/` and
+/// its `practice_tests/` folder.
 ///
 /// The format is documented in `docs/CONTENT_FORMAT.md`, so new banks can be
 /// added without touching code.
@@ -139,11 +140,28 @@ class ContentBank {
     return sorted.take(count).toList();
   }
 
+  /// Asset folders that hold a bank, merged in this order: the original
+  /// items, then the imported practice tests (see
+  /// `tool/import_practice_tests.py`).
+  static const folders = ['assets/content', 'assets/content/practice_tests'];
+
   static Future<ContentBank> load([AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
-    Future<Map<String, dynamic>> read(String name) async =>
-        jsonDecode(await b.loadString('assets/content/$name.json'))
-            as Map<String, dynamic>;
+    final banks = await Future.wait(folders.map((f) => _loadFolder(b, f)));
+    return banks.reduce((all, next) => all.merge(next));
+  }
+
+  static Future<ContentBank> _loadFolder(AssetBundle b, String folder) async {
+    // Read the bytes and decode here: loadString hands large files to a
+    // background isolate, which never answers inside widget tests.
+    Future<Map<String, dynamic>> read(String name) async {
+      final data = await b.load('$folder/$name.json');
+      final text = utf8.decode(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      );
+      return jsonDecode(text) as Map<String, dynamic>;
+    }
+
     final files = await Future.wait([
       read('reading'),
       read('listening'),
@@ -157,6 +175,16 @@ class ContentBank {
       speaking: files[3],
     );
   }
+
+  /// This bank followed by the items of [other].
+  ContentBank merge(ContentBank other) => ContentBank(
+    completeWords: [...completeWords, ...other.completeWords],
+    comprehension: [...comprehension, ...other.comprehension],
+    buildSentences: [...buildSentences, ...other.buildSentences],
+    writing: [...writing, ...other.writing],
+    repeats: [...repeats, ...other.repeats],
+    interviews: [...interviews, ...other.interviews],
+  );
 
   static ContentBank fromJson({
     required Map<String, dynamic> reading,

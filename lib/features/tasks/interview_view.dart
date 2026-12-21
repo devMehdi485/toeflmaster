@@ -43,7 +43,7 @@ class _InterviewViewState extends ConsumerState<InterviewView>
 
   Future<void> _ask() async {
     setState(() => _started = true);
-    await say(_set.questions[_index]);
+    await say(_set.questions[_index], clip: _set.audioAt(_index));
     if (!mounted) return;
     await record(_set.answerSeconds, _onAnswer);
   }

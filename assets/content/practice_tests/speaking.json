@@ -1,0 +1,1477 @@
+{
+ "version": 2,
+ "listenAndRepeat": [
+  {
+   "id": "pt01-s-lr",
+   "level": 4,
+   "title": "University Welcome Desk",
+   "scenario": "You are training to work at a university welcome desk. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the student center.",
+    "The information desk is open until six.",
+    "Student ID cards are printed on the second floor.",
+    "Please show your acceptance letter when you collect your card.",
+    "Maps of the campus are available in several languages.",
+    "The bookstore offers a discount to first-year students during the first week.",
+    "If you have questions about housing, the residence office is located behind the main library."
+   ],
+   "audio": [
+    "assets/audio/pt01-S-01.ogg",
+    "assets/audio/pt01-S-02.ogg",
+    "assets/audio/pt01-S-03.ogg",
+    "assets/audio/pt01-S-04.ogg",
+    "assets/audio/pt01-S-05.ogg",
+    "assets/audio/pt01-S-06.ogg",
+    "assets/audio/pt01-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt02-s-lr",
+   "level": 4,
+   "title": "City Museum",
+   "scenario": "You are a new employee at a city museum. Listen to your manager and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Good morning and welcome to the museum.",
+    "The coat room is on your left.",
+    "Large bags must be left at the front desk.",
+    "The special exhibition on ancient Egypt is on the second floor.",
+    "Guided tours in English start every hour from the main hall.",
+    "Please remind visitors that flash photography can damage the paintings.",
+    "The museum shop sells books, posters, and gifts inspired by our collection."
+   ],
+   "audio": [
+    "assets/audio/pt02-S-01.ogg",
+    "assets/audio/pt02-S-02.ogg",
+    "assets/audio/pt02-S-03.ogg",
+    "assets/audio/pt02-S-04.ogg",
+    "assets/audio/pt02-S-05.ogg",
+    "assets/audio/pt02-S-06.ogg",
+    "assets/audio/pt02-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt03-s-lr",
+   "level": 3,
+   "title": "Botanical Garden",
+   "scenario": "You are training to be a tour guide at a botanical garden. Listen to your trainer and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the botanical garden.",
+    "Please stay on the marked paths.",
+    "The rose garden is directly in front of you.",
+    "Our greenhouse contains more than three hundred tropical plants.",
+    "Visitors are asked not to pick flowers or touch the cactuses.",
+    "The café near the pond serves lunch until two thirty.",
+    "If you enjoyed your visit, please consider becoming a member of our garden society."
+   ],
+   "audio": [
+    "assets/audio/pt03-S-01.ogg",
+    "assets/audio/pt03-S-02.ogg",
+    "assets/audio/pt03-S-03.ogg",
+    "assets/audio/pt03-S-04.ogg",
+    "assets/audio/pt03-S-05.ogg",
+    "assets/audio/pt03-S-06.ogg",
+    "assets/audio/pt03-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt04-s-lr",
+   "level": 5,
+   "title": "Hotel Reception Desk",
+   "scenario": "You are starting a job at a hotel reception desk. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Good evening and welcome to our hotel.",
+    "Breakfast is served from seven to ten.",
+    "Your room is on the sixth floor.",
+    "The swimming pool and fitness center are open until eleven.",
+    "Please let us know if you need an extra blanket or pillow.",
+    "Checkout time is noon, but late checkout can be arranged for a small fee.",
+    "Our staff can recommend restaurants and book taxis at any time of day."
+   ],
+   "audio": [
+    "assets/audio/pt04-S-01.ogg",
+    "assets/audio/pt04-S-02.ogg",
+    "assets/audio/pt04-S-03.ogg",
+    "assets/audio/pt04-S-04.ogg",
+    "assets/audio/pt04-S-05.ogg",
+    "assets/audio/pt04-S-06.ogg",
+    "assets/audio/pt04-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt05-s-lr",
+   "level": 2,
+   "title": "Public Swimming Pool",
+   "scenario": "You are training to work at a public swimming pool. Listen to your supervisor and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the city pool.",
+    "Please shower before entering the water.",
+    "The deep end is for experienced swimmers only.",
+    "Children under eight must be accompanied by an adult.",
+    "Lockers can be opened with the code you choose.",
+    "Lifeguards will blow the whistle once every hour for a ten-minute break.",
+    "Swimming lessons for adults are offered on Tuesday and Thursday evenings."
+   ],
+   "audio": [
+    "assets/audio/pt05-S-01.ogg",
+    "assets/audio/pt05-S-02.ogg",
+    "assets/audio/pt05-S-03.ogg",
+    "assets/audio/pt05-S-04.ogg",
+    "assets/audio/pt05-S-05.ogg",
+    "assets/audio/pt05-S-06.ogg",
+    "assets/audio/pt05-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt06-s-lr",
+   "level": 3,
+   "title": "Car Rental Company",
+   "scenario": "You are training to work at a car rental company. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Thank you for choosing our company.",
+    "May I see your driver's license?",
+    "Your car is parked in space number twelve.",
+    "The tank is full, so please return it full.",
+    "Insurance is included in the price you paid online.",
+    "If you have any problems on the road, call the number on the key ring.",
+    "Cars returned after ten in the morning may be charged for an extra day."
+   ],
+   "audio": [
+    "assets/audio/pt06-S-01.ogg",
+    "assets/audio/pt06-S-02.ogg",
+    "assets/audio/pt06-S-03.ogg",
+    "assets/audio/pt06-S-04.ogg",
+    "assets/audio/pt06-S-05.ogg",
+    "assets/audio/pt06-S-06.ogg",
+    "assets/audio/pt06-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt07-s-lr",
+   "level": 5,
+   "title": "Animal Shelter",
+   "scenario": "You are a new volunteer at an animal shelter. Listen to the shelter coordinator and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Thank you for volunteering with us.",
+    "Please wash your hands before touching the animals.",
+    "The dogs are walked three times a day.",
+    "Food for the cats is stored in the blue cabinet.",
+    "Never let an animal out of its cage without a staff member present.",
+    "Visitors who want to adopt a pet must fill out an application at the front desk.",
+    "If an animal seems sick or injured, report it to the veterinarian immediately."
+   ],
+   "audio": [
+    "assets/audio/pt07-S-01.ogg",
+    "assets/audio/pt07-S-02.ogg",
+    "assets/audio/pt07-S-03.ogg",
+    "assets/audio/pt07-S-04.ogg",
+    "assets/audio/pt07-S-05.ogg",
+    "assets/audio/pt07-S-06.ogg",
+    "assets/audio/pt07-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt08-s-lr",
+   "level": 2,
+   "title": "Science Center",
+   "scenario": "You are training to be a guide at a science center. Listen to your supervisor and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the science center.",
+    "Please leave your backpacks in the lockers.",
+    "The planetarium show begins every hour.",
+    "Children love the dinosaur exhibit on the lower level.",
+    "Visitors may touch everything in the hands-on area.",
+    "The robotics demonstration takes place in the main hall at two o'clock.",
+    "If you have any questions, ask a staff member wearing a green shirt."
+   ],
+   "audio": [
+    "assets/audio/pt08-S-01.ogg",
+    "assets/audio/pt08-S-02.ogg",
+    "assets/audio/pt08-S-03.ogg",
+    "assets/audio/pt08-S-04.ogg",
+    "assets/audio/pt08-S-05.ogg",
+    "assets/audio/pt08-S-06.ogg",
+    "assets/audio/pt08-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt09-s-lr",
+   "level": 3,
+   "title": "Airport Information Desk",
+   "scenario": "You are training to work at an airport information desk. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the airport.",
+    "Check-in counters are on the upper level.",
+    "Security lines are shortest in the early afternoon.",
+    "The train to the city center leaves every fifteen minutes.",
+    "Lost baggage can be reported at the office next to carousel four.",
+    "Passengers with connecting flights should follow the yellow signs.",
+    "Free Wi-Fi is available throughout the terminal for the first two hours."
+   ],
+   "audio": [
+    "assets/audio/pt09-S-01.ogg",
+    "assets/audio/pt09-S-02.ogg",
+    "assets/audio/pt09-S-03.ogg",
+    "assets/audio/pt09-S-04.ogg",
+    "assets/audio/pt09-S-05.ogg",
+    "assets/audio/pt09-S-06.ogg",
+    "assets/audio/pt09-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt10-s-lr",
+   "level": 1,
+   "title": "Public Library",
+   "scenario": "You are training to work at a public library. Listen to the head librarian and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the public library.",
+    "Books can be borrowed for three weeks.",
+    "The children's section is on the ground floor.",
+    "Please keep your voice down in the reading room.",
+    "Computers can be reserved for up to two hours a day.",
+    "Books returned late are charged ten cents per day.",
+    "Our free English conversation group meets every Wednesday evening at seven."
+   ],
+   "audio": [
+    "assets/audio/pt10-S-01.ogg",
+    "assets/audio/pt10-S-02.ogg",
+    "assets/audio/pt10-S-03.ogg",
+    "assets/audio/pt10-S-04.ogg",
+    "assets/audio/pt10-S-05.ogg",
+    "assets/audio/pt10-S-06.ogg",
+    "assets/audio/pt10-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt11-s-lr",
+   "level": 5,
+   "title": "Bike Rental Shop",
+   "scenario": "You are training to work at a bike rental shop. Listen to your manager and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Thanks for renting a bike with us.",
+    "Helmets are included at no extra cost.",
+    "Please lock the bike whenever you leave it.",
+    "The bike path along the river is the most popular route.",
+    "Bikes must be returned before the shop closes at seven.",
+    "If you get a flat tire, call us and we will send someone to help.",
+    "Electric bikes are available for an additional ten dollars per day."
+   ],
+   "audio": [
+    "assets/audio/pt11-S-01.ogg",
+    "assets/audio/pt11-S-02.ogg",
+    "assets/audio/pt11-S-03.ogg",
+    "assets/audio/pt11-S-04.ogg",
+    "assets/audio/pt11-S-05.ogg",
+    "assets/audio/pt11-S-06.ogg",
+    "assets/audio/pt11-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt12-s-lr",
+   "level": 2,
+   "title": "Coffee Shop",
+   "scenario": "You are a new employee at a coffee shop. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the team.",
+    "We open every morning at six thirty.",
+    "Please wash your hands before preparing drinks.",
+    "Milk is kept in the small refrigerator under the counter.",
+    "Customers can choose from three sizes of cups.",
+    "Remember to ask every customer if they would like their receipt.",
+    "At the end of each shift, clean the espresso machine and empty the trash."
+   ],
+   "audio": [
+    "assets/audio/pt12-S-01.ogg",
+    "assets/audio/pt12-S-02.ogg",
+    "assets/audio/pt12-S-03.ogg",
+    "assets/audio/pt12-S-04.ogg",
+    "assets/audio/pt12-S-05.ogg",
+    "assets/audio/pt12-S-06.ogg",
+    "assets/audio/pt12-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt13-s-lr",
+   "level": 1,
+   "title": "Fitness Center",
+   "scenario": "You are training to work at a fitness center. Listen to your trainer and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the fitness center.",
+    "Please wipe down the machines after use.",
+    "Towels are available at the front desk.",
+    "The weight room is on the lower level.",
+    "Group classes must be booked through the mobile app.",
+    "New members can get a free session with a personal trainer.",
+    "Lockers must be emptied before the center closes at eleven."
+   ],
+   "audio": [
+    "assets/audio/pt13-S-01.ogg",
+    "assets/audio/pt13-S-02.ogg",
+    "assets/audio/pt13-S-03.ogg",
+    "assets/audio/pt13-S-04.ogg",
+    "assets/audio/pt13-S-05.ogg",
+    "assets/audio/pt13-S-06.ogg",
+    "assets/audio/pt13-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt14-s-lr",
+   "level": 5,
+   "title": "City Tourist Office",
+   "scenario": "You are training to work at a city tourist office. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the tourist information center.",
+    "Free city maps are on the table by the door.",
+    "The old town is a ten-minute walk from here.",
+    "Boat tours on the river leave every hour from the main bridge.",
+    "Most museums are closed on Mondays.",
+    "Visitors can buy a city pass that includes public transport and museum entry.",
+    "If you need a hotel for tonight, we can help you find one nearby."
+   ],
+   "audio": [
+    "assets/audio/pt14-S-01.ogg",
+    "assets/audio/pt14-S-02.ogg",
+    "assets/audio/pt14-S-03.ogg",
+    "assets/audio/pt14-S-04.ogg",
+    "assets/audio/pt14-S-05.ogg",
+    "assets/audio/pt14-S-06.ogg",
+    "assets/audio/pt14-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt15-s-lr",
+   "level": 3,
+   "title": "Historic House Museum",
+   "scenario": "You are training to be a guide at a historic house museum. Listen to the curator and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the Harrison House.",
+    "The house was built in eighteen seventy.",
+    "Please do not touch the furniture.",
+    "The family lived here for more than one hundred years.",
+    "The garden behind the house is open from April to October.",
+    "Photographs are permitted, but please turn off your flash.",
+    "At the end of the tour, you can visit our gift shop in the old carriage house."
+   ],
+   "audio": [
+    "assets/audio/pt15-S-01.ogg",
+    "assets/audio/pt15-S-02.ogg",
+    "assets/audio/pt15-S-03.ogg",
+    "assets/audio/pt15-S-04.ogg",
+    "assets/audio/pt15-S-05.ogg",
+    "assets/audio/pt15-S-06.ogg",
+    "assets/audio/pt15-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt16-s-lr",
+   "level": 4,
+   "title": "Supermarket",
+   "scenario": "You are a new employee at a supermarket. Listen to your manager and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Thank you for shopping with us.",
+    "Fresh bread arrives every morning at seven.",
+    "Shopping carts are located near the entrance.",
+    "Customers with ten items or fewer can use the express lane.",
+    "Please check the expiration dates when you stock the shelves.",
+    "If a customer asks for a product we don't have, offer to place a special order.",
+    "Remember to clean up any spills immediately to prevent accidents."
+   ],
+   "audio": [
+    "assets/audio/pt16-S-01.ogg",
+    "assets/audio/pt16-S-02.ogg",
+    "assets/audio/pt16-S-03.ogg",
+    "assets/audio/pt16-S-04.ogg",
+    "assets/audio/pt16-S-05.ogg",
+    "assets/audio/pt16-S-06.ogg",
+    "assets/audio/pt16-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt17-s-lr",
+   "level": 1,
+   "title": "Planetarium",
+   "scenario": "You are training to work at a planetarium. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the planetarium.",
+    "The next show begins in ten minutes.",
+    "Please take your seats and lean back.",
+    "The room will become completely dark during the show.",
+    "Food and drinks are not allowed inside the theater.",
+    "After the show, visitors can look through our telescope on the roof.",
+    "Tonight's program explores the planets and the search for life beyond Earth."
+   ],
+   "audio": [
+    "assets/audio/pt17-S-01.ogg",
+    "assets/audio/pt17-S-02.ogg",
+    "assets/audio/pt17-S-03.ogg",
+    "assets/audio/pt17-S-04.ogg",
+    "assets/audio/pt17-S-05.ogg",
+    "assets/audio/pt17-S-06.ogg",
+    "assets/audio/pt17-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt18-s-lr",
+   "level": 2,
+   "title": "National Park Visitor Center",
+   "scenario": "You are training to be a guide at a national park visitor center. Listen to the park ranger and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to Pine Valley National Park.",
+    "Please stay on marked trails at all times.",
+    "The waterfall trail takes about two hours.",
+    "Do not feed the wildlife, including birds and squirrels.",
+    "Campfires are only allowed in designated fire rings.",
+    "Be sure to carry plenty of water, especially during the summer months.",
+    "Free guided walks leave from the visitor center every morning at nine."
+   ],
+   "audio": [
+    "assets/audio/pt18-S-01.ogg",
+    "assets/audio/pt18-S-02.ogg",
+    "assets/audio/pt18-S-03.ogg",
+    "assets/audio/pt18-S-04.ogg",
+    "assets/audio/pt18-S-05.ogg",
+    "assets/audio/pt18-S-06.ogg",
+    "assets/audio/pt18-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt19-s-lr",
+   "level": 2,
+   "title": "Photography Store",
+   "scenario": "You are training to work at a photography store. Listen to your manager and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to our photography store.",
+    "We sell both new and used cameras.",
+    "Prints can be picked up the next day.",
+    "Our photo studio is available for portraits by appointment.",
+    "Customers can trade in old cameras for store credit.",
+    "Please remind customers that memory cards are on sale this week.",
+    "We offer free photography workshops on the first Saturday of every month."
+   ],
+   "audio": [
+    "assets/audio/pt19-S-01.ogg",
+    "assets/audio/pt19-S-02.ogg",
+    "assets/audio/pt19-S-03.ogg",
+    "assets/audio/pt19-S-04.ogg",
+    "assets/audio/pt19-S-05.ogg",
+    "assets/audio/pt19-S-06.ogg",
+    "assets/audio/pt19-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt20-s-lr",
+   "level": 4,
+   "title": "Whale-watching Boat",
+   "scenario": "You are training to work on a whale-watching boat. Listen to the captain and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome aboard the Ocean Explorer.",
+    "Life jackets are located under your seats.",
+    "Please stay seated while the boat is moving.",
+    "We usually see whales about thirty minutes from the harbor.",
+    "Keep your voices low when we approach the animals.",
+    "Snacks and hot drinks are available at the counter on the lower deck.",
+    "If you feel seasick, move to the back of the boat and look at the horizon."
+   ],
+   "audio": [
+    "assets/audio/pt20-S-01.ogg",
+    "assets/audio/pt20-S-02.ogg",
+    "assets/audio/pt20-S-03.ogg",
+    "assets/audio/pt20-S-04.ogg",
+    "assets/audio/pt20-S-05.ogg",
+    "assets/audio/pt20-S-06.ogg",
+    "assets/audio/pt20-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt21-s-lr",
+   "level": 1,
+   "title": "Clock and Watch Repair Shop",
+   "scenario": "You are training to work at a clock and watch repair shop. Listen to the owner and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Good morning and welcome to our shop.",
+    "Most repairs take about one week.",
+    "Please write your phone number on the repair form.",
+    "We will call you when your watch is ready.",
+    "Batteries can be replaced while you wait.",
+    "Antique clocks may need to be sent to our specialist in another city.",
+    "All repairs come with a six-month guarantee."
+   ],
+   "audio": [
+    "assets/audio/pt21-S-01.ogg",
+    "assets/audio/pt21-S-02.ogg",
+    "assets/audio/pt21-S-03.ogg",
+    "assets/audio/pt21-S-04.ogg",
+    "assets/audio/pt21-S-05.ogg",
+    "assets/audio/pt21-S-06.ogg",
+    "assets/audio/pt21-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt22-s-lr",
+   "level": 2,
+   "title": "Theater Box Office",
+   "scenario": "You are training to work at a theater box office. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the City Theater.",
+    "Tonight's performance starts at eight.",
+    "Doors open thirty minutes before the show.",
+    "Tickets for students are half price with a valid ID.",
+    "Late arrivals will be seated during the intermission.",
+    "Please let customers know that photography is not allowed during the performance.",
+    "Our next season begins in September with a modern version of a Greek tragedy."
+   ],
+   "audio": [
+    "assets/audio/pt22-S-01.ogg",
+    "assets/audio/pt22-S-02.ogg",
+    "assets/audio/pt22-S-03.ogg",
+    "assets/audio/pt22-S-04.ogg",
+    "assets/audio/pt22-S-05.ogg",
+    "assets/audio/pt22-S-06.ogg",
+    "assets/audio/pt22-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt23-s-lr",
+   "level": 4,
+   "title": "Bank",
+   "scenario": "You are training to work at a bank. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Good morning, how may I help you?",
+    "Please take a number and have a seat.",
+    "Our cash machines are available twenty-four hours a day.",
+    "You will need a photo ID to open an account.",
+    "Online banking allows you to check your balance at any time.",
+    "For questions about loans, please make an appointment with an adviser.",
+    "Remember never to share your personal code with anyone, including bank staff."
+   ],
+   "audio": [
+    "assets/audio/pt23-S-01.ogg",
+    "assets/audio/pt23-S-02.ogg",
+    "assets/audio/pt23-S-03.ogg",
+    "assets/audio/pt23-S-04.ogg",
+    "assets/audio/pt23-S-05.ogg",
+    "assets/audio/pt23-S-06.ogg",
+    "assets/audio/pt23-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt24-s-lr",
+   "level": 5,
+   "title": "Design Museum",
+   "scenario": "You are training to be a guide at a design museum. Listen to the curator and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the Museum of Modern Design.",
+    "Our collection includes more than two thousand objects.",
+    "The furniture gallery is on the second floor.",
+    "Many of these chairs were designed in the nineteen twenties.",
+    "Visitors may sit only on the chairs marked with a green sticker.",
+    "The museum café was designed by a famous architect.",
+    "A free audio guide is available in six languages at the information desk."
+   ],
+   "audio": [
+    "assets/audio/pt24-S-01.ogg",
+    "assets/audio/pt24-S-02.ogg",
+    "assets/audio/pt24-S-03.ogg",
+    "assets/audio/pt24-S-04.ogg",
+    "assets/audio/pt24-S-05.ogg",
+    "assets/audio/pt24-S-06.ogg",
+    "assets/audio/pt24-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt25-s-lr",
+   "level": 5,
+   "title": "Travel Agency",
+   "scenario": "You are training to work at a travel agency. Listen to your manager and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to our travel agency.",
+    "We can help you plan trips anywhere in the world.",
+    "Train tickets can be booked up to three months in advance.",
+    "Please check that your passport is valid for at least six months.",
+    "Travel insurance is strongly recommended for international trips.",
+    "Customers who book a package tour this month receive a free guidebook.",
+    "If your plans change, contact us as soon as possible to avoid extra fees."
+   ],
+   "audio": [
+    "assets/audio/pt25-S-01.ogg",
+    "assets/audio/pt25-S-02.ogg",
+    "assets/audio/pt25-S-03.ogg",
+    "assets/audio/pt25-S-04.ogg",
+    "assets/audio/pt25-S-05.ogg",
+    "assets/audio/pt25-S-06.ogg",
+    "assets/audio/pt25-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt26-s-lr",
+   "level": 3,
+   "title": "Natural History Museum",
+   "scenario": "You are training to work at a natural history museum. Listen to your supervisor and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the natural history museum.",
+    "The dinosaur hall is straight ahead.",
+    "Our meteorite collection is in the east wing.",
+    "Strollers are allowed on all floors.",
+    "Please remind visitors not to lean on the glass cases.",
+    "School groups must check in at the education desk before starting their visit.",
+    "The museum offers free admission to all visitors on the first Friday evening of each month."
+   ],
+   "audio": [
+    "assets/audio/pt26-S-01.ogg",
+    "assets/audio/pt26-S-02.ogg",
+    "assets/audio/pt26-S-03.ogg",
+    "assets/audio/pt26-S-04.ogg",
+    "assets/audio/pt26-S-05.ogg",
+    "assets/audio/pt26-S-06.ogg",
+    "assets/audio/pt26-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt27-s-lr",
+   "level": 3,
+   "title": "Aquarium",
+   "scenario": "You are training to work at an aquarium. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the city aquarium.",
+    "The kelp forest tank is our largest exhibit.",
+    "Please do not tap on the glass.",
+    "Sea otters are fed every day at eleven and three.",
+    "The touch pool allows visitors to gently touch starfish.",
+    "Visitors can learn about protecting the ocean at our conservation center.",
+    "Remind guests that strollers must be left at the entrance during busy hours."
+   ],
+   "audio": [
+    "assets/audio/pt27-S-01.ogg",
+    "assets/audio/pt27-S-02.ogg",
+    "assets/audio/pt27-S-03.ogg",
+    "assets/audio/pt27-S-04.ogg",
+    "assets/audio/pt27-S-05.ogg",
+    "assets/audio/pt27-S-06.ogg",
+    "assets/audio/pt27-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt28-s-lr",
+   "level": 1,
+   "title": "Garden Center",
+   "scenario": "You are training to work at a garden center. Listen to your manager and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to Green Leaf Garden Center.",
+    "Vegetable seedlings are in the greenhouse.",
+    "Native plants are marked with a blue label.",
+    "We do not sell any products that harm bees.",
+    "Customers can return plants that die within thirty days.",
+    "Free gardening advice is available every Saturday morning.",
+    "Please help customers load heavy bags of soil into their cars."
+   ],
+   "audio": [
+    "assets/audio/pt28-S-01.ogg",
+    "assets/audio/pt28-S-02.ogg",
+    "assets/audio/pt28-S-03.ogg",
+    "assets/audio/pt28-S-04.ogg",
+    "assets/audio/pt28-S-05.ogg",
+    "assets/audio/pt28-S-06.ogg",
+    "assets/audio/pt28-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt29-s-lr",
+   "level": 1,
+   "title": "Art Museum",
+   "scenario": "You are training to be a guide at an art museum. Listen to your supervisor and repeat what she says. Repeat only once.",
+   "sentences": [
+    "Welcome to the City Art Museum.",
+    "Our collection includes art from five continents.",
+    "The modern art galleries are on the third floor.",
+    "Please keep a safe distance from the paintings.",
+    "Large backpacks must be left in the free lockers.",
+    "On Friday evenings in July, the museum stays open until ten.",
+    "Visitors can join a guided tour at seven or eight o'clock."
+   ],
+   "audio": [
+    "assets/audio/pt29-S-01.ogg",
+    "assets/audio/pt29-S-02.ogg",
+    "assets/audio/pt29-S-03.ogg",
+    "assets/audio/pt29-S-04.ogg",
+    "assets/audio/pt29-S-05.ogg",
+    "assets/audio/pt29-S-06.ogg",
+    "assets/audio/pt29-S-07.ogg"
+   ]
+  },
+  {
+   "id": "pt30-s-lr",
+   "level": 4,
+   "title": "Library Makerspace",
+   "scenario": "You are training to work at a library makerspace. Listen to your supervisor and repeat what he says. Repeat only once.",
+   "sentences": [
+    "Welcome to the library makerspace.",
+    "Please sign in at the front desk.",
+    "Safety glasses must be worn near the laser cutter.",
+    "The 3D printers can be reserved for up to three hours.",
+    "Materials for small projects are provided free of charge.",
+    "Never leave a machine running while you are away from it.",
+    "If you are not sure how to use a tool, ask a staff member for help."
+   ],
+   "audio": [
+    "assets/audio/pt30-S-01.ogg",
+    "assets/audio/pt30-S-02.ogg",
+    "assets/audio/pt30-S-03.ogg",
+    "assets/audio/pt30-S-04.ogg",
+    "assets/audio/pt30-S-05.ogg",
+    "assets/audio/pt30-S-06.ogg",
+    "assets/audio/pt30-S-07.ogg"
+   ]
+  }
+ ],
+ "interviews": [
+  {
+   "id": "pt01-s-ti",
+   "level": 2,
+   "title": "Study Habits",
+   "scenario": "You have agreed to take part in a research study about study habits. A researcher will interview you online.",
+   "questions": [
+    "Thank you for joining me. First, could you tell me where you usually study and why you like that place?",
+    "Some people prefer to study alone, while others like to study in groups. Which do you prefer, and why?",
+    "Many students now use their phones and apps to help them learn. Do you think technology makes studying more effective or more distracting? Explain your view.",
+    "Finally, some schools are considering giving students less homework so they have more free time. Do you think this is a good idea? Why or why not?"
+   ],
+   "modelAnswers": [
+    "I usually study at the public library near my apartment. I like it there because it's quiet, and there are no distractions like the TV or my bed. Also, everyone around me is working, so that motivates me to focus too. The library has big tables, so I can spread out all my books and notes, and the Wi-Fi is fast. When I study at home, I tend to procrastinate, but at the library I can usually work for two or three hours without stopping.",
+    "I generally prefer studying alone, especially when I need to memorize information or read difficult texts, because I can go at my own speed. In a group, people often start chatting about other things, and we waste time. That said, I think groups are useful before an exam. For example, last semester I met with two classmates to review for a biology test, and explaining concepts to each other really helped me find the gaps in my knowledge. So I'd say I study alone most of the time and in a group occasionally.",
+    "I think it depends on how you use it, but overall technology makes studying more effective. For example, I use a flashcard app for vocabulary, and it shows me the words I forget most often, which saves a lot of time. I can also watch videos that explain difficult topics in a clear way. The risk, of course, is notifications from social media. My solution is to put my phone in \"do not disturb\" mode while I study. If students are disciplined, technology is a very powerful tool.",
+    "I think it's a good idea, as long as schools don't remove homework completely. Some homework is necessary to practice what students learn in class, especially in subjects like math. But many students today are exhausted because they have hours of homework every night. Free time is important for sports, hobbies, and family, and those activities also help young people develop. So I'd support giving less homework, but making sure the homework that remains is really useful."
+   ],
+   "audio": [
+    "assets/audio/pt01-S-08.ogg",
+    "assets/audio/pt01-S-09.ogg",
+    "assets/audio/pt01-S-10.ogg",
+    "assets/audio/pt01-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt02-s-ti",
+   "level": 3,
+   "title": "Transportation Habits",
+   "scenario": "You are taking part in a study about transportation habits. A researcher will ask you some questions online.",
+   "questions": [
+    "Thanks for taking part. To begin, how do you usually travel to school or work, and how long does it take?",
+    "What do you like or dislike about the public transportation where you live?",
+    "Some people say that everyone should use public transportation instead of driving to protect the environment. Do you agree? Why or why not?",
+    "Finally, many cities are testing self-driving buses and taxis. Would you feel comfortable using one? Explain your answer."
+   ],
+   "modelAnswers": [
+    "I usually take the bus to my university. The bus stop is just a five-minute walk from my home, and the ride takes about twenty-five minutes, so the whole trip is around thirty minutes. In the morning, the bus can be crowded, but I use the time to listen to podcasts or review my notes. When the weather is nice, I sometimes ride my bike instead, which takes about the same time and gives me some exercise.",
+    "What I like most about public transportation in my city is that it's cheap, especially with a student pass, and the buses run very often during the day. I also like that the newer buses have free Wi-Fi. What I dislike is that the service becomes really limited in the evening. After ten p.m., buses only come every forty minutes, so if I stay late at the library, getting home takes a long time. I'd really like the city to add more late-night buses.",
+    "I agree in principle, but I don't think it's realistic for everyone. Public transportation definitely produces less pollution per person than cars, and it reduces traffic jams in city centers. People who live in cities with good bus and train networks should use them as much as possible. However, in rural areas, buses may only come twice a day, so people really need cars. I think the better solution is to improve public transportation first, so that people choose it naturally.",
+    "Honestly, I'd feel a little nervous at first, but I think I'd try it. I've read that self-driving vehicles have sensors that can react faster than human drivers, and most accidents today are caused by human error. So in the long run, they might be safer. However, I'd want to know that the technology had been tested for a long time and that there was a way to stop the vehicle in an emergency. If those conditions were met, I'd feel comfortable using one."
+   ],
+   "audio": [
+    "assets/audio/pt02-S-08.ogg",
+    "assets/audio/pt02-S-09.ogg",
+    "assets/audio/pt02-S-10.ogg",
+    "assets/audio/pt02-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt03-s-ti",
+   "level": 2,
+   "title": "Food and Cooking Habits",
+   "scenario": "You are participating in a survey about food and cooking habits. A researcher will ask you some questions.",
+   "questions": [
+    "Hello, and thanks for joining. First, how often do you cook at home, and what kind of food do you usually make?",
+    "Do you prefer eating at home or at restaurants? Why?",
+    "Some people think schools should teach cooking as a required subject. Do you agree with this idea? Why or why not?",
+    "Finally, many people now order food through delivery apps. In your opinion, how has this changed the way people eat? Is this a positive or negative change?"
+   ],
+   "modelAnswers": [
+    "I cook at home about four or five times a week. Since I'm a student, I don't have a lot of time, so I usually make simple dishes like pasta with vegetables, rice with chicken, or soups. On weekends, I like to try something more complicated, for example, a recipe from my grandmother, like a stew that cooks for several hours. Cooking at home helps me save money and eat healthier, and I find it relaxing after a long day.",
+    "I generally prefer eating at home. First, it's much cheaper, and second, I know exactly what's in my food, so it's healthier. I can also eat in comfortable clothes and relax with my family. That said, I really enjoy going to restaurants on special occasions, like birthdays, because it feels like a celebration, and I can try dishes from other cultures that I don't know how to cook. So home is my everyday choice, and restaurants are for special moments.",
+    "Yes, I think that's a great idea. Cooking is a basic life skill, but many young people leave home without knowing how to prepare a simple, healthy meal, so they eat fast food all the time. If schools taught cooking, students would learn about nutrition, budgeting, and even some science and math, like measuring ingredients. It could also help reduce health problems like obesity. I don't think it needs to take many hours, maybe one class a week would be enough.",
+    "I think delivery apps have made eating much more convenient, but overall the change is more negative than positive. On the positive side, busy people can get a meal quickly, and small restaurants can reach more customers. On the other hand, people cook less, spend more money, and often choose fast food, which isn't healthy. There's also a lot of plastic packaging. So delivery apps are fine occasionally, but when people use them every day, I think it's a bad habit."
+   ],
+   "audio": [
+    "assets/audio/pt03-S-08.ogg",
+    "assets/audio/pt03-S-09.ogg",
+    "assets/audio/pt03-S-10.ogg",
+    "assets/audio/pt03-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt04-s-ti",
+   "level": 5,
+   "title": "Art and Culture",
+   "scenario": "You are participating in a research study about art and culture. A researcher will interview you.",
+   "questions": [
+    "Thank you for speaking with me. First, what kinds of art or cultural activities do you enjoy, such as music, movies, or museums?",
+    "Can you describe a cultural event or performance that you remember well, and explain why it was memorable?",
+    "Some people think governments should spend money supporting artists and museums. Others think that money should go to other priorities. What is your view?",
+    "Finally, do you think technology, such as virtual reality, could replace visiting museums in person? Why or why not?"
+   ],
+   "modelAnswers": [
+    "I enjoy many kinds of cultural activities, but music is definitely my favorite. I listen to music every day, and I try to go to concerts a few times a year, especially small jazz concerts. I also enjoy watching movies, particularly foreign films, because they show me how people live in other countries. Museums are not my top choice, but when I travel, I always visit at least one art museum, because it's a good way to learn about the local history.",
+    "A performance I remember really well was an outdoor concert in a park last summer. A local orchestra played music from famous movies while the sun was setting. What made it so memorable was the atmosphere. There were families with children, older couples, and students sitting on blankets, and everyone was enjoying the music together. At the end, the audience sang along to one of the songs. It made me realize how music can bring very different people together.",
+    "I think governments should spend some money on artists and museums, although health care and education should come first. Culture is an important part of a country's identity, and museums help preserve history for future generations. Also, many artists earn very little, so without public support, some art forms might disappear. Cultural activities also attract tourists, which helps the economy. So I believe a small but stable budget for culture is a good investment for society.",
+    "I don't think virtual reality could completely replace visiting museums. VR is a great tool for people who live far away or can't travel, and it could make museums accessible to more people, which is wonderful. But seeing a real painting or ancient object in person is a different experience. You can see the real size, the texture, and the details, and you feel the history. Also, visiting a museum is a social activity. So I see VR as a complement, not a replacement."
+   ],
+   "audio": [
+    "assets/audio/pt04-S-08.ogg",
+    "assets/audio/pt04-S-09.ogg",
+    "assets/audio/pt04-S-10.ogg",
+    "assets/audio/pt04-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt05-s-ti",
+   "level": 4,
+   "title": "Learning Languages",
+   "scenario": "You are taking part in a study about learning languages. A researcher will ask you some questions.",
+   "questions": [
+    "Thank you for joining. To start, which languages do you speak, and how did you learn them?",
+    "What do you find most difficult about learning a new language, and how do you deal with it?",
+    "Some people believe that children should start learning a foreign language in their first year of school. Do you agree? Why or why not?",
+    "Finally, translation apps are becoming very accurate. Do you think people will still need to learn foreign languages in the future? Explain your opinion."
+   ],
+   "modelAnswers": [
+    "I speak Spanish, which is my first language, and English, and I'm also learning some French. I learned English mainly at school, but honestly I became much more fluent when I started watching American TV series with English subtitles and chatting with people online. For French, I'm using an app every day, and I take an evening class once a week. I think using a language in real situations is the best way to learn it.",
+    "For me, the most difficult part is understanding native speakers when they talk fast, especially in movies or on the phone. They connect words together and use a lot of slang. To deal with this, I listen to podcasts every day while I'm on the bus. At first, I use transcripts so I can read along, and then I listen again without them. Little by little, my listening has improved a lot, but I still find phone calls challenging.",
+    "Yes, I agree. Young children learn languages very naturally. They aren't afraid of making mistakes, and they can copy pronunciation much more easily than adults. If they start early, learning a foreign language feels like a game rather than a difficult subject. Also, it gives them more time to reach a high level before they finish school. The only condition is that the lessons should be fun and based on songs, games, and stories, not on grammar rules.",
+    "I think people will still need to learn foreign languages, even if translation apps become very good. Apps are useful for simple situations, like ordering food or asking for directions while traveling. But learning a language is not only about translating words. It helps you understand another culture, make real friendships, and express emotions and humor, which machines can't fully do. Also, in a job interview or business meeting, speaking the language yourself makes a much stronger impression."
+   ],
+   "audio": [
+    "assets/audio/pt05-S-08.ogg",
+    "assets/audio/pt05-S-09.ogg",
+    "assets/audio/pt05-S-10.ogg",
+    "assets/audio/pt05-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt06-s-ti",
+   "level": 2,
+   "title": "Free Time and Hobbies",
+   "scenario": "You are participating in a research project about free time and hobbies. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for joining me today. To begin, what do you usually do in your free time?",
+    "Can you tell me about a hobby you started recently or would like to start, and why it interests you?",
+    "Some people think hobbies should be relaxing, while others prefer hobbies that are challenging. Which kind do you prefer, and why?",
+    "Finally, many people say they don't have enough free time anymore. Do you think people today have less free time than in the past? Why or why not?"
+   ],
+   "modelAnswers": [
+    "In my free time, I usually do sports. I go running three times a week, usually in a park near my home, and on weekends I play soccer with some friends. When I want to relax, I like reading novels, especially mystery books, or watching movies with my family. I also spend some time cooking new recipes. I try to avoid spending all my free time on my phone, because I feel better when I do something active or creative.",
+    "Recently, I started learning to play the guitar. I've always loved music, and a friend of mine gave me his old guitar when he moved abroad, so I decided it was the perfect time to start. I watch online lessons and practice for about twenty minutes every evening. It's difficult at the beginning, and my fingers hurt a little, but I can already play a few simple songs. It interests me because it's a creative way to relax after studying.",
+    "I prefer hobbies that are a bit challenging. If a hobby is too easy, I get bored quickly. When something is challenging, like learning the guitar or training for a running race, I can see my progress over time, and that gives me a great feeling of achievement. That said, a challenging hobby can also be relaxing, because it forces me to concentrate and forget about my worries. So for me, the best hobbies combine both challenge and relaxation.",
+    "I think many people feel they have less free time, but the reason is partly our habits. In some ways, we actually have more free time than in the past, because machines do many household tasks. However, work and study now follow us everywhere because of smartphones and email, so we never really disconnect. Also, people spend hours on social media without noticing it. So I'd say the problem is not the amount of free time, but how we use it."
+   ],
+   "audio": [
+    "assets/audio/pt06-S-08.ogg",
+    "assets/audio/pt06-S-09.ogg",
+    "assets/audio/pt06-S-10.ogg",
+    "assets/audio/pt06-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt07-s-ti",
+   "level": 2,
+   "title": "Teamwork",
+   "scenario": "You are participating in a study about teamwork. A researcher will interview you online.",
+   "questions": [
+    "Thanks for helping with this study. To begin, can you describe a time when you worked on a team, at school, at work, or in a sport?",
+    "What do you think makes a good team member? Give an example if you can.",
+    "Some people prefer to work alone because they can control the quality of their work. Others prefer teamwork. Which do you prefer, and why?",
+    "Finally, many companies now have teams that work together only online. Do you think online teams can be as effective as teams that meet in person? Why or why not?"
+   ],
+   "modelAnswers": [
+    "Last year in my marketing class, I worked on a team of four students to create a marketing plan for a local café. We had six weeks to finish the project. At first, it was a bit chaotic because nobody knew who was responsible for what. Then we decided to divide the work: one person did the market research, one designed the social media campaign, and I was in charge of the budget. In the end, we got the highest grade in the class.",
+    "I think a good team member is reliable and communicates well. If you promise to finish your part by a certain date, other people depend on you. For example, in my marketing project, one teammate always let us know immediately when he had a problem, so we could help him in time. A good team member also listens to other people's ideas, even when they disagree, and focuses on the group's goal rather than on getting personal credit.",
+    "It depends on the task, but in general, I prefer teamwork. When I work alone, I can control everything, but I sometimes get stuck on a problem or miss a better idea. In a team, people bring different skills and points of view, so the final result is usually more creative. I also find teamwork more motivating, because I don't want to let my teammates down. However, for tasks that need deep concentration, like writing, I like to work alone first.",
+    "I think online teams can be almost as effective, as long as they use good tools and communicate clearly. Video calls and shared documents allow people to work together from anywhere, and companies can hire the best people even if they live in another country. However, it's harder to build trust and friendship online, and small misunderstandings can grow because people don't see each other's reactions. That's why I think it's a good idea for online teams to meet in person at least once or twice a year."
+   ],
+   "audio": [
+    "assets/audio/pt07-S-08.ogg",
+    "assets/audio/pt07-S-09.ogg",
+    "assets/audio/pt07-S-10.ogg",
+    "assets/audio/pt07-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt08-s-ti",
+   "level": 1,
+   "title": "Money and Spending Habits",
+   "scenario": "You are taking part in a study about money and spending habits. A researcher will ask you some questions.",
+   "questions": [
+    "Thank you for taking part. First, do you usually plan your spending carefully, or do you prefer to spend more freely? Why?",
+    "Can you describe something you saved money for, and how you managed to save?",
+    "Some people believe schools should teach students how to manage money. Do you think this is a good idea? Why or why not?",
+    "Finally, more and more people use cards and phones instead of cash. Do you think a society without cash would be a good thing? Explain your view."
+   ],
+   "modelAnswers": [
+    "I usually plan my spending quite carefully. At the beginning of every month, I write down my fixed costs, like rent, my phone bill, and transportation, and then I decide how much I can spend on food and entertainment. I use a simple app to track my expenses. I'm a student with a part-time job, so I don't have much money, and planning helps me avoid problems at the end of the month. I still allow myself small treats, like going to the movies.",
+    "Two years ago, I saved money for a new laptop, because my old one was very slow and I needed a good computer for my studies. It cost about eight hundred dollars. I worked extra hours at my part-time job on weekends, and I stopped buying coffee and eating lunch at restaurants. Instead, I made my lunch at home. Every week I put a fixed amount into a savings account. After about seven months, I had enough money, and it felt great to buy it myself.",
+    "Yes, I think it's a very good idea. Many young people leave school without knowing how to make a budget, how credit cards work, or how interest on loans can grow. As a result, some of them get into debt very quickly. If schools taught basic money skills, students would make smarter decisions about saving and spending. These lessons could be practical, for example, students could plan a monthly budget for a real apartment. It's a skill everyone needs.",
+    "I think a cashless society would have some advantages, but I don't think it would be a good thing overall. Card and phone payments are fast and convenient, and they may reduce crimes like robbery. However, some people, especially older people or people who don't have a bank account, depend on cash. They would be excluded. Also, when everything is digital, there are risks like hacking, technical problems, and loss of privacy. So I think we should keep cash as an option."
+   ],
+   "audio": [
+    "assets/audio/pt08-S-08.ogg",
+    "assets/audio/pt08-S-09.ogg",
+    "assets/audio/pt08-S-10.ogg",
+    "assets/audio/pt08-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt09-s-ti",
+   "level": 1,
+   "title": "Technology and Daily Life",
+   "scenario": "You have agreed to take part in a study about technology and daily life. A researcher will interview you.",
+   "questions": [
+    "Thank you for your time. First, how many hours a day do you think you spend using your phone or computer?",
+    "What is one app or piece of technology that has made your life easier? Explain how.",
+    "Some people say that technology has made people less social. Do you agree or disagree? Why?",
+    "Finally, some families have rules about using phones during meals. Do you think such rules are a good idea? Why or why not?"
+   ],
+   "modelAnswers": [
+    "Honestly, I probably spend about six or seven hours a day using my phone or computer. A big part of that time is for my studies. I take online classes, write assignments on my laptop, and look for information on the internet. But I also spend maybe two hours a day on my phone for social media, messages, and videos. I think that's a bit too much, so recently I set a time limit on some apps to reduce it.",
+    "One app that has made my life much easier is a map and navigation app. Before, when I had to go somewhere new, I needed to look at a paper map or ask people for directions, and I often got lost. Now I just type the address, and the app shows me the fastest route, including which bus to take and when it's arriving. It even warns me about traffic. It saves me a lot of time and stress, especially when I travel to a new city.",
+    "I partly agree. Technology allows us to stay in contact with friends and family who live far away, which is wonderful. For example, I talk to my cousins abroad every week by video call. However, I've noticed that when people are together in person, they often look at their phones instead of talking to each other. So technology can make us more connected online, but less present in face-to-face situations. It depends on how people use it.",
+    "Yes, I think rules like that are a very good idea. Meals are often the only time in the day when the whole family is together, so it's a great opportunity to talk about our day and share news. If everyone is looking at their phone, that opportunity is lost. In my family, we have a rule that nobody uses phones during dinner, and I think it has made our conversations much better. Of course, parents should follow the rule too, not only children."
+   ],
+   "audio": [
+    "assets/audio/pt09-S-08.ogg",
+    "assets/audio/pt09-S-09.ogg",
+    "assets/audio/pt09-S-10.ogg",
+    "assets/audio/pt09-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt10-s-ti",
+   "level": 1,
+   "title": "Sleep and Daily Routines",
+   "scenario": "You are participating in a study about sleep and daily routines. A researcher will interview you.",
+   "questions": [
+    "Thanks for your time. First, what is your daily routine like on a typical weekday?",
+    "Do you consider yourself a morning person or a night person? Why?",
+    "Some schools have started classes later in the morning so that students can get more sleep. Do you think this is a good idea? Why or why not?",
+    "Finally, many people use their phones right before going to sleep. Do you think this habit affects sleep quality? Explain your answer."
+   ],
+   "modelAnswers": [
+    "On a typical weekday, I wake up at about seven and have a quick breakfast, usually coffee and toast. Then I take the bus to my university, where I have classes from nine until about three. After classes, I go to the library to study for a couple of hours. In the evening, I go home, cook dinner, and sometimes go for a run or meet friends. I usually spend the last hour of the day reading, and I go to bed around eleven thirty.",
+    "I consider myself a night person. I find it really hard to wake up early, and I usually need at least thirty minutes and a cup of coffee before I can think clearly. In the evening, however, I feel more focused and creative. It's quiet, there are fewer distractions, and I can concentrate on my work for long periods. Unfortunately, my classes start early, so I'm trying to change my habits a little and go to bed earlier.",
+    "I think it's a very good idea. Research shows that teenagers naturally fall asleep later at night, so when classes start very early, many students arrive at school tired and have trouble concentrating. If classes started an hour later, students would get more sleep, and they might get better grades and be in a better mood. The only problem is that it could make schedules difficult for parents who work early, but I think schools could offer supervised activities in the morning.",
+    "Yes, I believe it does. The light from phone screens can trick the brain into thinking it's still daytime, so it becomes harder to fall asleep. Also, the content itself keeps the brain active. For example, if I read messages or watch videos in bed, I start thinking about them instead of relaxing, and sometimes I keep scrolling for an hour without noticing. Since I started leaving my phone outside my bedroom, I fall asleep faster and wake up feeling more rested."
+   ],
+   "audio": [
+    "assets/audio/pt10-S-08.ogg",
+    "assets/audio/pt10-S-09.ogg",
+    "assets/audio/pt10-S-10.ogg",
+    "assets/audio/pt10-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt11-s-ti",
+   "level": 4,
+   "title": "Decision-making",
+   "scenario": "You have agreed to take part in a study about decision-making. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for joining me. First, can you describe an important decision you made recently?",
+    "When you have to make a big decision, do you usually decide quickly or take a long time? Why?",
+    "Some people ask friends and family for advice before making decisions, while others prefer to decide alone. Which approach do you think is better? Why?",
+    "Finally, some people believe that having too many choices makes it harder to be happy with our decisions. Do you agree? Explain your opinion."
+   ],
+   "modelAnswers": [
+    "Recently, I decided to change my major from business to computer science. It was a difficult decision, because I had already completed one year of business courses, and changing meant I would need an extra semester to graduate. However, I took an introductory programming class as an elective and found that I really loved it. I talked to my advisor and to some professors, and I realized that I would be happier and more motivated in a field I'm passionate about.",
+    "When it comes to big decisions, I usually take a long time. I like to collect information, think about the advantages and disadvantages, and sometimes I even write a list. For example, when I chose my university, I visited three campuses and compared their programs and costs before deciding. I think taking time helps me avoid regret. However, I know that thinking too much can also be a problem, so I try to set a deadline for myself.",
+    "I think asking for advice is better, but the final decision should be your own. Friends and family know you well, and they might notice things you haven't considered. For example, when I changed my major, my sister reminded me how much I enjoyed solving puzzles as a child, and that helped me decide. However, other people might have their own wishes for you. So it's good to listen to different opinions and then decide what feels right for you.",
+    "Yes, I agree with that idea. When there are only a few options, it's easy to choose and feel satisfied. But when there are too many choices, like hundreds of phones or courses, people spend a lot of time comparing them, and even after deciding, they keep wondering if another option was better. That makes them less happy with their choice. Personally, when I shop online, I try to limit myself to comparing just three or four options to avoid this problem."
+   ],
+   "audio": [
+    "assets/audio/pt11-S-08.ogg",
+    "assets/audio/pt11-S-09.ogg",
+    "assets/audio/pt11-S-10.ogg",
+    "assets/audio/pt11-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt12-s-ti",
+   "level": 3,
+   "title": "Shopping Habits",
+   "scenario": "You are taking part in a study about shopping habits. A researcher will interview you.",
+   "questions": [
+    "Thank you for joining. First, do you prefer shopping in stores or online? Why?",
+    "Can you describe a time when you bought something and later regretted it?",
+    "Some people say advertisements make people buy things they don't need. Do you agree? Explain your answer.",
+    "Finally, many stores now use self-checkout machines instead of cashiers. Do you think this is a positive change? Why or why not?"
+   ],
+   "modelAnswers": [
+    "I usually prefer shopping online, especially for things like books and electronics. It's convenient because I can compare prices quickly and read reviews from other customers, and the products are delivered to my door. However, for clothes and shoes, I prefer going to stores, because I want to try things on and check the quality. Online, the sizes are often different from what I expect, and returning items can be annoying. So it depends on what I'm buying.",
+    "Last year, I bought an expensive coffee machine because I saw it on sale and thought I would make coffee at home every day to save money. At first I used it a lot, but it took a long time to clean, and I'm always in a hurry in the morning. After a few weeks, I went back to buying coffee near my university. Now the machine just takes up space in my kitchen. I learned that a discount is not a good reason to buy something.",
+    "Yes, I mostly agree. Advertisements are designed by experts to make products look necessary or connected to happiness and success. For example, ads for new phones often suggest that you need the latest model, even if your current phone works perfectly. On social media, ads are even more effective because they're personalized. Of course, people are still responsible for their choices, but I think it's important to recognize how ads try to influence us before we buy something.",
+    "I think it's a mixed change. On the positive side, self-checkout machines can make lines shorter, and they're convenient for customers who only buy a few items. On the other hand, they reduce the number of jobs for cashiers, and some people, especially older customers, find the machines confusing. Also, I enjoy the small conversations with cashiers. I think the best solution is for stores to offer both options, so customers can choose."
+   ],
+   "audio": [
+    "assets/audio/pt12-S-08.ogg",
+    "assets/audio/pt12-S-09.ogg",
+    "assets/audio/pt12-S-10.ogg",
+    "assets/audio/pt12-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt13-s-ti",
+   "level": 3,
+   "title": "Learning and Education",
+   "scenario": "You are participating in a study about learning and education. A researcher will interview you.",
+   "questions": [
+    "Thank you for taking part. First, what was your favorite subject in school, and why did you enjoy it?",
+    "Can you describe a time when you learned something difficult? How did you manage it?",
+    "Some people believe that making mistakes is an important part of learning. Do you agree? Explain your answer.",
+    "Finally, do you think online courses can be as effective as courses taught in a classroom? Why or why not?"
+   ],
+   "modelAnswers": [
+    "My favorite subject in school was biology. I enjoyed it because it helped me understand how living things work, including my own body. Our teacher made the classes really interesting by doing experiments, like looking at cells under a microscope, and by taking us on field trips to a nature reserve. I loved learning about how different species adapt to their environment. That interest stayed with me, and it's one of the reasons I'm now thinking about studying environmental science.",
+    "When I was in high school, I had to learn chemistry equations, and at first I found them very confusing. I failed my first test, which was really discouraging. Then I decided to change my approach. I asked my teacher for extra help after class, and I watched online videos that explained the topic step by step. I also practiced with a friend every week. After about a month, everything started to make sense, and I got a good grade on the final exam.",
+    "Yes, I strongly agree. When we make a mistake, we have to stop and think about why it happened, and that helps us understand the topic more deeply. For example, when I learn a language, I remember the words I used incorrectly much better than the ones I got right the first time. If students are afraid of making mistakes, they stop trying new things. That's why I think teachers should create a classroom where mistakes are seen as a normal part of learning.",
+    "I think online courses can be just as effective for some students, but not for everyone. They're flexible, so people with jobs or families can study at their own pace, and they can replay lessons when something is difficult. However, they require a lot of self-discipline, and it's harder to ask questions or work with classmates. In a classroom, the teacher can notice when students are confused. So I'd say online courses work well for motivated, independent learners."
+   ],
+   "audio": [
+    "assets/audio/pt13-S-08.ogg",
+    "assets/audio/pt13-S-09.ogg",
+    "assets/audio/pt13-S-10.ogg",
+    "assets/audio/pt13-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt14-s-ti",
+   "level": 1,
+   "title": "Cities and Communities",
+   "scenario": "You are taking part in a study about cities and communities. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for joining me. First, describe the neighborhood where you live. What do you like about it?",
+    "If you could change one thing about your town or city, what would it be, and why?",
+    "Some people think that cities should spend more money on parks and public spaces rather than on roads. Do you agree? Explain your answer.",
+    "Finally, do you think people know their neighbors less today than in the past? Why do you think so?"
+   ],
+   "modelAnswers": [
+    "I live in a quiet residential neighborhood on the edge of the city. There are mostly small houses and a few apartment buildings, and the streets have a lot of trees. What I like most is that there's a beautiful park just two blocks from my home, where I go running and where families have picnics on weekends. There's also a small market on Saturdays where local farmers sell fresh fruit and vegetables. The neighbors are friendly, and it feels safe.",
+    "If I could change one thing about my city, I'd improve the bike lanes. Right now, there are only a few bike lanes, and they often stop suddenly, so cyclists have to ride in traffic, which is dangerous. Because of this, many people who would like to cycle use their cars instead. If the city built a connected network of safe bike lanes, more people could bike to work and school, which would reduce traffic and pollution and also improve people's health.",
+    "Yes, I agree, at least in most cities. Roads are important, but building more roads often just leads to more traffic. Parks and public spaces, on the other hand, improve people's quality of life. They give people a place to exercise, relax, and meet their neighbors, and they make cities cooler in summer. In my neighborhood, the park is the heart of the community. So I think cities should invest more in green spaces, while still maintaining the existing roads.",
+    "Yes, I think so. In the past, people often lived in the same neighborhood for their whole lives, and they did their shopping at local stores where they met each other regularly. Today, people move more often, they work long hours, and they spend their free time online or at home. Many people also shop online, so they have fewer chances to meet. In my apartment building, for example, I only know two or three neighbors by name, which is a bit sad."
+   ],
+   "audio": [
+    "assets/audio/pt14-S-08.ogg",
+    "assets/audio/pt14-S-09.ogg",
+    "assets/audio/pt14-S-10.ogg",
+    "assets/audio/pt14-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt15-s-ti",
+   "level": 5,
+   "title": "Memory and Personal History",
+   "scenario": "You are participating in a study about memory and personal history. A researcher will interview you.",
+   "questions": [
+    "Thanks for taking part. First, what is one of your earliest memories?",
+    "Do you keep photos, a diary, or anything else to help you remember important events? Why or why not?",
+    "Some people say that older people's stories should be recorded so that future generations can learn from them. Do you agree? Explain.",
+    "Finally, do you think technology helps or hurts people's ability to remember things? Give reasons for your answer."
+   ],
+   "modelAnswers": [
+    "One of my earliest memories is from when I was about four years old. My grandfather took me to the beach for the first time. I remember feeling a little scared of the waves, so he held my hand and we walked into the water together. Then he helped me build a big sandcastle, and we decorated it with shells. I don't remember many details, but I clearly remember feeling very happy and safe with him. It's a memory I really treasure.",
+    "Yes, I take a lot of photos with my phone, and I also keep a small diary when I travel. I write a few lines every evening about what I did, the people I met, and how I felt. I do this because I've noticed that I forget details very quickly. When I read my diary from a trip two years ago, I remember things I had completely forgotten, like the name of a restaurant or a funny conversation. It's like a time machine.",
+    "Yes, I strongly agree. Older people have lived through events that younger generations only read about in textbooks, like wars, big social changes, or life before the internet. Their personal stories make history feel real and human. Also, when they pass away, their memories are lost forever if nobody records them. I recently recorded an interview with my grandmother about her childhood, and I learned so much about my family's history. I think schools could encourage students to do this.",
+    "I think technology does both. On one hand, it helps us keep records of important moments with photos and videos, and we can store huge amounts of information. On the other hand, because we know we can always search for information online, we don't make the effort to remember it. For example, I don't know any of my friends' phone numbers by heart. So technology is a useful external memory, but it may make our own memory weaker."
+   ],
+   "audio": [
+    "assets/audio/pt15-S-08.ogg",
+    "assets/audio/pt15-S-09.ogg",
+    "assets/audio/pt15-S-10.ogg",
+    "assets/audio/pt15-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt16-s-ti",
+   "level": 5,
+   "title": "Health and Lifestyle",
+   "scenario": "You are taking part in a study about health and lifestyle. A researcher will interview you.",
+   "questions": [
+    "Thank you for participating. First, what do you do to stay healthy?",
+    "Can you describe a healthy habit you started and how you managed to keep it?",
+    "Some people think that companies should encourage employees to exercise by offering rewards. Do you think this is a good idea? Why or why not?",
+    "Finally, do you think governments should try to influence people's eating habits? Explain your opinion."
+   ],
+   "modelAnswers": [
+    "To stay healthy, I try to exercise regularly and eat a balanced diet. I go swimming twice a week and walk to most places instead of taking the bus. I also try to cook at home with lots of vegetables and avoid sugary drinks. Another thing I've realized is important is sleep, so I try to go to bed at the same time every night. And when I feel stressed, I go for a walk in the park, which really helps me relax.",
+    "About a year ago, I started drinking more water and stopped drinking soda. Before that, I drank two or three cans of soda a day, and I often felt tired. To make the change easier, I bought a nice water bottle that I carry everywhere, and I set reminders on my phone. For the first few weeks, I really missed soda, so I drank sparkling water with lemon instead. Now I don't even want soda anymore, and I feel much more energetic.",
+    "I think it's a good idea, as long as it's voluntary. Many employees sit at a desk all day, which isn't healthy, and small rewards, like discounts on gym memberships or an extra day off, can motivate people to be more active. Healthier employees are also happier and take fewer sick days, so the company benefits too. However, companies shouldn't punish people who don't participate, because some employees may have health conditions or simply prefer to exercise privately.",
+    "I think governments should influence eating habits to some extent, but without taking away people's freedom. For example, governments can require clear nutrition labels on food, provide healthy meals in schools, and run education campaigns about nutrition. These measures help people make informed choices. Unhealthy diets lead to diseases like diabetes, which are expensive for public health systems. However, I don't think governments should ban certain foods, because adults should be able to decide what they eat."
+   ],
+   "audio": [
+    "assets/audio/pt16-S-08.ogg",
+    "assets/audio/pt16-S-09.ogg",
+    "assets/audio/pt16-S-10.ogg",
+    "assets/audio/pt16-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt17-s-ti",
+   "level": 4,
+   "title": "Nature and the Environment",
+   "scenario": "You have agreed to take part in a research study about nature and the environment. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for being here. First, how often do you spend time in nature, and what do you like to do there?",
+    "Can you describe a natural place that you find especially beautiful?",
+    "Some people say that protecting the environment should be more important than economic growth. Do you agree? Explain your answer.",
+    "Finally, what is one change that people in your community could make to help the environment? Why would it be effective?"
+   ],
+   "modelAnswers": [
+    "I try to spend time in nature at least once a week. During the week, I usually go running in a large park near my home, and on weekends, I sometimes go hiking in the hills outside the city with my friends. I really enjoy taking photos of birds and flowers. Being in nature helps me clear my mind and forget about my studies for a while. After a hike, I always feel calmer and more energetic.",
+    "A place I find especially beautiful is a lake in the mountains about two hours from my hometown. The water is very clear and turquoise, and it's surrounded by pine forests and high mountains that have snow even in early summer. I went there with my family a few years ago, and we hiked around the lake early in the morning, when there was nobody else there. It was completely silent except for the birds. It felt really peaceful.",
+    "I mostly agree. Economic growth is important because people need jobs and income, but if we destroy the environment, we'll damage the economy in the long run anyway. For example, pollution causes health problems, and climate change leads to floods and droughts that cost billions of dollars. I don't think we have to choose one or the other, though. Investing in clean energy and public transportation can create new jobs while protecting nature.",
+    "I think one effective change would be for more people in my community to use bikes or public transportation for short trips instead of driving. In my town, many people drive even when they're only going a couple of kilometers, for example to the supermarket. If more people walked or cycled, there would be less air pollution and traffic, and people would get some exercise at the same time. The town could help by building more bike lanes and safe bike parking."
+   ],
+   "audio": [
+    "assets/audio/pt17-S-08.ogg",
+    "assets/audio/pt17-S-09.ogg",
+    "assets/audio/pt17-S-10.ogg",
+    "assets/audio/pt17-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt18-s-ti",
+   "level": 5,
+   "title": "Sports and Physical Activity",
+   "scenario": "You are participating in a study about sports and physical activity. A researcher will interview you.",
+   "questions": [
+    "Thanks for your time. First, what sports or physical activities do you enjoy, either playing or watching?",
+    "Can you describe a memorable sporting event you attended or watched?",
+    "Some people think professional athletes are paid too much. Do you agree? Why or why not?",
+    "Finally, should schools require students to participate in physical education every day? Explain your view."
+   ],
+   "modelAnswers": [
+    "I enjoy playing basketball, and I play with my friends at a local court about twice a week. I like it because it's fast, it's a great workout, and it's a team sport, so it's also social. I also enjoy watching sports, especially soccer. I follow my country's national team, and I always watch the big tournaments with my family. Besides that, I try to go swimming in the summer, because it's relaxing and good for my back.",
+    "A memorable sporting event I attended was a professional basketball game a few years ago. My father bought tickets for my birthday, and it was the first time I saw a professional game in person. The atmosphere was incredible. The arena was full, there was loud music, and everyone was cheering. The game was very close, and our team won by just one point in the final seconds. Everybody jumped up and screamed. I'll never forget that moment.",
+    "I think top athletes are paid too much compared to people with important jobs like nurses or teachers. Some athletes earn millions of dollars a year, while people who save lives earn very little. On the other hand, I understand why they're paid so much. Their careers are very short, often only ten years, and they bring huge amounts of money to their teams through tickets and advertising. So it's understandable, but I still think the difference is too large.",
+    "Yes, I think daily physical education is a good idea. Many children today spend most of their time sitting, at school, doing homework, or using screens, so they don't get enough exercise. Daily physical activity improves their health and also helps them concentrate better in class. It also teaches important values like teamwork and discipline. However, I think the classes should include a variety of activities, like dancing or yoga, so that students who don't like competitive sports can also enjoy them."
+   ],
+   "audio": [
+    "assets/audio/pt18-S-08.ogg",
+    "assets/audio/pt18-S-09.ogg",
+    "assets/audio/pt18-S-10.ogg",
+    "assets/audio/pt18-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt19-s-ti",
+   "level": 4,
+   "title": "Family and Relationships",
+   "scenario": "You are taking part in a study about family and relationships. A researcher will ask you some questions.",
+   "questions": [
+    "Thank you for joining. First, who are the most important people in your life, and why?",
+    "Can you describe a family tradition or celebration that is meaningful to you?",
+    "Some people believe grandparents should play a big role in raising children. Do you agree? Why or why not?",
+    "Finally, do you think technology has made families closer or more distant? Explain your answer."
+   ],
+   "modelAnswers": [
+    "The most important people in my life are my parents, my younger brother, and my best friend, Sara. My parents have always supported me, both emotionally and financially, and they taught me to work hard and be honest. My brother and I are very close, and we share a lot of interests, like video games and soccer. Sara has been my friend since primary school. She's the person I call when I have a problem, because she always listens and gives me good advice.",
+    "A family tradition that is meaningful to me is our big Sunday lunch at my grandparents' house. Every Sunday, my aunts, uncles, and cousins come together, and my grandmother cooks a huge meal, usually with her famous roast chicken. We sit at the table for hours, talking, laughing, and sharing news about the week. It's important to me because our family is very busy, and this lunch is the one time we all see each other regularly. It makes me feel connected.",
+    "Yes, I agree. Grandparents have a lot of life experience, patience, and time, which many busy parents don't have. When grandparents are involved, children learn about their family history and traditions, and they get extra love and attention. I spent a lot of time with my grandmother when I was a child, and she taught me to cook and to read. However, I think the parents should still make the main decisions about how their children are raised.",
+    "I think technology has made families closer in some ways and more distant in others. On the positive side, families who live far apart can stay in touch easily. My cousins live abroad, and we have family video calls almost every week, which would have been impossible thirty years ago. On the negative side, when families are together at home, everyone often looks at their own screen instead of talking. So I'd say it depends on how families use technology."
+   ],
+   "audio": [
+    "assets/audio/pt19-S-08.ogg",
+    "assets/audio/pt19-S-09.ogg",
+    "assets/audio/pt19-S-10.ogg",
+    "assets/audio/pt19-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt20-s-ti",
+   "level": 3,
+   "title": "Work and Productivity",
+   "scenario": "You are participating in a study about work and productivity. A researcher will interview you.",
+   "questions": [
+    "Thank you for joining. First, when do you usually feel most productive during the day, and why?",
+    "Can you describe a time when you delayed an important task? What happened?",
+    "Some people believe that working under pressure produces better results. Do you agree? Explain your opinion.",
+    "Finally, many people now work or study from home. Do you think this makes people more or less productive? Why?"
+   ],
+   "modelAnswers": [
+    "I usually feel most productive in the morning, especially between eight and eleven. After a good night's sleep and a cup of coffee, my mind is fresh and I can concentrate easily. That's why I try to do my most difficult tasks, like writing essays or studying math, early in the day. In the afternoon, especially after lunch, I feel a bit tired, so I use that time for easier tasks, like answering emails or organizing my notes.",
+    "Last year, I had to write a long research paper for my history class, and I had a whole month to do it. However, I kept delaying it because the topic felt overwhelming, and I always found something else to do. In the end, I started only four days before the deadline. I had to stay up very late several nights in a row, and I was really stressed. I finished on time, but the paper wasn't as good as it could have been. I learned to break big tasks into smaller steps.",
+    "I don't really agree. A little pressure can be motivating, and some people do work faster when a deadline is close. However, when the pressure is too strong, people make more mistakes, and they don't have time to check their work or think creatively. From my own experience, the research paper I wrote at the last minute was much weaker than work I did gradually. So I think moderate pressure is helpful, but planning ahead usually produces better results.",
+    "I think it depends on the person. Working from home can make people more productive, because they don't waste time commuting, and they can work in a quiet environment without interruptions from colleagues. However, there are also many distractions at home, like household chores, family members, or the TV. Some people find it hard to separate work and personal life. Personally, I'm more productive when I study at the library, because being at home makes me too relaxed."
+   ],
+   "audio": [
+    "assets/audio/pt20-S-08.ogg",
+    "assets/audio/pt20-S-09.ogg",
+    "assets/audio/pt20-S-10.ogg",
+    "assets/audio/pt20-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt21-s-ti",
+   "level": 1,
+   "title": "Jobs and Careers",
+   "scenario": "You are taking part in a study about jobs and careers. A researcher will interview you.",
+   "questions": [
+    "Thank you for joining me. First, what kind of job would you like to have in the future, and why?",
+    "Can you describe a job or volunteer position you have had and what you learned from it?",
+    "Some people prefer a job with a high salary, while others prefer a job they enjoy. Which is more important to you? Why?",
+    "Finally, do you think it is better to stay with one company for a long time or to change jobs often? Explain your view."
+   ],
+   "modelAnswers": [
+    "In the future, I'd like to work as an environmental engineer. I've always been interested in science and math, and I also care a lot about the environment. Environmental engineers design solutions for problems like water pollution and waste management, so the job would allow me to use my skills to make a real difference. I also like that the job combines office work with fieldwork, so I wouldn't be sitting at a desk all day.",
+    "Last summer, I worked as a volunteer at a local food bank for three months. My job was to sort donations, pack food boxes, and sometimes help distribute them to families. I learned a lot from this experience. First, I learned how to work efficiently as part of a team, especially on busy days. Second, I realized how many people in my city struggle to buy enough food, which made me more aware of social problems. It was a really rewarding experience.",
+    "For me, enjoying my job is more important than a high salary. We spend a huge part of our lives at work, so if we don't enjoy what we do, we'll probably feel stressed and unhappy, no matter how much money we make. Of course, I need a salary that covers my basic needs and allows me to live comfortably. But I'd rather earn a little less and feel motivated every morning than earn a lot and hate my job.",
+    "I think changing jobs a few times early in your career is a good idea, but changing too often isn't. When you're young, trying different companies helps you learn new skills, discover what you really like, and often increase your salary. However, if you change jobs every year, employers might think you're not reliable, and you won't have time to develop deep expertise. So I'd say it's best to explore at first and then stay longer with a company you really like."
+   ],
+   "audio": [
+    "assets/audio/pt21-S-08.ogg",
+    "assets/audio/pt21-S-09.ogg",
+    "assets/audio/pt21-S-10.ogg",
+    "assets/audio/pt21-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt22-s-ti",
+   "level": 3,
+   "title": "Hobbies and Concentration",
+   "scenario": "You are participating in a study about hobbies and concentration. A researcher will interview you.",
+   "questions": [
+    "Thanks for taking part. First, is there an activity that makes you lose track of time? Describe it.",
+    "How do you usually feel after spending time on that activity?",
+    "Some people think that it is important to have hobbies that are completely different from their work or studies. Do you agree? Why or why not?",
+    "Finally, do you think it is harder for people to concentrate today than in the past? Explain your answer."
+   ],
+   "modelAnswers": [
+    "Yes, when I'm drawing, I completely lose track of time. I usually draw in the evening with music in the background, and I mostly draw people and city scenes. Sometimes I start a drawing at eight o'clock, thinking I'll work on it for thirty minutes, and when I look at the clock again, it's almost midnight. I'm so focused on the details, like the shadows and the expressions on people's faces, that I forget about everything else, including dinner sometimes.",
+    "After drawing for a long time, I usually feel very calm and satisfied, especially if I'm happy with the result. It's like my mind has had a rest from all my worries about school and other responsibilities. Sometimes I feel a little tired, particularly my eyes and my hand, but it's a good kind of tiredness. Even when a drawing doesn't turn out well, I still feel relaxed, because the process itself is enjoyable.",
+    "Yes, I agree. If your hobby is too similar to your work or studies, it's hard to really disconnect and rest. For example, I study engineering, which involves a lot of logic and calculations, so drawing gives me a chance to use a different, more creative part of my brain. Different hobbies also help you meet new people and develop new skills. However, I know some people love their work so much that a related hobby still makes them happy, and that's fine too.",
+    "Yes, I think it's harder today. We're surrounded by distractions, especially smartphones. Notifications from messages, emails, and social media interrupt us constantly, so it's hard to stay focused on one task for a long time. Also, many apps and videos are very short, which trains our brains to expect quick entertainment. In the past, people had fewer distractions, so it was easier to read a book for hours. I try to put my phone in another room when I need to concentrate."
+   ],
+   "audio": [
+    "assets/audio/pt22-S-08.ogg",
+    "assets/audio/pt22-S-09.ogg",
+    "assets/audio/pt22-S-10.ogg",
+    "assets/audio/pt22-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt23-s-ti",
+   "level": 5,
+   "title": "The Internet and Communication",
+   "scenario": "You are taking part in a study about the Internet and communication. A researcher will interview you.",
+   "questions": [
+    "Thank you for joining. First, how do you usually communicate with friends and family who live far away?",
+    "Can you describe a way the Internet has helped you learn something new?",
+    "Some people think children should not have smartphones until they are teenagers. Do you agree? Why or why not?",
+    "Finally, do you think people share too much personal information online? Explain your opinion."
+   ],
+   "modelAnswers": [
+    "I mostly use video calls and messaging apps to communicate with friends and family who live far away. My aunt and cousins live in another country, so we have a family video call every Sunday, which allows us to see each other's faces and share news. With my friends from high school who now study in other cities, I usually chat in group messages every day and share photos and funny videos. Sometimes we also play online games together.",
+    "The Internet helped me learn to play the piano. I couldn't afford private lessons, so I started watching free video tutorials online. Some teachers explain everything step by step, and you can watch their hands closely and pause the video whenever you need to. I also found websites with free sheet music for beginners. After about a year of practicing every day, I can now play several songs. Without the Internet, I don't think I could have learned.",
+    "I mostly agree. Young children can easily become addicted to games and videos, and smartphones can expose them to inappropriate content or cyberbullying. Children also need time to play outside and develop social skills face to face. However, I understand that some parents want to contact their children, for example when they go to school alone. In that case, I think a simple phone that can only make calls and send messages is a good compromise until they're teenagers.",
+    "Yes, I think many people share too much personal information online. They post their location, photos of their homes, and details about their daily routines, without thinking about who can see this information. Criminals can use it to steal identities or know when a house is empty. Also, things you post now might affect you later, for example when an employer searches your name. I think people should check their privacy settings and think twice before posting."
+   ],
+   "audio": [
+    "assets/audio/pt23-S-08.ogg",
+    "assets/audio/pt23-S-09.ogg",
+    "assets/audio/pt23-S-10.ogg",
+    "assets/audio/pt23-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt24-s-ti",
+   "level": 1,
+   "title": "Habits and Routines",
+   "scenario": "You are participating in a study about habits and routines. A researcher will interview you.",
+   "questions": [
+    "Thanks for being here. First, describe one habit that is part of your daily routine.",
+    "Have you ever tried to break a bad habit? What happened?",
+    "Some people say that small changes in daily habits can lead to big changes in life. Do you agree? Explain your answer.",
+    "Finally, do you think apps that track habits, such as exercise or sleep, are helpful? Why or why not?"
+   ],
+   "modelAnswers": [
+    "One habit that is part of my daily routine is reading for about thirty minutes before I go to sleep. I usually read novels, but sometimes I read books about history or science. I started this habit a couple of years ago to replace scrolling on my phone in bed. It helps me relax and fall asleep more easily, and I've read many more books since I started. It's now my favorite part of the day.",
+    "Yes, I tried to stop checking my phone first thing in the morning. I used to wake up and immediately look at social media for twenty minutes, which made me late and put me in a bad mood. To break the habit, I bought a simple alarm clock and started charging my phone in the kitchen. The first week was hard, but now I usually don't check my phone until after breakfast. I feel calmer and start the day with more energy.",
+    "Yes, I strongly agree. Small changes may not seem important at first, but over time they add up. For example, if you read ten pages a day, that's more than ten books a year. Or if you walk for twenty minutes every day, your health can improve a lot after a few months. Small changes are also easier to maintain than big, dramatic changes, which people often give up after a few weeks. That's why I prefer setting small, realistic goals.",
+    "I think they can be helpful for many people. Habit-tracking apps show your progress clearly, and seeing a long series of successful days can be very motivating. For example, I use an app to track my exercise, and I don't want to break my streak. However, some people can become too focused on the numbers and feel stressed if they miss a day. Also, these apps collect personal data. So I'd say they're useful tools, but people shouldn't depend on them too much."
+   ],
+   "audio": [
+    "assets/audio/pt24-S-08.ogg",
+    "assets/audio/pt24-S-09.ogg",
+    "assets/audio/pt24-S-10.ogg",
+    "assets/audio/pt24-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt25-s-ti",
+   "level": 5,
+   "title": "Confidence and Learning",
+   "scenario": "You are taking part in a study about confidence and learning. A researcher will interview you.",
+   "questions": [
+    "Thank you for joining. First, what is something you are confident you do well?",
+    "Can you describe a time when you discovered that a task was harder than you expected?",
+    "Some people believe that confidence is more important than ability for success. Do you agree? Why or why not?",
+    "Finally, how do you usually find out whether you are improving at something you are learning?"
+   ],
+   "modelAnswers": [
+    "I'm quite confident about my cooking skills. I started cooking with my mother when I was about ten years old, and now I cook for my family and friends regularly. I can prepare a lot of different dishes, from simple pasta to more complicated recipes from other countries, like Thai curry. My friends always ask me to cook when we have parties. I think I'm good at it because I enjoy experimenting with flavors and I'm not afraid of making mistakes.",
+    "Last year, I decided to paint my bedroom by myself. I thought it would take one afternoon, because it looked so simple in videos. But in reality, I had to move all the furniture, cover the floor, fix small holes in the walls, and apply two coats of paint. It took me the whole weekend, and my arms were really sore afterward. The result looked good in the end, but I learned that I should always plan more time for tasks I've never done before.",
+    "I think confidence is important, but not more important than ability. Confidence helps you take opportunities, speak up in meetings, and recover from failures. However, if you're confident but don't have the necessary skills, people will eventually notice, and you might make serious mistakes. I believe the best combination is real ability and enough confidence to show it. In my opinion, confidence should come from practice and preparation, not just from believing in yourself.",
+    "When I'm learning something, I usually check my progress by comparing my current performance with my past work. For example, when I was learning English, I recorded myself speaking every month, and listening to old recordings showed me how much I had improved. I also ask for feedback from teachers or friends who are more experienced, because they can see mistakes that I don't notice. Taking practice tests is also helpful, because it shows me clearly which areas still need work."
+   ],
+   "audio": [
+    "assets/audio/pt25-S-08.ogg",
+    "assets/audio/pt25-S-09.ogg",
+    "assets/audio/pt25-S-10.ogg",
+    "assets/audio/pt25-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt26-s-ti",
+   "level": 2,
+   "title": "Groups and Teamwork",
+   "scenario": "You are participating in a study about groups and teamwork. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for joining. First, are you usually a leader or a follower in group situations? Explain.",
+    "Can you describe a time when you disagreed with a group decision? What did you do?",
+    "Some people think it is better to keep quiet to avoid conflict in a group. Do you agree? Why or why not?",
+    "Finally, do you think online meetings make it easier or harder for people to share their opinions? Explain your answer."
+   ],
+   "modelAnswers": [
+    "I think I'm usually more of a leader in group situations, although it depends on the topic. When I know a subject well, I like to organize the group, suggest a plan, and make sure everyone knows what to do. For example, in school projects, I'm often the one who creates the schedule and divides the tasks. However, when I don't have much experience in a subject, I'm happy to follow someone who knows more and support their ideas.",
+    "Last year, my friends and I were planning a weekend trip, and most of the group wanted to go to a big city. I disagreed, because it would be very expensive, and some of us didn't have much money. At first, I didn't want to cause problems, but then I decided to explain my concern politely and suggested a cheaper place by the lake. After some discussion, the group agreed to my idea, and everyone said later that it was a great trip.",
+    "No, I don't agree. Keeping quiet might avoid conflict in the short term, but it can lead to bad decisions, because important concerns are never discussed. Also, people who always stay silent may start to feel frustrated and resentful. I think it's important to share your opinion, but in a respectful way, for example, by focusing on the problem instead of criticizing people. Healthy disagreement often helps a group find a better solution.",
+    "I think online meetings can make it easier for some people and harder for others. Shy people may feel more comfortable writing their opinions in the chat instead of speaking in front of everyone. However, in video meetings, it's often difficult to know when to speak, and people interrupt each other because of delays. It's also harder to read body language, so it's not easy to tell if others agree. Overall, I think good meeting leaders are needed to make sure everyone is heard."
+   ],
+   "audio": [
+    "assets/audio/pt26-S-08.ogg",
+    "assets/audio/pt26-S-09.ogg",
+    "assets/audio/pt26-S-10.ogg",
+    "assets/audio/pt26-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt27-s-ti",
+   "level": 4,
+   "title": "Languages and Culture",
+   "scenario": "You are taking part in a study about languages and culture. A researcher will interview you.",
+   "questions": [
+    "Thank you for participating. First, what languages are spoken in your home or community?",
+    "Can you describe an experience when speaking or not speaking a language made a difference for you?",
+    "Some people think that everyone in the world should learn one common language. Do you think this is a good idea? Why or why not?",
+    "Finally, what do you think is the best way to learn about another culture? Explain your answer."
+   ],
+   "modelAnswers": [
+    "At home, we speak mainly Portuguese, because my parents are from Brazil, but my brother and I often speak English with each other, since that's the language we use at school. In my community, most people speak English, but there's also a large Spanish-speaking population, so you often see signs in both languages, and many people switch between them. I think growing up with several languages around me made me interested in learning more of them.",
+    "A few years ago, I traveled to Brazil to visit my grandparents. Because I speak Portuguese, I could talk to my relatives directly, hear their stories, and understand jokes. I made very close connections with my cousins. Later, I traveled to Japan, where I didn't speak the language, and even though people were very kind, I felt like I was only seeing the surface of the culture. That experience showed me how much a language opens doors.",
+    "I think it would be useful for everyone to learn a common second language, for example English, because it makes international communication, business, and science much easier. However, I don't think it should replace local languages. Each language carries a unique culture, history, and way of thinking, and if everyone only spoke one language, a lot of that richness would be lost. So a common second language is a good idea, but people should also keep their own languages.",
+    "I think the best way to learn about another culture is to spend time with people from that culture, ideally by living or traveling in their country. When you talk with local people, eat their food, and take part in their celebrations, you understand their values and habits much better than by reading a book. If traveling isn't possible, learning the language and making friends with international students or immigrants in your own community is also a great way to learn."
+   ],
+   "audio": [
+    "assets/audio/pt27-S-08.ogg",
+    "assets/audio/pt27-S-09.ogg",
+    "assets/audio/pt27-S-10.ogg",
+    "assets/audio/pt27-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt28-s-ti",
+   "level": 4,
+   "title": "Everyday Decisions",
+   "scenario": "You are participating in a study about everyday decisions. A researcher will ask you some questions.",
+   "questions": [
+    "Thanks for helping. First, what is a decision you make every day?",
+    "Do you usually make decisions quickly or slowly? Give an example.",
+    "Some people prefer to have others, such as family members or experts, make certain decisions for them. Do you think this is a good idea? Why or why not?",
+    "Finally, do you think technology, such as apps that recommend products or routes, helps people make better decisions? Explain."
+   ],
+   "modelAnswers": [
+    "One decision I make every day is what to eat for lunch. I have classes most of the day, so I need to decide whether to bring food from home, eat in the university cafeteria, or buy something from a café nearby. It may sound like a small decision, but it affects my budget and my health. I usually try to bring food from home to save money, but when I'm in a hurry, I end up eating in the cafeteria.",
+    "I usually make small decisions quickly but big decisions slowly. For example, when I'm choosing what to watch on TV or what to order at a restaurant, I decide in a few seconds. But when I had to choose a university, I took several months. I visited campuses, compared programs and costs, and talked to current students. I wanted to be sure, because that decision would affect my future for many years.",
+    "I think it can be a good idea in some situations, but not for important personal decisions. For technical decisions, like medical treatments or legal issues, it makes sense to rely on experts, because they have knowledge we don't have. However, for personal decisions, like choosing a career or a partner, I think people should decide for themselves. Family members can give advice, but they might not fully understand what makes us happy. We also learn and grow by making our own choices.",
+    "I think technology often helps people make better decisions, but we should use it carefully. Navigation apps, for example, find the fastest routes and save a lot of time, and reviews and comparison websites help us choose good products. However, recommendation apps are sometimes designed to make us spend more money, and they tend to show us similar things all the time. So I think these tools are useful, but we should still think critically about their recommendations."
+   ],
+   "audio": [
+    "assets/audio/pt28-S-08.ogg",
+    "assets/audio/pt28-S-09.ogg",
+    "assets/audio/pt28-S-10.ogg",
+    "assets/audio/pt28-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt29-s-ti",
+   "level": 2,
+   "title": "Art and Creativity",
+   "scenario": "You are taking part in a study about art and creativity. A researcher will interview you.",
+   "questions": [
+    "Thanks for joining me. First, do you enjoy creating art, such as drawing, music, or writing? Tell me about it.",
+    "Can you describe a work of art that has made a strong impression on you?",
+    "Some people think that everyone is creative, while others think creativity is a special talent. What is your view? Explain.",
+    "Finally, do you think schools give enough importance to creative subjects like art and music? Why or why not?"
+   ],
+   "modelAnswers": [
+    "Yes, I really enjoy writing short stories. I started when I was in middle school, and now I write a few stories every month, usually in the evening. Most of my stories are about ordinary people who find themselves in strange situations. I also share some of them in an online writing group, where other writers give me feedback. Writing helps me express my feelings and imagination, and I love creating characters that feel real.",
+    "A work of art that made a strong impression on me is a large painting of a stormy sea that I saw in a museum a few years ago. In the painting, a small boat is fighting against huge waves, and the sky is very dark, but there's a little bit of light in one corner. I stood in front of it for a long time. It made me think about how people face difficulties in life, and how there's always some hope, even in the worst moments.",
+    "I believe everyone is creative, but in different ways. Some people are creative in art or music, while others are creative in solving problems, cooking, or teaching. Of course, some people have special talent, but creativity is also a skill that can be developed with practice and encouragement. Many children are very creative, but they lose confidence when they grow up because they think they're \"not artistic.\" I think we should encourage creativity in everyone.",
+    "No, I don't think schools give enough importance to creative subjects. In many schools, art and music classes are the first to be cut when there isn't enough money, and students spend most of their time preparing for exams in math and language. However, creative subjects develop important skills like imagination, problem-solving, and self-expression, which are very useful in any career. They also help students reduce stress. I think every school should have regular art and music classes."
+   ],
+   "audio": [
+    "assets/audio/pt29-S-08.ogg",
+    "assets/audio/pt29-S-09.ogg",
+    "assets/audio/pt29-S-10.ogg",
+    "assets/audio/pt29-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  },
+  {
+   "id": "pt30-s-ti",
+   "level": 3,
+   "title": "Money and Risk",
+   "scenario": "You are participating in a study about money and risk. A researcher will ask you some questions.",
+   "questions": [
+    "Thank you for taking part. First, would you describe yourself as someone who likes taking risks or someone who prefers to play it safe? Why?",
+    "Can you describe a time when you took a risk? What happened?",
+    "Some people think it is better to keep money in a savings account, while others prefer investing it for possibly higher returns. Which do you prefer, and why?",
+    "Finally, do you think young people today are more or less willing to take risks than previous generations? Explain your answer."
+   ],
+   "modelAnswers": [
+    "I'd describe myself as someone who usually prefers to play it safe, but who takes risks when they're carefully considered. For example, I always plan my trips in advance and I don't like spending money on things I'm not sure about. However, I believe that some risks are necessary to grow. If you never step out of your comfort zone, you miss opportunities. So I try to take risks only when I've thought about what could go wrong.",
+    "Two years ago, I took a big risk by moving to another city to study, where I didn't know anyone. My family and friends were all in my hometown, and I was afraid I'd feel lonely. The first few months were difficult, and I missed home a lot. But I joined a hiking club and a language exchange group, and I gradually made new friends. Now I'm really glad I took that risk, because I've become much more independent and confident.",
+    "Personally, I prefer keeping most of my money in a savings account, at least for now. I'm a student, and I don't have much money, so I want to be sure it's safe and available if I have an emergency, like a broken laptop. I understand that investing can bring higher returns over time, but the value can also go down. I think when I have a stable job and some savings, I'll learn more about investing and probably try it carefully.",
+    "I think young people today are, in some ways, more willing to take risks than previous generations. For example, many young people start their own businesses, work as freelancers, or move abroad, which was less common in the past. Technology has made these choices easier. On the other hand, housing is expensive and jobs are less secure, so many young people are careful about money and big commitments, like buying a house. So it depends on the type of risk."
+   ],
+   "audio": [
+    "assets/audio/pt30-S-08.ogg",
+    "assets/audio/pt30-S-09.ogg",
+    "assets/audio/pt30-S-10.ogg",
+    "assets/audio/pt30-S-11.ogg"
+   ],
+   "answerSeconds": 45
+  }
+ ]
+}

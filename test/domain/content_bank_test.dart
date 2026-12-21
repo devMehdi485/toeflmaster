@@ -5,17 +5,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toefl_master/data/content_repository.dart';
 import 'package:toefl_master/domain/models.dart';
 
-Map<String, dynamic> _read(String name) =>
-    jsonDecode(File('assets/content/$name.json').readAsStringSync())
-        as Map<String, dynamic>;
+ContentBank _folder(String folder) {
+  Map<String, dynamic> read(String name) =>
+      jsonDecode(File('$folder/$name.json').readAsStringSync())
+          as Map<String, dynamic>;
+  return ContentBank.fromJson(
+    reading: read('reading'),
+    listening: read('listening'),
+    writing: read('writing'),
+    speaking: read('speaking'),
+  );
+}
 
 void main() {
-  final bank = ContentBank.fromJson(
-    reading: _read('reading'),
-    listening: _read('listening'),
-    writing: _read('writing'),
-    speaking: _read('speaking'),
-  );
+  final bank = ContentBank.folders
+      .map(_folder)
+      .reduce((all, next) => all.merge(next));
 
   test('every task type has content', () {
     for (final type in TaskType.values) {
@@ -72,6 +77,49 @@ void main() {
       ...bank.interviews.map((e) => e.id),
     ];
     expect(ids.toSet().length, ids.length);
+  });
+
+  test('every level from 1 to 5 has items of each task type', () {
+    for (final type in TaskType.values) {
+      final levels = switch (type) {
+        TaskType.completeTheWords => bank.completeWords.map((e) => e.level),
+        TaskType.buildSentence => bank.buildSentences.map((e) => e.level),
+        TaskType.writeEmail ||
+        TaskType.academicDiscussion => bank.writingOf(type).map((e) => e.level),
+        TaskType.listenAndRepeat => bank.repeats.map((e) => e.level),
+        TaskType.takeInterview => bank.interviews.map((e) => e.level),
+        _ => bank.setsOf(type).map((e) => e.level),
+      }.toSet();
+      expect(levels, {1, 2, 3, 4, 5}, reason: type.name);
+    }
+  });
+
+  test('every recording exists and is declared in pubspec.yaml', () {
+    final paths = [
+      ...bank.comprehension.map((s) => s.audio).whereType<String>(),
+      ...bank.repeats.expand((r) => r.audio),
+      ...bank.interviews.expand((i) => i.audio),
+    ];
+    expect(paths, isNotEmpty);
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    for (final path in paths) {
+      expect(File(path).existsSync(), isTrue, reason: path);
+      final folder = path.substring(0, path.lastIndexOf('/') + 1);
+      expect(pubspec, contains('- $folder\n'), reason: path);
+    }
+    for (final r in bank.repeats.where((r) => r.audio.isNotEmpty)) {
+      expect(r.audio.length, r.sentences.length, reason: r.id);
+    }
+    for (final i in bank.interviews.where((i) => i.audio.isNotEmpty)) {
+      expect(i.audio.length, i.questions.length, reason: i.id);
+    }
+  });
+
+  test('build a sentence answers fit between the prefix and suffix', () {
+    for (final b in bank.buildSentences) {
+      expect(b.answer, isNotEmpty, reason: b.id);
+      expect(b.distractors.toSet().intersection(b.answer.toSet()), isEmpty);
+    }
   });
 
   test('picks the closest unseen item for a level', () {

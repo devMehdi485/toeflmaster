@@ -45,7 +45,7 @@ class _RepeatViewState extends ConsumerState<RepeatView> with SpeakingTurns {
       _result = null;
     });
     final sentence = _sentences[_index];
-    await say(sentence);
+    await say(sentence, clip: widget.content.set.audioAt(_index));
     if (!mounted) return;
     await record(RepeatSet.answerSeconds(sentence), _onAnswer);
   }

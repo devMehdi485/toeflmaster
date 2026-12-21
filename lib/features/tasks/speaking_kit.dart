@@ -23,10 +23,12 @@ mixin SpeakingTurns<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     if (mounted) setState(() => recognizerReady = ok);
   }
 
-  Future<void> say(String text, {double speed = 1.0}) async {
+  /// Plays [clip], the recording of [text], or reads [text] aloud when
+  /// there is no recording.
+  Future<void> say(String text, {String? clip, double speed = 1.0}) async {
     setState(() => speaking = true);
     try {
-      await speech.speak(text, speed: speed);
+      await speech.speak(text, clip: clip, speed: speed);
     } catch (_) {
       // Without audio the learner still sees the text in guided mode.
     }

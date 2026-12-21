@@ -41,6 +41,7 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
   // Audio state.
   bool _playing = false;
   int? _line;
+  double? _clipProgress;
   double _speed = 1.0;
   bool _transcript = false;
   bool _audioError = false;
@@ -82,9 +83,13 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
     try {
       await _speech.speakLines(
         _set.lines,
+        clip: _set.audio,
         speed: _speed,
         onLine: (i) {
           if (mounted) setState(() => _line = i);
+        },
+        onProgress: (p) {
+          if (mounted) setState(() => _clipProgress = p);
         },
       );
     } catch (_) {
@@ -94,6 +99,7 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
     setState(() {
       _playing = false;
       _line = null;
+      _clipProgress = null;
       _heard.add(part);
     });
   }
@@ -309,7 +315,9 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
     final heard = _heard.contains(_item.part);
     final canPlay = _guided || !heard;
     final lines = _set.lines;
-    final progress = _playing && _line != null
+    final progress = _playing && _clipProgress != null
+        ? _clipProgress!
+        : _playing && _line != null
         ? (_line! + 1) / lines.length
         : heard
         ? 1.0

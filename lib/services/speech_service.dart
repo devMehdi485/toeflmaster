@@ -1,21 +1,32 @@
 import 'dart:async';
 
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../domain/models.dart';
 
-/// Text-to-speech for Listening scripts and spoken prompts, and speech
-/// recognition for Speaking answers. Both use the engines built into
-/// Android, which work offline once the English language pack is installed.
+/// Audio for Listening scripts and spoken prompts, and speech recognition
+/// for Speaking answers.
+///
+/// Items that come with a recording play it from the app's assets. The
+/// others are read by text-to-speech. Speech recognition uses the engine
+/// built into Android, which works offline once the English language pack
+/// is installed.
 class SpeechService {
-  SpeechService({FlutterTts? tts, SpeechToText? stt})
-    : _tts = tts ?? FlutterTts(),
-      _stt = stt ?? SpeechToText();
+  SpeechService({
+    FlutterTts? tts,
+    SpeechToText? stt,
+    AudioPlayer Function()? player,
+  }) : _tts = tts ?? FlutterTts(),
+       _stt = stt ?? SpeechToText(),
+       _newPlayer = player ?? AudioPlayer.new;
 
   final FlutterTts _tts;
   final SpeechToText _stt;
+  final AudioPlayer Function() _newPlayer;
+  AudioPlayer? _player;
   bool _ttsReady = false;
   bool _speaking = false;
   bool _cancelled = false;
@@ -51,14 +62,70 @@ class SpeechService {
     _ => 1.0,
   };
 
-  /// Reads [lines] aloud in order. [onLine] reports the line being read, so
-  /// the screen can follow along. Stops early when [stopSpeaking] is called.
+  /// Plays the recording at [asset] to the end, or until [stopSpeaking].
+  /// [onProgress] reports the share already played, from 0 to 1. Returns
+  /// false when the recording cannot be played.
+  Future<bool> playClip(
+    String asset, {
+    double speed = 1.0,
+    void Function(double progress)? onProgress,
+  }) async {
+    _speaking = true;
+    _cancelled = false;
+    StreamSubscription<PlayerState>? states;
+    StreamSubscription<Duration>? positions;
+    try {
+      final player = _player ??= _newPlayer();
+      final duration = await player.setAsset(asset);
+      await player.setSpeed(speed);
+      final total = duration?.inMilliseconds ?? 0;
+      if (onProgress != null && total > 0) {
+        positions = player.positionStream.listen(
+          (p) => onProgress((p.inMilliseconds / total).clamp(0.0, 1.0)),
+        );
+      }
+      final done = Completer<void>();
+      states = player.playerStateStream.listen(
+        (s) {
+          final ended = s.processingState == ProcessingState.completed;
+          if ((ended || (_cancelled && !s.playing)) && !done.isCompleted) {
+            done.complete();
+          }
+        },
+        onError: (Object e) {
+          if (!done.isCompleted) done.completeError(e);
+        },
+      );
+      if (_cancelled) return true;
+      unawaited(player.play());
+      await done.future;
+      await player.stop();
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      await states?.cancel();
+      await positions?.cancel();
+      _speaking = false;
+    }
+  }
+
+  /// Reads [lines] aloud in order, or plays [clip], their recording, when
+  /// there is one. [onLine] reports the line being read by text-to-speech
+  /// and [onProgress] the share of a recording already played, so the
+  /// screen can follow along. Stops early when [stopSpeaking] is called.
   Future<void> speakLines(
     List<ScriptLine> lines, {
+    String? clip,
     double speed = 1.0,
     void Function(int index)? onLine,
+    void Function(double progress)? onProgress,
     Duration pause = const Duration(milliseconds: 450),
   }) async {
+    if (clip != null &&
+        await playClip(clip, speed: speed, onProgress: onProgress)) {
+      return;
+    }
     await _initTts();
     _speaking = true;
     _cancelled = false;
@@ -76,12 +143,18 @@ class SpeechService {
     }
   }
 
-  Future<void> speak(String text, {double speed = 1.0}) =>
-      speakLines([ScriptLine(text)], speed: speed, pause: Duration.zero);
+  Future<void> speak(String text, {String? clip, double speed = 1.0}) =>
+      speakLines(
+        [ScriptLine(text)],
+        clip: clip,
+        speed: speed,
+        pause: Duration.zero,
+      );
 
   Future<void> stopSpeaking() async {
     _cancelled = true;
     _speaking = false;
+    await _player?.stop();
     await _tts.stop();
   }
 
@@ -169,6 +242,8 @@ class SpeechService {
   Future<void> dispose() async {
     _session = false;
     await stopSpeaking();
+    await _player?.dispose();
+    _player = null;
     await _stt.cancel();
   }
 }

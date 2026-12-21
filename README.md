@@ -29,6 +29,11 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
   the model is not installed, a rule-based rubric gives the same three parts.
 - **Score estimate** on the official 1–6 scale, mapped to 0–120 with the
   published concordance, and the CEFR level.
+- **Content**: a bank built from 30 full practice tests in the 2026 format
+  (about 1,600 multiple-choice questions, 300 Build a Sentence items, 60
+  writing prompts and 60 speaking sets), with the recorded audio of every
+  listening and speaking prompt, plus a set of hand-written items. Each
+  question carries a hint, an explanation and the blocker it reveals.
 - **Progress**: 30-day band curve, levels per skill, session history.
 - Interface in **French and English**, light and dark themes.
 
@@ -38,6 +43,7 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
 - Android 11 (API 30) or later on an arm64 phone, which the on-device model
   runtime requires. 8 GB of RAM is recommended for Gemma 4 E4B.
 - For Speaking, the phone's speech recognition with the English offline pack.
+- The recordings add about 34 MB to the app.
 
 ## Run
 
@@ -61,20 +67,33 @@ flutter test
 lib/
   domain/     models, score mapping, adaptive engine, scoring, revision plan
   data/       Drift database, content bank, settings
-  services/   AI coach (Gemma + rubric fallback), speech (TTS and recognition)
+  services/   AI coach (Gemma + rubric fallback), audio (recordings, TTS,
+              speech recognition)
   state/      Riverpod providers
   features/   screens: home, practice, tasks, section, diagnostic, coach,
               stats, settings
   ui/         theme from the design system, shared widgets, labels
   l10n/       app_en.arb, app_fr.arb
-assets/content/  question banks (JSON)
+assets/content/  question banks (JSON); practice_tests/ holds the imported tests
+assets/audio/    recordings of the practice tests (Opus)
 docs/            CONTENT_FORMAT.md: how to add your own questions
+tool/            importers for practice tests and Complete the Words text
 ```
 
 ## Adding questions
 
 All questions are original. To add a bank, follow
 [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) and run the content tests.
+
+Practice tests in the booklet format (PDF with answer key and model answers,
+plus one folder of MP3 clips per test) are imported with:
+
+```sh
+python3 tool/import_practice_tests.py path/to/pdf path/to/audio
+flutter test test/domain/content_bank_test.dart
+```
+
+It needs `pdftotext` (poppler-utils) and `ffmpeg` with Opus.
 
 ## Not in this version
 

@@ -110,6 +110,7 @@ class ComprehensionSet {
     required this.lines,
     required this.questions,
     required this.timeLimitSec,
+    this.audio,
   });
 
   final String id;
@@ -129,6 +130,10 @@ class ComprehensionSet {
   final List<ChoiceQuestion> questions;
   final int timeLimitSec;
 
+  /// Listening: a recording of [lines], as an asset path. Without one, the
+  /// script is read by text-to-speech.
+  final String? audio;
+
   Skill get skill => type.skill;
 
   factory ComprehensionSet.fromJson(Map<String, dynamic> j) => ComprehensionSet(
@@ -144,6 +149,7 @@ class ComprehensionSet {
         .map((q) => ChoiceQuestion.fromJson(q as Map<String, dynamic>))
         .toList(),
     timeLimitSec: j['timeLimitSec'] as int,
+    audio: j['audio'] as String?,
   );
 }
 
@@ -345,6 +351,7 @@ class RepeatSet {
     required this.title,
     required this.scenario,
     required this.sentences,
+    this.audio = const [],
   });
 
   final String id;
@@ -352,6 +359,13 @@ class RepeatSet {
   final String title;
   final String scenario;
   final List<String> sentences;
+
+  /// Recordings of [sentences], in the same order, or empty for
+  /// text-to-speech.
+  final List<String> audio;
+
+  /// The recording of sentence [i], if there is one.
+  String? audioAt(int i) => i < audio.length ? audio[i] : null;
 
   /// Seconds allowed to repeat a sentence: 8 to 12 depending on length.
   static int answerSeconds(String sentence) {
@@ -365,6 +379,7 @@ class RepeatSet {
     title: j['title'] as String,
     scenario: j['scenario'] as String,
     sentences: (j['sentences'] as List).cast<String>(),
+    audio: ((j['audio'] as List?) ?? const []).cast<String>(),
   );
 }
 
@@ -378,6 +393,7 @@ class InterviewSet {
     required this.questions,
     required this.modelAnswers,
     this.answerSeconds = 45,
+    this.audio = const [],
   });
 
   final String id;
@@ -388,6 +404,13 @@ class InterviewSet {
   final List<String> modelAnswers;
   final int answerSeconds;
 
+  /// Recordings of [questions], in the same order, or empty for
+  /// text-to-speech.
+  final List<String> audio;
+
+  /// The recording of question [i], if there is one.
+  String? audioAt(int i) => i < audio.length ? audio[i] : null;
+
   factory InterviewSet.fromJson(Map<String, dynamic> j) => InterviewSet(
     id: j['id'] as String,
     level: j['level'] as int,
@@ -396,6 +419,7 @@ class InterviewSet {
     questions: (j['questions'] as List).cast<String>(),
     modelAnswers: (j['modelAnswers'] as List).cast<String>(),
     answerSeconds: j['answerSeconds'] as int? ?? 45,
+    audio: ((j['audio'] as List?) ?? const []).cast<String>(),
   );
 }
 

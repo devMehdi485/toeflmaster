@@ -1,9 +1,18 @@
 # Content bank format
 
-All practice content lives in four JSON files under `assets/content/`. The app
-reads them at start-up (`lib/data/content_repository.dart`), so a new bank only
-needs to follow this format and be dropped in place of, or merged into, these
-files. `test/domain/content_bank_test.dart` checks the format: run
+Practice content lives in folders of four JSON files (`reading.json`,
+`listening.json`, `writing.json`, `speaking.json`). The app reads every folder
+listed in `ContentBank.folders` (`lib/data/content_repository.dart`) at
+start-up and merges them:
+
+- `assets/content/`: hand-written items;
+- `assets/content/practice_tests/`: the 30 imported practice tests, written by
+  `tool/import_practice_tests.py`. Do not edit these files by hand: run the
+  importer again instead.
+
+A new bank only needs to follow this format, in one of these folders or in a
+new folder added to `ContentBank.folders` and to the assets of `pubspec.yaml`.
+`test/domain/content_bank_test.dart` checks the format: run
 `flutter test test/domain/content_bank_test.dart` after any change.
 
 Every item has:
@@ -82,9 +91,15 @@ gaps. `tool/complete_the_words.py` turns a plain paragraph into this markup.
 { "version": 2, "sets": [ ... ] }
 ```
 
-Same shape as reading sets. `lines` is the script that text-to-speech reads
-aloud; it is shown as a transcript in guided practice only. Use
-`{"speaker": "Woman", "text": "..."}` or `"Man"` so the two voices differ.
+Same shape as reading sets. `lines` is the script; it is shown as a
+transcript in guided practice only. Use `{"speaker": "Woman", "text": "..."}`
+or `"Man"` so the two voices differ.
+
+`audio` (optional) is the asset path of a recording of the script, such as
+`"assets/audio/pt01-L1-09.ogg"`. The app plays it; without one, or if it
+cannot be played, text-to-speech reads `lines` aloud. Any format Android
+plays works; the importer writes mono Opus at 24 kbit/s. The asset folder must
+be listed in `pubspec.yaml`.
 
 | `type` | Script | Questions |
 |---|---|---|
@@ -183,7 +198,8 @@ aloud; it is shown as a transcript in guided practice only. Use
 ```
 
 Use exactly seven sentences, from about 5 to 20 words. The answer time (8 to
-12 seconds) follows the sentence length.
+12 seconds) follows the sentence length. `audio` (optional) lists one
+recording per sentence, in the same order.
 
 ### Take an Interview
 
@@ -198,6 +214,8 @@ Use exactly seven sentences, from about 5 to 20 words. The answer time (8 to
   "answerSeconds": 45
 }
 ```
+
+`audio` (optional) lists one recording per question, in the same order.
 
 ## Blockers
 

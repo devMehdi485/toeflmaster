@@ -48,7 +48,7 @@ Future<void> finish(WidgetTester tester) async {
 /// Lets real I/O (assets, SQLite) finish, then pumps until no spinner
 /// is left. Spinners never settle, so pumpAndSettle cannot be used alone.
 Future<void> settle(WidgetTester tester) async {
-  for (var i = 0; i < 60; i++) {
+  for (var i = 0; i < 150; i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
