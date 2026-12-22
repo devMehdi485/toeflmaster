@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'domain/models.dart';
 import 'features/coach/coach_screen.dart';
 import 'features/coach/feedback_screen.dart';
+import 'features/courses/courses_screen.dart';
 import 'features/diagnostic/diagnostic_flow_screen.dart';
 import 'features/diagnostic/diagnostic_plan.dart';
 import 'features/diagnostic/diagnostic_results_screen.dart';
 import 'features/diagnostic/welcome_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/notifications/notifications_screen.dart';
 import 'features/practice/practice_hub_screen.dart';
 import 'features/section/section_flow_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -106,6 +108,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           sessionId: int.parse(state.pathParameters['id']!),
           args: state.extra as ResultArgs?,
         ),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(path: '/courses', builder: (_, _) => const CoursesScreen()),
+      GoRoute(
+        path: '/courses/:id',
+        builder: (_, state) =>
+            CourseScreen(courseId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/feedback/:id',

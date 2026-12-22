@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../section/section_plan.dart';
+import '../../state/account_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
@@ -77,6 +78,37 @@ class PracticeHubScreen extends ConsumerWidget {
             _SkillCard(skill: skill, level: levels[skill] ?? 1, mode: mode),
             const SizedBox(height: Space.md),
           ],
+          const _CoursesCard(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Entry to the lessons downloaded from the server.
+class _CoursesCard extends ConsumerWidget {
+  const _CoursesCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final count = ref.watch(coursesProvider).value?.length ?? 0;
+    return AppCard(
+      onTap: () => context.push('/courses'),
+      child: Row(
+        children: [
+          Icon(Icons.local_library_outlined, color: context.brand.royal),
+          const SizedBox(width: Space.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.coursesEntry, style: context.text.titleMedium),
+                Text(l.coursesEntryCount(count), style: context.text.bodySmall),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
         ],
       ),
     );

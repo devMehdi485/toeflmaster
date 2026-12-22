@@ -59,6 +59,7 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
       limit: 3,
     );
     await recorder.setStartingLevels(bands);
+    await recorder.recordDiagnostic(bands, blockers);
     if (!mounted) return;
     context.pushReplacement(
       '/diagnostic/results',

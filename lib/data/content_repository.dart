@@ -176,6 +176,69 @@ class ContentBank {
     );
   }
 
+  /// This bank with [remote] items laid over it: a remote item replaces the
+  /// bundled item with the same id, and [retired] ids disappear.
+  ContentBank overlay(ContentBank remote, Set<String> retired) {
+    List<T> merge<T>(List<T> base, List<T> extra, String Function(T) id) {
+      final hidden = {...retired, ...extra.map(id)};
+      return [
+        ...base.where((x) => !hidden.contains(id(x))),
+        ...extra.where((x) => !retired.contains(id(x))),
+      ];
+    }
+
+    return ContentBank(
+      completeWords: merge(completeWords, remote.completeWords, (x) => x.id),
+      comprehension: merge(comprehension, remote.comprehension, (x) => x.id),
+      buildSentences: merge(buildSentences, remote.buildSentences, (x) => x.id),
+      writing: merge(writing, remote.writing, (x) => x.id),
+      repeats: merge(repeats, remote.repeats, (x) => x.id),
+      interviews: merge(interviews, remote.interviews, (x) => x.id),
+    );
+  }
+
+  /// Builds a bank from downloaded items ([kind] and JSON payload, as the
+  /// server sends them). An item the app cannot read is skipped, so one bad
+  /// item never breaks the bank.
+  static ContentBank fromRemote(
+    Iterable<(String kind, Map<String, dynamic>)> items,
+  ) {
+    final completeWords = <CompleteWordsItem>[];
+    final comprehension = <ComprehensionSet>[];
+    final buildSentences = <BuildSentenceItem>[];
+    final writing = <WritingTask>[];
+    final repeats = <RepeatSet>[];
+    final interviews = <InterviewSet>[];
+    for (final (kind, j) in items) {
+      try {
+        switch (kind) {
+          case 'completeTheWords':
+            completeWords.add(CompleteWordsItem.fromJson(j));
+          case 'set':
+            comprehension.add(ComprehensionSet.fromJson(j));
+          case 'buildSentence':
+            buildSentences.add(BuildSentenceItem.fromJson(j));
+          case 'writingTask':
+            writing.add(WritingTask.fromJson(j));
+          case 'listenAndRepeat':
+            repeats.add(RepeatSet.fromJson(j));
+          case 'interview':
+            interviews.add(InterviewSet.fromJson(j));
+        }
+      } on Object {
+        // Unknown format: probably made for a newer app version.
+      }
+    }
+    return ContentBank(
+      completeWords: completeWords,
+      comprehension: comprehension,
+      buildSentences: buildSentences,
+      writing: writing,
+      repeats: repeats,
+      interviews: interviews,
+    );
+  }
+
   /// This bank followed by the items of [other].
   ContentBank merge(ContentBank other) => ContentBank(
     completeWords: [...completeWords, ...other.completeWords],

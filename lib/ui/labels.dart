@@ -1,11 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/settings_repository.dart';
 import '../domain/models.dart';
 import '../domain/revision_plan.dart';
 import '../l10n/app_localizations.dart';
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
+}
+
+/// Names shown for the offline analysis packs.
+extension PackLabel on CoachModel {
+  String label(AppLocalizations l) => switch (this) {
+    CoachModel.standard => l.packStandard,
+    CoachModel.compact => l.packCompact,
+  };
+
+  String hint(AppLocalizations l) => switch (this) {
+    CoachModel.standard => l.packStandardHint,
+    CoachModel.compact => l.packCompactHint,
+  };
 }
 
 extension SkillLabel on Skill {

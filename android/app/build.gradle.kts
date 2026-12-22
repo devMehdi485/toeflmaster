@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         applicationId = "com.toeflmaster.app"
-        // The on-device Gemma runtime (LiteRT-LM) needs Android 11+ on arm64.
+        // The offline analysis pack runtime (LiteRT-LM) needs Android 11+ on arm64.
         minSdk = 30
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
@@ -55,4 +55,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// Push notifications: active once google-services.json is added (see
+// backend/README.md, "Firebase").
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }

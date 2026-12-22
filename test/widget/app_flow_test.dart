@@ -241,7 +241,7 @@ void main() {
 
     await tester.tap(find.text('Settings'));
     await settle(tester);
-    expect(find.text('Offline AI Coach'), findsOneWidget);
+    expect(find.text('Offline Analysis Pack'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.textContaining('registered trademarks of ETS'),
       300,

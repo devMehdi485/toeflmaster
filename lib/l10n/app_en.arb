@@ -365,14 +365,7 @@
   "practiseAgain": "Practise Again",
   "allCorrect": "Every answer is correct.",
   "feedbackTitle": "AI Coaching Feedback",
-  "onDeviceBadge": "{model} On-Device",
-  "@onDeviceBadge": {
-    "placeholders": {
-      "model": {
-        "type": "String"
-      }
-    }
-  },
+  "onDeviceBadge": "Offline Analysis Pack",
   "rulesBadge": "Rule-based rubric",
   "taskScore": "Task score {score} / 5",
   "@taskScore": {
@@ -390,7 +383,7 @@
   "copied": "Copied",
   "addToPlan": "Add to 7-Day Revision Plan",
   "addedToPlan": "Your 7-day plan now targets these priorities.",
-  "coachUnavailable": "The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.",
+  "coachUnavailable": "The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.",
   "openSettings": "Open Settings",
   "feedbackLanguageNote": "Feedback is written in English, the language of the test.",
   "coachTitle": "AI Coach",
@@ -407,14 +400,14 @@
   },
   "modelErrorWifi": "Connect to Wi-Fi to download, or turn off \"Wi-Fi only\".",
   "modelErrorFailed": "Download failed. Check your connection and try again.",
-  "modelErrorDevice": "This phone cannot run the on-device model. The rule-based rubric will correct your answers.",
-  "usingRules": "Until the model is ready, the rule-based rubric corrects your answers.",
+  "modelErrorDevice": "This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.",
+  "usingRules": "Until the pack is ready, the rule-based rubric corrects your answers.",
   "coachedTasks": "Coached tasks",
   "recurringBlockers": "Your recurring blockers",
   "noBlockers": "No blocker identified yet.",
   "recentFeedback": "Recent feedback",
   "noFeedback": "Submit a Writing or Speaking task to get your first feedback.",
-  "downloadModel": "Download Model",
+  "downloadModel": "Download the Pack",
   "welcomeTitle": "Find your TOEFL level",
   "welcomeBody": "A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.",
   "yourName": "Your first name",
@@ -490,9 +483,9 @@
     }
   },
   "settingsTitle": "Settings",
-  "offlineCoach": "Offline AI Coach",
-  "modelE4bHint": "Best feedback. Suits phones with 8 GB of RAM or more.",
-  "modelE2bHint": "Lighter model for phones with less memory.",
+  "offlineCoach": "Offline Analysis Pack",
+  "packStandardHint": "Best feedback. Suits phones with 8 GB of RAM or more.",
+  "packCompactHint": "Lighter pack for phones with less memory.",
   "modelSize": "{size} GB",
   "@modelSize": {
     "placeholders": {
@@ -504,7 +497,7 @@
   "wifiOnly": "Download on Wi-Fi only",
   "verifyModel": "Verify",
   "removeModel": "Remove",
-  "removeModelConfirm": "Remove the model from this phone? You can download it again later.",
+  "removeModelConfirm": "Remove the pack from this phone? You can download it again later.",
   "preferences": "Preferences",
   "language": "Language",
   "languageSystem": "System",
@@ -561,7 +554,81 @@
   "showTable": "Show data table",
   "showChart": "Show chart",
   "progressHeader": "Progress",
-  "modelChoiceLabel": "Model",
+  "modelChoiceLabel": "Pack version",
   "nameNotSet": "Not set",
-  "actionSave": "Save"
+  "actionSave": "Save",
+  "packStandard": "Standard",
+  "packCompact": "Compact",
+  "accountHeader": "Account & Sync",
+  "accountGuestTitle": "Back up your progress",
+  "accountGuestBody": "Sign in to save your work, find it on another phone and be told when new lessons arrive. The app keeps working without an account.",
+  "signInGoogle": "Continue with Google",
+  "signInDev": "Developer sign-in",
+  "signInFailed": "Sign-in failed: {reason}",
+  "@signInFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "syncLast": "Last sync: {time}",
+  "@syncLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "Not synced yet",
+  "syncRunning": "Syncing…",
+  "syncOffline": "Offline. Your work is saved on this phone and will sync later.",
+  "syncFailed": "Sync failed. It will be retried automatically.",
+  "signOut": "Sign out",
+  "signOutPending": "{count, plural, =1{1 result has not reached the server yet. Signing out now deletes it from this phone.} other{{count} results have not reached the server yet. Signing out now deletes them from this phone.}}",
+  "@signOutPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutAnyway": "Sign out anyway",
+  "deleteAccount": "Delete my account",
+  "deleteAccountConfirm": "Delete your account and all your progress on our server? This cannot be undone.",
+  "deleteAccountFailed": "The account could not be deleted. Check your connection and try again.",
+  "resetNeedsNetwork": "Connect to the internet to reset your account's progress.",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "No notifications yet. New lessons and exercises will show up here.",
+  "notificationsSignIn": "Sign in from Settings to receive notifications.",
+  "notificationsSemantics": "{count, plural, =0{Notifications} =1{Notifications, 1 unread} other{Notifications, {count} unread}}",
+  "@notificationsSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerOpen": "Open",
+  "newContentTitle": "New content available",
+  "newContentBody": "{count, plural, =1{1 new item is ready.} other{{count} new items are ready.}}",
+  "@newContentBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coursesTitle": "Lessons",
+  "coursesEmpty": "No lessons yet. They download automatically when you are online.",
+  "coursesEntry": "Lessons & Methods",
+  "coursesEntryCount": "{count, plural, =0{Downloaded when you are online} =1{1 lesson, readable offline} other{{count} lessons, readable offline}}",
+  "@coursesEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

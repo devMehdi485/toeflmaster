@@ -1,8 +1,16 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The two Gemma builds the app offers. E4B gives the best feedback;
-/// E2B suits phones with less than 8 GB of RAM.
-enum CoachModel { gemma4E4b, gemma4E2b }
+/// The two offline analysis packs. Standard gives the best feedback;
+/// Compact suits phones with less than 8 GB of RAM. Which engine each pack
+/// installs is an implementation detail of coach_service.dart and is never
+/// shown in the interface.
+enum CoachModel { standard, compact }
+
+/// Values stored by V1, before the packs were renamed.
+const _legacyPacks = {
+  'gemma4E4b': CoachModel.standard,
+  'gemma4E2b': CoachModel.compact,
+};
 
 class AppSettings {
   const AppSettings({
@@ -12,7 +20,7 @@ class AppSettings {
     this.wifiOnlyDownload = true,
     this.reminderMinutes = 19 * 60,
     this.ruleFallback = true,
-    this.coachModel = CoachModel.gemma4E4b,
+    this.coachModel = CoachModel.standard,
     this.targetBand = 5.0,
   });
 
@@ -73,7 +81,8 @@ class SettingsRepository {
     ruleFallback: _prefs.getBool(_fallback) ?? true,
     coachModel:
         CoachModel.values.asNameMap()[_prefs.getString(_model)] ??
-        CoachModel.gemma4E4b,
+        _legacyPacks[_prefs.getString(_model)] ??
+        CoachModel.standard,
     targetBand: _prefs.getDouble(_target) ?? 5.0,
   );
 

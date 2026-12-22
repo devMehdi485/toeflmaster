@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1112,8 +1115,8 @@ abstract class AppLocalizations {
   /// No description provided for @onDeviceBadge.
   ///
   /// In en, this message translates to:
-  /// **'{model} On-Device'**
-  String onDeviceBadge(String model);
+  /// **'Offline Analysis Pack'**
+  String get onDeviceBadge;
 
   /// No description provided for @rulesBadge.
   ///
@@ -1178,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.'**
+  /// **'The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.'**
   String get coachUnavailable;
 
   /// No description provided for @openSettings.
@@ -1238,13 +1241,13 @@ abstract class AppLocalizations {
   /// No description provided for @modelErrorDevice.
   ///
   /// In en, this message translates to:
-  /// **'This phone cannot run the on-device model. The rule-based rubric will correct your answers.'**
+  /// **'This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.'**
   String get modelErrorDevice;
 
   /// No description provided for @usingRules.
   ///
   /// In en, this message translates to:
-  /// **'Until the model is ready, the rule-based rubric corrects your answers.'**
+  /// **'Until the pack is ready, the rule-based rubric corrects your answers.'**
   String get usingRules;
 
   /// No description provided for @coachedTasks.
@@ -1280,7 +1283,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadModel.
   ///
   /// In en, this message translates to:
-  /// **'Download Model'**
+  /// **'Download the Pack'**
   String get downloadModel;
 
   /// No description provided for @welcomeTitle.
@@ -1550,20 +1553,20 @@ abstract class AppLocalizations {
   /// No description provided for @offlineCoach.
   ///
   /// In en, this message translates to:
-  /// **'Offline AI Coach'**
+  /// **'Offline Analysis Pack'**
   String get offlineCoach;
 
-  /// No description provided for @modelE4bHint.
+  /// No description provided for @packStandardHint.
   ///
   /// In en, this message translates to:
   /// **'Best feedback. Suits phones with 8 GB of RAM or more.'**
-  String get modelE4bHint;
+  String get packStandardHint;
 
-  /// No description provided for @modelE2bHint.
+  /// No description provided for @packCompactHint.
   ///
   /// In en, this message translates to:
-  /// **'Lighter model for phones with less memory.'**
-  String get modelE2bHint;
+  /// **'Lighter pack for phones with less memory.'**
+  String get packCompactHint;
 
   /// No description provided for @modelSize.
   ///
@@ -1592,7 +1595,7 @@ abstract class AppLocalizations {
   /// No description provided for @removeModelConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Remove the model from this phone? You can download it again later.'**
+  /// **'Remove the pack from this phone? You can download it again later.'**
   String get removeModelConfirm;
 
   /// No description provided for @preferences.
@@ -1766,7 +1769,7 @@ abstract class AppLocalizations {
   /// No description provided for @modelChoiceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Model'**
+  /// **'Pack version'**
   String get modelChoiceLabel;
 
   /// No description provided for @nameNotSet.
@@ -1780,6 +1783,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get actionSave;
+
+  /// No description provided for @packStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get packStandard;
+
+  /// No description provided for @packCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get packCompact;
+
+  /// No description provided for @accountHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Sync'**
+  String get accountHeader;
+
+  /// No description provided for @accountGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your progress'**
+  String get accountGuestTitle;
+
+  /// No description provided for @accountGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save your work, find it on another phone and be told when new lessons arrive. The app keeps working without an account.'**
+  String get accountGuestBody;
+
+  /// No description provided for @signInGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get signInGoogle;
+
+  /// No description provided for @signInDev.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer sign-in'**
+  String get signInDev;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed: {reason}'**
+  String signInFailed(String reason);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {time}'**
+  String syncLast(String time);
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your work is saved on this phone and will sync later.'**
+  String get syncOffline;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. It will be retried automatically.'**
+  String get syncFailed;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result has not reached the server yet. Signing out now deletes it from this phone.} other{{count} results have not reached the server yet. Signing out now deletes them from this phone.}}'**
+  String signOutPending(int count);
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get signOutAnyway;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account and all your progress on our server? This cannot be undone.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The account could not be deleted. Check your connection and try again.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @resetNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to reset your account\'s progress.'**
+  String get resetNeedsNetwork;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet. New lessons and exercises will show up here.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in from Settings to receive notifications.'**
+  String get notificationsSignIn;
+
+  /// No description provided for @notificationsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Notifications} =1{Notifications, 1 unread} other{Notifications, {count} unread}}'**
+  String notificationsSemantics(int count);
+
+  /// No description provided for @bannerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get bannerOpen;
+
+  /// No description provided for @newContentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New content available'**
+  String get newContentTitle;
+
+  /// No description provided for @newContentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new item is ready.} other{{count} new items are ready.}}'**
+  String newContentBody(int count);
+
+  /// No description provided for @coursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get coursesTitle;
+
+  /// No description provided for @coursesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet. They download automatically when you are online.'**
+  String get coursesEmpty;
+
+  /// No description provided for @coursesEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons & Methods'**
+  String get coursesEntry;
+
+  /// No description provided for @coursesEntryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Downloaded when you are online} =1{1 lesson, readable offline} other{{count} lessons, readable offline}}'**
+  String coursesEntryCount(int count);
 }
 
 class _AppLocalizationsDelegate

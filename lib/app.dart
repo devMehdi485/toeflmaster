@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'l10n/app_localizations.dart';
 import 'router.dart';
 import 'state/providers.dart';
+import 'ui/in_app_banner.dart';
 import 'ui/theme.dart';
 
 class ToeflMasterApp extends ConsumerWidget {
@@ -19,8 +20,16 @@ class ToeflMasterApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       locale: code == null ? null : Locale(code),
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // Declared here rather than taken from AppLocalizations: the material
+      // delegates must come from material_ui, and older gen-l10n versions
+      // (Flutter < 3.50.3) generate flutter_localizations ones instead.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) =>
+          InAppBannerHost(child: child ?? const SizedBox.shrink()),
     );
   }
 }

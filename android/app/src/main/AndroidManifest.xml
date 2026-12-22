@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Downloading the Gemma model (once, then the app works offline). -->
+    <!-- API sync, push notifications and the offline analysis pack download. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <!-- Speaking practice: on-device speech recognition. -->

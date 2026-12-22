@@ -59,7 +59,10 @@ class ModelStatusView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(model.displayName, style: context.text.titleMedium),
+                  Text(
+                    '${l.offlineCoach} • ${model.label(l)}',
+                    style: context.text.titleMedium,
+                  ),
                   Text(
                     l.modelSize((model.sizeBytes / 1e9).toStringAsFixed(1)),
                     style: context.text.bodySmall,

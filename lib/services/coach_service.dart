@@ -34,16 +34,13 @@ class ModelError extends CoachModelState {
 
 enum ModelErrorReason { wifiRequired, downloadFailed, unsupportedDevice }
 
-/// The two Gemma 4 builds offered, from the LiteRT-LM catalog (Apache 2.0).
+/// The engine behind each offline pack, from the LiteRT-LM catalog. Users
+/// only ever see the pack names ("Standard", "Compact"): keep engine names
+/// out of the interface.
 extension CoachModelVariant on CoachModel {
   LiteRtLmVariant get variant => switch (this) {
-    CoachModel.gemma4E4b => LiteRtLmModels.gemma4E4bIt.generic,
-    CoachModel.gemma4E2b => LiteRtLmModels.gemma4E2bIt.generic,
-  };
-
-  String get displayName => switch (this) {
-    CoachModel.gemma4E4b => 'Gemma 4 E4B',
-    CoachModel.gemma4E2b => 'Gemma 4 E2B',
+    CoachModel.standard => LiteRtLmModels.gemma4E4bIt.generic,
+    CoachModel.compact => LiteRtLmModels.gemma4E2bIt.generic,
   };
 
   int get sizeBytes => variant.file.sizeBytes;

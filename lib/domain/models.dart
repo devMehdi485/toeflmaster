@@ -510,6 +510,7 @@ class CoachFeedback {
 class SessionRecord {
   const SessionRecord({
     this.id,
+    this.uuid,
     required this.type,
     required this.title,
     required this.level,
@@ -523,6 +524,9 @@ class SessionRecord {
   });
 
   final int? id;
+
+  /// Id shared with the server, set when the record is stored.
+  final String? uuid;
   final TaskType type;
   final String title;
 

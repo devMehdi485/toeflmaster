@@ -27,6 +27,14 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
   then everything works offline. Feedback comes in three parts: what went
   well, two or three priority improvements, and a model reformulation. When
   the model is not installed, a rule-based rubric gives the same three parts.
+  The interface never names the engine: users see an "Offline analysis pack"
+  (Standard or Compact).
+- **Account and sync (V2)**: optional Google sign-in. Progress, diagnostics,
+  levels and the 7-day plan are backed up to the TOEFL MASTER API and synced
+  across phones; the app stays fully usable offline and without an account.
+- **Live content (V2)**: new exercises and lessons published on the server
+  reach the phones at their next sync, with a push notification (Firebase)
+  and an in-app banner and inbox.
 - **Score estimate** on the official 1–6 scale, mapped to 0–120 with the
   published concordance, and the CEFR level.
 - **Content**: a bank built from 30 full practice tests in the 2026 format
@@ -54,6 +62,17 @@ flutter gen-l10n               # French and English strings
 flutter run
 ```
 
+The app runs on its own. For accounts, sync and notifications, start the API
+first (see [backend/README.md](backend/README.md)), then pass its address and
+the Google web client id:
+
+```sh
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 \
+            --dart-define=GOOGLE_SERVER_CLIENT_ID=xxx.apps.googleusercontent.com
+```
+
+Push notifications turn on when `android/app/google-services.json` is added.
+
 Tests and analysis:
 
 ```sh
@@ -64,14 +83,17 @@ flutter test
 ## Project layout
 
 ```
+backend/      FastAPI + PostgreSQL API (accounts, sync, content, push)
 lib/
   domain/     models, score mapping, adaptive engine, scoring, revision plan
   data/       Drift database, content bank, settings
-  services/   AI coach (Gemma + rubric fallback), audio (recordings, TTS,
-              speech recognition)
+    remote/   API client, Google sign-in, secure token storage
+    sync/     two-way sync of progress, content and notifications
+  services/   AI coach (offline pack + rubric fallback), push notifications,
+              audio (recordings, TTS, speech recognition)
   state/      Riverpod providers
   features/   screens: home, practice, tasks, section, diagnostic, coach,
-              stats, settings
+              stats, settings, notifications, courses
   ui/         theme from the design system, shared widgets, labels
   l10n/       app_en.arb, app_fr.arb
 assets/content/  question banks (JSON); practice_tests/ holds the imported tests

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,6 +10,7 @@ import '../domain/adaptive_engine.dart';
 import '../domain/models.dart';
 import '../domain/progress_stats.dart';
 import '../domain/revision_plan.dart';
+import '../domain/score_mapper.dart';
 import '../services/coach_service.dart';
 import '../services/speech_service.dart';
 
@@ -22,9 +25,36 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final contentBankProvider = FutureProvider<ContentBank>(
+/// The bank bundled with the app, parsed once.
+final assetBankProvider = FutureProvider<ContentBank>(
   (ref) => ContentBank.load(),
 );
+
+/// Version of the content downloaded from the server (null before the
+/// first download).
+final contentVersionProvider = StreamProvider<String?>(
+  (ref) => ref.watch(databaseProvider).watchMeta(MetaKeys.contentVersion),
+);
+
+/// The bundled bank with the downloaded items laid over it. Rebuilt when a
+/// sync brings a new content version.
+final contentBankProvider = FutureProvider<ContentBank>((ref) async {
+  ref.watch(contentVersionProvider.select((v) => v.value));
+  final bundled = await ref.watch(assetBankProvider.future);
+  final rows = await ref.read(databaseProvider).remoteItems();
+  if (rows.isEmpty) return bundled;
+  final live = rows.where((r) => !r.retired);
+  return bundled.overlay(
+    ContentBank.fromRemote([
+      for (final r in live)
+        (r.kind, jsonDecode(r.payloadJson) as Map<String, dynamic>),
+    ]),
+    {
+      for (final r in rows)
+        if (r.retired) r.id,
+    },
+  );
+});
 
 class SettingsNotifier extends Notifier<AppSettings> {
   late SettingsRepository _repo;
@@ -125,6 +155,9 @@ class SessionRecorder {
   final AppDatabase _db;
   static const engine = AdaptiveEngine();
 
+  /// Called after every change worth syncing (set by startServices).
+  void Function()? onChanged;
+
   /// Stores [r]. With [adapt], moves the skill level up or down from the
   /// accuracy (+1 at 80 % or more, -1 under 50 %).
   Future<int> record(
@@ -133,8 +166,8 @@ class SessionRecorder {
     bool adapt = true,
   }) async {
     final id = await _db.addSession(r, isDiagnostic: isDiagnostic);
-    if (isDiagnostic || !adapt) return id;
-    await adaptLevel(r.skill, r.accuracy);
+    if (!isDiagnostic && adapt) await adaptLevel(r.skill, r.accuracy);
+    onChanged?.call();
     return id;
   }
 
@@ -151,14 +184,34 @@ class SessionRecorder {
     for (final e in bands.entries) {
       await _db.setLevel(e.key, AdaptiveEngine.levelFromBand(e.value));
     }
+    onChanged?.call();
+  }
+
+  /// Keeps the placement test result in the diagnostic history.
+  Future<void> recordDiagnostic(
+    Map<Skill, double> bands,
+    List<Blocker> blockers,
+  ) async {
+    if (bands.isEmpty) return;
+    final overall = ScoreMapper.overallBand(bands);
+    await _db.addDiagnostic(
+      bands: bands,
+      overallBand: overall,
+      score120: ScoreMapper.totalEquivalent(overall),
+      blockers: blockers,
+    );
+    onChanged?.call();
   }
 
   Future<void> regeneratePlan(
     Map<Skill, double> bands,
     List<Blocker> blockers,
-  ) => _db.replacePlan(
-    const RevisionPlanner().build(bands: bands, blockers: blockers),
-  );
+  ) async {
+    await _db.replacePlan(
+      const RevisionPlanner().build(bands: bands, blockers: blockers),
+    );
+    onChanged?.call();
+  }
 }
 
 final sessionRecorderProvider = Provider(

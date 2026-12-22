@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/revision_plan.dart';
-import '../../services/coach_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
@@ -24,7 +23,6 @@ class FeedbackScreen extends ConsumerWidget {
     if (session == null || feedback == null) {
       return const Scaffold(body: SafeArea(child: CenteredLoader()));
     }
-    final model = ref.watch(settingsProvider.select((s) => s.coachModel));
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -53,7 +51,7 @@ class FeedbackScreen extends ConsumerWidget {
               Pill.amber(context, l.notOfficial),
               feedback.source == FeedbackSource.onDeviceModel
                   ? Pill(
-                      label: l.onDeviceBadge(model.displayName),
+                      label: l.onDeviceBadge,
                       icon: Icons.offline_pin_outlined,
                       foreground: context.brand.success,
                       outlined: true,

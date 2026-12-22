@@ -618,9 +618,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedbackTitle => 'Retour du coach IA';
 
   @override
-  String onDeviceBadge(String model) {
-    return '$model sur l\'appareil';
-  }
+  String get onDeviceBadge => 'Pack d\'analyse hors-ligne';
 
   @override
   String get rulesBadge => 'Grille de règles';
@@ -657,7 +655,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coachUnavailable =>
-      'Le modèle du coach IA n\'est pas installé et la correction de secours est désactivée. Téléchargez le modèle ou activez le secours dans les réglages.';
+      'Le pack d\'analyse hors-ligne n\'est pas installé et la correction de secours est désactivée. Téléchargez le pack ou activez le secours dans les réglages.';
 
   @override
   String get openSettings => 'Ouvrir les réglages';
@@ -694,11 +692,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modelErrorDevice =>
-      'Ce téléphone ne peut pas faire tourner le modèle. La grille de règles corrigera vos réponses.';
+      'Ce téléphone ne peut pas utiliser le pack d\'analyse hors-ligne. La grille de règles corrigera vos réponses.';
 
   @override
   String get usingRules =>
-      'Tant que le modèle n\'est pas prêt, la grille de règles corrige vos réponses.';
+      'Tant que le pack n\'est pas prêt, la grille de règles corrige vos réponses.';
 
   @override
   String get coachedTasks => 'Tâches corrigées';
@@ -717,7 +715,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoyez une tâche de Writing ou de Speaking pour obtenir un premier retour.';
 
   @override
-  String get downloadModel => 'Télécharger le modèle';
+  String get downloadModel => 'Télécharger le pack';
 
   @override
   String get welcomeTitle => 'Découvrez votre niveau TOEFL';
@@ -864,15 +862,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTitle => 'Réglages';
 
   @override
-  String get offlineCoach => 'Coach IA hors ligne';
+  String get offlineCoach => 'Pack d\'analyse hors-ligne';
 
   @override
-  String get modelE4bHint =>
+  String get packStandardHint =>
       'Meilleurs retours. Pour les téléphones avec 8 Go de RAM ou plus.';
 
   @override
-  String get modelE2bHint =>
-      'Modèle plus léger pour les téléphones avec moins de mémoire.';
+  String get packCompactHint =>
+      'Pack plus léger pour les téléphones avec moins de mémoire.';
 
   @override
   String modelSize(String size) {
@@ -890,7 +888,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get removeModelConfirm =>
-      'Supprimer le modèle de ce téléphone ? Vous pourrez le retélécharger plus tard.';
+      'Supprimer le pack de ce téléphone ? Vous pourrez le retélécharger plus tard.';
 
   @override
   String get preferences => 'Préférences';
@@ -991,11 +989,155 @@ class AppLocalizationsFr extends AppLocalizations {
   String get progressHeader => 'Progression';
 
   @override
-  String get modelChoiceLabel => 'Modèle';
+  String get modelChoiceLabel => 'Version du pack';
 
   @override
   String get nameNotSet => 'Non renseigné';
 
   @override
   String get actionSave => 'Enregistrer';
+
+  @override
+  String get packStandard => 'Standard';
+
+  @override
+  String get packCompact => 'Compact';
+
+  @override
+  String get accountHeader => 'Compte et synchronisation';
+
+  @override
+  String get accountGuestTitle => 'Sauvegardez votre progression';
+
+  @override
+  String get accountGuestBody =>
+      'Connectez-vous pour sauvegarder votre travail, le retrouver sur un autre téléphone et être prévenu des nouveaux cours. L\'application fonctionne aussi sans compte.';
+
+  @override
+  String get signInGoogle => 'Continuer avec Google';
+
+  @override
+  String get signInDev => 'Connexion développeur';
+
+  @override
+  String signInFailed(String reason) {
+    return 'Échec de la connexion : $reason';
+  }
+
+  @override
+  String get syncNow => 'Synchroniser maintenant';
+
+  @override
+  String syncLast(String time) {
+    return 'Dernière synchro : $time';
+  }
+
+  @override
+  String get syncNever => 'Pas encore synchronisé';
+
+  @override
+  String get syncRunning => 'Synchronisation…';
+
+  @override
+  String get syncOffline =>
+      'Hors ligne. Votre travail est enregistré sur ce téléphone et sera synchronisé plus tard.';
+
+  @override
+  String get syncFailed =>
+      'La synchronisation a échoué. Elle sera relancée automatiquement.';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String signOutPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count résultats n\'ont pas encore été envoyés. Vous déconnecter maintenant les supprime de ce téléphone.',
+      one: '1 résultat n\'a pas encore été envoyé. Vous déconnecter maintenant le supprime de ce téléphone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutAnyway => 'Me déconnecter quand même';
+
+  @override
+  String get deleteAccount => 'Supprimer mon compte';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Supprimer votre compte et toute votre progression sur notre serveur ? C\'est définitif.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Le compte n\'a pas pu être supprimé. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get resetNeedsNetwork =>
+      'Connectez-vous à Internet pour réinitialiser la progression de votre compte.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty =>
+      'Aucune notification pour l\'instant. Les nouveaux cours et exercices apparaîtront ici.';
+
+  @override
+  String get notificationsSignIn =>
+      'Connectez-vous depuis les réglages pour recevoir les notifications.';
+
+  @override
+  String notificationsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count non lues',
+      one: 'Notifications, 1 non lue',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bannerOpen => 'Ouvrir';
+
+  @override
+  String get newContentTitle => 'Nouveau contenu disponible';
+
+  @override
+  String newContentBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouveaux éléments vous attendent.',
+      one: '1 nouvel élément vous attend.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coursesTitle => 'Cours';
+
+  @override
+  String get coursesEmpty =>
+      'Aucun cours pour l\'instant. Ils se téléchargent automatiquement quand vous êtes en ligne.';
+
+  @override
+  String get coursesEntry => 'Cours et méthodes';
+
+  @override
+  String coursesEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours, lisibles hors ligne',
+      one: '1 cours, lisible hors ligne',
+      zero: 'Téléchargés dès que vous êtes en ligne',
+    );
+    return '$_temp0';
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "title": "Cafétéria et méthode de lecture",
+  "notes": "Exemple de release : un exercice original et un cours. Publiez-la pour voir la notification arriver sur le téléphone.",
+  "items": [
+    {
+      "kind": "set",
+      "payload": {
+        "id": "rd-l2-cafeteria-survey",
+        "type": "readDailyLife",
+        "level": 2,
+        "title": "Cafeteria Survey",
+        "context": "Read an email.",
+        "timeLimitSec": 120,
+        "lines": [
+          "From: Campus Dining Services",
+          "Subject: Tell us what you think — and get a free coffee",
+          "We are planning next semester's menu and want to hear from you. The survey takes about five minutes and closes on Friday at noon. Everyone who completes it will receive a voucher for one free hot drink at any campus café. The voucher is valid until the end of the month. Vegetarian and vegan students are especially encouraged to share their ideas, as we plan to double the number of plant-based dishes."
+        ],
+        "questions": [
+          {
+            "id": "rd-l2-cafeteria-survey-q1",
+            "prompt": "Why did Campus Dining Services send this email?",
+            "options": [
+              "To ask students for opinions about future meals",
+              "To announce that a café is opening",
+              "To explain new opening hours",
+              "To advertise a cooking class"
+            ],
+            "answer": 0,
+            "explanation": "The email says they are \"planning next semester's menu and want to hear from you\". The free drink is only a reward for answering.",
+            "blocker": "detailComprehension",
+            "hint": "Look for the sentence that explains why they are writing."
+          },
+          {
+            "id": "rd-l2-cafeteria-survey-q2",
+            "prompt": "What can be inferred about next semester's menu?",
+            "options": [
+              "It will offer more plant-based dishes",
+              "It will be cheaper",
+              "It will no longer include hot drinks",
+              "It will be decided by vegan students only"
+            ],
+            "answer": 0,
+            "explanation": "They \"plan to double the number of plant-based dishes\", so there will be more of them. Nothing is said about prices.",
+            "blocker": "inference",
+            "hint": "Find what the writers say they plan to change."
+          }
+        ]
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "reading-skim-then-scan",
+      "skill": "reading",
+      "level": 2,
+      "locale": "fr",
+      "title": "Lire vite : survoler, puis chercher",
+      "summary": "Une méthode en deux temps pour les textes de la vie quotidienne.",
+      "body": "1. Survolez d'abord le titre, l'objet et la première phrase : ils donnent presque toujours le but du texte.\n\n2. Lisez ensuite la question, puis cherchez seulement le passage qui y répond (dates, chiffres, noms).\n\n3. Méfiez-vous des mots comme « instead of », « no longer » ou « until » : ils séparent souvent l'ancienne information de la nouvelle.",
+      "position": 1
+    }
+  ]
+}

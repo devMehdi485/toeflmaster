@@ -2,15 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app_info.dart';
 import '../../data/settings_repository.dart';
 import '../../services/coach_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../../state/account_providers.dart';
 import '../coach/model_status.dart';
-
-const appVersion = '1.0.0';
+import 'account_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -28,6 +29,8 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(Space.page),
         children: [
+          const AccountSection(),
+          const SizedBox(height: Space.xl),
           SectionTitle(l.offlineCoach),
           const SizedBox(height: Space.sm),
           AppCard(
@@ -52,14 +55,10 @@ class SettingsScreen extends ConsumerWidget {
                           enabled: !busy,
                           contentPadding: EdgeInsets.zero,
                           title: Text(
-                            '${m.displayName} • ${l.modelSize((m.sizeBytes / 1e9).toStringAsFixed(1))}',
+                            '${m.label(l)} • ${l.modelSize((m.sizeBytes / 1e9).toStringAsFixed(1))}',
                             style: context.text.titleMedium,
                           ),
-                          subtitle: Text(
-                            m == CoachModel.gemma4E4b
-                                ? l.modelE4bHint
-                                : l.modelE2bHint,
-                          ),
+                          subtitle: Text(m.hint(l)),
                         ),
                     ],
                   ),
@@ -264,12 +263,16 @@ class SettingsScreen extends ConsumerWidget {
                     style: TextStyle(color: context.colors.error),
                   ),
                   onTap: () async {
+                    final messenger = ScaffoldMessenger.of(context);
                     if (await _confirm(
-                      context,
-                      l.resetConfirm,
-                      l.resetAction,
-                    )) {
-                      await ref.read(databaseProvider).resetAll();
+                          context,
+                          l.resetConfirm,
+                          l.resetAction,
+                        ) &&
+                        !await resetProgress(ref)) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l.resetNeedsNetwork)),
+                      );
                     }
                   },
                 ),

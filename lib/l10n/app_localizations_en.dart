@@ -615,9 +615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackTitle => 'AI Coaching Feedback';
 
   @override
-  String onDeviceBadge(String model) {
-    return '$model On-Device';
-  }
+  String get onDeviceBadge => 'Offline Analysis Pack';
 
   @override
   String get rulesBadge => 'Rule-based rubric';
@@ -653,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachUnavailable =>
-      'The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.';
+      'The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.';
 
   @override
   String get openSettings => 'Open Settings';
@@ -690,11 +688,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelErrorDevice =>
-      'This phone cannot run the on-device model. The rule-based rubric will correct your answers.';
+      'This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.';
 
   @override
   String get usingRules =>
-      'Until the model is ready, the rule-based rubric corrects your answers.';
+      'Until the pack is ready, the rule-based rubric corrects your answers.';
 
   @override
   String get coachedTasks => 'Coached tasks';
@@ -713,7 +711,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Submit a Writing or Speaking task to get your first feedback.';
 
   @override
-  String get downloadModel => 'Download Model';
+  String get downloadModel => 'Download the Pack';
 
   @override
   String get welcomeTitle => 'Find your TOEFL level';
@@ -858,14 +856,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get offlineCoach => 'Offline AI Coach';
+  String get offlineCoach => 'Offline Analysis Pack';
 
   @override
-  String get modelE4bHint =>
+  String get packStandardHint =>
       'Best feedback. Suits phones with 8 GB of RAM or more.';
 
   @override
-  String get modelE2bHint => 'Lighter model for phones with less memory.';
+  String get packCompactHint => 'Lighter pack for phones with less memory.';
 
   @override
   String modelSize(String size) {
@@ -883,7 +881,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeModelConfirm =>
-      'Remove the model from this phone? You can download it again later.';
+      'Remove the pack from this phone? You can download it again later.';
 
   @override
   String get preferences => 'Preferences';
@@ -983,11 +981,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressHeader => 'Progress';
 
   @override
-  String get modelChoiceLabel => 'Model';
+  String get modelChoiceLabel => 'Pack version';
 
   @override
   String get nameNotSet => 'Not set';
 
   @override
   String get actionSave => 'Save';
+
+  @override
+  String get packStandard => 'Standard';
+
+  @override
+  String get packCompact => 'Compact';
+
+  @override
+  String get accountHeader => 'Account & Sync';
+
+  @override
+  String get accountGuestTitle => 'Back up your progress';
+
+  @override
+  String get accountGuestBody =>
+      'Sign in to save your work, find it on another phone and be told when new lessons arrive. The app keeps working without an account.';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get signInDev => 'Developer sign-in';
+
+  @override
+  String signInFailed(String reason) {
+    return 'Sign-in failed: $reason';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncLast(String time) {
+    return 'Last sync: $time';
+  }
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncOffline =>
+      'Offline. Your work is saved on this phone and will sync later.';
+
+  @override
+  String get syncFailed => 'Sync failed. It will be retried automatically.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String signOutPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count results have not reached the server yet. Signing out now deletes them from this phone.',
+      one: '1 result has not reached the server yet. Signing out now deletes it from this phone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutAnyway => 'Sign out anyway';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Delete your account and all your progress on our server? This cannot be undone.';
+
+  @override
+  String get deleteAccountFailed =>
+      'The account could not be deleted. Check your connection and try again.';
+
+  @override
+  String get resetNeedsNetwork =>
+      'Connect to the internet to reset your account\'s progress.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty =>
+      'No notifications yet. New lessons and exercises will show up here.';
+
+  @override
+  String get notificationsSignIn =>
+      'Sign in from Settings to receive notifications.';
+
+  @override
+  String notificationsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count unread',
+      one: 'Notifications, 1 unread',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bannerOpen => 'Open';
+
+  @override
+  String get newContentTitle => 'New content available';
+
+  @override
+  String newContentBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new items are ready.',
+      one: '1 new item is ready.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coursesTitle => 'Lessons';
+
+  @override
+  String get coursesEmpty =>
+      'No lessons yet. They download automatically when you are online.';
+
+  @override
+  String get coursesEntry => 'Lessons & Methods';
+
+  @override
+  String coursesEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons, readable offline',
+      one: '1 lesson, readable offline',
+      zero: 'Downloaded when you are online',
+    );
+    return '$_temp0';
+  }
 }

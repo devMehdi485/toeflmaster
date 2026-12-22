@@ -6,6 +6,7 @@ import '../../domain/models.dart';
 import '../../domain/progress_stats.dart';
 import '../../domain/revision_plan.dart';
 import '../../domain/score_mapper.dart';
+import '../../state/account_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/language_toggle.dart';
@@ -56,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(width: Space.sm),
+          const _InboxButton(),
           const LanguageToggle(),
           const SizedBox(width: Space.page),
         ],
@@ -70,6 +71,25 @@ class HomeScreen extends ConsumerWidget {
           SizedBox(height: Space.lg),
           _SkillBreakdown(),
         ],
+      ),
+    );
+  }
+}
+
+/// Bell with the number of unread notifications.
+class _InboxButton extends ConsumerWidget {
+  const _InboxButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadCountProvider).value ?? 0;
+    return IconButton(
+      tooltip: context.l10n.notificationsSemantics(unread),
+      onPressed: () => context.push('/notifications'),
+      icon: Badge(
+        isLabelVisible: unread > 0,
+        label: Text('$unread'),
+        child: const Icon(Icons.notifications_outlined),
       ),
     );
   }
