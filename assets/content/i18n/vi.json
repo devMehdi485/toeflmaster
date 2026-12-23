@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "Tiêu đề và câu đầu tiên thông báo giờ mở cửa mới. Sinh viên trợ lý chỉ là một chi tiết.",
+    "hint": "Tiêu đề thường nêu mục đích của thông báo."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "Thông báo ghi thư viện “will now close at 5 p.m. instead of 6 p.m.”: 6 giờ chiều là giờ cũ.",
+    "hint": "Chú ý cụm “instead of”: nó tách giờ mới khỏi giờ cũ."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo giải thích “my lab ran over”: buổi thực hành kéo dài hơn dự kiến."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "“I owe you one” là cách nói thân mật để cảm ơn và hứa sẽ giúp lại sau.",
+    "hint": "Đây là thành ngữ: đừng hiểu theo nghĩa đen."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Maya trả lời “I'll pick it up” khi Leo nhờ cô lấy chìa khóa."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "Tuyến B chạy ngày 28/12 từ 8 giờ sáng đến 6 giờ chiều, và hành khách không có thẻ sinh viên trả 2 $.",
+    "hint": "Kết hợp hai thông tin: giờ chạy của tuyến và quy định giá vé."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "Việc tạm dừng một tuyến trong kỳ nghỉ cho thấy nhu cầu thấp. Trang thông tin không nói công viên đóng cửa."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "Cô muốn trao đổi về khối lượng học tập của Daniel “before I sign the form” rồi sẽ ủng hộ đề nghị.",
+    "hint": "Tìm xem cô yêu cầu Daniel làm gì và sau đó điều gì xảy ra."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "“Drop by” nghĩa là ghé qua một cách thân mật, ở đây là trong giờ tiếp sinh viên."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "Cô nhấn mạnh khối lượng học tập, “especially since two of the courses have weekly labs”."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "Đoạn 2 viết “the longer the run, the farther away the food”. Hướng đi được xác định bởi góc, không phải độ dài.",
+    "hint": "Đoạn văn đưa ra hai thông tin: một từ góc, một từ độ dài."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "Bài đọc giải thích rằng ong “cannot see well in the dark”, nên chúng cảm nhận chuyển động theo cách khác.",
+    "hint": "Tìm từ “because” trong đoạn 2."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "Nếu ong điều chỉnh điệu nhảy theo sự di chuyển của mặt trời, chúng phải theo dõi được thời gian.",
+    "hint": "Suy luận không được viết ra nguyên văn. Điều gì phải đúng nếu ong thích nghi với chuyển động của mặt trời?"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "Bề mặt thẳng đứng hướng thẳng lên trên, nên “upright” là đáp án gần nghĩa nhất."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "Cả ba đoạn đều giải thích điệu nhảy cho các con ong khác biết thức ăn ở đâu."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "Đoạn 1 giới thiệu mối cộng sinh giữa san hô và tảo, nền tảng cho phần còn lại của bài.",
+    "hint": "Hãy tự hỏi đoạn văn chuẩn bị cho người đọc hiểu điều gì ở đoạn 2."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "San hô bị tẩy trắng “is not dead” nhưng “without its main food source”. Đáp án A trái với bài đọc.",
+    "hint": "Chú ý từ “not”: có một đáp án nói ngược với bài đọc."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "Các đầm phá được giới thiệu bằng “such as”, làm ví dụ cho những vùng có nhiệt độ dao động.",
+    "hint": "“Such as” dẫn ra ví dụ cho ý ngay trước đó."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "Các nhà phê bình cho rằng phương pháp này “treats the symptom rather than the cause”."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "San hô đẩy tảo ra khỏi mô của mình, vì thế nó chuyển sang màu trắng."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "Đoạn văn mở đầu bằng “Whereas”, tạo ra phép so sánh giữa hai cách làm mái.",
+    "hint": "Chú ý từ mở đầu “Whereas”: nó báo hiệu một phép so sánh trực tiếp."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "Các vật liệu này hấp thụ bức xạ vào buổi chiều và tỏa ra từ từ sau khi mặt trời lặn."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "Tán lá chặn ánh nắng trước khi nó chạm tới mái nhà."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "Trọng lượng và việc tưới nước được nhắc đến, và đoạn 3 ngụ ý chỉ riêng mái nhà là chưa đủ. Chi phí không hề được đề cập.",
+    "hint": "Với câu hỏi NOT, hãy đối chiếu từng đáp án với bài đọc và loại những đáp án bạn tìm thấy."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "Xem nhiệt là đặc tính của cả khu phố (“entire neighborhoods”) ngụ ý rằng một tòa nhà đơn lẻ là chưa đủ."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "Đoạn văn lập luận rằng sự khác biệt là phổ biến và chuẩn hóa là một mong muốn lâu dài.",
+    "hint": "Tìm câu nêu kết luận của đoạn, mở đầu bằng “in this view”."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "“Aspiration” là điều người ta hướng tới; bài đọc đối lập nó với một đặc tính đã có sẵn."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "Thật bất ngờ khi những bản in có lỗi lại khuyến khích việc đọc có phản biện: sự đối lập đó chính là nghịch lý."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "Các bảng đính chính “became a public record of correction”."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "Đoạn 1 nêu quan điểm cũ; đoạn 2 và 3 cho thấy nghiên cứu gần đây khiến quan điểm đó phức tạp hơn."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "Người nói hỏi bữa trưa còn được phục vụ không; chỉ có A trả lời bằng giờ cụ thể.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "Khi ai đó nêu một vấn đề, họ mong có giải pháp: B đưa ra một giải pháp.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "Câu hỏi phủ định dùng để xác nhận một sự việc; A giải thích vì sao người nói vắng mặt.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "“Would you mind if…” là lời xin phép lịch sự; “Not at all” nghĩa là đồng ý.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "“Pushed back” nghĩa là bị lùi lại; A phản ứng với việc có thêm thời gian.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "Người nói bày tỏ sự nghi ngại; A trấn an bằng cách giới hạn phần sẽ viết lại.",
+    "hint": "Hãy nghĩ xem người nói thực sự muốn gì: thông tin, sự giúp đỡ, sự cho phép hay sự trấn an."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "Trước thời gian nộp đơn, sinh viên được yêu cầu thử thỏa thuận giữa các bạn cùng phòng.",
+    "hint": "Hãy nghe xem sinh viên được yêu cầu làm gì “before that”."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "Cô nói phòng đơn đắt hơn và phòng đôi “might suit you better”.",
+    "hint": "“Though” ở cuối câu làm nhẹ bớt ý phía trước."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "Cô nói “the chain came off on the hill”. Người đàn ông đoán là thủng lốp, nhưng cô nói còn tệ hơn."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "Người đàn ông nhắc đến trạm sửa xe miễn phí, và người phụ nữ nói “after we fix it”.",
+    "hint": "Dự đoán dựa trên kế hoạch mà hai người thống nhất ở cuối."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "Cô hỏi có nên nộp đơn không, dù thông báo tuyển dành cho sinh viên năm ba và năm tư."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "Thầy mời cô gửi một dự án nhưng nói “I can't promise anything”.",
+    "hint": "Chú ý sự đối lập giữa lời mời và sự thận trọng của thầy."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "Buổi nói chuyện giữ nguyên giờ nhưng chuyển sang phòng lớn hơn."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "Thông báo nêu lý do: “Because so many of you signed up, it's moving to the large lecture hall.”"
+  },
+  "la-l3-award-q1": {
+    "explanation": "Người nói chúc mừng Priya giành được một giải thưởng quốc gia."
+  },
+  "la-l3-award-q2": {
+    "explanation": "Ông gọi đó là “a great example of what you can accomplish with the department's facilities”."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "Giảng viên giải thích vì sao việc phát sáng phổ biến ở biển sâu và đưa ví dụ về công dụng của nó."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "Cá cần câu dùng ánh sáng do vi khuẩn trong mồi nhử tạo ra để thu hút con mồi.",
+    "hint": "Giảng viên giới thiệu ví dụ bằng “Take…”: nó củng cố cho ý nào?"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "Đám mây phát sáng hoạt động như mực: một cách tự vệ làm kẻ săn mồi bối rối."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "Cơ quan phát sáng ở bụng hòa với ánh sáng từ trên chiếu xuống, nên kẻ săn mồi phía dưới không thấy được hình dáng."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "Người nói định nghĩa khái niệm, rồi bàn về một giả định ngầm và một vấn đề công bằng."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "Ông nói khái niệm này “presumes that jobs can be spread across neighborhoods”.",
+    "hint": "Hãy chú ý từ “presumes”."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "Đó là ví dụ về những ngành “cluster together”."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "Ông trình bày lợi ích, nhưng nhấn mạnh một giả định và một nguy cơ thiếu công bằng."
+  },
+  "bs-l1-weekend": {
+    "explanation": "Sự việc trong quá khứ cần thì quá khứ “went”, không phải “go”."
+  },
+  "bs-l1-library": {
+    "explanation": "“On the third floor”: dùng giới từ “on” cho các tầng của tòa nhà."
+  },
+  "bs-l2-trip": {
+    "explanation": "Chủ ngữ là “the museum” (số ít), nên động từ là “was”. “We visited on the last day” bổ nghĩa cho bảo tàng."
+  },
+  "bs-l2-class": {
+    "explanation": "“The morning class” là số ít, nên động từ thêm -s: “conflicts”."
+  },
+  "bs-l3-advisor": {
+    "explanation": "“Ask someone to do something” cần động từ nguyên mẫu “to drop”."
+  },
+  "bs-l3-recommend": {
+    "explanation": "“That” chỉ vật (quán cà phê); “who” dùng cho người."
+  },
+  "bs-l4-results": {
+    "explanation": "Mệnh đề gián tiếp giữ trật tự của câu khẳng định: “what we had expected”, không dùng dạng câu hỏi."
+  },
+  "bs-l4-deadline": {
+    "explanation": "Sau “I am not sure whether”, dùng trật tự của câu khẳng định: “the deadline has been extended”."
+  },
+  "bs-l5-funding": {
+    "explanation": "Câu điều kiện loại 3 đảo ngữ (“Had the proposal arrived…”) đi với “would have been”."
+  },
+  "bs-l5-professor": {
+    "explanation": "Khi “Not only” đứng đầu câu, trợ động từ đứng trước chủ ngữ: “is she teaching”."
+  }
+}

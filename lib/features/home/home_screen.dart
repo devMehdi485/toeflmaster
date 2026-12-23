@@ -9,7 +9,6 @@ import '../../domain/score_mapper.dart';
 import '../../state/account_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
-import '../../ui/language_toggle.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 
@@ -58,8 +57,7 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           const _InboxButton(),
-          const LanguageToggle(),
-          const SizedBox(width: Space.page),
+          const SizedBox(width: Space.sm),
         ],
       ),
       body: ListView(

@@ -1,27 +1,84 @@
 {
   "@@locale": "en",
   "appTitle": "TOEFL MASTER",
+  "@appTitle": {
+    "description": "App name. Do not translate."
+  },
   "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation tab: one short word if possible (about 10 characters)."
+  },
   "navPractice": "Practice",
+  "@navPractice": {
+    "description": "Bottom navigation tab: one short word if possible (about 10 characters)."
+  },
   "navCoach": "AI Coach",
+  "@navCoach": {
+    "description": "Bottom navigation tab: one short word if possible (about 10 characters)."
+  },
   "navStats": "Stats",
+  "@navStats": {
+    "description": "Bottom navigation tab: one short word if possible (about 10 characters)."
+  },
   "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Bottom navigation tab: one short word if possible (about 10 characters)."
+  },
   "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionNext": "Next",
+  "@actionNext": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionPrevious": "Previous",
+  "@actionPrevious": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionSubmit": "Submit",
-  "actionFinish": "Finish",
+  "@actionSubmit": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionRetry": "Try again",
+  "@actionRetry": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionClose": "Close",
+  "@actionClose": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionStart": "Start",
+  "@actionStart": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "actionSkip": "Skip",
+  "@actionSkip": {
+    "description": "Button label: keep it short (about 20 characters)."
+  },
   "backToDashboard": "Back to Dashboard",
+  "@backToDashboard": {
+    "description": "Button label: keep it short (about 20 characters). Goes back to the home screen."
+  },
   "pedagogicalEstimate": "Pedagogical Estimate",
+  "@pedagogicalEstimate": {
+    "description": "Badge next to the estimated score: the score is an estimate made for teaching, not an official result."
+  },
   "notOfficial": "Pedagogical Estimate • Not Official",
+  "@notOfficial": {
+    "description": "Label under an estimated score. Must make clear the score is not an official TOEFL score."
+  },
   "bandScale": "/ 6.0",
+  "@bandScale": {
+    "description": "Shown right after a band score, e.g. '4.5 / 6.0'. Keep it as written: scores are shown with a decimal point in every language."
+  },
   "approxTotal": "Approx. {score} / 120 (2026 scale)",
   "@approxTotal": {
+    "description": "Estimated total on the 0-120 scale. {score} is a number such as 86+.",
     "placeholders": {
       "score": {
         "type": "String"
@@ -30,6 +87,7 @@
   },
   "cefrLevel": "CEFR {cefr}",
   "@cefrLevel": {
+    "description": "CEFR level (A1 to C2) of the learner. {cefr} is the level code; translate 'CEFR' with the local acronym (e.g. CECRL in French) if there is one.",
     "placeholders": {
       "cefr": {
         "type": "String"
@@ -38,6 +96,7 @@
   },
   "levelN": "Level {level}",
   "@levelN": {
+    "description": "Difficulty level of an exercise, from 1 to 5.",
     "placeholders": {
       "level": {
         "type": "int"
@@ -46,6 +105,7 @@
   },
   "levelOutOf5": "Lvl {level}/5",
   "@levelOutOf5": {
+    "description": "Very short: current level of a skill out of 5, in a small tile.",
     "placeholders": {
       "level": {
         "type": "int"
@@ -53,63 +113,200 @@
     }
   },
   "adaptive": "Adaptive",
-  "minutesShort": "{minutes} min",
-  "@minutesShort": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
+  "@adaptive": {
+    "description": "Small badge: the exercise adapts to the learner's level."
   },
   "quitTitle": "Leave this exercise?",
+  "@quitTitle": {
+    "description": "Dialog title when leaving an exercise before the end."
+  },
   "quitBody": "Your answers will not be saved.",
+  "@quitBody": {
+    "description": "Dialog text when leaving an exercise before the end."
+  },
   "quitLeave": "Leave",
+  "@quitLeave": {
+    "description": "Button label: keep it short (about 20 characters). Leaves the exercise."
+  },
   "quitStay": "Stay",
+  "@quitStay": {
+    "description": "Button label: keep it short (about 20 characters). Stays in the exercise."
+  },
   "loadError": "The content could not be loaded.",
+  "@loadError": {
+    "description": "Error message when the exercises could not be loaded."
+  },
   "skillReading": "Reading",
+  "@skillReading": {
+    "description": "Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate."
+  },
   "skillListening": "Listening",
+  "@skillListening": {
+    "description": "Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate."
+  },
   "skillWriting": "Writing",
+  "@skillWriting": {
+    "description": "Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate."
+  },
   "skillSpeaking": "Speaking",
+  "@skillSpeaking": {
+    "description": "Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate."
+  },
   "taskDescCompleteTheWords": "Fill in the missing letters of words in a paragraph.",
+  "@taskDescCompleteTheWords": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescReadDailyLife": "Short everyday texts: notices, messages, schedules.",
+  "@taskDescReadDailyLife": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescReadAcademicPassage": "An academic passage of about 200 words, 5 questions.",
+  "@taskDescReadAcademicPassage": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescListenChooseResponse": "Hear one sentence and choose the best reply.",
+  "@taskDescListenChooseResponse": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescListenConversation": "A short conversation, 2 questions.",
+  "@taskDescListenConversation": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescListenAnnouncement": "A campus or class announcement, 2 questions.",
+  "@taskDescListenAnnouncement": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescListenAcademicTalk": "A short lecture, 4 questions.",
+  "@taskDescListenAcademicTalk": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescBuildSentence": "Put the words in order to make a correct reply.",
+  "@taskDescBuildSentence": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescWriteEmail": "Write an email in 7 minutes.",
+  "@taskDescWriteEmail": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescAcademicDiscussion": "Join a class discussion in 10 minutes.",
+  "@taskDescAcademicDiscussion": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescListenAndRepeat": "Repeat 7 sentences exactly as you hear them.",
+  "@taskDescListenAndRepeat": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "taskDescTakeInterview": "Answer 4 interview questions, 45 seconds each.",
+  "@taskDescTakeInterview": {
+    "description": "One-line description of a TOEFL task type, under its official English name (the name itself is not translated)."
+  },
   "blockerTimeManagement": "Time management",
+  "@blockerTimeManagement": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerFluency": "Fluency",
+  "@blockerFluency": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerArgumentation": "Argumentation",
+  "@blockerArgumentation": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerOrganization": "Organization",
+  "@blockerOrganization": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerVocabulary": "Vocabulary",
+  "@blockerVocabulary": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerGrammar": "Grammar",
+  "@blockerGrammar": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerDetailComprehension": "Detail comprehension",
+  "@blockerDetailComprehension": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerInference": "Inference",
+  "@blockerInference": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerSocialConventions": "Tone and conventions",
+  "@blockerSocialConventions": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerIntelligibility": "Intelligibility",
+  "@blockerIntelligibility": {
+    "description": "Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words."
+  },
   "blockerTipTimeManagement": "You run short of time or rush the end. Train with the timer and move on from items that block you.",
+  "@blockerTipTimeManagement": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipFluency": "Pauses and fillers cut your answers short. Practise speaking for the full time without stopping.",
+  "@blockerTipFluency": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipArgumentation": "State a clear position, then support it with a reason and a concrete example.",
+  "@blockerTipArgumentation": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipOrganization": "Link your ideas with connectors and keep one main idea per sentence.",
+  "@blockerTipOrganization": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipVocabulary": "Unknown words block your understanding. Learn words in context and reuse synonyms.",
+  "@blockerTipVocabulary": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipGrammar": "Grammar slips lower your accuracy. Check verb forms, agreement and word order.",
+  "@blockerTipGrammar": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipDetailComprehension": "You miss specific details. Find the exact sentence that answers before choosing.",
+  "@blockerTipDetailComprehension": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipInference": "Implied meaning trips you up. Ask what the speaker suggests, not only what is said.",
+  "@blockerTipInference": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipSocialConventions": "Match the tone to the reader: a greeting, polite requests and a closing.",
+  "@blockerTipSocialConventions": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "blockerTipIntelligibility": "Some words were not recognised. Speak clearly and keep a steady pace.",
+  "@blockerTipIntelligibility": {
+    "description": "Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone."
+  },
   "focusTargetedDrill": "Targeted drill",
+  "@focusTargetedDrill": {
+    "description": "Kind of session in the 7-day study plan: 2 or 3 words."
+  },
   "focusGuidedPractice": "Guided practice",
+  "@focusGuidedPractice": {
+    "description": "Kind of session in the 7-day study plan: 2 or 3 words."
+  },
   "focusCoachTask": "AI-coached task",
+  "@focusCoachTask": {
+    "description": "Kind of session in the 7-day study plan: 2 or 3 words."
+  },
   "focusTimedSection": "Timed section",
+  "@focusTimedSection": {
+    "description": "Kind of session in the 7-day study plan: 2 or 3 words."
+  },
   "focusReview": "Weekly review",
+  "@focusReview": {
+    "description": "Kind of session in the 7-day study plan: 2 or 3 words."
+  },
   "homeKicker": "TOEFL MASTER • AI Coach",
+  "@homeKicker": {
+    "description": "Small line above the greeting on the home screen. Keep 'TOEFL MASTER'."
+  },
   "hello": "Hello, {name}",
   "@hello": {
+    "description": "Greeting on the home screen. {name} is the learner's first name.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -117,8 +314,12 @@
     }
   },
   "helloNoName": "Hello",
+  "@helloNoName": {
+    "description": "Greeting on the home screen when no first name is set."
+  },
   "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@streakDays": {
+    "description": "Number of consecutive study days, in a small pill with a flame icon.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -127,6 +328,7 @@
   },
   "streakSemantics": "{count, plural, =1{1-day study streak} other{{count}-day study streak}}",
   "@streakSemantics": {
+    "description": "Screen reader text for the study streak pill.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -134,11 +336,24 @@
     }
   },
   "dualScore": "Dual Estimated Score",
+  "@dualScore": {
+    "description": "Title of the home card showing the band score (1-6) and the 0-120 estimate."
+  },
   "noScoreYet": "Take the diagnostic to get your first estimate.",
+  "@noScoreYet": {
+    "description": "Home card text before the first diagnostic."
+  },
   "startFreeTest": "Start Free Test",
+  "@startFreeTest": {
+    "description": "Button label: keep it short (about 20 characters). Starts the free diagnostic test."
+  },
   "planTitle": "7-Day AI Revision Plan",
+  "@planTitle": {
+    "description": "Title of the 7-day study plan card. 'AI' may be translated with the local abbreviation."
+  },
   "planDayFocus": "Day {day} • {skill} focus",
   "@planDayFocus": {
+    "description": "Today's focus in the 7-day plan. {day} is 1 to 7; {skill} is a skill name (Reading, Listening, Writing or Speaking).",
     "placeholders": {
       "day": {
         "type": "int"
@@ -149,22 +364,68 @@
     }
   },
   "planDone": "Plan complete. Generate a new one from your latest results.",
+  "@planDone": {
+    "description": "Shown when every day of the 7-day plan is done."
+  },
   "continueToday": "Continue Today's Session",
+  "@continueToday": {
+    "description": "Button label: keep it short (about 20 characters). Continues today's study session."
+  },
   "newPlan": "Generate a New Plan",
+  "@newPlan": {
+    "description": "Button label: keep it short (about 20 characters). Creates a new 7-day plan."
+  },
   "noPlan": "Your plan appears after the diagnostic.",
+  "@noPlan": {
+    "description": "Shown in the plan card before the diagnostic."
+  },
   "skillBreakdown": "Skill Breakdown",
+  "@skillBreakdown": {
+    "description": "Section title: scores per skill."
+  },
   "viewStats": "View stats",
+  "@viewStats": {
+    "description": "Link to the statistics tab."
+  },
   "notAssessed": "Not assessed",
+  "@notAssessed": {
+    "description": "Shown instead of a score when a skill has not been tested yet: 2 or 3 words."
+  },
   "markDayDone": "Mark as done",
+  "@markDayDone": {
+    "description": "Button label: keep it short (about 20 characters). Marks a day of the plan as done."
+  },
   "planProgress": "7-Day AI Revision Plan progress",
+  "@planProgress": {
+    "description": "Screen reader label of the 7-day plan progress bar."
+  },
   "practiceTitle": "Skill Practice",
+  "@practiceTitle": {
+    "description": "Title of the practice tab."
+  },
   "practiceSubtitle": "Adaptive exercises based on your current level.",
+  "@practiceSubtitle": {
+    "description": "Subtitle of the practice tab."
+  },
   "modeGuided": "Guided Practice",
+  "@modeGuided": {
+    "description": "Practice mode with hints and explanations (segmented button)."
+  },
   "modeTimed": "Timed Section",
+  "@modeTimed": {
+    "description": "Practice mode with official timing (segmented button)."
+  },
   "guidedHelp": "Hints, transcripts and an explanation after each answer.",
+  "@guidedHelp": {
+    "description": "Explains guided mode, under the mode selector."
+  },
   "timedHelp": "Official timing. Reading and Listening adapt between Module 1 and Module 2.",
+  "@timedHelp": {
+    "description": "Explains timed mode, under the mode selector. 'Module 1' and 'Module 2' are the official section parts."
+  },
   "startSection": "Start {skill} Section",
   "@startSection": {
+    "description": "Button label: keep it short (about 20 characters). Starts a full timed section. {skill} is a skill name.",
     "placeholders": {
       "skill": {
         "type": "String"
@@ -173,18 +434,23 @@
   },
   "sectionLength": "About {minutes} min • {items} tasks",
   "@sectionLength": {
+    "description": "Length of a timed section. {minutes} and {items} are numbers.",
     "placeholders": {
-      "minutes": {
+      "items": {
         "type": "int"
       },
-      "items": {
+      "minutes": {
         "type": "int"
       }
     }
   },
   "coachBadge": "AI Coach",
+  "@coachBadge": {
+    "description": "Badge on tasks corrected by the AI coach."
+  },
   "questionOf": "Question {current} of {total}",
   "@questionOf": {
+    "description": "Progress inside an exercise, e.g. 'Question 2 of 5'.",
     "placeholders": {
       "current": {
         "type": "int"
@@ -195,12 +461,28 @@
     }
   },
   "showHint": "Show Guided Hint",
+  "@showHint": {
+    "description": "Button label: keep it short (about 20 characters). Reveals a hint in guided mode."
+  },
   "hint": "Hint",
+  "@hint": {
+    "description": "Title of the hint box."
+  },
   "answerCorrect": "Correct",
+  "@answerCorrect": {
+    "description": "Feedback after checking a correct answer: 1 or 2 words."
+  },
   "answerIncorrect": "Not quite",
+  "@answerIncorrect": {
+    "description": "Feedback after checking a wrong answer: 1 or 2 words, kind tone."
+  },
   "explanation": "Explanation",
+  "@explanation": {
+    "description": "Title of the box explaining the right answer."
+  },
   "blockerLabel": "Blocker: {blocker}",
   "@blockerLabel": {
+    "description": "Under an explanation: the weakness this question trains. {blocker} is a blocker name.",
     "placeholders": {
       "blocker": {
         "type": "String"
@@ -208,12 +490,24 @@
     }
   },
   "checkAnswer": "Check",
+  "@checkAnswer": {
+    "description": "Button label: keep it short (about 20 characters). Checks the selected answer."
+  },
   "seeResults": "See Results",
-  "timeUp": "Time is up. Your answers were submitted.",
+  "@seeResults": {
+    "description": "Button label: keep it short (about 20 characters). Opens the results at the end of an exercise."
+  },
   "timeLeft": "Time left",
+  "@timeLeft": {
+    "description": "Screen reader label of the countdown timer."
+  },
   "completeWordsInstruction": "Fill in the missing letters to complete the text.",
+  "@completeWordsInstruction": {
+    "description": "Instruction for the 'Complete the Words' task. The text itself stays in English."
+  },
   "gapSemantics": "Missing letters after {start}",
   "@gapSemantics": {
+    "description": "Screen reader label of a gap in 'Complete the Words'. {start} is the beginning of the English word, e.g. 'bea'.",
     "placeholders": {
       "start": {
         "type": "String"
@@ -221,11 +515,24 @@
     }
   },
   "playAudio": "Play",
+  "@playAudio": {
+    "description": "Button label: keep it short (about 20 characters). Plays the recording."
+  },
   "pauseAudio": "Pause",
+  "@pauseAudio": {
+    "description": "Button label: keep it short (about 20 characters). Pauses the recording."
+  },
   "replayAudio": "Replay",
+  "@replayAudio": {
+    "description": "Button label: keep it short (about 20 characters). Plays the recording again."
+  },
   "listenOnce": "Timed mode: you can listen only once.",
+  "@listenOnce": {
+    "description": "Note under the audio player in timed mode."
+  },
   "speedLabel": "Speed {value}x",
   "@speedLabel": {
+    "description": "Playback speed, e.g. 'Speed 0.75x'. {value} is a decimal number.",
     "placeholders": {
       "value": {
         "type": "String"
@@ -233,15 +540,40 @@
     }
   },
   "viewTranscript": "View Transcript (Guided Mode)",
+  "@viewTranscript": {
+    "description": "Button label: keep it short (about 20 characters). Shows the written script of the recording (guided mode only)."
+  },
   "hideTranscript": "Hide transcript",
+  "@hideTranscript": {
+    "description": "Button label: keep it short (about 20 characters). Hides the written script."
+  },
   "listenFirst": "Listen to the audio, then answer the questions.",
+  "@listenFirst": {
+    "description": "Shown before the questions of a listening task."
+  },
   "nowPlaying": "Playing…",
+  "@nowPlaying": {
+    "description": "State of the audio player while it plays."
+  },
   "audioDone": "Audio finished",
+  "@audioDone": {
+    "description": "State of the audio player at the end."
+  },
   "ttsUnavailable": "Audio playback failed. Check the text-to-speech engine in the phone settings.",
+  "@ttsUnavailable": {
+    "description": "Error when the phone cannot read the script aloud. 'Text-to-speech' is the phone setting of that name."
+  },
   "buildSentenceInstruction": "Tap the words in order to complete the reply. One word does not belong.",
+  "@buildSentenceInstruction": {
+    "description": "Instruction for 'Build a Sentence'. The words themselves stay in English."
+  },
   "clearAnswer": "Clear",
+  "@clearAnswer": {
+    "description": "Button label: keep it short (about 20 characters). Removes the words placed so far."
+  },
   "itemOf": "Item {current} of {total}",
   "@itemOf": {
+    "description": "Progress inside an exercise, e.g. 'Item 2 of 5'.",
     "placeholders": {
       "current": {
         "type": "int"
@@ -252,10 +584,20 @@
     }
   },
   "yourAnswer": "Your answer",
+  "@yourAnswer": {
+    "description": "Label above the learner's answer in the review."
+  },
   "correctAnswer": "Correct answer",
+  "@correctAnswer": {
+    "description": "Label above the right answer in the review."
+  },
   "noAnswer": "No answer",
+  "@noAnswer": {
+    "description": "Shown when the learner gave no answer."
+  },
   "wordCount": "{count, plural, =1{1 word} other{{count} words}}",
   "@wordCount": {
+    "description": "Live word count under the writing area.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -264,6 +606,7 @@
   },
   "wordTarget": "{count} / {words} words",
   "@wordTarget": {
+    "description": "Word count against the target, e.g. '85 / 100 words'. {count} is written so far, {words} the target.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -274,20 +617,60 @@
     }
   },
   "draftSaved": "Draft saved locally",
+  "@draftSaved": {
+    "description": "Small note: the draft is saved on the phone."
+  },
   "submitToCoach": "Submit for AI Coach Analysis",
+  "@submitToCoach": {
+    "description": "Button label: keep it short (about 20 characters). Sends a written or spoken answer for correction."
+  },
   "emailTo": "To",
+  "@emailTo": {
+    "description": "Label of the 'To' line of an email (task 'Write an Email')."
+  },
   "emailSubject": "Subject",
+  "@emailSubject": {
+    "description": "Label of the 'Subject' line of an email."
+  },
   "inYourEmail": "In your email:",
+  "@inYourEmail": {
+    "description": "Before the list of things the email must do."
+  },
   "writeHere": "Start writing…",
+  "@writeHere": {
+    "description": "Placeholder in the empty writing area. The learner writes in English."
+  },
   "professorQuestion": "Professor's question",
+  "@professorQuestion": {
+    "description": "Label under the professor's name in 'Academic Discussion'."
+  },
   "classmates": "Classmates",
+  "@classmates": {
+    "description": "Title above the classmates' posts in 'Academic Discussion'."
+  },
   "analysing": "The AI Coach is analysing your answer…",
+  "@analysing": {
+    "description": "Shown while an answer is being analysed."
+  },
   "analysingHint": "On-device analysis can take up to a minute.",
+  "@analysingHint": {
+    "description": "Note under the analysis message."
+  },
   "submitEmptyTitle": "Submit a short answer?",
+  "@submitEmptyTitle": {
+    "description": "Dialog title before sending a short answer."
+  },
   "submitEmptyBody": "Your answer is under the suggested length. Short answers score lower.",
+  "@submitEmptyBody": {
+    "description": "Dialog text before sending a short answer."
+  },
   "repeatInstruction": "Listen to each sentence, then repeat it exactly as you heard it.",
+  "@repeatInstruction": {
+    "description": "Instruction for 'Listen and Repeat'."
+  },
   "sentenceOf": "Sentence {current} of {total}",
   "@sentenceOf": {
+    "description": "Progress in 'Listen and Repeat', e.g. 'Sentence 3 of 7'.",
     "placeholders": {
       "current": {
         "type": "int"
@@ -298,25 +681,44 @@
     }
   },
   "listenNow": "Listen…",
+  "@listenNow": {
+    "description": "Shown while a sentence is being played."
+  },
   "recordingTapToFinish": "Recording… Tap to finish",
-  "speakNow": "Speak now",
+  "@recordingTapToFinish": {
+    "description": "Shown while recording; tapping stops it."
+  },
   "sttReady": "Local Speech-to-Text Ready",
+  "@sttReady": {
+    "description": "Status: the phone's speech recognition works offline."
+  },
   "sttUnavailable": "Speech recognition is unavailable. Allow the microphone and install the English offline speech pack.",
+  "@sttUnavailable": {
+    "description": "Error when speech recognition cannot run. The learner speaks English, so the English offline pack is needed."
+  },
   "weHeard": "We heard",
+  "@weHeard": {
+    "description": "Label above what speech recognition understood."
+  },
   "missingWords": "Missing words",
+  "@missingWords": {
+    "description": "Label above the words the learner did not say."
+  },
   "nothingHeard": "Nothing was recognised.",
+  "@nothingHeard": {
+    "description": "Shown when speech recognition understood nothing."
+  },
   "interviewInstruction": "Answer each question as fully as you can. You have 45 seconds per question.",
+  "@interviewInstruction": {
+    "description": "Instruction for 'Take an Interview'."
+  },
   "getReady": "Get ready…",
-  "secondsLeft": "{seconds} s",
-  "@secondsLeft": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
+  "@getReady": {
+    "description": "Shown just before recording starts."
   },
   "repeatScore": "Score {score} / 5",
   "@repeatScore": {
+    "description": "Score of one repeated sentence, out of 5.",
     "placeholders": {
       "score": {
         "type": "String"
@@ -324,21 +726,32 @@
     }
   },
   "modelAnswer": "Model answer",
+  "@modelAnswer": {
+    "description": "Title of the example answer (in English)."
+  },
   "resultsTitle": "Results",
+  "@resultsTitle": {
+    "description": "Title of the results screen."
+  },
   "pointsOutOf": "{points} / {max}",
   "@pointsOutOf": {
+    "description": "Points scored, e.g. '4 / 5'.",
     "placeholders": {
-      "points": {
+      "max": {
         "type": "String"
       },
-      "max": {
+      "points": {
         "type": "String"
       }
     }
   },
   "estimatedBand": "Estimated Band",
+  "@estimatedBand": {
+    "description": "Label of the estimated band score (1-6) on the results screen."
+  },
   "levelUp": "Level up: next exercises at level {level}.",
   "@levelUp": {
+    "description": "After an exercise: the level goes up. {level} is 1 to 5.",
     "placeholders": {
       "level": {
         "type": "int"
@@ -347,6 +760,7 @@
   },
   "levelDown": "Level adjusted to {level} to consolidate.",
   "@levelDown": {
+    "description": "After an exercise: the level goes down, said kindly.",
     "placeholders": {
       "level": {
         "type": "int"
@@ -355,6 +769,7 @@
   },
   "levelSame": "Level {level} kept.",
   "@levelSame": {
+    "description": "After an exercise: the level stays the same.",
     "placeholders": {
       "level": {
         "type": "int"
@@ -362,36 +777,97 @@
     }
   },
   "reviewAnswers": "Review your answers",
+  "@reviewAnswers": {
+    "description": "Section title on the results screen."
+  },
   "practiseAgain": "Practise Again",
+  "@practiseAgain": {
+    "description": "Button label: keep it short (about 20 characters). Starts the same kind of exercise again."
+  },
   "allCorrect": "Every answer is correct.",
+  "@allCorrect": {
+    "description": "Shown when every answer is right."
+  },
   "feedbackTitle": "AI Coaching Feedback",
+  "@feedbackTitle": {
+    "description": "Title of the coach feedback screen."
+  },
   "onDeviceBadge": "Offline Analysis Pack",
+  "@onDeviceBadge": {
+    "description": "Badge: this feedback was made by the offline analysis pack. Never name the AI model."
+  },
   "rulesBadge": "Rule-based rubric",
+  "@rulesBadge": {
+    "description": "Badge: this feedback was made by the rule-based rubric (no AI)."
+  },
   "taskScore": "Task score {score} / 5",
   "@taskScore": {
+    "description": "Score of a writing or speaking task on the official 0-5 task scale.",
     "placeholders": {
       "score": {
         "type": "String"
       }
     }
   },
-  "criteria": "Criteria",
   "whatWentWell": "What You Did Well",
+  "@whatWentWell": {
+    "description": "Feedback section title: strengths."
+  },
   "priorityImprovements": "Priority Improvements",
+  "@priorityImprovements": {
+    "description": "Feedback section title: the 2 or 3 most important things to improve."
+  },
   "modelReformulation": "Model Reformulation",
+  "@modelReformulation": {
+    "description": "Feedback section title: the learner's answer rewritten in better English."
+  },
   "copy": "Copy",
+  "@copy": {
+    "description": "Button label: keep it short (about 20 characters). Copies the text."
+  },
   "copied": "Copied",
+  "@copied": {
+    "description": "Confirmation after copying."
+  },
   "addToPlan": "Add to 7-Day Revision Plan",
+  "@addToPlan": {
+    "description": "Button label: keep it short (about 20 characters). Adds the feedback's priorities to the study plan."
+  },
   "addedToPlan": "Your 7-day plan now targets these priorities.",
+  "@addedToPlan": {
+    "description": "Confirmation after adding priorities to the plan."
+  },
   "coachUnavailable": "The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.",
+  "@coachUnavailable": {
+    "description": "Error when no correction method is available. 'Rule-based fallback' is the name of a setting."
+  },
   "openSettings": "Open Settings",
-  "feedbackLanguageNote": "Feedback is written in English, the language of the test.",
+  "@openSettings": {
+    "description": "Button label: keep it short (about 20 characters). Opens the settings."
+  },
+  "feedbackLanguageNote": "The model answer stays in English, the language of the test.",
+  "@feedbackLanguageNote": {
+    "description": "Note under the model answer, which stays in English."
+  },
   "coachTitle": "AI Coach",
+  "@coachTitle": {
+    "description": "Title of the coach tab."
+  },
   "coachIntro": "Corrects your Writing and Speaking with the TOEFL criteria: strengths, 2–3 priorities and a model answer.",
+  "@coachIntro": {
+    "description": "Introduction on the coach tab."
+  },
   "modelReady": "Downloaded & Ready",
+  "@modelReady": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model."
+  },
   "modelNotInstalled": "Not downloaded",
+  "@modelNotInstalled": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model."
+  },
   "modelDownloading": "Downloading… {percent}%",
   "@modelDownloading": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.",
     "placeholders": {
       "percent": {
         "type": "int"
@@ -399,20 +875,60 @@
     }
   },
   "modelErrorWifi": "Connect to Wi-Fi to download, or turn off \"Wi-Fi only\".",
+  "@modelErrorWifi": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model."
+  },
   "modelErrorFailed": "Download failed. Check your connection and try again.",
+  "@modelErrorFailed": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model."
+  },
   "modelErrorDevice": "This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.",
+  "@modelErrorDevice": {
+    "description": "Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model."
+  },
   "usingRules": "Until the pack is ready, the rule-based rubric corrects your answers.",
+  "@usingRules": {
+    "description": "Note while the offline pack is not ready."
+  },
   "coachedTasks": "Coached tasks",
+  "@coachedTasks": {
+    "description": "Section title: tasks corrected by the coach."
+  },
   "recurringBlockers": "Your recurring blockers",
+  "@recurringBlockers": {
+    "description": "Section title: the learner's recurring weaknesses."
+  },
   "noBlockers": "No blocker identified yet.",
+  "@noBlockers": {
+    "description": "Shown when no recurring weakness has been found."
+  },
   "recentFeedback": "Recent feedback",
+  "@recentFeedback": {
+    "description": "Section title: latest feedback."
+  },
   "noFeedback": "Submit a Writing or Speaking task to get your first feedback.",
+  "@noFeedback": {
+    "description": "Shown before the first corrected task."
+  },
   "downloadModel": "Download the Pack",
+  "@downloadModel": {
+    "description": "Button label: keep it short (about 20 characters). Downloads the offline analysis pack."
+  },
   "welcomeTitle": "Find your TOEFL level",
+  "@welcomeTitle": {
+    "description": "Title of the first screen after signing in."
+  },
   "welcomeBody": "A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.",
+  "@welcomeBody": {
+    "description": "Text of the first screen after signing in."
+  },
   "yourName": "Your first name",
+  "@yourName": {
+    "description": "Label of the first-name field."
+  },
   "diagnosticKicker": "{minutes} MIN CONDENSED",
   "@diagnosticKicker": {
+    "description": "Small uppercase badge, e.g. '30 MIN CONDENSED'. {minutes} is a number. Uppercase if your script has it.",
     "placeholders": {
       "minutes": {
         "type": "int"
@@ -420,26 +936,84 @@
     }
   },
   "diagnosticCardTitle": "Free Diagnostic Test",
+  "@diagnosticCardTitle": {
+    "description": "Title of the free diagnostic card."
+  },
   "diagnosticCardBody": "Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.",
+  "@diagnosticCardBody": {
+    "description": "Text of the free diagnostic card. Keep the skill names as in your 'skill' translations."
+  },
   "skipForNow": "Skip for now",
+  "@skipForNow": {
+    "description": "Button label: keep it short (about 20 characters). Skips the diagnostic."
+  },
   "plansTitle": "Plans",
+  "@plansTitle": {
+    "description": "Section title: subscription plans."
+  },
   "planFreeName": "Free Starter",
+  "@planFreeName": {
+    "description": "Plans screen, free plan card."
+  },
   "planFreePrice": "$0",
+  "@planFreePrice": {
+    "description": "Plans screen, free plan card."
+  },
   "planFreeFeature1": "Condensed diagnostic",
+  "@planFreeFeature1": {
+    "description": "Plans screen, free plan card."
+  },
   "planFreeFeature2": "Guided and timed practice in all four skills",
+  "@planFreeFeature2": {
+    "description": "Plans screen, free plan card."
+  },
   "planFreeFeature3": "Offline AI Coach on your phone",
+  "@planFreeFeature3": {
+    "description": "Plans screen, free plan card."
+  },
   "planPassName": "Exam Pass",
+  "@planPassName": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "planPassPrice": "$29 / month",
+  "@planPassPrice": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "planPassDuration": "1 to 3 Months",
+  "@planPassDuration": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "planPassFeature1": "Full-length timed mock tests",
+  "@planPassFeature1": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "planPassFeature2": "Larger question banks",
+  "@planPassFeature2": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "planPassFeature3": "Detailed progress reports",
+  "@planPassFeature3": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
   "mostPopular": "Most Popular",
+  "@mostPopular": {
+    "description": "Badge on the recommended plan."
+  },
   "comingSoon": "Coming Soon",
+  "@comingSoon": {
+    "description": "Badge: not available yet."
+  },
   "currentPlan": "Current Plan",
+  "@currentPlan": {
+    "description": "Badge on the learner's current plan."
+  },
   "diagnosticTitle": "Diagnostic",
+  "@diagnosticTitle": {
+    "description": "Title of the diagnostic test screen."
+  },
   "partOf": "Part {current} of {total}",
   "@partOf": {
+    "description": "Progress in the diagnostic, e.g. 'Part 2 of 4'.",
     "placeholders": {
       "current": {
         "type": "int"
@@ -450,24 +1024,72 @@
     }
   },
   "diagnosticSaving": "Calculating your baseline…",
+  "@diagnosticSaving": {
+    "description": "Shown while the diagnostic results are computed."
+  },
   "baselineTitle": "Your Baseline",
+  "@baselineTitle": {
+    "description": "Title of the diagnostic results: the learner's starting level."
+  },
   "diagnosticComplete": "Diagnostic Complete",
+  "@diagnosticComplete": {
+    "description": "Badge at the top of the diagnostic results."
+  },
   "priorityBlocker": "Priority Blocker",
+  "@priorityBlocker": {
+    "description": "Label of the main weakness found by the diagnostic."
+  },
   "generatePlan": "Generate My 7-Day AI Plan",
+  "@generatePlan": {
+    "description": "Button label: keep it short (about 20 characters). Creates the 7-day plan from the diagnostic."
+  },
   "planGenerated": "Your 7-day plan is ready.",
+  "@planGenerated": {
+    "description": "Confirmation that the 7-day plan was created."
+  },
   "startingLevels": "Starting levels are set for adaptive practice.",
+  "@startingLevels": {
+    "description": "Note: starting levels were set from the diagnostic."
+  },
   "statsTitle": "Progress",
+  "@statsTitle": {
+    "description": "Title of the statistics tab."
+  },
   "scoreEvolution": "Score Evolution",
+  "@scoreEvolution": {
+    "description": "Chart title: score over time."
+  },
   "last30Days": "Last 30 days",
+  "@last30Days": {
+    "description": "Chart period."
+  },
   "notEnoughData": "Complete a few sessions to see your curve.",
+  "@notEnoughData": {
+    "description": "Shown when there is not enough data for the chart."
+  },
   "skillMastery": "Skill Mastery",
+  "@skillMastery": {
+    "description": "Section title: level in each skill."
+  },
   "recentSessions": "Recent Sessions",
+  "@recentSessions": {
+    "description": "Section title: latest sessions."
+  },
   "noSessions": "No sessions yet.",
-  "diagnosticTag": "Diagnostic",
+  "@noSessions": {
+    "description": "Shown before the first session."
+  },
   "today": "Today",
+  "@today": {
+    "description": "Relative date in a list."
+  },
   "yesterday": "Yesterday",
+  "@yesterday": {
+    "description": "Relative date in a list."
+  },
   "targetBand": "Target {band}",
   "@targetBand": {
+    "description": "Target band score line on the chart, e.g. 'Target 5.0'.",
     "placeholders": {
       "band": {
         "type": "String"
@@ -476,6 +1098,7 @@
   },
   "chartSemantics": "Overall band over the last 30 days, latest {band}",
   "@chartSemantics": {
+    "description": "Screen reader description of the score chart. {band} is the latest score.",
     "placeholders": {
       "band": {
         "type": "String"
@@ -483,11 +1106,24 @@
     }
   },
   "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings tab."
+  },
   "offlineCoach": "Offline Analysis Pack",
+  "@offlineCoach": {
+    "description": "Settings section title for the offline analysis pack. Never name the AI model."
+  },
   "packStandardHint": "Best feedback. Suits phones with 8 GB of RAM or more.",
+  "@packStandardHint": {
+    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+  },
   "packCompactHint": "Lighter pack for phones with less memory.",
+  "@packCompactHint": {
+    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+  },
   "modelSize": "{size} GB",
   "@modelSize": {
+    "description": "Download size, e.g. '3.7 GB'. Use the local abbreviation for gigabytes.",
     "placeholders": {
       "size": {
         "type": "String"
@@ -495,21 +1131,72 @@
     }
   },
   "wifiOnly": "Download on Wi-Fi only",
+  "@wifiOnly": {
+    "description": "Settings switch: download only on Wi-Fi."
+  },
   "verifyModel": "Verify",
+  "@verifyModel": {
+    "description": "Button label: keep it short (about 20 characters). Checks the downloaded pack."
+  },
   "removeModel": "Remove",
+  "@removeModel": {
+    "description": "Button label: keep it short (about 20 characters). Deletes the downloaded pack."
+  },
   "removeModelConfirm": "Remove the pack from this phone? You can download it again later.",
+  "@removeModelConfirm": {
+    "description": "Dialog text before deleting the pack."
+  },
   "preferences": "Preferences",
+  "@preferences": {
+    "description": "Settings section title."
+  },
   "language": "Language",
+  "@language": {
+    "description": "Settings row and picker title: interface language."
+  },
   "languageSystem": "System",
+  "@languageSystem": {
+    "description": "First choice of the language picker: follow the phone's language."
+  },
   "displayName": "First name",
+  "@displayName": {
+    "description": "Settings row: the learner's first name."
+  },
   "reminderTime": "Daily study reminder",
+  "@reminderTime": {
+    "description": "Settings row: time of the daily study reminder."
+  },
   "reminderNote": "Saved for a later version: reminders are not sent yet.",
+  "@reminderNote": {
+    "description": "Note under the reminder setting."
+  },
+  "explanationsInEnglish": "Explanations in English",
+  "@explanationsInEnglish": {
+    "description": "Settings switch (title)."
+  },
+  "explanationsInEnglishHint": "Show hints, explanations and coach feedback in English instead of the interface language. The tests are always in English.",
+  "@explanationsInEnglishHint": {
+    "description": "Settings switch (explanation under the title)."
+  },
   "ruleFallback": "Rule-based fallback",
+  "@ruleFallback": {
+    "description": "Settings switch: correct answers with the rule-based rubric when the offline pack cannot."
+  },
   "ruleFallbackHint": "Correct answers with the rubric when the model is unavailable.",
+  "@ruleFallbackHint": {
+    "description": "Explanation under the rule-based fallback switch."
+  },
   "targetScore": "Target band",
+  "@targetScore": {
+    "description": "Settings row: target band score."
+  },
   "about": "About",
+  "@about": {
+    "description": "Settings section title."
+  },
   "versionLabel": "Version {version}",
   "@versionLabel": {
+    "description": "App version, e.g. 'Version 1.0.0'.",
     "placeholders": {
       "version": {
         "type": "String"
@@ -517,13 +1204,32 @@
     }
   },
   "trademark": "TOEFL and TOEFL iBT are registered trademarks of ETS. TOEFL MASTER is an independent educational app, not endorsed or approved by ETS.",
+  "@trademark": {
+    "description": "Legal notice required on the login and settings screens. Keep the meaning exact: the app is independent and not endorsed by ETS; TOEFL and TOEFL iBT stay as written."
+  },
   "estimateDisclaimer": "Scores are pedagogical estimates, not official TOEFL scores.",
+  "@estimateDisclaimer": {
+    "description": "Legal note: the scores are estimates, not official TOEFL scores. Keep the meaning exact."
+  },
   "retakeDiagnostic": "Retake the diagnostic",
+  "@retakeDiagnostic": {
+    "description": "Button label: keep it short (about 20 characters). Starts the diagnostic again."
+  },
   "resetProgress": "Reset progress",
+  "@resetProgress": {
+    "description": "Button label: keep it short (about 20 characters). Deletes all progress."
+  },
   "resetConfirm": "Delete every session, level and the revision plan?",
+  "@resetConfirm": {
+    "description": "Dialog text before deleting all progress."
+  },
   "resetAction": "Reset",
+  "@resetAction": {
+    "description": "Button label: keep it short (about 20 characters). Confirms deleting all progress."
+  },
   "moduleLabel": "Module {module}",
   "@moduleLabel": {
+    "description": "Part of a timed section, e.g. 'Module 1'.",
     "placeholders": {
       "module": {
         "type": "int"
@@ -531,10 +1237,20 @@
     }
   },
   "adaptiveEasier": "Adaptive: Easier",
+  "@adaptiveEasier": {
+    "description": "Badge: Module 2 is easier, based on Module 1."
+  },
   "adaptiveHarder": "Adaptive: Harder",
+  "@adaptiveHarder": {
+    "description": "Badge: Module 2 is harder, based on Module 1."
+  },
   "adaptiveSame": "Adaptive: Same level",
+  "@adaptiveSame": {
+    "description": "Badge: Module 2 stays at the same level."
+  },
   "moduleComplete": "Module {module} complete",
   "@moduleComplete": {
+    "description": "Shown at the end of a module, e.g. 'Module 1 complete'.",
     "placeholders": {
       "module": {
         "type": "int"
@@ -542,9 +1258,16 @@
     }
   },
   "module2Intro": "Module 2 adapts to how you did in Module 1.",
+  "@module2Intro": {
+    "description": "Shown before Module 2."
+  },
   "sectionComplete": "Section complete",
+  "@sectionComplete": {
+    "description": "Title at the end of a timed section."
+  },
   "sectionBand": "{skill} section",
   "@sectionBand": {
+    "description": "Score label for a section. {skill} is a skill name.",
     "placeholders": {
       "skill": {
         "type": "String"
@@ -552,20 +1275,84 @@
     }
   },
   "showTable": "Show data table",
+  "@showTable": {
+    "description": "Button label: keep it short (about 20 characters). Shows the chart data as a table (accessibility)."
+  },
   "showChart": "Show chart",
+  "@showChart": {
+    "description": "Button label: keep it short (about 20 characters). Shows the chart again."
+  },
   "progressHeader": "Progress",
+  "@progressHeader": {
+    "description": "Settings section title."
+  },
   "modelChoiceLabel": "Pack version",
+  "@modelChoiceLabel": {
+    "description": "Settings: choice between the Standard and Compact packs."
+  },
   "nameNotSet": "Not set",
+  "@nameNotSet": {
+    "description": "Shown when no first name is set."
+  },
   "actionSave": "Save",
+  "@actionSave": {
+    "description": "Button label: keep it short (about 20 characters). Saves."
+  },
   "packStandard": "Standard",
+  "@packStandard": {
+    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+  },
   "packCompact": "Compact",
+  "@packCompact": {
+    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+  },
+  "loginTagline": "Your personal coach for the TOEFL iBT",
+  "@loginTagline": {
+    "description": "Login screen, under the logo. Keep 'TOEFL iBT'."
+  },
+  "loginTitle": "Welcome",
+  "@loginTitle": {
+    "description": "Login screen card title: one word if possible."
+  },
+  "loginBody": "Sign in with your Google account to start. Your progress and your plan stay safe and follow you on every phone.",
+  "@loginBody": {
+    "description": "Login screen card text: why signing in with Google is required."
+  },
+  "loginBenefitSync": "Progress saved and synced across your phones",
+  "@loginBenefitSync": {
+    "description": "Login screen, benefit 1 (with a cloud icon)."
+  },
+  "loginBenefitPlan": "A 7-day plan that adapts to your results",
+  "@loginBenefitPlan": {
+    "description": "Login screen, benefit 2 (with a calendar icon)."
+  },
+  "loginBenefitAlerts": "Notified as soon as new exercises and lessons arrive",
+  "@loginBenefitAlerts": {
+    "description": "Login screen, benefit 3 (with a bell icon)."
+  },
+  "loginOffline": "No internet connection. Signing in needs the internet; afterwards the app also works offline.",
+  "@loginOffline": {
+    "description": "Login screen error when there is no internet connection."
+  },
+  "sessionExpired": "Your session has expired. Please sign in again: your progress on this phone is kept.",
+  "@sessionExpired": {
+    "description": "Login screen message when the server ended the session."
+  },
   "accountHeader": "Account & Sync",
-  "accountGuestTitle": "Back up your progress",
-  "accountGuestBody": "Sign in to save your work, find it on another phone and be told when new lessons arrive. The app keeps working without an account.",
+  "@accountHeader": {
+    "description": "Settings section title: the learner's account and synchronisation."
+  },
   "signInGoogle": "Continue with Google",
+  "@signInGoogle": {
+    "description": "Google sign-in button. Use the wording Google uses in your language for 'Continue with Google' (it appears in Google's own sign-in screens)."
+  },
   "signInDev": "Developer sign-in",
+  "@signInDev": {
+    "description": "Developers only (debug builds). May stay in English."
+  },
   "signInFailed": "Sign-in failed: {reason}",
   "@signInFailed": {
+    "description": "Sign-in error. {reason} is a technical reason, often in English.",
     "placeholders": {
       "reason": {
         "type": "String"
@@ -573,8 +1360,12 @@
     }
   },
   "syncNow": "Sync now",
+  "@syncNow": {
+    "description": "Settings, account card: state of the synchronisation with the server."
+  },
   "syncLast": "Last sync: {time}",
   "@syncLast": {
+    "description": "Settings, account card: state of the synchronisation with the server.",
     "placeholders": {
       "time": {
         "type": "String"
@@ -582,12 +1373,28 @@
     }
   },
   "syncNever": "Not synced yet",
+  "@syncNever": {
+    "description": "Settings, account card: state of the synchronisation with the server."
+  },
   "syncRunning": "Syncing…",
+  "@syncRunning": {
+    "description": "Settings, account card: state of the synchronisation with the server."
+  },
   "syncOffline": "Offline. Your work is saved on this phone and will sync later.",
+  "@syncOffline": {
+    "description": "Settings, account card: state of the synchronisation with the server."
+  },
   "syncFailed": "Sync failed. It will be retried automatically.",
+  "@syncFailed": {
+    "description": "Settings, account card: state of the synchronisation with the server."
+  },
   "signOut": "Sign out",
+  "@signOut": {
+    "description": "Button label: keep it short (about 20 characters). Signs out."
+  },
   "signOutPending": "{count, plural, =1{1 result has not reached the server yet. Signing out now deletes it from this phone.} other{{count} results have not reached the server yet. Signing out now deletes them from this phone.}}",
   "@signOutPending": {
+    "description": "Dialog before signing out when some results have not been uploaded.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -595,15 +1402,36 @@
     }
   },
   "signOutAnyway": "Sign out anyway",
+  "@signOutAnyway": {
+    "description": "Button label: keep it short (about 20 characters). Signs out despite unsent results."
+  },
   "deleteAccount": "Delete my account",
+  "@deleteAccount": {
+    "description": "Button label: keep it short (about 20 characters). Deletes the account (red)."
+  },
   "deleteAccountConfirm": "Delete your account and all your progress on our server? This cannot be undone.",
+  "@deleteAccountConfirm": {
+    "description": "Dialog text before deleting the account."
+  },
   "deleteAccountFailed": "The account could not be deleted. Check your connection and try again.",
+  "@deleteAccountFailed": {
+    "description": "Error when the account could not be deleted."
+  },
   "resetNeedsNetwork": "Connect to the internet to reset your account's progress.",
+  "@resetNeedsNetwork": {
+    "description": "Error: resetting progress needs the internet."
+  },
   "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Title of the notifications screen."
+  },
   "notificationsEmpty": "No notifications yet. New lessons and exercises will show up here.",
-  "notificationsSignIn": "Sign in from Settings to receive notifications.",
+  "@notificationsEmpty": {
+    "description": "Shown when there are no notifications."
+  },
   "notificationsSemantics": "{count, plural, =0{Notifications} =1{Notifications, 1 unread} other{Notifications, {count} unread}}",
   "@notificationsSemantics": {
+    "description": "Screen reader label of the bell button with the unread count.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -611,9 +1439,16 @@
     }
   },
   "bannerOpen": "Open",
+  "@bannerOpen": {
+    "description": "Button label: keep it short (about 20 characters). In the banner at the top of the screen: opens the new content."
+  },
   "newContentTitle": "New content available",
+  "@newContentTitle": {
+    "description": "Banner title when new exercises or lessons arrive."
+  },
   "newContentBody": "{count, plural, =1{1 new item is ready.} other{{count} new items are ready.}}",
   "@newContentBody": {
+    "description": "Banner text when new exercises or lessons arrive.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -621,14 +1456,343 @@
     }
   },
   "coursesTitle": "Lessons",
+  "@coursesTitle": {
+    "description": "Title of the lessons screen."
+  },
   "coursesEmpty": "No lessons yet. They download automatically when you are online.",
+  "@coursesEmpty": {
+    "description": "Shown when no lesson has been downloaded yet."
+  },
   "coursesEntry": "Lessons & Methods",
+  "@coursesEntry": {
+    "description": "Card title on the practice tab, opens the lessons."
+  },
   "coursesEntryCount": "{count, plural, =0{Downloaded when you are online} =1{1 lesson, readable offline} other{{count} lessons, readable offline}}",
   "@coursesEntryCount": {
+    "description": "Card text under 'Lessons & Methods'.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
+  },
+  "fbClearPositionTitle": "Clear position",
+  "@fbClearPositionTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbClearPositionBody": "You state where you stand early, so your contribution is easy to follow.",
+  "@fbClearPositionBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbJoinDiscussionTitle": "You join the discussion",
+  "@fbJoinDiscussionTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbJoinDiscussionBody": "Referring to a classmate's post shows you are contributing to a real conversation.",
+  "@fbJoinDiscussionBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbConcreteSupportTitle": "Concrete support",
+  "@fbConcreteSupportTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbConcreteSupportBody": "Your example or detail makes the argument convincing.",
+  "@fbConcreteSupportBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbEveryPointCoveredTitle": "Every point covered",
+  "@fbEveryPointCoveredTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbEveryPointCoveredBody": "Your email addresses each thing the task asks you to do.",
+  "@fbEveryPointCoveredBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbPoliteRequestsTitle": "Polite requests",
+  "@fbPoliteRequestsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbPoliteRequestsBody": "Phrases such as \"Could you…\" keep the tone appropriate for the reader.",
+  "@fbPoliteRequestsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbLinkedIdeasTitle": "Linked ideas",
+  "@fbLinkedIdeasTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbLinkedIdeasBody": "You use several different transitions to connect your sentences.",
+  "@fbLinkedIdeasBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbWellDevelopedTitle": "Well developed",
+  "@fbWellDevelopedTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbWellDevelopedBody": "At {words, plural, =1{1 word} other{{words} words}} you go beyond the minimum for this task.",
+  "@fbWellDevelopedBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "fbCompletedTaskTitle": "You completed the task",
+  "@fbCompletedTaskTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbCompletedTaskBody": "Writing a full answer under time pressure is the first step; now let us make it stronger.",
+  "@fbCompletedTaskBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbCoverBulletsTitle": "Cover every bullet point",
+  "@fbCoverBulletsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbCoverBulletsBody": "Raters check that the email does all three things asked. Give each one at least a sentence.",
+  "@fbCoverBulletsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbOpenGreetingTitle": "Open with a greeting",
+  "@fbOpenGreetingTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbOpenGreetingBody": "Start with \"Dear…\" or \"Hi…\" followed by the reader's name or role.",
+  "@fbOpenGreetingBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbCloseEmailTitle": "Close the email properly",
+  "@fbCloseEmailTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbCloseEmailBody": "End with a line such as \"Thank you for your help. Best regards,\" and your name.",
+  "@fbCloseEmailBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbOpinionFirstTitle": "State your opinion first",
+  "@fbOpinionFirstTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbOpinionFirstBody": "Open with one sentence that answers the professor's question, for example \"I believe…\".",
+  "@fbOpinionFirstBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbAddExampleTitle": "Add a specific example",
+  "@fbAddExampleTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbAddExampleBody": "Support your main reason with one concrete case introduced by \"For example\".",
+  "@fbAddExampleBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbRespondClassmateTitle": "Respond to a classmate",
+  "@fbRespondClassmateTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbRespondClassmateBody": "Mention {name}'s idea, then agree or explain why you see it differently.",
+  "@fbRespondClassmateBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fbDevelopAnswerTitle": "Develop your answer",
+  "@fbDevelopAnswerTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbDevelopAnswerBody": "Aim for at least {words, plural, =1{1 word} other{{words} words}}: add a reason and explain why it matters.",
+  "@fbDevelopAnswerBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "fbVaryTransitionsTitle": "Vary your transitions",
+  "@fbVaryTransitionsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbVaryTransitionsBody": "You repeat \"{word}\". Alternate with \"In addition\", \"Consequently\" or \"As a result\".",
+  "@fbVaryTransitionsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "fbCapitalizationTitle": "Check capitalization",
+  "@fbCapitalizationTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbCapitalizationBody": "Start every sentence with a capital letter and always write \"I\" in capitals.",
+  "@fbCapitalizationBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbBroadenVocabularyTitle": "Broaden your vocabulary",
+  "@fbBroadenVocabularyTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbBroadenVocabularyBody": "Several words come back often. Use synonyms to show range.",
+  "@fbBroadenVocabularyBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbConversationalPaceTitle": "Conversational pace",
+  "@fbConversationalPaceTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbConversationalPaceBody": "About {wpm, plural, =1{1 word} other{{wpm} words}} per minute: natural and easy to follow.",
+  "@fbConversationalPaceBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "wpm": {
+        "type": "int"
+      }
+    }
+  },
+  "fbPersonalExamplesTitle": "Personal examples",
+  "@fbPersonalExamplesTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbPersonalExamplesBody": "You support your answers with your own experience, as the interview invites.",
+  "@fbPersonalExamplesBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbClearOpinionsTitle": "Clear opinions",
+  "@fbClearOpinionsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbClearOpinionsBody": "When asked for your view, you state it directly before explaining.",
+  "@fbClearOpinionsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbFewHesitationsTitle": "Few hesitations",
+  "@fbFewHesitationsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbFewHesitationsBody": "Fillers such as \"um\" are rare and do not get in the way of meaning.",
+  "@fbFewHesitationsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbAnsweredEveryTitle": "You answered every question",
+  "@fbAnsweredEveryTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbAnsweredEveryBody": "Keeping the conversation going under time pressure is the core skill. Keep practising aloud daily.",
+  "@fbAnsweredEveryBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbUseFullTimeTitle": "Use the full 45 seconds",
+  "@fbUseFullTimeTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbUseFullTimeBody": "You spoke for about {seconds, plural, =1{1 second} other{{seconds} seconds}} per question. Add a reason and an example to each answer.",
+  "@fbUseFullTimeBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "fbBuildFluencyTitle": "Build fluency",
+  "@fbBuildFluencyTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbBuildFluencyBody": "Your pace was slow. Rehearse openers such as \"The main reason is…\" until they come automatically.",
+  "@fbBuildFluencyBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbReduceFillersTitle": "Reduce fillers",
+  "@fbReduceFillersTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbReduceFillersBody": "We counted {count, plural, =1{1 filler} other{{count} fillers}}. A short silent pause sounds more confident than \"um\".",
+  "@fbReduceFillersBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fbGiveExamplesTitle": "Give examples",
+  "@fbGiveExamplesTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbGiveExamplesBody": "The first questions ask about your experience: describe one specific moment for each.",
+  "@fbGiveExamplesBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbLinkIdeasTitle": "Link your ideas",
+  "@fbLinkIdeasTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbLinkIdeasBody": "Use connectors such as \"because\", \"for example\" and \"on the other hand\" between sentences.",
+  "@fbLinkIdeasBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbFirstAttemptTitle": "A first attempt",
+  "@fbFirstAttemptTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbFirstAttemptBody": "There was almost nothing to assess this time. Try again and write or speak as much as you can.",
+  "@fbFirstAttemptBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbFullAnswerTitle": "Produce a full answer",
+  "@fbFullAnswerTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbFullAnswerBody": "A blank or very short answer scores 0. Start with one sentence that answers the question.",
+  "@fbFullAnswerBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbUseModelTitle": "Use the model answer",
+  "@fbUseModelTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbUseModelBody": "Read the reformulation below aloud, then try the task again in your own words.",
+  "@fbUseModelBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbVaryStructureTitle": "Vary sentence structure",
+  "@fbVaryStructureTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbVaryStructureBody": "Mix short sentences with longer ones that use \"although\", \"which\" or \"because\".",
+  "@fbVaryStructureBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "fbPreciseWordsTitle": "Use more precise words",
+  "@fbPreciseWordsTitle": {
+    "description": "Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English."
+  },
+  "fbPreciseWordsBody": "Replace general words such as \"good\" or \"things\" with precise vocabulary.",
+  "@fbPreciseWordsBody": {
+    "description": "Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks."
+  },
+  "criterionElaboration": "Elaboration",
+  "@criterionElaboration": {
+    "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
+  },
+  "criterionLanguageRange": "Language range",
+  "@criterionLanguageRange": {
+    "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
+  },
+  "criterionAccuracy": "Accuracy",
+  "@criterionAccuracy": {
+    "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
+  },
+  "criterionSocialConventions": "Social conventions",
+  "@criterionSocialConventions": {
+    "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
+  },
+  "criterionPaceFluency": "Pace & fluency",
+  "@criterionPaceFluency": {
+    "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
   }
 }

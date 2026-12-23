@@ -6,6 +6,7 @@ import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'task_kit.dart';
+import '../../ui/english.dart';
 
 /// Complete the Words: type the missing letters inside the paragraph.
 class CompleteWordsView extends StatefulWidget {
@@ -129,16 +130,22 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
           ),
           const SizedBox(height: Space.md),
           AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(_item.title, style: context.text.titleLarge),
-                const SizedBox(height: Space.md),
-                Text.rich(
-                  TextSpan(children: _spans(context)),
-                  style: context.text.bodyLarge?.copyWith(height: 2.1),
-                ),
-              ],
+            child: EnglishContent(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _item.title,
+                    textDirection: TextDirection.ltr,
+                    style: context.text.titleLarge,
+                  ),
+                  const SizedBox(height: Space.md),
+                  Text.rich(
+                    TextSpan(children: _spans(context)),
+                    style: context.text.bodyLarge?.copyWith(height: 2.1),
+                  ),
+                ],
+              ),
             ),
           ),
           if (_checked) ...[
@@ -186,7 +193,11 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Text(gap.shown, style: context.text.bodyLarge),
+          Text(
+            gap.shown,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyLarge,
+          ),
           SizedBox(
             width: width,
             child: TextField(

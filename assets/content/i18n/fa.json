@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "عنوان و جملهٔ اول ساعت‌های جدید را اعلام می‌کنند. دستیار دانشجو فقط یک جزئیات است.",
+    "hint": "عنوان اغلب هدف اطلاعیه را نشان می‌دهد."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "اطلاعیه می‌گوید کتابخانه «will now close at 5 p.m. instead of 6 p.m.‎»: ساعت 6 عصر زمان قبلی است.",
+    "hint": "به «instead of» دقت کنید: زمان جدید را از زمان قبلی جدا می‌کند."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo توضیح می‌دهد «my lab ran over»، یعنی کلاس آزمایشگاهش بیشتر از زمان پیش‌بینی‌شده طول کشید."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "«I owe you one» روشی غیررسمی برای تشکر و قول جبران در آینده است.",
+    "hint": "این یک اصطلاح است: آن را تحت‌اللفظی نخوانید."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "وقتی Leo از او می‌خواهد کلید را بیاورد، Maya پاسخ می‌دهد «I'll pick it up»."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "خط B در 28 دسامبر از 8 صبح تا 6 عصر کار می‌کند و مسافران بدون کارت دانشجویی 2 دلار می‌پردازند.",
+    "hint": "دو اطلاعات را کنار هم بگذارید: ساعت کار خط و قانون کرایه."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "تعطیل کردن یک خط در تعطیلات نشانهٔ تقاضای کم است. صفحه نمی‌گوید پارک بسته است."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "او می‌خواهد «before I sign the form» دربارهٔ حجم درسی او صحبت کند و پس از آن از درخواست حمایت خواهد کرد.",
+    "hint": "پیدا کنید از Daniel چه می‌خواهد و بعد چه اتفاقی می‌افتد."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "«Drop by» یعنی بی‌تشریفات سر زدن؛ اینجا در ساعت‌های مراجعه به استاد."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "او بر حجم درسی تأکید می‌کند: «especially since two of the courses have weekly labs»."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "پاراگراف 2 می‌گوید «the longer the run, the farther away the food». جهت را زاویه نشان می‌دهد، نه طول.",
+    "hint": "پاراگراف دو اطلاعات می‌دهد: یکی از زاویه و یکی از طول."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "متن توضیح می‌دهد که زنبورها «cannot see well in the dark»، پس حرکت را از راه دیگری حس می‌کنند.",
+    "hint": "در پاراگراف 2 کلمهٔ «because» را پیدا کنید."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "اگر زنبورها رقصشان را با حرکت خورشید تنظیم می‌کنند، حتماً گذر زمان را دنبال می‌کنند.",
+    "hint": "استنباط عیناً در متن نوشته نشده است. اگر زنبورها خود را با حرکت خورشید تطبیق می‌دهند، چه چیزی باید درست باشد؟"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "سطح عمودی مستقیم رو به بالاست، پس «upright» نزدیک‌ترین معنا را دارد."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "هر سه پاراگراف توضیح می‌دهند که رقص چگونه جای غذا را به زنبورهای دیگر نشان می‌دهد."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "پاراگراف 1 همکاری مرجان و جلبک را معرفی می‌کند که بقیهٔ متن بر آن بنا شده است.",
+    "hint": "فکر کنید این پاراگراف خواننده را برای فهم پاراگراف 2 چگونه آماده می‌کند."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "مرجان سفیدشده «is not dead»، اما «without its main food source» است. گزینهٔ A با متن تناقض دارد.",
+    "hint": "مراقب کلمهٔ «not» باشید: یکی از گزینه‌ها خلاف متن را می‌گوید."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "تالاب‌ها با «such as» به‌عنوان نمونه‌ای از مناطقی با دمای متغیر معرفی می‌شوند.",
+    "hint": "«Such as» نمونه‌هایی از ایدهٔ قبلی می‌آورد."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "منتقدان می‌گویند این روش «treats the symptom rather than the cause»."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "مرجان جلبک‌ها را از بافت‌هایش بیرون می‌راند و به همین دلیل سفید می‌شود."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "پاراگراف با «Whereas» شروع می‌شود و دو روش برای بام‌ها را مقایسه می‌کند.",
+    "hint": "به «Whereas» در آغاز دقت کنید: نشانهٔ مقایسهٔ مستقیم است."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "این مصالح بعدازظهر تابش را جذب می‌کنند و پس از غروب آرام‌آرام آزادش می‌کنند."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "برگ‌ها نور خورشید را پیش از رسیدن به بام می‌گیرند."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "وزن و آبیاری ذکر شده‌اند و پاراگراف 3 اشاره می‌کند که بام‌ها به‌تنهایی کافی نیستند. هزینه هیچ‌جا ذکر نشده است.",
+    "hint": "در پرسش‌های NOT، هر گزینه را با متن مقایسه کنید و آن‌هایی را که در متن هست کنار بگذارید."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "در نظر گرفتن گرما به‌عنوان ویژگی کل محله‌ها («entire neighborhoods») یعنی یک ساختمان به‌تنهایی کافی نیست."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "این پاراگراف استدلال می‌کند که تفاوت‌ها رایج بودند و یکسان‌سازی آرمانی بلندمدت بود.",
+    "hint": "جمله‌ای را پیدا کنید که با «in this view» شروع می‌شود و نتیجهٔ پاراگراف را می‌گوید."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "«aspiration» هدفی است که برایش تلاش می‌شود؛ متن آن را با ویژگی‌ای که از قبل وجود دارد مقایسه می‌کند."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "اینکه نسخه‌های پر از خطا خوانش انتقادی را تشویق کردند غیرمنتظره است: همین تقابل همان پارادوکس است."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "غلط‌نامه «became a public record of correction»."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "پاراگراف 1 دیدگاه سنتی را می‌آورد؛ پاراگراف‌های 2 و 3 نشان می‌دهند پژوهش‌های تازه چگونه آن را پیچیده‌تر کرده‌اند."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "گوینده می‌پرسد آیا ناهار هنوز سرو می‌شود؛ فقط A با یک زمان پاسخ می‌دهد.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "گفتن یک مشکل یعنی درخواست راه‌حل: B راه‌حلی پیشنهاد می‌کند.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "پرسش منفی واقعیتی را تأیید می‌کند؛ A توضیح می‌دهد چرا گوینده غایب بود.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "«Would you mind if…‎» درخواستی مؤدبانه است؛ «Not at all» یعنی اجازه می‌دهد.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "«Pushed back» یعنی عقب افتاد؛ A به زمان اضافه واکنش نشان می‌دهد.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "گوینده تردید دارد؛ A با محدود کردن بخشی که باید بازنویسی شود او را مطمئن می‌کند.",
+    "hint": "فکر کنید گوینده واقعاً چه می‌خواهد: اطلاعات، کمک، اجازه یا اطمینان‌خاطر."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "پیش از دورهٔ ثبت‌نام، دانشجوها باید توافق هم‌اتاقی را امتحان کنند.",
+    "hint": "گوش دهید که از دانشجو خواسته می‌شود «before that» چه کاری انجام دهد."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "او می‌گوید اتاق‌های یک‌نفره گران‌ترند و اتاق دونفره «might suit you better».",
+    "hint": "«though» در پایان جمله ایدهٔ قبلی را محدود می‌کند."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "او می‌گوید «the chain came off on the hill». پسر خیال می‌کرد پنچر شده، اما دختر می‌گوید اوضاع بدتر است."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "پسر به ایستگاه تعمیر رایگان اشاره می‌کند و دختر می‌گوید «after we fix it».",
+    "hint": "پیش‌بینی بر اساس برنامه‌ای است که هر دو در پایان بر آن توافق می‌کنند."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "آگهی برای دانشجویان سال سوم و چهارم است و او می‌پرسد آیا باز هم ارزش درخواست دادن دارد."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "او پیشنهاد می‌کند پروژه‌ای بفرستد، اما می‌گوید «I can't promise anything».",
+    "hint": "به تضاد میان دعوت او و احتیاطش دقت کنید."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "زمان برنامه همان می‌ماند، اما به سالنی بزرگ‌تر منتقل می‌شود."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "اطلاعیه دلیل را می‌گوید: «Because so many of you signed up, it's moving to the large lecture hall.‎»"
+  },
+  "la-l3-award-q1": {
+    "explanation": "گوینده به Priya برای بردن یک جایزهٔ ملی تبریک می‌گوید."
+  },
+  "la-l3-award-q2": {
+    "explanation": "او آن را «a great example of what you can accomplish with the department's facilities» می‌نامد."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "استاد توضیح می‌دهد که چرا تولید نور در اعماق دریا رایج است و نمونه‌هایی از کاربردهای آن می‌آورد."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "ماهی ماهیگیر با نور باکتری‌هایی که در طعمه‌اش زندگی می‌کنند شکار را جذب می‌کند.",
+    "hint": "استاد این مثال را با «Take…‎» معرفی می‌کند: از کدام ایده پشتیبانی می‌کند؟"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "ابر درخشان مثل جوهر عمل می‌کند: دفاعی برای سردرگم کردن شکارچی است."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "اندام‌های نوری شکمی با نور بالا هماهنگ می‌شوند، پس شکارچی پایینی سایه‌اش را نمی‌بیند."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "گوینده مفهوم را تعریف می‌کند، سپس یک پیش‌فرض پنهان و یک مسئلهٔ عدالت را بررسی می‌کند."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "او می‌گوید این مفهوم «presumes that jobs can be spread across neighborhoods».",
+    "hint": "با دقت به کلمهٔ «presumes» گوش دهید."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "این‌ها نمونه‌هایی از صنایعی هستند که «cluster together»."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "او مزایا را معرفی می‌کند، اما بر یک پیش‌فرض و خطر نابرابری تأکید دارد."
+  },
+  "bs-l1-weekend": {
+    "explanation": "رویداد گذشته به شکل گذشتهٔ «went» نیاز دارد، نه «go»."
+  },
+  "bs-l1-library": {
+    "explanation": "«On the third floor»: برای طبقه‌های ساختمان از حرف اضافهٔ «on» استفاده می‌شود."
+  },
+  "bs-l2-trip": {
+    "explanation": "فاعل «the museum» مفرد است، پس فعل «was» می‌شود. «We visited on the last day» موزه را توصیف می‌کند."
+  },
+  "bs-l2-class": {
+    "explanation": "«The morning class» مفرد است، پس فعل ‎-s می‌گیرد: «conflicts»."
+  },
+  "bs-l3-advisor": {
+    "explanation": "ساختار «Ask someone to do something» به مصدر «to drop» نیاز دارد."
+  },
+  "bs-l3-recommend": {
+    "explanation": "«That» به چیز (کافه) اشاره دارد؛ «who» برای افراد به کار می‌رود."
+  },
+  "bs-l4-results": {
+    "explanation": "جملهٔ غیرمستقیم ترتیب جملهٔ خبری را حفظ می‌کند: «what we had expected»، نه شکل پرسشی."
+  },
+  "bs-l4-deadline": {
+    "explanation": "پس از «I am not sure whether» ترتیب جملهٔ خبری می‌آید: «the deadline has been extended»."
+  },
+  "bs-l5-funding": {
+    "explanation": "شرطی نوع سوم وارونه («Had the proposal arrived…‎») با «would have been» می‌آید."
+  },
+  "bs-l5-professor": {
+    "explanation": "وقتی «Not only» در آغاز جمله بیاید، فعل کمکی پیش از فاعل قرار می‌گیرد: «is she teaching»."
+  }
+}

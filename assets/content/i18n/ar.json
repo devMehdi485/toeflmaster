@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "يعلن العنوان والجملة الأولى عن المواعيد الجديدة. أما الطالب المساعد فمجرد تفصيل.",
+    "hint": "غالبًا ما يكشف العنوان عن الغرض من الإعلان."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "يقول الإعلان إن المكتبة «will now close at 5 p.m. instead of 6 p.m.‎»: فالساعة 6 مساءً هي الموعد السابق.",
+    "hint": "الانتباه إلى «instead of»: فهي تميّز الموعد الجديد من الموعد السابق."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "يوضح Leo أن «my lab ran over»، أي أن حصة المختبر استغرقت وقتًا أطول من المتوقع."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "«I owe you one» طريقة غير رسمية للشكر والوعد بردّ الجميل لاحقًا.",
+    "hint": "هذا تعبير اصطلاحي: لا يُقرأ حرفيًا."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "عندما يطلب Leo إحضار المفتاح، تجيب Maya: ‏«I'll pick it up»."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "يعمل الخط B يوم 28 ديسمبر من 8 صباحًا إلى 6 مساءً، ويدفع الركاب الذين لا يحملون بطاقة طالب دولارين.",
+    "hint": "الجمع بين معلومتين: مواعيد الخط وقاعدة الأجرة."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "إيقاف خط خلال العطلة يدل على انخفاض الطلب. ولا تذكر الصفحة أن الحديقة مغلقة."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "تريد مناقشة عبء الدراسة لديه «before I sign the form»، ثم ستدعم الطلب.",
+    "hint": "البحث عمّا تطلبه من Daniel وما سيحدث بعد ذلك."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "«Drop by» تعني المرور دون موعد رسمي، وهنا خلال الساعات المكتبية."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "تؤكد على عبء الدراسة: «especially since two of the courses have weekly labs»."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "تقول الفقرة 2: «the longer the run, the farther away the food». فالاتجاه تحدده الزاوية لا الطول.",
+    "hint": "تقدّم الفقرة معلومتين: واحدة من الزاوية وأخرى من الطول."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "يوضح النص أن النحل «cannot see well in the dark»، لذا يستشعر الحركة بطريقة أخرى.",
+    "hint": "البحث عن كلمة «because» في الفقرة 2."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "إذا كان النحل يعدّل رقصته مع حركة الشمس، فلا بد أنه يتتبع مرور الوقت.",
+    "hint": "الاستنتاج لا يُذكر حرفيًا في النص. إذا كان النحل يتكيّف مع حركة الشمس، فما الذي يجب أن يكون صحيحًا؟"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "السطح العمودي يمتد مستقيمًا إلى أعلى، لذا فإن «upright» هي الأقرب معنى."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "تشرح الفقرات الثلاث كيف تُعلم الرقصةُ بقيةَ النحل بمكان الغذاء."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "تقدّم الفقرة 1 الشراكة بين المرجان والطحالب، وهي الأساس الذي يقوم عليه بقية النص.",
+    "hint": "التفكير فيما تهيّئ له هذه الفقرة القارئ لفهم الفقرة 2."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "المرجان المبيضّ «is not dead»، لكنه «without its main food source». الخيار A يناقض النص.",
+    "hint": "الحذر من كلمة «not»: أحد الخيارات يقول عكس النص."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "تُذكر البحيرات الشاطئية بعد «such as» مثالًا على مناطق تتقلب فيها درجات الحرارة.",
+    "hint": "«Such as» تقدّم أمثلة على الفكرة السابقة."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "يقول المنتقدون إن هذا الأسلوب «treats the symptom rather than the cause»."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "يطرد المرجان الطحالب من أنسجته، فيبيضّ لونه."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "تبدأ الفقرة بـ«Whereas» وتقارن بين أسلوبين للأسطح.",
+    "hint": "الانتباه إلى «Whereas» في البداية: فهي تدل على مقارنة مباشرة."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "تمتص هذه المواد الإشعاع بعد الظهر، ثم تطلقه ببطء بعد الغروب."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "تحجب الأوراق ضوء الشمس قبل أن يصل إلى السطح."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "الوزن والري مذكوران، والفقرة 3 تلمّح إلى أن الأسطح وحدها لا تكفي. أما التكلفة فلا تُذكر أبدًا.",
+    "hint": "في أسئلة NOT، يُقارن كل خيار بالنص، ويُستبعد ما يرد فيه."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "معاملة الحرارة على أنها سمة لأحياء كاملة («entire neighborhoods») تعني أن مبنى واحدًا لا يكفي."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "ترى الفقرة أن التباين كان شائعًا، وأن التوحيد القياسي كان طموحًا طويل الأمد.",
+    "hint": "البحث عن الجملة التي تبدأ بـ«in this view» وتلخّص استنتاج الفقرة."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "«aspiration» هدف يُسعى إليه، ويقابله النص بسمة موجودة بالفعل."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "من غير المتوقع أن تكون النسخ المليئة بالأخطاء قد شجّعت القراءة النقدية: وهذا التناقض هو المفارقة."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "قائمة التصويبات «became a public record of correction»."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "تعرض الفقرة 1 الرأي التقليدي، وتبيّن الفقرتان 2 و3 كيف عقّدته الأبحاث الحديثة."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "يسأل المتحدث هل ما زال الغداء يُقدَّم، والخيار A وحده يجيب بوقت.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "ذكر مشكلة هو طلب لحل: والخيار B يقدّم حلًا.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "السؤال المنفي يتحقق من أمر واقع، والخيار A يشرح سبب غياب المتحدث.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "«Would you mind if…‎» طلب مهذب، و«Not at all» تعني الموافقة.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "«Pushed back» تعني التأجيل، والخيار A يتفاعل مع الوقت الإضافي.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "يُبدي المتحدث شكًّا، والخيار A يطمئنه بتحديد الجزء الذي يحتاج إلى إعادة كتابة.",
+    "hint": "التفكير فيما يريده المتحدث فعلًا: معلومة أم مساعدة أم إذن أم طمأنة."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "قبل فترة التقديم، على الطلاب تجربة اتفاق بين زملاء السكن.",
+    "hint": "الاستماع إلى ما يُطلب من الطالب فعله «before that»."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "تقول إن الغرف المفردة أغلى، وإن الغرفة المزدوجة «might suit you better».",
+    "hint": "كلمة «though» في نهاية الجملة تقيّد الفكرة السابقة."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "تقول: «the chain came off on the hill». ظنّ الشاب أنه ثقب في الإطار، لكنها تقول إن الأمر أسوأ."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "يذكر الشاب منصة الإصلاح المجانية، وتقول الشابة «after we fix it».",
+    "hint": "التوقع مبني على الخطة التي يتفقان عليها في النهاية."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "الإعلان موجّه لطلاب السنتين الثالثة والرابعة، وهي تسأل هل يستحق الأمر التقدم رغم ذلك."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "يدعوها إلى إرسال مشروع، لكنه يقول «I can't promise anything».",
+    "hint": "الانتباه إلى التباين بين دعوته وحذره."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "يبقى موعد الفعالية كما هو، لكنها تنتقل إلى قاعة أكبر."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "يذكر الإعلان السبب: «Because so many of you signed up, it's moving to the large lecture hall.‎»"
+  },
+  "la-l3-award-q1": {
+    "explanation": "يهنّئ المتحدث Priya على فوزها بجائزة وطنية."
+  },
+  "la-l3-award-q2": {
+    "explanation": "يصفها بأنها «a great example of what you can accomplish with the department's facilities»."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "تشرح المحاضرة لماذا يشيع إنتاج الضوء في أعماق البحار، وتعطي أمثلة على استخداماته."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "تجذب سمكة أبو الشص فرائسها بضوء البكتيريا الموجودة في طُعمها.",
+    "hint": "يُقدَّم المثال بعبارة «Take…‎»: ما الفكرة التي يدعمها؟"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "تعمل السحابة المضيئة عمل الحبر: إنها وسيلة دفاع تربك المفترس."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "تطابق الأعضاء المضيئة في البطن الضوءَ القادم من الأعلى، فلا يرى المفترس في الأسفل ظلّها."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "يعرّف المتحدث المفهوم، ثم يناقش افتراضًا ضمنيًا ومسألة تتعلق بالعدالة."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "يقول إن المفهوم «presumes that jobs can be spread across neighborhoods».",
+    "hint": "الإصغاء جيدًا إلى كلمة «presumes»."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "إنها أمثلة على صناعات «cluster together»."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "يعرض فوائده، لكنه يبرز افتراضًا وخطر عدم المساواة."
+  },
+  "bs-l1-weekend": {
+    "explanation": "الحدث الماضي يتطلب صيغة الماضي «went» لا «go»."
+  },
+  "bs-l1-library": {
+    "explanation": "«On the third floor»: يُستخدم حرف الجر «on» مع طوابق المبنى."
+  },
+  "bs-l2-trip": {
+    "explanation": "الفاعل «the museum» مفرد، لذا يكون الفعل «was». وعبارة «We visited on the last day» تصف المتحف."
+  },
+  "bs-l2-class": {
+    "explanation": "«The morning class» مفرد، لذا يأخذ الفعل اللاحقة ‎-s: ‏«conflicts»."
+  },
+  "bs-l3-advisor": {
+    "explanation": "تركيب «Ask someone to do something» يتطلب صيغة المصدر «to drop»."
+  },
+  "bs-l3-recommend": {
+    "explanation": "«That» تشير إلى شيء (المقهى)، أما «who» فتُستخدم للأشخاص."
+  },
+  "bs-l4-results": {
+    "explanation": "الجملة غير المباشرة تحافظ على ترتيب الجملة الخبرية: «what we had expected»، لا صيغة السؤال."
+  },
+  "bs-l4-deadline": {
+    "explanation": "بعد «I am not sure whether» يأتي ترتيب الجملة الخبرية: «the deadline has been extended»."
+  },
+  "bs-l5-funding": {
+    "explanation": "الشرط الثالث المقلوب («Had the proposal arrived…‎») يقترن بـ«would have been»."
+  },
+  "bs-l5-professor": {
+    "explanation": "عندما تتصدر «Not only» الجملة، يتقدم الفعل المساعد على الفاعل: «is she teaching»."
+  }
+}

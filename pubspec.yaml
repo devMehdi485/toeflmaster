@@ -44,6 +44,7 @@ flutter:
   generate: true
   assets:
     - assets/content/
+    - assets/content/i18n/
     - assets/content/practice_tests/
     - assets/audio/
   fonts:

@@ -32,14 +32,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final signedIn = ref.watch(authProvider.select((a) => a.signedIn));
     final items = ref.watch(notificationsProvider).value ?? const [];
     return Scaffold(
       appBar: AppBar(title: Text(l.notificationsTitle)),
       body: items.isEmpty
-          ? _Empty(
-              text: signedIn ? l.notificationsEmpty : l.notificationsSignIn,
-            )
+          ? _Empty(text: l.notificationsEmpty)
           : ListView.separated(
               padding: const EdgeInsets.all(Space.page),
               itemCount: items.length,

@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app_info.dart';
 import '../../data/settings_repository.dart';
 import '../../services/coach_service.dart';
+import '../../l10n/languages.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
+import '../../ui/language_picker.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../../state/account_providers.dart';
@@ -137,39 +139,18 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => _editName(context, ref, s.userName),
                 ),
                 const Divider(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Space.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.language, style: context.text.bodyLarge),
-                      const SizedBox(height: Space.sm),
-                      SegmentedButton<String>(
-                        segments: [
-                          ButtonSegment(
-                            value: 'system',
-                            label: Text(l.languageSystem),
-                          ),
-                          const ButtonSegment(
-                            value: 'en',
-                            label: Text('English'),
-                          ),
-                          const ButtonSegment(
-                            value: 'fr',
-                            label: Text('Français'),
-                          ),
-                        ],
-                        selected: {s.languageCode ?? 'system'},
-                        showSelectedIcon: false,
-                        onSelectionChanged: (v) => notifier.update(
-                          (x) => x.copyWith(
-                            languageCode: () =>
-                                v.first == 'system' ? null : v.first,
-                          ),
-                        ),
-                      ),
-                    ],
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.language),
+                  title: Text(l.language),
+                  subtitle: Text(
+                    s.languageCode == null
+                        ? l.languageSystem
+                        : (languageByCode(s.languageCode)?.nativeName ??
+                              l.languageSystem),
                   ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showLanguagePicker(context, ref),
                 ),
                 const Divider(),
                 ListTile(
@@ -222,6 +203,16 @@ class SettingsScreen extends ConsumerWidget {
                       );
                     }
                   },
+                ),
+                const Divider(),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.explanationsInEnglish),
+                  subtitle: Text(l.explanationsInEnglishHint),
+                  value: s.explanationsInEnglish,
+                  onChanged: (v) => notifier.update(
+                    (x) => x.copyWith(explanationsInEnglish: v),
+                  ),
                 ),
                 const Divider(),
                 SwitchListTile(

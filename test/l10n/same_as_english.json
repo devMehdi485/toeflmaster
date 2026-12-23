@@ -1,0 +1,78 @@
+{
+  "*": [
+    "appTitle",
+    "planFreeName",
+    "planPassName",
+    "signInDev",
+    "cefrLevel"
+  ],
+  "fr": [
+    "navStats",
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "blockerArgumentation",
+    "answerCorrect",
+    "pauseAudio",
+    "diagnosticTitle",
+    "versionLabel",
+    "moduleLabel",
+    "packStandard",
+    "packCompact",
+    "notificationsTitle"
+  ],
+  "es": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking"
+  ],
+  "pt": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking"
+  ],
+  "de": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "blockerArgumentation",
+    "pauseAudio",
+    "versionLabel",
+    "packStandard",
+    "languageSystem"
+  ],
+  "it": [
+    "navHome",
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "packStandard"
+  ],
+  "tr": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking"
+  ],
+  "id": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "levelN",
+    "targetBand",
+    "itemOf"
+  ],
+  "vi": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "moduleLabel"
+  ]
+}

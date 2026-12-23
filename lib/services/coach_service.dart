@@ -135,12 +135,18 @@ class CoachService {
   CoachService({
     required this.modelManager,
     required this.settings,
+    this.feedbackLanguage = _english,
     this.rules = const RuleBasedCoach(),
     this.timeout = const Duration(seconds: 90),
   });
 
   final CoachModelManager modelManager;
   final AppSettings Function() settings;
+
+  /// English name of the language strengths and improvements are written
+  /// in (the reformulation stays English).
+  final String Function() feedbackLanguage;
+  static String _english() => 'English';
   final RuleBasedCoach rules;
   final Duration timeout;
 
@@ -149,7 +155,7 @@ class CoachService {
     if (fallback.taskScore == 0) return fallback; // Blank: nothing to send.
     return _withModel(
       fallback,
-      () => GemmaPrompts.writing(task, text),
+      () => GemmaPrompts.writing(task, text, language: feedbackLanguage()),
       task.type,
       task.modelAnswer,
     );
@@ -164,7 +170,12 @@ class CoachService {
     if (fallback.taskScore == 0) return fallback;
     return _withModel(
       fallback,
-      () => GemmaPrompts.interview(set, answers, seconds),
+      () => GemmaPrompts.interview(
+        set,
+        answers,
+        seconds,
+        language: feedbackLanguage(),
+      ),
       TaskType.takeInterview,
       set.modelAnswers.join('\n\n'),
     );
@@ -231,8 +242,17 @@ abstract final class GemmaPrompts {
   static const system =
       'You are an experienced TOEFL iBT writing and speaking rater and a kind, '
       'precise coach. You score one answer on the 0-5 task scale and explain '
-      'the score to the learner in plain English. Be honest: do not inflate '
-      'scores. Never invent facts about the learner. Reply with JSON only.';
+      'the score to the learner in plain, simple words, in the language the '
+      'request names. Be honest: do not inflate scores. Never invent facts '
+      'about the learner. Reply with JSON only.';
+
+  /// Strengths and improvements in the learner's language; the model answer
+  /// and quoted English stay in English, since the test is in English.
+  static String _language(String language) =>
+      'Language: write every strength and improvement (titles and details) '
+      'in $language. Keep in English the reformulation, the rubric criterion '
+      'names, the blocker values, and any English word or phrase you quote '
+      'or recommend.';
 
   static const _writingCriteria =
       'Scale: 5 fully successful (well elaborated, varied structures, precise '
@@ -320,7 +340,11 @@ abstract final class GemmaPrompts {
       "learner's answer that keeps their ideas but fixes and improves the "
       'language, at the same length or slightly longer).';
 
-  static String writing(WritingTask task, String text) {
+  static String writing(
+    WritingTask task,
+    String text, {
+    String language = 'English',
+  }) {
     final isEmail = task.type == TaskType.writeEmail;
     return [
       'Task: ${isEmail ? 'Write an Email (7 minutes)' : 'Write for an Academic Discussion (10 minutes)'}.',
@@ -330,14 +354,16 @@ abstract final class GemmaPrompts {
       _writingCriteria + (isEmail ? _emailCriteria : ''),
       "Learner's answer:\n\"\"\"\n$text\n\"\"\"",
       _outputRules,
+      _language(language),
     ].join('\n\n');
   }
 
   static String interview(
     InterviewSet set,
     List<String> answers,
-    List<int> seconds,
-  ) {
+    List<int> seconds, {
+    String language = 'English',
+  }) {
     final qa = [
       for (var i = 0; i < set.questions.length; i++)
         'Q${i + 1}: ${set.questions[i]}\n'
@@ -351,6 +377,7 @@ abstract final class GemmaPrompts {
       'Criteria: Elaboration, Pace & fluency, Language range.',
       _interviewCriteria,
       _outputRules,
+      _language(language),
     ].join('\n\n');
   }
 

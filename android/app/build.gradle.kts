@@ -4,6 +4,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// `flutter run` on a PC emulator (x86_64) asks for android-x64 only. Keep the
+// arm64-only packaging for every other build, phones and releases included.
+val forX64Emulator = project.findProperty("target-platform") == "android-x64"
+
 android {
     namespace = "com.toeflmaster.toefl_master"
     compileSdk = flutter.compileSdkVersion
@@ -25,16 +29,22 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        ndk {
-            abiFilters += listOf("arm64-v8a")
+        if (!forX64Emulator) {
+            ndk {
+                abiFilters += listOf("arm64-v8a")
+            }
         }
     }
 
     // Some plugins ship libraries for every ABI. Keep arm64 only, so that
     // Android does not install the app on phones the AI runtime cannot use.
-    packaging {
-        jniLibs {
-            excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+    // On an x86_64 emulator the offline analysis pack is unavailable and the
+    // rubric feedback is used instead.
+    if (!forX64Emulator) {
+        packaging {
+            jniLibs {
+                excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+            }
         }
     }
 

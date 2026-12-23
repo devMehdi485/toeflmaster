@@ -158,6 +158,7 @@ class RecorderPanel extends StatelessWidget {
             const SizedBox(height: Space.md),
             Text(
               liveText,
+              textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium?.copyWith(
                 color: context.colors.onSurfaceVariant,

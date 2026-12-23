@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'domain/models.dart';
+import 'features/auth/login_screen.dart';
+import 'features/auth/splash_screen.dart';
 import 'features/coach/coach_screen.dart';
 import 'features/coach/feedback_screen.dart';
 import 'features/courses/courses_screen.dart';
@@ -17,29 +19,72 @@ import 'features/section/section_flow_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/stats/stats_screen.dart';
 import 'features/tasks/task_screens.dart';
+import 'state/account_providers.dart';
+import 'state/app_gate.dart';
 import 'state/providers.dart';
 import 'ui/labels.dart';
 
-final routerProvider = Provider<GoRouter>((ref) {
-  final onboarded = ValueNotifier<bool>(
-    ref.read(settingsProvider).onboardingDone,
-  );
+bool _inApp(Ref ref) {
+  final auth = ref.read(authProvider);
+  return ref.read(appGateProvider).splashDone &&
+      auth.restored &&
+      auth.signedIn &&
+      !auth.busy &&
+      ref.read(settingsProvider).onboardingDone;
+}
+
+/// Opens [route] now, or once the learner is signed in and past the
+/// splash (a notification tapped while the app was closed).
+void openRoute(Ref ref, String route) {
+  if (_inApp(ref)) {
+    ref.read(routerProvider).push(route);
+  } else {
+    ref.read(appGateProvider.notifier).setPending(route);
+  }
+}
+
+final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
+  // Re-runs the redirect whenever the start-up state changes.
+  final refresh = ValueNotifier<int>(0);
+  void changed() {
+    refresh.value++;
+    if (_inApp(ref) && ref.read(appGateProvider).pendingRoute != null) {
+      final route = ref.read(appGateProvider.notifier).takePending()!;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(routerProvider).push(route),
+      );
+    }
+  }
+
+  ref.listen(settingsProvider.select((s) => s.onboardingDone), (_, _) {
+    changed();
+  });
   ref.listen(
-    settingsProvider.select((s) => s.onboardingDone),
-    (_, v) => onboarded.value = v,
+    authProvider.select((a) => (a.restored, a.signedIn, a.busy)),
+    (_, _) => changed(),
   );
-  ref.onDispose(onboarded.dispose);
+  ref.listen(appGateProvider.select((g) => g.splashDone), (_, _) {
+    changed();
+  });
+  ref.onDispose(refresh.dispose);
 
   return GoRouter(
-    initialLocation: '/',
-    refreshListenable: onboarded,
+    initialLocation: '/splash',
+    refreshListenable: refresh,
     redirect: (context, state) {
-      final atWelcome = state.matchedLocation == '/welcome';
-      if (!onboarded.value && !atWelcome) return '/welcome';
-      if (onboarded.value && atWelcome) return '/';
-      return null;
+      final auth = ref.read(authProvider);
+      return appRedirect(
+        location: state.matchedLocation,
+        ready: ref.read(appGateProvider).splashDone && auth.restored,
+        // While signing in, stay on the login screen until the account's
+        // data is in, so a returning learner never sees the welcome screen.
+        signedIn: auth.signedIn && !auth.busy,
+        onboarded: ref.read(settingsProvider).onboardingDone,
+      );
     },
     routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [

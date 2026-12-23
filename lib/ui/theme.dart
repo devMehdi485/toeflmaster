@@ -122,6 +122,11 @@ TextStyle monoStyle(BuildContext context, {double size = 13, Color? color}) =>
     );
 
 abstract final class AppTheme {
+  /// Screenshot tests only: test runs have no system fonts, so they name the
+  /// phone's fonts (Roboto, then Noto for other scripts) explicitly.
+  static String? debugSystemFont;
+  static List<String>? debugFontFallback;
+
   static const _light = ColorScheme(
     brightness: Brightness.light,
     primary: Color(0xFF0037B0),
@@ -192,13 +197,18 @@ abstract final class AppTheme {
     inversePrimary: Color(0xFF2151DA),
   );
 
-  static ThemeData light() => _build(_light, AppColors.light);
-  static ThemeData dark() => _build(_dark, AppColors.dark);
+  /// [brandFonts] false uses the phone's font everywhere, for languages
+  /// whose alphabet Jost and Instrument Sans do not fully cover.
+  static ThemeData light({bool brandFonts = true}) =>
+      _build(_light, AppColors.light, brandFonts);
+  static ThemeData dark({bool brandFonts = true}) =>
+      _build(_dark, AppColors.dark, brandFonts);
 
-  static TextTheme _text(Color on, Color variant) {
+  static TextTheme _text(Color on, Color variant, bool brandFonts) {
     TextStyle jost(double size, double height, FontWeight w, double ls) =>
         TextStyle(
-          fontFamily: 'Jost',
+          fontFamily: brandFonts ? 'Jost' : debugSystemFont,
+          fontFamilyFallback: debugFontFallback,
           fontSize: size,
           height: height / size,
           fontWeight: w,
@@ -212,7 +222,8 @@ abstract final class AppTheme {
       double ls, [
       Color? c,
     ]) => TextStyle(
-      fontFamily: 'InstrumentSans',
+      fontFamily: brandFonts ? 'InstrumentSans' : debugSystemFont,
+      fontFamilyFallback: debugFontFallback,
       fontSize: size,
       height: height / size,
       fontWeight: w,
@@ -238,8 +249,8 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData _build(ColorScheme c, AppColors brand) {
-    final text = _text(c.onSurface, c.onSurfaceVariant);
+  static ThemeData _build(ColorScheme c, AppColors brand, bool brandFonts) {
+    final text = _text(c.onSurface, c.onSurfaceVariant, brandFonts);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(Radii.md),
     );
@@ -255,7 +266,8 @@ abstract final class AppTheme {
       useMaterial3: true,
       colorScheme: c,
       scaffoldBackgroundColor: c.surface,
-      fontFamily: 'InstrumentSans',
+      fontFamily: brandFonts ? 'InstrumentSans' : debugSystemFont,
+      fontFamilyFallback: debugFontFallback,
       textTheme: text,
       extensions: [brand],
       appBarTheme: AppBarTheme(

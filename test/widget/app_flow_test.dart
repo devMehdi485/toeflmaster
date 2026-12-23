@@ -7,14 +7,31 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toefl_master/app.dart';
 import 'package:toefl_master/data/database.dart';
+import 'package:toefl_master/data/remote/token_store.dart';
 import 'package:toefl_master/domain/models.dart';
 import 'package:toefl_master/domain/rule_based_coach.dart';
 import 'package:toefl_master/features/tasks/task_kit.dart';
 import 'package:toefl_master/router.dart';
+import 'package:toefl_master/state/account_providers.dart';
+import 'package:toefl_master/state/app_gate.dart';
 import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/widgets.dart';
 
 late AppDatabase db;
+
+/// Signed in, past the splash: the app as a returning learner sees it.
+class SignedIn extends AuthNotifier {
+  @override
+  AuthState build() => const AuthState(
+    account: Account(id: 'u1', email: 'sam@example.com', displayName: 'Sam'),
+    restored: true,
+  );
+}
+
+class SplashDone extends AppGateNotifier {
+  @override
+  AppGate build() => const AppGate(splashDone: true);
+}
 
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
@@ -30,6 +47,8 @@ Future<ProviderContainer> pumpApp(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(p),
         databaseProvider.overrideWithValue(db),
+        authProvider.overrideWith(SignedIn.new),
+        appGateProvider.overrideWith(SplashDone.new),
       ],
       child: const ToeflMasterApp(),
     ),
@@ -98,7 +117,21 @@ void main() {
     );
     expect(find.text('Bonjour, Sam'), findsOneWidget);
     expect(find.text('Accueil'), findsOneWidget);
-    await tester.tap(find.text('EN'));
+    await tester.tap(find.text('Réglages'));
+    await settle(tester);
+    // The list builds lazily: scroll the row into the tree, then to the top.
+    await tester.scrollUntilVisible(
+      find.text('Langue'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Langue'));
+    await settle(tester);
+    await tester.tap(find.text('Langue'));
+    await settle(tester);
+    await tester.tap(find.text('English'));
+    await settle(tester);
+    await tester.tap(find.text('Home'));
     await settle(tester);
     expect(find.text('Hello, Sam'), findsOneWidget);
   });

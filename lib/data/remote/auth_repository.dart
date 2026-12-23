@@ -7,6 +7,9 @@ import 'token_store.dart';
 
 class SignInCancelled implements Exception {}
 
+/// The server could not be reached (no network, or the API is down).
+class SignInOffline implements Exception {}
+
 class SignInFailed implements Exception {
   SignInFailed(this.reason);
   final String reason;
@@ -59,6 +62,7 @@ class AuthRepository {
       final pair = await _api.postJson(path, body, ApiClient.public);
       return await _tokens.saveTokenPair(pair!);
     } on DioException catch (e) {
+      if (isOffline(e)) throw SignInOffline();
       throw SignInFailed(
         e.response?.data is Map
             ? '${(e.response!.data as Map)['detail']}'

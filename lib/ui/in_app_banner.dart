@@ -78,7 +78,7 @@ class _InAppBannerHostState extends ConsumerState<InAppBannerHost> {
                         color: context.colors.inverseSurface,
                         borderRadius: BorderRadius.circular(Radii.lg),
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                             Space.lg,
                             Space.sm,
                             Space.xs,

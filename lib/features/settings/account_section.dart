@@ -1,18 +1,15 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/remote/api_config.dart';
-import '../../data/remote/auth_repository.dart';
 import '../../data/sync/sync_service.dart';
 import '../../state/account_providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 
-/// "Account & sync" in Settings. Google is the only sign-in method; the
-/// app keeps working without an account.
+/// "Account & sync" in Settings. Signing in is required to reach the app,
+/// so this always shows the signed-in account.
 class AccountSection extends ConsumerWidget {
   const AccountSection({super.key});
 
@@ -25,82 +22,9 @@ class AccountSection extends ConsumerWidget {
       children: [
         SectionTitle(l.accountHeader),
         const SizedBox(height: Space.sm),
-        AppCard(
-          child: auth.signedIn ? const _SignedIn() : _Guest(busy: auth.busy),
-        ),
+        if (auth.signedIn) const AppCard(child: _SignedIn()),
       ],
     );
-  }
-}
-
-class _Guest extends ConsumerWidget {
-  const _Guest({required this.busy});
-  final bool busy;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(l.accountGuestTitle, style: context.text.titleMedium),
-        const SizedBox(height: Space.xs),
-        Text(l.accountGuestBody, style: context.text.bodyMedium),
-        const SizedBox(height: Space.lg),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          onPressed: busy
-              ? null
-              : () => _run(
-                  context,
-                  ref.read(authProvider.notifier).signInWithGoogle,
-                ),
-          icon: busy
-              ? const SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.login),
-          label: Text(l.signInGoogle),
-        ),
-        if (kDebugMode && ApiConfig.devLogin) ...[
-          const SizedBox(height: Space.sm),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
-            ),
-            onPressed: busy
-                ? null
-                : () => _run(
-                    context,
-                    () => ref
-                        .read(authProvider.notifier)
-                        .signInDev('dev@toeflmaster.local'),
-                  ),
-            child: Text(l.signInDev),
-          ),
-        ],
-      ],
-    );
-  }
-
-  static Future<void> _run(
-    BuildContext context,
-    Future<void> Function() action,
-  ) async {
-    final l = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await action();
-    } on SignInCancelled {
-      return;
-    } on SignInFailed catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(l.signInFailed(e.reason))));
-    } on Object catch (e) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l.signInFailed(e.toString()))),
-      );
-    }
   }
 }
 

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models.dart';
 import '../../domain/revision_plan.dart';
 import '../../state/providers.dart';
+import '../../ui/feedback_text.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -112,6 +113,7 @@ class FeedbackScreen extends ConsumerWidget {
             ),
             child: SelectableText(
               feedback.reformulation,
+              textDirection: TextDirection.ltr,
               style: context.text.bodyMedium,
             ),
           ),
@@ -167,11 +169,11 @@ class FeedbackScreen extends ConsumerWidget {
                   r.score < 3
                       ? Pill.amber(
                           context,
-                          '${r.criterion} (${r.score.toStringAsFixed(1)})',
+                          '${criterionIn(feedbackL10n(context), r.criterion)} (${r.score.toStringAsFixed(1)})',
                         )
                       : Pill.royal(
                           context,
-                          '${r.criterion} (${r.score.toStringAsFixed(1)})',
+                          '${criterionIn(feedbackL10n(context), r.criterion)} (${r.score.toStringAsFixed(1)})',
                         ),
               ],
             ),
@@ -205,10 +207,13 @@ class FeedbackScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(points[i].title, style: context.text.labelLarge),
+                    Text(
+                      points[i].titleIn(feedbackL10n(context)),
+                      style: context.text.labelLarge,
+                    ),
                     const SizedBox(height: Space.xs),
                     Text(
-                      points[i].detail,
+                      points[i].detailIn(feedbackL10n(context)),
                       style: context.text.bodyMedium?.copyWith(
                         color: context.colors.onSurfaceVariant,
                       ),

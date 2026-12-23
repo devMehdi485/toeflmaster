@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +12,7 @@ import '../domain/models.dart';
 import '../domain/progress_stats.dart';
 import '../domain/revision_plan.dart';
 import '../domain/score_mapper.dart';
+import '../l10n/languages.dart';
 import '../services/coach_service.dart';
 import '../services/speech_service.dart';
 
@@ -36,24 +38,47 @@ final contentVersionProvider = StreamProvider<String?>(
   (ref) => ref.watch(databaseProvider).watchMeta(MetaKeys.contentVersion),
 );
 
-/// The bundled bank with the downloaded items laid over it. Rebuilt when a
-/// sync brings a new content version.
+/// Code of the language hints, explanations and coach feedback are shown
+/// in (`en` with the "explanations in English" setting).
+final explanationLanguageProvider = Provider<String>((ref) {
+  ref.watch(
+    settingsProvider.select((s) => (s.languageCode, s.explanationsInEnglish)),
+  );
+  return explanationLanguage(ref).code;
+});
+
+/// The bundled bank with the downloaded items laid over it, hints and
+/// explanations in the explanation language. Rebuilt when a sync brings a
+/// new content version or the language changes.
 final contentBankProvider = FutureProvider<ContentBank>((ref) async {
   ref.watch(contentVersionProvider.select((v) => v.value));
+  final language = ref.watch(explanationLanguageProvider);
   final bundled = await ref.watch(assetBankProvider.future);
   final rows = await ref.read(databaseProvider).remoteItems();
-  if (rows.isEmpty) return bundled;
-  final live = rows.where((r) => !r.retired);
-  return bundled.overlay(
-    ContentBank.fromRemote([
-      for (final r in live)
-        (r.kind, jsonDecode(r.payloadJson) as Map<String, dynamic>),
-    ]),
-    {
-      for (final r in rows)
-        if (r.retired) r.id,
-    },
-  );
+  final translations = language == 'en'
+      ? <String, Map<String, String>>{}
+      : await ContentBank.loadTranslations(language);
+  if (rows.isEmpty) return bundled.localized(translations);
+  final live = [
+    for (final r in rows.where((r) => !r.retired))
+      (r.kind, jsonDecode(r.payloadJson) as Map<String, dynamic>),
+  ];
+  // Downloaded items may carry their own translations:
+  // payload.translations.<language>.<id>.{explanation, hint}.
+  if (language != 'en') {
+    for (final (_, payload) in live) {
+      final t = (payload['translations'] as Map<String, dynamic>?)?[language];
+      translations.addAll(
+        ContentBank.parseTranslations(t as Map<String, dynamic>?),
+      );
+    }
+  }
+  return bundled
+      .overlay(ContentBank.fromRemote(live), {
+        for (final r in rows)
+          if (r.retired) r.id,
+      })
+      .localized(translations);
 });
 
 class SettingsNotifier extends Notifier<AppSettings> {
@@ -83,10 +108,28 @@ final speechServiceProvider = Provider<SpeechService>((ref) {
 
 final coachModelManagerProvider = Provider((ref) => CoachModelManager());
 
+/// The interface language: the one chosen in the settings, else the
+/// phone's, among the languages offered.
+AppLanguage interfaceLanguage(Ref ref) {
+  final visible = visibleLanguages();
+  final chosen = languageByCode(ref.read(settingsProvider).languageCode);
+  if (chosen != null && visible.contains(chosen)) return chosen;
+  return languageForLocale(
+    resolveAppLocale(PlatformDispatcher.instance.locales, visible),
+  );
+}
+
+/// The language coach feedback and explanations are written in.
+AppLanguage explanationLanguage(Ref ref) =>
+    ref.read(settingsProvider).explanationsInEnglish
+    ? appLanguages.first
+    : interfaceLanguage(ref);
+
 final coachServiceProvider = Provider<CoachService>(
   (ref) => CoachService(
     modelManager: ref.watch(coachModelManagerProvider),
     settings: () => ref.read(settingsProvider),
+    feedbackLanguage: () => explanationLanguage(ref).englishName,
   ),
 );
 

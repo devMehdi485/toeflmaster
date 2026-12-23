@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
-import '../../ui/language_toggle.dart';
+import '../../ui/brand.dart';
+import '../../ui/language_picker.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'diagnostic_plan.dart';
@@ -48,14 +49,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            Icon(Icons.school_outlined, color: context.brand.royal),
+            const AppIcon(size: 32),
             const SizedBox(width: Space.sm),
-            Text(l.appTitle),
+            Flexible(child: Text(l.appTitle, overflow: TextOverflow.ellipsis)),
           ],
         ),
         actions: const [
-          LanguageToggle(),
-          SizedBox(width: Space.page),
+          LanguageButton(compact: true),
+          SizedBox(width: Space.sm),
         ],
       ),
       body: ListView(
@@ -83,7 +84,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Pill.royal(
                     context,
                     l.diagnosticKicker(minutes),

@@ -128,7 +128,11 @@ class _RepeatViewState extends ConsumerState<RepeatView> with SpeakingTurns {
             instruction: l.repeatInstruction,
           ),
           const SizedBox(height: Space.md),
-          Text(set.scenario, style: context.text.bodyMedium),
+          Text(
+            set.scenario,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyMedium,
+          ),
           const SizedBox(height: Space.md),
           Text(
             l.sentenceOf(_index + 1, _sentences.length),
@@ -215,6 +219,7 @@ class _RepeatViewState extends ConsumerState<RepeatView> with SpeakingTurns {
               Expanded(
                 child: Text(
                   _sentences[_index],
+                  textDirection: TextDirection.ltr,
                   style: context.text.titleMedium,
                 ),
               ),
@@ -228,6 +233,7 @@ class _RepeatViewState extends ConsumerState<RepeatView> with SpeakingTurns {
           Text(l.weHeard, style: context.text.labelMedium),
           Text(
             _heard[_index].isEmpty ? l.nothingHeard : _heard[_index],
+            textDirection: TextDirection.ltr,
             style: context.text.bodyMedium?.copyWith(
               color: context.colors.onSurfaceVariant,
             ),

@@ -176,6 +176,59 @@ class ContentBank {
     );
   }
 
+  /// This bank with hints and explanations in another language. [t] maps
+  /// the id of a question or a Build a Sentence item to its translated
+  /// fields (`explanation`, `hint`). The tests themselves stay in English.
+  ContentBank localized(Map<String, Map<String, String>> t) => t.isEmpty
+      ? this
+      : ContentBank(
+          completeWords: completeWords,
+          comprehension: [
+            for (final s in comprehension)
+              s.withQuestions([
+                for (final q in s.questions) q.translated(t[q.id]),
+              ]),
+          ],
+          buildSentences: [
+            for (final b in buildSentences) b.translated(t[b.id]),
+          ],
+          writing: writing,
+          repeats: repeats,
+          interviews: interviews,
+        );
+
+  /// Translations of the bundled bank's hints and explanations
+  /// (`assets/content/i18n/<language>.json`); empty if there are none.
+  static Future<Map<String, Map<String, String>>> loadTranslations(
+    String language, [
+    AssetBundle? bundle,
+  ]) async {
+    try {
+      final data = await (bundle ?? rootBundle).load(
+        'assets/content/i18n/$language.json',
+      );
+      final json = jsonDecode(
+        utf8.decode(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        ),
+      ) as Map<String, dynamic>;
+      return parseTranslations(json);
+    } on Object {
+      return {};
+    }
+  }
+
+  static Map<String, Map<String, String>> parseTranslations(
+    Map<String, dynamic>? json,
+  ) => {
+    for (final e in (json ?? const {}).entries)
+      if (e.value is Map)
+        e.key: {
+          for (final f in (e.value as Map).entries)
+            if (f.value is String) '${f.key}': f.value as String,
+        },
+  };
+
   /// This bank with [remote] items laid over it: a remote item replaces the
   /// bundled item with the same id, and [retired] ids disappear.
   ContentBank overlay(ContentBank remote, Set<String> retired) {

@@ -109,7 +109,11 @@ class _InterviewViewState extends ConsumerState<InterviewView>
             instruction: l.interviewInstruction,
           ),
           const SizedBox(height: Space.md),
-          Text(_set.scenario, style: context.text.bodyMedium),
+          Text(
+            _set.scenario,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyMedium,
+          ),
           const SizedBox(height: Space.md),
           AppCard(
             child: Row(
@@ -136,6 +140,7 @@ class _InterviewViewState extends ConsumerState<InterviewView>
                       const SizedBox(height: Space.xs),
                       Text(
                         showQuestion && _started ? _set.questions[_index] : '…',
+                        textDirection: TextDirection.ltr,
                         style: context.text.titleMedium,
                       ),
                     ],

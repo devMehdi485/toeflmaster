@@ -1,0 +1,1427 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'TOEFL MASTER';
+
+  @override
+  String get navHome => 'Start';
+
+  @override
+  String get navPractice => 'Üben';
+
+  @override
+  String get navCoach => 'KI-Coach';
+
+  @override
+  String get navStats => 'Fortschritt';
+
+  @override
+  String get navSettings => 'Einstellungen';
+
+  @override
+  String get actionContinue => 'Weiter';
+
+  @override
+  String get actionNext => 'Weiter';
+
+  @override
+  String get actionPrevious => 'Zurück';
+
+  @override
+  String get actionSubmit => 'Abgeben';
+
+  @override
+  String get actionCancel => 'Abbrechen';
+
+  @override
+  String get actionRetry => 'Erneut versuchen';
+
+  @override
+  String get actionClose => 'Schließen';
+
+  @override
+  String get actionStart => 'Starten';
+
+  @override
+  String get actionSkip => 'Überspringen';
+
+  @override
+  String get backToDashboard => 'Zurück zur Startseite';
+
+  @override
+  String get pedagogicalEstimate => 'Pädagogische Schätzung';
+
+  @override
+  String get notOfficial => 'Pädagogische Schätzung • Nicht offiziell';
+
+  @override
+  String get bandScale => '/ 6.0';
+
+  @override
+  String approxTotal(String score) {
+    return 'Ca. $score / 120 (Skala 2026)';
+  }
+
+  @override
+  String cefrLevel(String cefr) {
+    return 'GER $cefr';
+  }
+
+  @override
+  String levelN(int level) {
+    return 'Stufe $level';
+  }
+
+  @override
+  String levelOutOf5(int level) {
+    return 'Stufe $level/5';
+  }
+
+  @override
+  String get adaptive => 'Adaptiv';
+
+  @override
+  String get quitTitle => 'Übung verlassen?';
+
+  @override
+  String get quitBody => 'Deine Antworten werden nicht gespeichert.';
+
+  @override
+  String get quitLeave => 'Verlassen';
+
+  @override
+  String get quitStay => 'Bleiben';
+
+  @override
+  String get loadError => 'Die Inhalte konnten nicht geladen werden.';
+
+  @override
+  String get skillReading => 'Reading';
+
+  @override
+  String get skillListening => 'Listening';
+
+  @override
+  String get skillWriting => 'Writing';
+
+  @override
+  String get skillSpeaking => 'Speaking';
+
+  @override
+  String get taskDescCompleteTheWords =>
+      'Ergänze die fehlenden Buchstaben von Wörtern in einem Absatz.';
+
+  @override
+  String get taskDescReadDailyLife =>
+      'Kurze Alltagstexte: Aushänge, Nachrichten, Fahrpläne.';
+
+  @override
+  String get taskDescReadAcademicPassage =>
+      'Ein wissenschaftlicher Text mit etwa 200 Wörtern, 5 Fragen.';
+
+  @override
+  String get taskDescListenChooseResponse =>
+      'Hör einen Satz und wähle die beste Antwort.';
+
+  @override
+  String get taskDescListenConversation => 'Ein kurzes Gespräch, 2 Fragen.';
+
+  @override
+  String get taskDescListenAnnouncement =>
+      'Eine Durchsage auf dem Campus oder im Kurs, 2 Fragen.';
+
+  @override
+  String get taskDescListenAcademicTalk => 'Eine kurze Vorlesung, 4 Fragen.';
+
+  @override
+  String get taskDescBuildSentence =>
+      'Bring die Wörter in die richtige Reihenfolge, um eine korrekte Antwort zu bilden.';
+
+  @override
+  String get taskDescWriteEmail => 'Schreib eine E-Mail in 7 Minuten.';
+
+  @override
+  String get taskDescAcademicDiscussion =>
+      'Beteilige dich in 10 Minuten an einer Kursdiskussion.';
+
+  @override
+  String get taskDescListenAndRepeat =>
+      'Wiederhole 7 Sätze genau so, wie du sie hörst.';
+
+  @override
+  String get taskDescTakeInterview =>
+      'Beantworte 4 Interviewfragen mit je 45 Sekunden.';
+
+  @override
+  String get blockerTimeManagement => 'Zeitmanagement';
+
+  @override
+  String get blockerFluency => 'Sprechfluss';
+
+  @override
+  String get blockerArgumentation => 'Argumentation';
+
+  @override
+  String get blockerOrganization => 'Aufbau';
+
+  @override
+  String get blockerVocabulary => 'Wortschatz';
+
+  @override
+  String get blockerGrammar => 'Grammatik';
+
+  @override
+  String get blockerDetailComprehension => 'Detailverständnis';
+
+  @override
+  String get blockerInference => 'Schlussfolgern';
+
+  @override
+  String get blockerSocialConventions => 'Ton und Konventionen';
+
+  @override
+  String get blockerIntelligibility => 'Verständlichkeit';
+
+  @override
+  String get blockerTipTimeManagement =>
+      'Dir läuft die Zeit davon oder du hetzt am Ende. Trainiere mit dem Timer und geh weiter, wenn eine Aufgabe dich blockiert.';
+
+  @override
+  String get blockerTipFluency =>
+      'Pausen und Füllwörter machen deine Antworten zu kurz. Übe, die ganze Zeit ohne Unterbrechung zu sprechen.';
+
+  @override
+  String get blockerTipArgumentation =>
+      'Bezieh klar Stellung und stütze sie mit einem Grund und einem konkreten Beispiel.';
+
+  @override
+  String get blockerTipOrganization =>
+      'Verbinde deine Gedanken mit Konnektoren und bleib bei einem Hauptgedanken pro Satz.';
+
+  @override
+  String get blockerTipVocabulary =>
+      'Unbekannte Wörter blockieren dein Verständnis. Lerne Wörter im Kontext und verwende Synonyme.';
+
+  @override
+  String get blockerTipGrammar =>
+      'Grammatikfehler senken deine Genauigkeit. Prüfe Verbformen, Kongruenz und Wortstellung.';
+
+  @override
+  String get blockerTipDetailComprehension =>
+      'Dir entgehen bestimmte Details. Such vor der Wahl den genauen Satz, der die Antwort enthält.';
+
+  @override
+  String get blockerTipInference =>
+      'Das Unausgesprochene bringt dich ins Stolpern. Frag dich, was gemeint ist, nicht nur, was gesagt wird.';
+
+  @override
+  String get blockerTipSocialConventions =>
+      'Pass den Ton an die lesende Person an: eine Anrede, höfliche Bitten und ein Gruß zum Schluss.';
+
+  @override
+  String get blockerTipIntelligibility =>
+      'Einige Wörter wurden nicht erkannt. Sprich deutlich und in gleichmäßigem Tempo.';
+
+  @override
+  String get focusTargetedDrill => 'Gezieltes Training';
+
+  @override
+  String get focusGuidedPractice => 'Geführtes Üben';
+
+  @override
+  String get focusCoachTask => 'Vom Coach korrigierte Aufgabe';
+
+  @override
+  String get focusTimedSection => 'Abschnitt auf Zeit';
+
+  @override
+  String get focusReview => 'Wochenrückblick';
+
+  @override
+  String get homeKicker => 'TOEFL MASTER • KI-Coach';
+
+  @override
+  String hello(String name) {
+    return 'Hallo, $name';
+  }
+
+  @override
+  String get helloNoName => 'Hallo';
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lerntage in Folge',
+      one: '1 Lerntag in Folge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dualScore => 'Doppelte Punkteschätzung';
+
+  @override
+  String get noScoreYet =>
+      'Mach den Einstufungstest, um deine erste Schätzung zu erhalten.';
+
+  @override
+  String get startFreeTest => 'Kostenlosen Test starten';
+
+  @override
+  String get planTitle => '7-Tage-KI-Lernplan';
+
+  @override
+  String planDayFocus(int day, String skill) {
+    return 'Tag $day • Schwerpunkt $skill';
+  }
+
+  @override
+  String get planDone =>
+      'Plan abgeschlossen. Erstelle einen neuen aus deinen letzten Ergebnissen.';
+
+  @override
+  String get continueToday => 'Heutige Einheit fortsetzen';
+
+  @override
+  String get newPlan => 'Neuen Plan erstellen';
+
+  @override
+  String get noPlan => 'Dein Plan erscheint nach dem Einstufungstest.';
+
+  @override
+  String get skillBreakdown => 'Nach Fertigkeit';
+
+  @override
+  String get viewStats => 'Fortschritt ansehen';
+
+  @override
+  String get notAssessed => 'Nicht bewertet';
+
+  @override
+  String get markDayDone => 'Als erledigt markieren';
+
+  @override
+  String get planProgress => 'Fortschritt des 7-Tage-KI-Lernplans';
+
+  @override
+  String get practiceTitle => 'Fertigkeiten üben';
+
+  @override
+  String get practiceSubtitle =>
+      'Adaptive Übungen passend zu deinem aktuellen Niveau.';
+
+  @override
+  String get modeGuided => 'Geführtes Üben';
+
+  @override
+  String get modeTimed => 'Abschnitt auf Zeit';
+
+  @override
+  String get guidedHelp =>
+      'Hinweise, Transkripte und eine Erklärung nach jeder Antwort.';
+
+  @override
+  String get timedHelp =>
+      'Offizielle Zeitvorgaben. Reading und Listening passen sich zwischen Modul 1 und Modul 2 an.';
+
+  @override
+  String startSection(String skill) {
+    return 'Abschnitt $skill starten';
+  }
+
+  @override
+  String sectionLength(int items, int minutes) {
+    return 'Ca. $minutes Min. • $items Aufgaben';
+  }
+
+  @override
+  String get coachBadge => 'KI-Coach';
+
+  @override
+  String questionOf(int current, int total) {
+    return 'Frage $current von $total';
+  }
+
+  @override
+  String get showHint => 'Hinweis anzeigen';
+
+  @override
+  String get hint => 'Hinweis';
+
+  @override
+  String get answerCorrect => 'Richtig';
+
+  @override
+  String get answerIncorrect => 'Nicht ganz';
+
+  @override
+  String get explanation => 'Erklärung';
+
+  @override
+  String blockerLabel(String blocker) {
+    return 'Schwachpunkt: $blocker';
+  }
+
+  @override
+  String get checkAnswer => 'Prüfen';
+
+  @override
+  String get seeResults => 'Ergebnisse ansehen';
+
+  @override
+  String get timeLeft => 'Verbleibende Zeit';
+
+  @override
+  String get completeWordsInstruction =>
+      'Ergänze die fehlenden Buchstaben, um den Text zu vervollständigen.';
+
+  @override
+  String gapSemantics(String start) {
+    return 'Fehlende Buchstaben nach $start';
+  }
+
+  @override
+  String get playAudio => 'Abspielen';
+
+  @override
+  String get pauseAudio => 'Pause';
+
+  @override
+  String get replayAudio => 'Erneut abspielen';
+
+  @override
+  String get listenOnce => 'Modus auf Zeit: Du kannst nur einmal zuhören.';
+
+  @override
+  String speedLabel(String value) {
+    return 'Tempo ${value}x';
+  }
+
+  @override
+  String get viewTranscript => 'Transkript anzeigen (geführter Modus)';
+
+  @override
+  String get hideTranscript => 'Transkript ausblenden';
+
+  @override
+  String get listenFirst =>
+      'Hör dir die Aufnahme an und beantworte dann die Fragen.';
+
+  @override
+  String get nowPlaying => 'Wird abgespielt…';
+
+  @override
+  String get audioDone => 'Aufnahme beendet';
+
+  @override
+  String get ttsUnavailable =>
+      'Die Wiedergabe ist fehlgeschlagen. Prüfe die Sprachausgabe in den Einstellungen deines Handys.';
+
+  @override
+  String get buildSentenceInstruction =>
+      'Tippe die Wörter der Reihe nach an, um die Antwort zu vervollständigen. Ein Wort passt nicht.';
+
+  @override
+  String get clearAnswer => 'Löschen';
+
+  @override
+  String itemOf(int current, int total) {
+    return 'Aufgabe $current von $total';
+  }
+
+  @override
+  String get yourAnswer => 'Deine Antwort';
+
+  @override
+  String get correctAnswer => 'Richtige Antwort';
+
+  @override
+  String get noAnswer => 'Keine Antwort';
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wörter',
+      one: '1 Wort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wordTarget(int count, int words) {
+    return '$count / $words Wörter';
+  }
+
+  @override
+  String get draftSaved => 'Entwurf auf dem Handy gespeichert';
+
+  @override
+  String get submitToCoach => 'Zur Analyse an den KI-Coach senden';
+
+  @override
+  String get emailTo => 'An';
+
+  @override
+  String get emailSubject => 'Betreff';
+
+  @override
+  String get inYourEmail => 'In deiner E-Mail:';
+
+  @override
+  String get writeHere => 'Schreib los…';
+
+  @override
+  String get professorQuestion => 'Frage der Lehrkraft';
+
+  @override
+  String get classmates => 'Kommiliton:innen';
+
+  @override
+  String get analysing => 'Der KI-Coach analysiert deine Antwort…';
+
+  @override
+  String get analysingHint =>
+      'Die Analyse auf dem Handy kann bis zu einer Minute dauern.';
+
+  @override
+  String get submitEmptyTitle => 'Kurze Antwort abgeben?';
+
+  @override
+  String get submitEmptyBody =>
+      'Deine Antwort ist kürzer als empfohlen. Kurze Antworten erhalten weniger Punkte.';
+
+  @override
+  String get repeatInstruction =>
+      'Hör dir jeden Satz an und wiederhole ihn genau so, wie du ihn gehört hast.';
+
+  @override
+  String sentenceOf(int current, int total) {
+    return 'Satz $current von $total';
+  }
+
+  @override
+  String get listenNow => 'Hör zu…';
+
+  @override
+  String get recordingTapToFinish => 'Aufnahme läuft… Zum Beenden tippen';
+
+  @override
+  String get sttReady => 'Lokale Spracherkennung bereit';
+
+  @override
+  String get sttUnavailable =>
+      'Die Spracherkennung ist nicht verfügbar. Erlaube den Zugriff auf das Mikrofon und installiere das englische Offline-Sprachpaket.';
+
+  @override
+  String get weHeard => 'Erkannt wurde';
+
+  @override
+  String get missingWords => 'Fehlende Wörter';
+
+  @override
+  String get nothingHeard => 'Es wurde nichts erkannt.';
+
+  @override
+  String get interviewInstruction =>
+      'Beantworte jede Frage so ausführlich wie möglich. Du hast 45 Sekunden pro Frage.';
+
+  @override
+  String get getReady => 'Mach dich bereit…';
+
+  @override
+  String repeatScore(String score) {
+    return 'Punktzahl $score / 5';
+  }
+
+  @override
+  String get modelAnswer => 'Musterantwort';
+
+  @override
+  String get resultsTitle => 'Ergebnisse';
+
+  @override
+  String pointsOutOf(String max, String points) {
+    return '$points / $max';
+  }
+
+  @override
+  String get estimatedBand => 'Geschätzter Bandwert';
+
+  @override
+  String levelUp(int level) {
+    return 'Aufgestiegen: Die nächsten Übungen sind auf Stufe $level.';
+  }
+
+  @override
+  String levelDown(int level) {
+    return 'Zur Festigung auf Stufe $level angepasst.';
+  }
+
+  @override
+  String levelSame(int level) {
+    return 'Stufe $level beibehalten.';
+  }
+
+  @override
+  String get reviewAnswers => 'Deine Antworten im Überblick';
+
+  @override
+  String get practiseAgain => 'Noch einmal üben';
+
+  @override
+  String get allCorrect => 'Alle Antworten sind richtig.';
+
+  @override
+  String get feedbackTitle => 'Feedback vom KI-Coach';
+
+  @override
+  String get onDeviceBadge => 'Offline-Analysepaket';
+
+  @override
+  String get rulesBadge => 'Regelbasiertes Raster';
+
+  @override
+  String taskScore(String score) {
+    return 'Aufgabenwertung $score / 5';
+  }
+
+  @override
+  String get whatWentWell => 'Das hast du gut gemacht';
+
+  @override
+  String get priorityImprovements => 'Wichtigste Verbesserungen';
+
+  @override
+  String get modelReformulation => 'Musterformulierung';
+
+  @override
+  String get copy => 'Kopieren';
+
+  @override
+  String get copied => 'Kopiert';
+
+  @override
+  String get addToPlan => 'Zum 7-Tage-Lernplan hinzufügen';
+
+  @override
+  String get addedToPlan =>
+      'Dein 7-Tage-Plan konzentriert sich jetzt auf diese Punkte.';
+
+  @override
+  String get coachUnavailable =>
+      'Das Offline-Analysepaket ist nicht installiert und die regelbasierte Ersatzkorrektur ist aus. Lade das Paket herunter oder schalte die Ersatzkorrektur in den Einstellungen ein.';
+
+  @override
+  String get openSettings => 'Einstellungen öffnen';
+
+  @override
+  String get feedbackLanguageNote =>
+      'Die Musterantwort bleibt auf Englisch, der Sprache des Tests.';
+
+  @override
+  String get coachTitle => 'KI-Coach';
+
+  @override
+  String get coachIntro =>
+      'Korrigiert dein Writing und Speaking nach den TOEFL-Kriterien: Stärken, 2–3 Schwerpunkte und eine Musterantwort.';
+
+  @override
+  String get modelReady => 'Heruntergeladen und bereit';
+
+  @override
+  String get modelNotInstalled => 'Nicht heruntergeladen';
+
+  @override
+  String modelDownloading(int percent) {
+    return 'Wird heruntergeladen… $percent %';
+  }
+
+  @override
+  String get modelErrorWifi =>
+      'Verbinde dich zum Herunterladen mit WLAN oder schalte „Nur über WLAN“ aus.';
+
+  @override
+  String get modelErrorFailed =>
+      'Download fehlgeschlagen. Prüfe deine Verbindung und versuch es erneut.';
+
+  @override
+  String get modelErrorDevice =>
+      'Dieses Handy kann das Offline-Analysepaket nicht ausführen. Das regelbasierte Raster korrigiert deine Antworten.';
+
+  @override
+  String get usingRules =>
+      'Bis das Paket bereit ist, korrigiert das regelbasierte Raster deine Antworten.';
+
+  @override
+  String get coachedTasks => 'Korrigierte Aufgaben';
+
+  @override
+  String get recurringBlockers => 'Deine wiederkehrenden Schwachpunkte';
+
+  @override
+  String get noBlockers => 'Noch kein Schwachpunkt erkannt.';
+
+  @override
+  String get recentFeedback => 'Neuestes Feedback';
+
+  @override
+  String get noFeedback =>
+      'Gib eine Writing- oder Speaking-Aufgabe ab, um dein erstes Feedback zu erhalten.';
+
+  @override
+  String get downloadModel => 'Paket herunterladen';
+
+  @override
+  String get welcomeTitle => 'Finde dein TOEFL-Niveau';
+
+  @override
+  String get welcomeBody =>
+      'Ein kompakter Einstufungstest in allen vier Fertigkeiten ermittelt deinen Startwert und einen persönlichen 7-Tage-Plan.';
+
+  @override
+  String get yourName => 'Dein Vorname';
+
+  @override
+  String diagnosticKicker(int minutes) {
+    return '$minutes MIN. KOMPAKT';
+  }
+
+  @override
+  String get diagnosticCardTitle => 'Kostenloser Einstufungstest';
+
+  @override
+  String get diagnosticCardBody =>
+      'Reading, Listening, Writing und Speaking im Format des TOEFL iBT 2026.';
+
+  @override
+  String get skipForNow => 'Vorerst überspringen';
+
+  @override
+  String get plansTitle => 'Tarife';
+
+  @override
+  String get planFreeName => 'Free Starter';
+
+  @override
+  String get planFreePrice => '0 \$';
+
+  @override
+  String get planFreeFeature1 => 'Kompakter Einstufungstest';
+
+  @override
+  String get planFreeFeature2 =>
+      'Geführtes Üben und Üben auf Zeit in allen vier Fertigkeiten';
+
+  @override
+  String get planFreeFeature3 => 'Offline-KI-Coach auf deinem Handy';
+
+  @override
+  String get planPassName => 'Exam Pass';
+
+  @override
+  String get planPassPrice => '29 \$ / Monat';
+
+  @override
+  String get planPassDuration => '1 bis 3 Monate';
+
+  @override
+  String get planPassFeature1 => 'Vollständige Probetests auf Zeit';
+
+  @override
+  String get planPassFeature2 => 'Größere Fragenpools';
+
+  @override
+  String get planPassFeature3 => 'Ausführliche Fortschrittsberichte';
+
+  @override
+  String get mostPopular => 'Am beliebtesten';
+
+  @override
+  String get comingSoon => 'Demnächst';
+
+  @override
+  String get currentPlan => 'Aktueller Tarif';
+
+  @override
+  String get diagnosticTitle => 'Einstufungstest';
+
+  @override
+  String partOf(int current, int total) {
+    return 'Teil $current von $total';
+  }
+
+  @override
+  String get diagnosticSaving => 'Dein Startwert wird berechnet…';
+
+  @override
+  String get baselineTitle => 'Dein Startwert';
+
+  @override
+  String get diagnosticComplete => 'Einstufungstest abgeschlossen';
+
+  @override
+  String get priorityBlocker => 'Wichtigster Schwachpunkt';
+
+  @override
+  String get generatePlan => 'Meinen 7-Tage-KI-Plan erstellen';
+
+  @override
+  String get planGenerated => 'Dein 7-Tage-Plan ist fertig.';
+
+  @override
+  String get startingLevels =>
+      'Die Startstufen für das adaptive Üben sind festgelegt.';
+
+  @override
+  String get statsTitle => 'Fortschritt';
+
+  @override
+  String get scoreEvolution => 'Punkteverlauf';
+
+  @override
+  String get last30Days => 'Letzte 30 Tage';
+
+  @override
+  String get notEnoughData =>
+      'Schließ ein paar Einheiten ab, um deine Kurve zu sehen.';
+
+  @override
+  String get skillMastery => 'Beherrschung der Fertigkeiten';
+
+  @override
+  String get recentSessions => 'Letzte Einheiten';
+
+  @override
+  String get noSessions => 'Noch keine Einheiten.';
+
+  @override
+  String get today => 'Heute';
+
+  @override
+  String get yesterday => 'Gestern';
+
+  @override
+  String targetBand(String band) {
+    return 'Ziel $band';
+  }
+
+  @override
+  String chartSemantics(String band) {
+    return 'Gesamtbandwert der letzten 30 Tage, zuletzt $band';
+  }
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get offlineCoach => 'Offline-Analysepaket';
+
+  @override
+  String get packStandardHint =>
+      'Bestes Feedback. Für Handys mit mindestens 8 GB RAM.';
+
+  @override
+  String get packCompactHint =>
+      'Leichteres Paket für Handys mit weniger Speicher.';
+
+  @override
+  String modelSize(String size) {
+    return '$size GB';
+  }
+
+  @override
+  String get wifiOnly => 'Nur über WLAN herunterladen';
+
+  @override
+  String get verifyModel => 'Prüfen';
+
+  @override
+  String get removeModel => 'Entfernen';
+
+  @override
+  String get removeModelConfirm =>
+      'Paket von diesem Handy entfernen? Du kannst es später erneut herunterladen.';
+
+  @override
+  String get preferences => 'Präferenzen';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get displayName => 'Vorname';
+
+  @override
+  String get reminderTime => 'Tägliche Lernerinnerung';
+
+  @override
+  String get reminderNote =>
+      'Für eine spätere Version gespeichert: Erinnerungen werden noch nicht gesendet.';
+
+  @override
+  String get explanationsInEnglish => 'Erklärungen auf Englisch';
+
+  @override
+  String get explanationsInEnglishHint =>
+      'Zeigt Hinweise, Erklärungen und das Feedback des Coachs auf Englisch statt in der Sprache der App. Die Tests sind immer auf Englisch.';
+
+  @override
+  String get ruleFallback => 'Regelbasierte Ersatzkorrektur';
+
+  @override
+  String get ruleFallbackHint =>
+      'Korrigiert Antworten mit dem Raster, wenn das Modell nicht verfügbar ist.';
+
+  @override
+  String get targetScore => 'Ziel-Bandwert';
+
+  @override
+  String get about => 'Über die App';
+
+  @override
+  String versionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get trademark =>
+      'TOEFL und TOEFL iBT sind eingetragene Marken von ETS. TOEFL MASTER ist eine unabhängige Lern-App, die von ETS weder unterstützt noch genehmigt wurde.';
+
+  @override
+  String get estimateDisclaimer =>
+      'Die Punktzahlen sind pädagogische Schätzungen, keine offiziellen TOEFL-Ergebnisse.';
+
+  @override
+  String get retakeDiagnostic => 'Einstufungstest wiederholen';
+
+  @override
+  String get resetProgress => 'Fortschritt zurücksetzen';
+
+  @override
+  String get resetConfirm => 'Alle Einheiten, Stufen und den Lernplan löschen?';
+
+  @override
+  String get resetAction => 'Zurücksetzen';
+
+  @override
+  String moduleLabel(int module) {
+    return 'Modul $module';
+  }
+
+  @override
+  String get adaptiveEasier => 'Adaptiv: leichter';
+
+  @override
+  String get adaptiveHarder => 'Adaptiv: schwerer';
+
+  @override
+  String get adaptiveSame => 'Adaptiv: gleiche Stufe';
+
+  @override
+  String moduleComplete(int module) {
+    return 'Modul $module abgeschlossen';
+  }
+
+  @override
+  String get module2Intro =>
+      'Modul 2 richtet sich danach, wie du in Modul 1 abgeschnitten hast.';
+
+  @override
+  String get sectionComplete => 'Abschnitt abgeschlossen';
+
+  @override
+  String sectionBand(String skill) {
+    return 'Abschnitt $skill';
+  }
+
+  @override
+  String get showTable => 'Datentabelle anzeigen';
+
+  @override
+  String get showChart => 'Diagramm anzeigen';
+
+  @override
+  String get progressHeader => 'Fortschritt';
+
+  @override
+  String get modelChoiceLabel => 'Paketversion';
+
+  @override
+  String get nameNotSet => 'Nicht festgelegt';
+
+  @override
+  String get actionSave => 'Speichern';
+
+  @override
+  String get packStandard => 'Standard';
+
+  @override
+  String get packCompact => 'Kompakt';
+
+  @override
+  String get loginTagline => 'Dein persönlicher Coach für den TOEFL iBT';
+
+  @override
+  String get loginTitle => 'Willkommen';
+
+  @override
+  String get loginBody =>
+      'Melde dich mit deinem Google-Konto an, um loszulegen. Dein Fortschritt und dein Plan bleiben sicher und begleiten dich auf jedem Handy.';
+
+  @override
+  String get loginBenefitSync =>
+      'Fortschritt gespeichert und zwischen deinen Handys synchronisiert';
+
+  @override
+  String get loginBenefitPlan =>
+      'Ein 7-Tage-Plan, der sich deinen Ergebnissen anpasst';
+
+  @override
+  String get loginBenefitAlerts =>
+      'Benachrichtigt, sobald neue Übungen und Lektionen da sind';
+
+  @override
+  String get loginOffline =>
+      'Keine Internetverbindung. Zum Anmelden brauchst du Internet, danach funktioniert die App auch offline.';
+
+  @override
+  String get sessionExpired =>
+      'Deine Sitzung ist abgelaufen. Bitte melde dich erneut an: Dein Fortschritt auf diesem Handy bleibt erhalten.';
+
+  @override
+  String get accountHeader => 'Konto und Synchronisierung';
+
+  @override
+  String get signInGoogle => 'Weiter mit Google';
+
+  @override
+  String get signInDev => 'Developer sign-in';
+
+  @override
+  String signInFailed(String reason) {
+    return 'Anmeldung fehlgeschlagen: $reason';
+  }
+
+  @override
+  String get syncNow => 'Jetzt synchronisieren';
+
+  @override
+  String syncLast(String time) {
+    return 'Letzte Synchronisierung: $time';
+  }
+
+  @override
+  String get syncNever => 'Noch nicht synchronisiert';
+
+  @override
+  String get syncRunning => 'Wird synchronisiert…';
+
+  @override
+  String get syncOffline =>
+      'Offline. Deine Arbeit ist auf diesem Handy gespeichert und wird später synchronisiert.';
+
+  @override
+  String get syncFailed =>
+      'Synchronisierung fehlgeschlagen. Sie wird automatisch wiederholt.';
+
+  @override
+  String get signOut => 'Abmelden';
+
+  @override
+  String signOutPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Ergebnisse sind noch nicht auf dem Server angekommen. Wenn du dich jetzt abmeldest, werden sie von diesem Handy gelöscht.',
+      one: '1 Ergebnis ist noch nicht auf dem Server angekommen. Wenn du dich jetzt abmeldest, wird es von diesem Handy gelöscht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutAnyway => 'Trotzdem abmelden';
+
+  @override
+  String get deleteAccount => 'Mein Konto löschen';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Dein Konto und deinen gesamten Fortschritt auf unserem Server löschen? Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Das Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuch es erneut.';
+
+  @override
+  String get resetNeedsNetwork =>
+      'Stell eine Internetverbindung her, um den Fortschritt deines Kontos zurückzusetzen.';
+
+  @override
+  String get notificationsTitle => 'Benachrichtigungen';
+
+  @override
+  String get notificationsEmpty =>
+      'Noch keine Benachrichtigungen. Neue Lektionen und Übungen erscheinen hier.';
+
+  @override
+  String notificationsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Benachrichtigungen, $count ungelesen',
+      one: 'Benachrichtigungen, 1 ungelesen',
+      zero: 'Benachrichtigungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bannerOpen => 'Öffnen';
+
+  @override
+  String get newContentTitle => 'Neue Inhalte verfügbar';
+
+  @override
+  String newContentBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue Inhalte sind bereit.',
+      one: '1 neuer Inhalt ist bereit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coursesTitle => 'Lektionen';
+
+  @override
+  String get coursesEmpty =>
+      'Noch keine Lektionen. Sie werden automatisch heruntergeladen, wenn du online bist.';
+
+  @override
+  String get coursesEntry => 'Lektionen und Methoden';
+
+  @override
+  String coursesEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lektionen, offline lesbar',
+      one: '1 Lektion, offline lesbar',
+      zero: 'Wird heruntergeladen, wenn du online bist',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fbClearPositionTitle => 'Klare Position';
+
+  @override
+  String get fbClearPositionBody =>
+      'Du sagst früh, wo du stehst, daher ist dein Beitrag leicht nachzuvollziehen.';
+
+  @override
+  String get fbJoinDiscussionTitle => 'Du beteiligst dich an der Diskussion';
+
+  @override
+  String get fbJoinDiscussionBody =>
+      'Der Bezug auf den Beitrag einer anderen Person zeigt, dass du an einem echten Gespräch teilnimmst.';
+
+  @override
+  String get fbConcreteSupportTitle => 'Konkrete Belege';
+
+  @override
+  String get fbConcreteSupportBody =>
+      'Dein Beispiel oder Detail macht das Argument überzeugend.';
+
+  @override
+  String get fbEveryPointCoveredTitle => 'Alle Punkte abgedeckt';
+
+  @override
+  String get fbEveryPointCoveredBody =>
+      'Deine E-Mail geht auf alles ein, was die Aufgabe verlangt.';
+
+  @override
+  String get fbPoliteRequestsTitle => 'Höfliche Bitten';
+
+  @override
+  String get fbPoliteRequestsBody =>
+      'Formulierungen wie „Could you…“ halten den Ton passend für die lesende Person.';
+
+  @override
+  String get fbLinkedIdeasTitle => 'Verknüpfte Gedanken';
+
+  @override
+  String get fbLinkedIdeasBody =>
+      'Du verwendest mehrere verschiedene Übergänge, um deine Sätze zu verbinden.';
+
+  @override
+  String get fbWellDevelopedTitle => 'Gut ausgearbeitet';
+
+  @override
+  String fbWellDevelopedBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words Wörtern',
+      one: '1 Wort',
+    );
+    return 'Mit $_temp0 gehst du über das Minimum für diese Aufgabe hinaus.';
+  }
+
+  @override
+  String get fbCompletedTaskTitle => 'Du hast die Aufgabe erledigt';
+
+  @override
+  String get fbCompletedTaskBody =>
+      'Unter Zeitdruck eine vollständige Antwort zu schreiben, ist der erste Schritt. Jetzt machen wir sie stärker.';
+
+  @override
+  String get fbCoverBulletsTitle => 'Geh auf jeden Punkt ein';
+
+  @override
+  String get fbCoverBulletsBody =>
+      'Die Bewertenden prüfen, ob die E-Mail alle drei verlangten Punkte erfüllt. Widme jedem mindestens einen Satz.';
+
+  @override
+  String get fbOpenGreetingTitle => 'Beginne mit einer Anrede';
+
+  @override
+  String get fbOpenGreetingBody =>
+      'Beginne mit „Dear…“ oder „Hi…“ und dem Namen oder der Funktion der lesenden Person.';
+
+  @override
+  String get fbCloseEmailTitle => 'Schließ die E-Mail richtig ab';
+
+  @override
+  String get fbCloseEmailBody =>
+      'Ende mit einer Zeile wie „Thank you for your help. Best regards,“ und deinem Namen.';
+
+  @override
+  String get fbOpinionFirstTitle => 'Nenne zuerst deine Meinung';
+
+  @override
+  String get fbOpinionFirstBody =>
+      'Beginne mit einem Satz, der die Frage der Lehrkraft beantwortet, zum Beispiel „I believe…“.';
+
+  @override
+  String get fbAddExampleTitle => 'Füge ein konkretes Beispiel hinzu';
+
+  @override
+  String get fbAddExampleBody =>
+      'Stütze deinen Hauptgrund mit einem konkreten Fall, eingeleitet mit „For example“.';
+
+  @override
+  String get fbRespondClassmateTitle => 'Geh auf einen Beitrag ein';
+
+  @override
+  String fbRespondClassmateBody(String name) {
+    return 'Nenne die Idee von $name und stimm dann zu oder erkläre, warum du es anders siehst.';
+  }
+
+  @override
+  String get fbDevelopAnswerTitle => 'Bau deine Antwort aus';
+
+  @override
+  String fbDevelopAnswerBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words Wörter',
+      one: '1 Wort',
+    );
+    return 'Peile mindestens $_temp0 an: Füge einen Grund hinzu und erkläre, warum er wichtig ist.';
+  }
+
+  @override
+  String get fbVaryTransitionsTitle => 'Variiere deine Übergänge';
+
+  @override
+  String fbVaryTransitionsBody(String word) {
+    return 'Du wiederholst „$word“. Wechsle ab mit „In addition“, „Consequently“ oder „As a result“.';
+  }
+
+  @override
+  String get fbCapitalizationTitle => 'Achte auf Großschreibung';
+
+  @override
+  String get fbCapitalizationBody =>
+      'Beginne jeden Satz mit einem Großbuchstaben und schreib „I“ immer groß.';
+
+  @override
+  String get fbBroadenVocabularyTitle => 'Erweitere deinen Wortschatz';
+
+  @override
+  String get fbBroadenVocabularyBody =>
+      'Mehrere Wörter kommen oft vor. Verwende Synonyme, um Vielfalt zu zeigen.';
+
+  @override
+  String get fbConversationalPaceTitle => 'Natürliches Sprechtempo';
+
+  @override
+  String fbConversationalPaceBody(int wpm) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wpm,
+      locale: localeName,
+      other: '$wpm Wörter',
+      one: '1 Wort',
+    );
+    return 'Etwa $_temp0 pro Minute: natürlich und leicht zu verstehen.';
+  }
+
+  @override
+  String get fbPersonalExamplesTitle => 'Persönliche Beispiele';
+
+  @override
+  String get fbPersonalExamplesBody =>
+      'Du stützt deine Antworten auf eigene Erfahrungen, wie es das Interview nahelegt.';
+
+  @override
+  String get fbClearOpinionsTitle => 'Klare Meinungen';
+
+  @override
+  String get fbClearOpinionsBody =>
+      'Wenn nach deiner Meinung gefragt wird, nennst du sie direkt, bevor du sie erklärst.';
+
+  @override
+  String get fbFewHesitationsTitle => 'Wenig Zögern';
+
+  @override
+  String get fbFewHesitationsBody =>
+      'Füllwörter wie „um“ sind selten und stören das Verständnis nicht.';
+
+  @override
+  String get fbAnsweredEveryTitle => 'Du hast jede Frage beantwortet';
+
+  @override
+  String get fbAnsweredEveryBody =>
+      'Das Gespräch unter Zeitdruck in Gang zu halten, ist die wichtigste Fähigkeit. Übe weiter jeden Tag laut.';
+
+  @override
+  String get fbUseFullTimeTitle => 'Nutze die vollen 45 Sekunden';
+
+  @override
+  String fbUseFullTimeBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds Sekunden',
+      one: '1 Sekunde',
+    );
+    return 'Du hast pro Frage etwa $_temp0 gesprochen. Ergänze jede Antwort um einen Grund und ein Beispiel.';
+  }
+
+  @override
+  String get fbBuildFluencyTitle => 'Mehr Sprechfluss';
+
+  @override
+  String get fbBuildFluencyBody =>
+      'Dein Tempo war langsam. Übe Satzanfänge wie „The main reason is…“, bis sie von selbst kommen.';
+
+  @override
+  String get fbReduceFillersTitle => 'Weniger Füllwörter';
+
+  @override
+  String fbReduceFillersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Füllwörter',
+      one: '1 Füllwort',
+    );
+    return 'Wir haben $_temp0 gezählt. Eine kurze stille Pause wirkt sicherer als „um“.';
+  }
+
+  @override
+  String get fbGiveExamplesTitle => 'Nenne Beispiele';
+
+  @override
+  String get fbGiveExamplesBody =>
+      'Die ersten Fragen beziehen sich auf deine Erfahrungen: Beschreib zu jeder einen bestimmten Moment.';
+
+  @override
+  String get fbLinkIdeasTitle => 'Verknüpfe deine Gedanken';
+
+  @override
+  String get fbLinkIdeasBody =>
+      'Verwende zwischen den Sätzen Konnektoren wie „because“, „for example“ und „on the other hand“.';
+
+  @override
+  String get fbFirstAttemptTitle => 'Ein erster Versuch';
+
+  @override
+  String get fbFirstAttemptBody =>
+      'Diesmal gab es kaum etwas zu bewerten. Versuch es noch einmal und schreib oder sprich so viel du kannst.';
+
+  @override
+  String get fbFullAnswerTitle => 'Gib eine vollständige Antwort';
+
+  @override
+  String get fbFullAnswerBody =>
+      'Eine leere oder sehr kurze Antwort erhält 0 Punkte. Beginne mit einem Satz, der die Frage beantwortet.';
+
+  @override
+  String get fbUseModelTitle => 'Nutze die Musterantwort';
+
+  @override
+  String get fbUseModelBody =>
+      'Lies die Umformulierung unten laut vor und versuch die Aufgabe dann noch einmal mit eigenen Worten.';
+
+  @override
+  String get fbVaryStructureTitle => 'Variiere den Satzbau';
+
+  @override
+  String get fbVaryStructureBody =>
+      'Mische kurze Sätze mit längeren, die „although“, „which“ oder „because“ verwenden.';
+
+  @override
+  String get fbPreciseWordsTitle => 'Verwende genauere Wörter';
+
+  @override
+  String get fbPreciseWordsBody =>
+      'Ersetze allgemeine Wörter wie „good“ oder „things“ durch präzisen Wortschatz.';
+
+  @override
+  String get criterionElaboration => 'Ausarbeitung';
+
+  @override
+  String get criterionLanguageRange => 'Sprachliche Bandbreite';
+
+  @override
+  String get criterionAccuracy => 'Korrektheit';
+
+  @override
+  String get criterionSocialConventions => 'Soziale Konventionen';
+
+  @override
+  String get criterionPaceFluency => 'Tempo und Sprechfluss';
+}

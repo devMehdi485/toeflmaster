@@ -29,9 +29,10 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
   the model is not installed, a rule-based rubric gives the same three parts.
   The interface never names the engine: users see an "Offline analysis pack"
   (Standard or Compact).
-- **Account and sync (V2)**: optional Google sign-in. Progress, diagnostics,
-  levels and the 7-day plan are backed up to the TOEFL MASTER API and synced
-  across phones; the app stays fully usable offline and without an account.
+- **Account and sync (V2)**: Google sign-in, required once on first launch.
+  Progress, diagnostics, levels and the 7-day plan are backed up to the
+  TOEFL MASTER API and synced across phones; after sign-in the app also works
+  offline.
 - **Live content (V2)**: new exercises and lessons published on the server
   reach the phones at their next sync, with a push notification (Firebase)
   and an in-app banner and inbox.
@@ -43,7 +44,16 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
   listening and speaking prompt, plus a set of hand-written items. Each
   question carries a hint, an explanation and the blocker it reveals.
 - **Progress**: 30-day band curve, levels per skill, session history.
-- Interface in **French and English**, light and dark themes.
+- **Interface in 22 languages** (V2): English, French, Spanish, Brazilian
+  Portuguese, Simplified and Traditional Chinese, Hindi, Bengali, Urdu,
+  Nepali, Arabic, Persian, Turkish, Japanese, Korean, Vietnamese, Indonesian,
+  Thai, Russian, Ukrainian, German and Italian. Arabic, Persian and Urdu
+  are laid out right to left. Hints, explanations, coach feedback and push
+  notifications follow the interface language, with a setting to keep them
+  in English. The tests themselves stay in English. A language is offered
+  only after a native speaker has reviewed it (see
+  [docs/i18n/REVIEW.md](docs/i18n/REVIEW.md)); today English and French.
+- Light and dark themes.
 
 ## Requirements
 
@@ -58,7 +68,7 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
 ```sh
 flutter pub get
 dart run build_runner build   # Drift database code
-flutter gen-l10n               # French and English strings
+flutter gen-l10n               # interface strings (lib/l10n/*.arb)
 flutter run
 ```
 
@@ -72,6 +82,9 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 \
 ```
 
 Push notifications turn on when `android/app/google-services.json` is added.
+
+To offer every language, including those not reviewed yet (for reviewers),
+add `--dart-define=SHOW_UNREVIEWED_LANGUAGES=true`.
 
 Tests and analysis:
 
@@ -95,11 +108,15 @@ lib/
   features/   screens: home, practice, tasks, section, diagnostic, coach,
               stats, settings, notifications, courses
   ui/         theme from the design system, shared widgets, labels
-  l10n/       app_en.arb, app_fr.arb
-assets/content/  question banks (JSON); practice_tests/ holds the imported tests
+  l10n/       interface strings (app_<code>.arb) and the language list
+assets/content/  question banks (JSON); practice_tests/ holds the imported tests;
+                 i18n/ the translated hints and explanations
 assets/audio/    recordings of the practice tests (Opus)
-docs/            CONTENT_FORMAT.md: how to add your own questions
-tool/            importers for practice tests and Complete the Words text
+docs/            CONTENT_FORMAT.md: how to add your own questions;
+                 i18n/: translation rules, glossary and review workflow
+                 v2/: what each V2 phase adds (PHASE1.md, PHASE2.md, …)
+tool/            importers for practice tests and Complete the Words text;
+                 l10n/: translators' review sheets
 ```
 
 ## Adding questions

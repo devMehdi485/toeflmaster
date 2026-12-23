@@ -152,6 +152,8 @@ class _WritingViewState extends ConsumerState<WritingView> {
           ],
           TextField(
             controller: _controller,
+            // The answer is written in English, whatever the interface.
+            textDirection: TextDirection.ltr,
             minLines: 10,
             maxLines: null,
             keyboardType: TextInputType.multiline,
@@ -217,7 +219,13 @@ class _WritingViewState extends ConsumerState<WritingView> {
                 ),
               ),
             ),
-            Expanded(child: Text(value, style: context.text.bodyMedium)),
+            Expanded(
+              child: Text(
+                value,
+                textDirection: TextDirection.ltr,
+                style: context.text.bodyMedium,
+              ),
+            ),
           ],
         ),
       );
@@ -228,7 +236,11 @@ class _WritingViewState extends ConsumerState<WritingView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_task.scenario, style: context.text.bodyMedium),
+          Text(
+            _task.scenario,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyMedium,
+          ),
           const SizedBox(height: Space.md),
           Text(l.inYourEmail, style: context.text.labelLarge),
           const SizedBox(height: Space.xs),
@@ -239,14 +251,23 @@ class _WritingViewState extends ConsumerState<WritingView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 6, right: Space.sm),
+                    padding: const EdgeInsetsDirectional.only(
+                      top: 6,
+                      end: Space.sm,
+                    ),
                     child: Icon(
                       Icons.circle,
                       size: 6,
                       color: context.brand.royal,
                     ),
                   ),
-                  Expanded(child: Text(b, style: context.text.bodyMedium)),
+                  Expanded(
+                    child: Text(
+                      b,
+                      textDirection: TextDirection.ltr,
+                      style: context.text.bodyMedium,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -261,10 +282,19 @@ class _WritingViewState extends ConsumerState<WritingView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(_task.scenario, style: context.text.bodyMedium),
+        Text(
+          _task.scenario,
+          textDirection: TextDirection.ltr,
+          style: context.text.bodyMedium,
+        ),
         if (_task.bullets.isNotEmpty) ...[
           const SizedBox(height: Space.xs),
-          for (final b in _task.bullets) Text(b, style: context.text.bodySmall),
+          for (final b in _task.bullets)
+            Text(
+              b,
+              textDirection: TextDirection.ltr,
+              style: context.text.bodySmall,
+            ),
         ],
         const SizedBox(height: Space.md),
         if (prof != null)
@@ -299,6 +329,7 @@ class _WritingViewState extends ConsumerState<WritingView> {
                           ),
                           child: Text(
                             prof.text,
+                            textDirection: TextDirection.ltr,
                             style: context.text.bodyMedium,
                           ),
                         )
@@ -325,7 +356,11 @@ class _WritingViewState extends ConsumerState<WritingView> {
                   children: [
                     Text(p.author, style: context.text.labelLarge),
                     const SizedBox(height: Space.xs),
-                    Text(p.text, style: context.text.bodyMedium),
+                    Text(
+                      p.text,
+                      textDirection: TextDirection.ltr,
+                      style: context.text.bodyMedium,
+                    ),
                   ],
                 ),
               ),

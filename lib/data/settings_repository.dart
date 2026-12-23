@@ -22,6 +22,7 @@ class AppSettings {
     this.ruleFallback = true,
     this.coachModel = CoachModel.standard,
     this.targetBand = 5.0,
+    this.explanationsInEnglish = false,
   });
 
   /// null follows the phone's language.
@@ -38,6 +39,10 @@ class AppSettings {
   final CoachModel coachModel;
   final double targetBand;
 
+  /// Hints, explanations and coach feedback in English instead of the
+  /// interface language (immersion). The tests are always in English.
+  final bool explanationsInEnglish;
+
   AppSettings copyWith({
     String? Function()? languageCode,
     String? userName,
@@ -47,6 +52,7 @@ class AppSettings {
     bool? ruleFallback,
     CoachModel? coachModel,
     double? targetBand,
+    bool? explanationsInEnglish,
   }) => AppSettings(
     languageCode: languageCode == null ? this.languageCode : languageCode(),
     userName: userName ?? this.userName,
@@ -56,6 +62,7 @@ class AppSettings {
     ruleFallback: ruleFallback ?? this.ruleFallback,
     coachModel: coachModel ?? this.coachModel,
     targetBand: targetBand ?? this.targetBand,
+    explanationsInEnglish: explanationsInEnglish ?? this.explanationsInEnglish,
   );
 }
 
@@ -71,6 +78,7 @@ class SettingsRepository {
   static const _fallback = 'ruleFallback';
   static const _model = 'coachModel';
   static const _target = 'targetBand';
+  static const _explanationsEn = 'explanationsInEnglish';
 
   AppSettings load() => AppSettings(
     languageCode: _prefs.getString(_lang),
@@ -84,6 +92,7 @@ class SettingsRepository {
         _legacyPacks[_prefs.getString(_model)] ??
         CoachModel.standard,
     targetBand: _prefs.getDouble(_target) ?? 5.0,
+    explanationsInEnglish: _prefs.getBool(_explanationsEn) ?? false,
   );
 
   Future<void> save(AppSettings s) async {
@@ -99,5 +108,6 @@ class SettingsRepository {
     await _prefs.setBool(_fallback, s.ruleFallback);
     await _prefs.setString(_model, s.coachModel.name);
     await _prefs.setDouble(_target, s.targetBand);
+    await _prefs.setBool(_explanationsEn, s.explanationsInEnglish);
   }
 }

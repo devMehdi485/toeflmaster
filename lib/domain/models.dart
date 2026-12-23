@@ -73,6 +73,20 @@ class ChoiceQuestion {
   final Blocker blocker;
   final String? hint;
 
+  /// This question with its explanation and hint in another language
+  /// (missing translations keep the English text).
+  ChoiceQuestion translated(Map<String, String>? t) => t == null
+      ? this
+      : ChoiceQuestion(
+          id: id,
+          prompt: prompt,
+          options: options,
+          answerIndex: answerIndex,
+          explanation: t['explanation'] ?? explanation,
+          blocker: blocker,
+          hint: t['hint'] ?? hint,
+        );
+
   factory ChoiceQuestion.fromJson(Map<String, dynamic> j) => ChoiceQuestion(
     id: j['id'] as String,
     prompt: j['prompt'] as String,
@@ -135,6 +149,19 @@ class ComprehensionSet {
   final String? audio;
 
   Skill get skill => type.skill;
+
+  ComprehensionSet withQuestions(List<ChoiceQuestion> questions) =>
+      ComprehensionSet(
+        id: id,
+        type: type,
+        level: level,
+        title: title,
+        context: context,
+        lines: lines,
+        questions: questions,
+        timeLimitSec: timeLimitSec,
+        audio: audio,
+      );
 
   factory ComprehensionSet.fromJson(Map<String, dynamic> j) => ComprehensionSet(
     id: j['id'] as String,
@@ -248,6 +275,20 @@ class BuildSentenceItem {
       chunks.length == answer.length &&
       Iterable<int>.generate(answer.length)
           .every((i) => chunks[i] == answer[i]);
+
+  BuildSentenceItem translated(Map<String, String>? t) =>
+      t?['explanation'] == null
+      ? this
+      : BuildSentenceItem(
+          id: id,
+          level: level,
+          prompt: prompt,
+          prefix: prefix,
+          suffix: suffix,
+          answer: answer,
+          distractors: distractors,
+          explanation: t!['explanation']!,
+        );
 
   factory BuildSentenceItem.fromJson(Map<String, dynamic> j) =>
       BuildSentenceItem(
@@ -435,20 +476,41 @@ class RubricScore {
 }
 
 class FeedbackPoint {
-  const FeedbackPoint(this.title, this.detail, {this.blocker});
+  const FeedbackPoint(
+    this.title,
+    this.detail, {
+    this.blocker,
+    this.code,
+    this.args = const {},
+  });
+
+  /// English text, kept for storage and for points without a [code].
   final String title;
   final String detail;
   final Blocker? blocker;
+
+  /// Set by the rubric coach: the interface shows the translation of this
+  /// point (ui/feedback_text.dart) in the learner's language, with [args]
+  /// filled in. Points written by the analysis engine have no code: they
+  /// are already in the learner's language.
+  final String? code;
+  final Map<String, Object> args;
 
   Map<String, dynamic> toJson() => {
     'title': title,
     'detail': detail,
     if (blocker != null) 'blocker': blocker!.name,
+    if (code != null) 'code': code,
+    if (args.isNotEmpty) 'args': args,
   };
   factory FeedbackPoint.fromJson(Map<String, dynamic> j) => FeedbackPoint(
     j['title'] as String,
     j['detail'] as String,
     blocker: j['blocker'] == null ? null : _blocker(j['blocker']),
+    code: j['code'] as String?,
+    args:
+        (j['args'] as Map<String, dynamic>?)?.cast<String, Object>() ??
+        const {},
   );
 }
 

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
@@ -32,16 +31,28 @@ final authRepositoryProvider = Provider<AuthRepository>(
   ),
 );
 
-String currentLocale(Ref ref) =>
-    ref.read(settingsProvider).languageCode ??
-    PlatformDispatcher.instance.locale.languageCode;
+/// The interface language as a BCP 47 tag (`fr`, `zh-Hant`): the server
+/// writes pushes and notifications in it.
+String currentLocale(Ref ref) => interfaceLanguage(ref).tag;
 
 // ---- Account ----------------------------------------------------------------
 
 class AuthState {
-  const AuthState({this.account, this.busy = false});
+  const AuthState({
+    this.account,
+    this.busy = false,
+    this.restored = false,
+    this.expired = false,
+  });
   final Account? account;
   final bool busy;
+
+  /// The saved session has been read; until then the splash stays up.
+  final bool restored;
+
+  /// The server refused the session; the login screen says so.
+  final bool expired;
+
   bool get signedIn => account != null;
 }
 
@@ -51,8 +62,8 @@ class PendingChangesException implements Exception {
   final int count;
 }
 
-/// The account is optional: without one the app works as in V1, on this
-/// phone only. Signing in backs the progress up and syncs it.
+/// A Google account is required to use the app. Progress lives on the
+/// phone first and is synced to the account.
 class AuthNotifier extends Notifier<AuthState> {
   @override
   AuthState build() => const AuthState();
@@ -62,7 +73,13 @@ class AuthNotifier extends Notifier<AuthState> {
 
   /// Reads the saved session (called once at start-up).
   Future<void> restore() async {
-    state = AuthState(account: await _repo.restore());
+    Account? account;
+    try {
+      account = await _repo.restore();
+    } on Object {
+      account = null; // unreadable keystore: sign in again
+    }
+    state = AuthState(account: account, restored: true);
   }
 
   Future<void> signInWithGoogle() =>
@@ -71,13 +88,39 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<void> signInDev(String email) => _signIn(() => _repo.signInDev(email));
 
   Future<void> _signIn(Future<Account> Function() attempt) async {
-    state = AuthState(account: state.account, busy: true);
+    state = AuthState(account: state.account, busy: true, restored: true);
     try {
       final account = await attempt();
-      state = AuthState(account: account);
+      await _claimPhone(account);
+      state = AuthState(account: account, restored: true);
       await _afterSignIn(account);
     } finally {
-      if (state.busy) state = AuthState(account: state.account);
+      if (state.busy) {
+        state = AuthState(account: state.account, restored: true);
+      }
+    }
+  }
+
+  /// Progress on this phone belongs to one account. When another account
+  /// signs in, the previous one's data is cleared first so it never mixes;
+  /// then, for a new owner, the server copy is fetched before entering, so
+  /// a returning learner skips the welcome screen.
+  Future<void> _claimPhone(Account account) async {
+    final owner = await _db.getMeta(MetaKeys.accountOwner);
+    if (owner == account.id) return;
+    final settings = ref.read(settingsProvider.notifier);
+    if (owner != null) {
+      await _db.clearAccountData();
+      await settings.update((s) => s.copyWith(onboardingDone: false));
+    }
+    // Work done before the first sign-in (V1) is uploaded to this account.
+    await _db.setMeta(MetaKeys.accountOwner, account.id);
+    if (!ref.read(settingsProvider).onboardingDone) {
+      state = AuthState(account: account, busy: true, restored: true);
+      await ref.read(syncServiceProvider).syncNow();
+      if (await _db.hasProgress()) {
+        await settings.update((s) => s.copyWith(onboardingDone: true));
+      }
     }
   }
 
@@ -97,7 +140,6 @@ class AuthNotifier extends Notifier<AuthState> {
           .catchError((Object _) {}),
     );
     await ref.read(pushServiceProvider).registerToken();
-    // Work done as a guest is uploaded to the new account here.
     unawaited(ref.read(syncServiceProvider).syncNow());
   }
 
@@ -111,18 +153,20 @@ class AuthNotifier extends Notifier<AuthState> {
     await ref.read(pushServiceProvider).unregisterToken();
     await _repo.signOut();
     await _db.clearAccountData();
-    state = const AuthState();
+    state = const AuthState(restored: true);
   }
 
   Future<void> deleteAccount() async {
     await ref.read(pushServiceProvider).unregisterToken();
     await _repo.deleteAccount();
     await _db.clearAccountData();
-    state = const AuthState();
+    state = const AuthState(restored: true);
   }
 
-  /// The refresh token was refused: back to guest mode, data kept.
-  void sessionExpired() => state = const AuthState();
+  /// The refresh token was refused: back to the login screen. The progress
+  /// stays on the phone and is uploaded if the same account signs in again.
+  void sessionExpired() =>
+      state = const AuthState(restored: true, expired: true);
 }
 
 final authProvider = NotifierProvider<AuthNotifier, AuthState>(
@@ -178,7 +222,7 @@ final pushServiceProvider = Provider<PushService>(
     locale: () => currentLocale(ref),
     appVersion: appVersion,
     onForegroundMessage: () => ref.read(syncServiceProvider).syncNow(),
-    onOpened: (route) => ref.read(routerProvider).push(route),
+    onOpened: (route) => openRoute(ref, route),
   ),
 );
 

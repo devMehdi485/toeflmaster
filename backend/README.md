@@ -6,7 +6,8 @@ subscriptions. Sends push notifications through Firebase Cloud Messaging as
 soon as new content is published.
 
 The app works offline first: the phone keeps its own database and syncs when
-it can. Without an account it works as in V1, on the phone only.
+it can. A Google account is required once, on first launch; after that the
+app also works offline.
 
 ## 1. Set up (once)
 
@@ -42,8 +43,8 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8000 \
 ```
 
 While Google is not configured yet, `DEV_LOGIN=true` in `.env` plus
-`--dart-define=DEV_LOGIN=true` shows a "Developer sign-in" button in Settings
-(debug builds only).
+`--dart-define=DEV_LOGIN=true` shows a "Developer sign-in" button on the
+sign-in screen (debug builds only).
 
 ## 3. Tests
 

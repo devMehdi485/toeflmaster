@@ -40,9 +40,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionSubmit => 'Valider';
 
   @override
-  String get actionFinish => 'Terminer';
-
-  @override
   String get actionCancel => 'Annuler';
 
   @override
@@ -67,7 +64,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notOfficial => 'Estimation pédagogique • Non officielle';
 
   @override
-  String get bandScale => '/ 6,0';
+  String get bandScale => '/ 6.0';
 
   @override
   String approxTotal(String score) {
@@ -91,11 +88,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adaptive => 'Adaptatif';
-
-  @override
-  String minutesShort(int minutes) {
-    return '$minutes min';
-  }
 
   @override
   String get quitTitle => 'Quitter l\'exercice ?';
@@ -360,7 +352,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String sectionLength(int minutes, int items) {
+  String sectionLength(int items, int minutes) {
     return 'Environ $minutes min • $items tâches';
   }
 
@@ -397,9 +389,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seeResults => 'Voir les résultats';
-
-  @override
-  String get timeUp => 'Temps écoulé. Vos réponses ont été envoyées.';
 
   @override
   String get timeLeft => 'Temps restant';
@@ -541,9 +530,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordingTapToFinish => 'Enregistrement… Touchez pour terminer';
 
   @override
-  String get speakNow => 'Parlez maintenant';
-
-  @override
   String get sttReady => 'Reconnaissance vocale locale prête';
 
   @override
@@ -567,11 +553,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get getReady => 'Préparez-vous…';
 
   @override
-  String secondsLeft(int seconds) {
-    return '$seconds s';
-  }
-
-  @override
   String repeatScore(String score) {
     return 'Note $score / 5';
   }
@@ -583,7 +564,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resultsTitle => 'Résultats';
 
   @override
-  String pointsOutOf(String points, String max) {
+  String pointsOutOf(String max, String points) {
     return '$points / $max';
   }
 
@@ -629,9 +610,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get criteria => 'Critères';
-
-  @override
   String get whatWentWell => 'Ce que vous avez réussi';
 
   @override
@@ -662,7 +640,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedbackLanguageNote =>
-      'Les retours sont rédigés en anglais, la langue du test.';
+      'La réponse modèle reste en anglais, la langue du test.';
 
   @override
   String get coachTitle => 'Coach IA';
@@ -840,9 +818,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noSessions => 'Aucune séance pour l\'instant.';
 
   @override
-  String get diagnosticTag => 'Diagnostic';
-
-  @override
   String get today => 'Aujourd\'hui';
 
   @override
@@ -908,6 +883,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reminderNote =>
       'Enregistré pour une prochaine version : les rappels ne sont pas encore envoyés.';
+
+  @override
+  String get explanationsInEnglish => 'Explications en anglais';
+
+  @override
+  String get explanationsInEnglishHint =>
+      'Affiche les indices, les explications et les retours du coach en anglais plutôt que dans la langue de l\'interface. Les tests sont toujours en anglais.';
 
   @override
   String get ruleFallback => 'Correction de secours par règles';
@@ -1004,14 +986,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get packCompact => 'Compact';
 
   @override
+  String get loginTagline => 'Votre coach personnel pour le TOEFL iBT';
+
+  @override
+  String get loginTitle => 'Bienvenue';
+
+  @override
+  String get loginBody =>
+      'Connectez-vous avec votre compte Google pour commencer. Votre progression et votre plan sont sauvegardés et vous suivent sur tous vos téléphones.';
+
+  @override
+  String get loginBenefitSync =>
+      'Progression sauvegardée et synchronisée entre vos téléphones';
+
+  @override
+  String get loginBenefitPlan =>
+      'Un plan sur 7 jours qui s\'adapte à vos résultats';
+
+  @override
+  String get loginBenefitAlerts =>
+      'Prévenu dès que de nouveaux exercices et cours arrivent';
+
+  @override
+  String get loginOffline =>
+      'Pas de connexion internet. La connexion nécessite internet ; ensuite, l\'application fonctionne aussi hors ligne.';
+
+  @override
+  String get sessionExpired =>
+      'Votre session a expiré. Reconnectez-vous : votre progression sur ce téléphone est conservée.';
+
+  @override
   String get accountHeader => 'Compte et synchronisation';
-
-  @override
-  String get accountGuestTitle => 'Sauvegardez votre progression';
-
-  @override
-  String get accountGuestBody =>
-      'Connectez-vous pour sauvegarder votre travail, le retrouver sur un autre téléphone et être prévenu des nouveaux cours. L\'application fonctionne aussi sans compte.';
 
   @override
   String get signInGoogle => 'Continuer avec Google';
@@ -1087,10 +1092,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune notification pour l\'instant. Les nouveaux cours et exercices apparaîtront ici.';
 
   @override
-  String get notificationsSignIn =>
-      'Connectez-vous depuis les réglages pour recevoir les notifications.';
-
-  @override
   String notificationsSemantics(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1140,4 +1141,287 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get fbClearPositionTitle => 'Position claire';
+
+  @override
+  String get fbClearPositionBody =>
+      'Vous donnez votre avis dès le début : votre contribution est facile à suivre.';
+
+  @override
+  String get fbJoinDiscussionTitle => 'Vous participez à la discussion';
+
+  @override
+  String get fbJoinDiscussionBody =>
+      'Vous faites référence au message d\'un camarade : vous contribuez à une vraie conversation.';
+
+  @override
+  String get fbConcreteSupportTitle => 'Arguments concrets';
+
+  @override
+  String get fbConcreteSupportBody =>
+      'Votre exemple ou votre détail rend l\'argument convaincant.';
+
+  @override
+  String get fbEveryPointCoveredTitle => 'Tous les points traités';
+
+  @override
+  String get fbEveryPointCoveredBody =>
+      'Votre e-mail répond à chacune des demandes de la consigne.';
+
+  @override
+  String get fbPoliteRequestsTitle => 'Demandes polies';
+
+  @override
+  String get fbPoliteRequestsBody =>
+      'Des tournures comme « Could you… » gardent un ton adapté au destinataire.';
+
+  @override
+  String get fbLinkedIdeasTitle => 'Idées reliées';
+
+  @override
+  String get fbLinkedIdeasBody =>
+      'Vous utilisez plusieurs connecteurs différents pour enchaîner vos phrases.';
+
+  @override
+  String get fbWellDevelopedTitle => 'Bien développé';
+
+  @override
+  String fbWellDevelopedBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words mots',
+      one: '1 mot',
+    );
+    return 'Avec $_temp0, vous dépassez le minimum demandé pour cette tâche.';
+  }
+
+  @override
+  String get fbCompletedTaskTitle => 'Tâche accomplie';
+
+  @override
+  String get fbCompletedTaskBody =>
+      'Rédiger une réponse complète en temps limité est la première étape ; rendons-la maintenant plus solide.';
+
+  @override
+  String get fbCoverBulletsTitle => 'Traitez chaque point de la consigne';
+
+  @override
+  String get fbCoverBulletsBody =>
+      'Les correcteurs vérifient que l\'e-mail fait les trois choses demandées. Consacrez au moins une phrase à chacune.';
+
+  @override
+  String get fbOpenGreetingTitle => 'Commencez par une salutation';
+
+  @override
+  String get fbOpenGreetingBody =>
+      'Commencez par « Dear… » ou « Hi… » suivi du nom ou de la fonction du destinataire.';
+
+  @override
+  String get fbCloseEmailTitle => 'Terminez correctement l\'e-mail';
+
+  @override
+  String get fbCloseEmailBody =>
+      'Finissez par une phrase comme « Thank you for your help. Best regards, » suivie de votre nom.';
+
+  @override
+  String get fbOpinionFirstTitle => 'Donnez d\'abord votre avis';
+
+  @override
+  String get fbOpinionFirstBody =>
+      'Commencez par une phrase qui répond à la question du professeur, par exemple « I believe… ».';
+
+  @override
+  String get fbAddExampleTitle => 'Ajoutez un exemple précis';
+
+  @override
+  String get fbAddExampleBody =>
+      'Appuyez votre argument principal sur un cas concret introduit par « For example ».';
+
+  @override
+  String get fbRespondClassmateTitle => 'Répondez à un camarade';
+
+  @override
+  String fbRespondClassmateBody(String name) {
+    return 'Mentionnez l\'idée de $name, puis dites si vous êtes d\'accord ou expliquez pourquoi vous voyez les choses autrement.';
+  }
+
+  @override
+  String get fbDevelopAnswerTitle => 'Développez votre réponse';
+
+  @override
+  String fbDevelopAnswerBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words mots',
+      one: '1 mot',
+    );
+    return 'Visez au moins $_temp0 : ajoutez une raison et expliquez pourquoi elle compte.';
+  }
+
+  @override
+  String get fbVaryTransitionsTitle => 'Variez vos connecteurs';
+
+  @override
+  String fbVaryTransitionsBody(String word) {
+    return 'Vous répétez « $word ». Alternez avec « In addition », « Consequently » ou « As a result ».';
+  }
+
+  @override
+  String get fbCapitalizationTitle => 'Vérifiez les majuscules';
+
+  @override
+  String get fbCapitalizationBody =>
+      'Commencez chaque phrase par une majuscule et écrivez toujours « I » en majuscule.';
+
+  @override
+  String get fbBroadenVocabularyTitle => 'Enrichissez votre vocabulaire';
+
+  @override
+  String get fbBroadenVocabularyBody =>
+      'Plusieurs mots reviennent souvent. Utilisez des synonymes pour montrer l\'étendue de votre vocabulaire.';
+
+  @override
+  String get fbConversationalPaceTitle => 'Débit naturel';
+
+  @override
+  String fbConversationalPaceBody(int wpm) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wpm,
+      locale: localeName,
+      other: '$wpm mots',
+      one: '1 mot',
+    );
+    return 'Environ $_temp0 par minute : naturel et facile à suivre.';
+  }
+
+  @override
+  String get fbPersonalExamplesTitle => 'Exemples personnels';
+
+  @override
+  String get fbPersonalExamplesBody =>
+      'Vous appuyez vos réponses sur votre propre expérience, comme l\'entretien vous y invite.';
+
+  @override
+  String get fbClearOpinionsTitle => 'Opinions claires';
+
+  @override
+  String get fbClearOpinionsBody =>
+      'Quand on vous demande votre avis, vous le donnez directement avant de l\'expliquer.';
+
+  @override
+  String get fbFewHesitationsTitle => 'Peu d\'hésitations';
+
+  @override
+  String get fbFewHesitationsBody =>
+      'Les mots de remplissage comme « um » sont rares et ne gênent pas la compréhension.';
+
+  @override
+  String get fbAnsweredEveryTitle => 'Vous avez répondu à chaque question';
+
+  @override
+  String get fbAnsweredEveryBody =>
+      'Faire vivre la conversation en temps limité est la compétence clé. Continuez à vous entraîner à voix haute chaque jour.';
+
+  @override
+  String get fbUseFullTimeTitle => 'Utilisez les 45 secondes';
+
+  @override
+  String fbUseFullTimeBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '1 seconde',
+    );
+    return 'Vous avez parlé environ $_temp0 par question. Ajoutez une raison et un exemple à chaque réponse.';
+  }
+
+  @override
+  String get fbBuildFluencyTitle => 'Gagnez en fluidité';
+
+  @override
+  String get fbBuildFluencyBody =>
+      'Votre débit était lent. Répétez des amorces comme « The main reason is… » jusqu\'à ce qu\'elles viennent toutes seules.';
+
+  @override
+  String get fbReduceFillersTitle => 'Limitez les mots de remplissage';
+
+  @override
+  String fbReduceFillersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mots de remplissage',
+      one: '1 mot de remplissage',
+    );
+    return 'Nous avons compté $_temp0. Une courte pause silencieuse paraît plus assurée que « um ».';
+  }
+
+  @override
+  String get fbGiveExamplesTitle => 'Donnez des exemples';
+
+  @override
+  String get fbGiveExamplesBody =>
+      'Les premières questions portent sur votre expérience : décrivez un moment précis pour chacune.';
+
+  @override
+  String get fbLinkIdeasTitle => 'Reliez vos idées';
+
+  @override
+  String get fbLinkIdeasBody =>
+      'Utilisez des connecteurs comme « because », « for example » et « on the other hand » entre vos phrases.';
+
+  @override
+  String get fbFirstAttemptTitle => 'Un premier essai';
+
+  @override
+  String get fbFirstAttemptBody =>
+      'Il n\'y avait presque rien à évaluer cette fois. Réessayez en écrivant ou en parlant le plus possible.';
+
+  @override
+  String get fbFullAnswerTitle => 'Donnez une réponse complète';
+
+  @override
+  String get fbFullAnswerBody =>
+      'Une réponse vide ou très courte obtient 0. Commencez par une phrase qui répond à la question.';
+
+  @override
+  String get fbUseModelTitle => 'Servez-vous de la réponse modèle';
+
+  @override
+  String get fbUseModelBody =>
+      'Lisez la reformulation ci-dessous à voix haute, puis refaites la tâche avec vos propres mots.';
+
+  @override
+  String get fbVaryStructureTitle => 'Variez la structure des phrases';
+
+  @override
+  String get fbVaryStructureBody =>
+      'Alternez phrases courtes et phrases plus longues avec « although », « which » ou « because ».';
+
+  @override
+  String get fbPreciseWordsTitle => 'Choisissez des mots plus précis';
+
+  @override
+  String get fbPreciseWordsBody =>
+      'Remplacez les mots vagues comme « good » ou « things » par un vocabulaire précis.';
+
+  @override
+  String get criterionElaboration => 'Développement';
+
+  @override
+  String get criterionLanguageRange => 'Richesse de la langue';
+
+  @override
+  String get criterionAccuracy => 'Correction';
+
+  @override
+  String get criterionSocialConventions => 'Conventions sociales';
+
+  @override
+  String get criterionPaceFluency => 'Débit et fluidité';
 }

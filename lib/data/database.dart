@@ -136,6 +136,10 @@ abstract final class MetaKeys {
   static const syncCursor = 'syncCursor';
   static const lastSyncAt = 'lastSyncAt';
   static const lastBannerNotification = 'lastBannerNotification';
+
+  /// Id of the account the progress on this phone belongs to. Another
+  /// account signing in gets a clean slate.
+  static const accountOwner = 'accountOwner';
 }
 
 /// A course as the app shows it.
@@ -486,6 +490,19 @@ class AppDatabase extends _$AppDatabase {
     };
   }
 
+  /// True once the learner has any progress (a session, a diagnostic or a
+  /// level), on this phone or restored from the server.
+  Future<bool> hasProgress() async {
+    final session = await (select(sessionEntries)..limit(1)).getSingleOrNull();
+    if (session != null) return true;
+    final diagnostic = await (select(
+      diagnosticEntries,
+    )..limit(1)).getSingleOrNull();
+    if (diagnostic != null) return true;
+    final level = await (select(skillLevels)..limit(1)).getSingleOrNull();
+    return level != null;
+  }
+
   Future<int> pendingCount() async {
     final c = sessionEntries.id.count();
     final s =
@@ -797,6 +814,7 @@ class AppDatabase extends _$AppDatabase {
             MetaKeys.syncCursor,
             MetaKeys.lastSyncAt,
             MetaKeys.lastBannerNotification,
+            MetaKeys.accountOwner,
           ]),
         ))
         .go();

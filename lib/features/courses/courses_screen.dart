@@ -81,7 +81,7 @@ class CourseScreen extends ConsumerWidget {
           children: [
             if (c.skill != null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Pill.royal(
                   context,
                   c.skill!.label(l),
