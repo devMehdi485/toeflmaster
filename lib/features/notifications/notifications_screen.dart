@@ -58,6 +58,8 @@ class _NotificationTile extends StatelessWidget {
     ).add_Hm().format(n.createdAt);
     final route = switch (n.kind) {
       'content_release' => '/courses',
+      'analysis_ready' when n.data['jobId'] is String =>
+        '/analysis/${n.data['jobId']}',
       _ => null,
     };
     return AppCard(
@@ -66,12 +68,11 @@ class _NotificationTile extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            n.kind == 'content_release'
-                ? Icons.library_add_outlined
-                : Icons.notifications_outlined,
-            color: context.brand.royal,
-          ),
+          Icon(switch (n.kind) {
+            'content_release' => Icons.library_add_outlined,
+            'analysis_ready' => Icons.auto_awesome,
+            _ => Icons.notifications_outlined,
+          }, color: context.brand.royal),
           const SizedBox(width: Space.md),
           Expanded(
             child: Column(

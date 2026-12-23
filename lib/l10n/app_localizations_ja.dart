@@ -46,9 +46,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionRetry => 'もう一度';
 
   @override
-  String get actionClose => '閉じる';
-
-  @override
   String get actionStart => '開始';
 
   @override
@@ -476,12 +473,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classmates => 'クラスメート';
 
   @override
-  String get analysing => 'AIコーチが解答を分析しています…';
-
-  @override
-  String get analysingHint => '端末上での分析には最大1分ほどかかります。';
-
-  @override
   String get submitEmptyTitle => '短い解答を提出しますか？';
 
   @override
@@ -600,13 +591,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get addedToPlan => '7日間プランがこれらの優先事項を重点にするようになりました。';
-
-  @override
-  String get coachUnavailable =>
-      'オフライン分析パックがインストールされておらず、ルールによる予備採点もオフです。パックをダウンロードするか、設定で予備採点をオンにしてください。';
-
-  @override
-  String get openSettings => '設定を開く';
 
   @override
   String get feedbackLanguageNote => '模範解答は試験の言語である英語のままです。';
@@ -1340,4 +1324,128 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'ペースと流暢さ';
+
+  @override
+  String get analysisTitle => '解答の分析';
+
+  @override
+  String get analysisStepPrepare => '解答を準備しています';
+
+  @override
+  String get analysisStepSend => '解答を送信しています';
+
+  @override
+  String get analysisStepAnalyse => '文法と構成を確認しています';
+
+  @override
+  String get analysisStepAnalyseDevice => 'この端末で文法と構成を確認しています';
+
+  @override
+  String get analysisStepPlan => '7日間プランを更新しています';
+
+  @override
+  String get analysisStepSave => '結果を保存しています';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'あなたの前に$ahead件の解答が待っています。',
+      zero: '次はあなたの解答の番です。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork => '接続されていません。オンラインに戻るとすぐに分析が始まります。';
+
+  @override
+  String get analysisFailedBody => '分析を完了できませんでした。もう一度試すか、即時の推定スコアを使ってください。';
+
+  @override
+  String get analysisCancelled => '分析を中止しました。この解答は保存されていません。';
+
+  @override
+  String get analysisReadyTitle => 'フィードバックが届きました';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task：スコアと添削を確認しましょう。';
+  }
+
+  @override
+  String get analysisCancelTitle => 'この分析を中止しますか？';
+
+  @override
+  String get analysisCancelBody => 'この解答は採点されず、履歴にも保存されません。';
+
+  @override
+  String get analysisKeep => '分析を続ける';
+
+  @override
+  String get analysisCancel => '分析を中止';
+
+  @override
+  String get analysisUseEstimate => '即時の推定スコアを使う';
+
+  @override
+  String get analysisOpenFeedback => 'フィードバックを見る';
+
+  @override
+  String get analysisBackground => 'バックグラウンドで続ける';
+
+  @override
+  String get analysisLimitReached =>
+      '本日のサーバーでの分析回数を使い切りました。そのため、この解答はこの端末で採点されます。';
+
+  @override
+  String get analysisBackgroundHint =>
+      'この画面を離れて練習を続けられます。フィードバックが届いたらすぐにお知らせします。';
+
+  @override
+  String get analysisNotFound => 'この分析はもう表示できません。';
+
+  @override
+  String get analysisStripWaiting => '分析は接続待ちです';
+
+  @override
+  String get analysingShort => '分析中…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の解答を分析しています',
+      one: '解答を分析しています',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'ライティングとスピーキングの解答の分析が終わると、総合推定スコアが表示されます。この画面を離れても大丈夫です。完了したらお知らせします。';
+
+  @override
+  String get sectionPendingBody =>
+      '解答の分析が終わると、このセクションのスコアが表示されます。この画面を離れても大丈夫です。完了したらお知らせします。';
+
+  @override
+  String get engineBadge => '学習分析エンジン';
+
+  @override
+  String get engineNote =>
+      'ライティングの解答とスピーキングの解答の文字起こしは当社のサーバーに送信され、学習分析エンジンが採点します。音声が送信されることはありません。接続がないときは、オフライン分析パックをダウンロード済みならパックが代わりに採点し、そうでなければオンラインに戻るまで分析を待ちます。';
+
+  @override
+  String get signingIn => 'ログインしています…';
+
+  @override
+  String get micStarting => 'マイクを準備しています…';
 }

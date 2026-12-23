@@ -64,15 +64,16 @@ Future<void> finish(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 10));
 }
 
-/// Lets real I/O (assets, SQLite) finish, then pumps until no spinner
-/// is left. Spinners never settle, so pumpAndSettle cannot be used alone.
+/// Lets real I/O (assets, SQLite) finish, then pumps until no screen is
+/// still loading. A live progress bar never settles, so pumpAndSettle
+/// cannot be used alone.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 150; i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
     await tester.pump(const Duration(milliseconds: 50));
-    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+    if (find.byType(WaitingNote).evaluate().isEmpty) break;
   }
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump(const Duration(milliseconds: 400));
@@ -274,6 +275,14 @@ void main() {
 
     await tester.tap(find.text('Settings'));
     await settle(tester);
+    // What is sent to the server comes first, then the offline pack.
+    expect(find.text('Pedagogical Analysis Engine'), findsOneWidget);
+    expect(find.textContaining('Your voice is never sent'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Offline Analysis Pack'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Offline Analysis Pack'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.textContaining('registered trademarks of ETS'),

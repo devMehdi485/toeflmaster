@@ -22,7 +22,7 @@ class FeedbackScreen extends ConsumerWidget {
     final session = ref.watch(sessionByIdProvider(sessionId)).value;
     final feedback = session?.feedback;
     if (session == null || feedback == null) {
-      return const Scaffold(body: SafeArea(child: CenteredLoader()));
+      return const Scaffold(body: SafeArea(child: WaitingNote()));
     }
     return Scaffold(
       appBar: AppBar(
@@ -50,14 +50,25 @@ class FeedbackScreen extends ConsumerWidget {
             runSpacing: Space.xs,
             children: [
               Pill.amber(context, l.notOfficial),
-              feedback.source == FeedbackSource.onDeviceModel
-                  ? Pill(
-                      label: l.onDeviceBadge,
-                      icon: Icons.offline_pin_outlined,
-                      foreground: context.brand.success,
-                      outlined: true,
-                    )
-                  : Pill(label: l.rulesBadge, icon: Icons.rule, outlined: true),
+              switch (feedback.source) {
+                FeedbackSource.analysisEngine => Pill(
+                  label: l.engineBadge,
+                  icon: Icons.auto_awesome,
+                  foreground: context.brand.royal,
+                  outlined: true,
+                ),
+                FeedbackSource.onDeviceModel => Pill(
+                  label: l.onDeviceBadge,
+                  icon: Icons.offline_pin_outlined,
+                  foreground: context.brand.success,
+                  outlined: true,
+                ),
+                FeedbackSource.rules => Pill(
+                  label: l.rulesBadge,
+                  icon: Icons.rule,
+                  outlined: true,
+                ),
+              },
             ],
           ),
           const SizedBox(height: Space.md),

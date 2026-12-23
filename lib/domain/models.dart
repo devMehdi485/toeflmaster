@@ -514,7 +514,9 @@ class FeedbackPoint {
   );
 }
 
-enum FeedbackSource { onDeviceModel, rules }
+/// Who wrote the feedback: the server's analysis engine, the offline pack on
+/// the phone, or the rubric.
+enum FeedbackSource { onDeviceModel, rules, analysisEngine }
 
 /// Coach output in the three parts the product promises: what went well,
 /// two or three priority improvements, and a model reformulation.

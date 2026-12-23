@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'domain/models.dart';
+import 'features/analysis/analysis_screen.dart';
+import 'features/analysis/analysis_widgets.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/splash_screen.dart';
 import 'features/coach/coach_screen.dart';
@@ -21,6 +23,7 @@ import 'features/stats/stats_screen.dart';
 import 'features/tasks/task_screens.dart';
 import 'state/account_providers.dart';
 import 'state/app_gate.dart';
+import 'l10n/app_localizations.dart';
 import 'state/providers.dart';
 import 'ui/labels.dart';
 
@@ -169,6 +172,11 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             FeedbackScreen(sessionId: int.parse(state.pathParameters['id']!)),
       ),
+      GoRoute(
+        path: '/analysis/:id',
+        builder: (_, state) =>
+            AnalysisScreen(analysisId: state.pathParameters['id']!),
+      ),
     ],
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(),
@@ -195,39 +203,48 @@ class AppShell extends StatelessWidget {
             ),
           ),
         ),
-        child: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: l.navHome,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.school_outlined),
-              selectedIcon: const Icon(Icons.school),
-              label: l.navPractice,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.auto_awesome_outlined),
-              selectedIcon: const Icon(Icons.auto_awesome),
-              label: l.navCoach,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.insights_outlined),
-              selectedIcon: const Icon(Icons.insights),
-              label: l.navStats,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: l.navSettings,
-            ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Answers being analysed, on every tab.
+            const AnalysisStrip(),
+            _navigation(context, l),
           ],
         ),
       ),
     );
   }
+
+  Widget _navigation(BuildContext context, AppLocalizations l) => NavigationBar(
+    selectedIndex: shell.currentIndex,
+    onDestinationSelected: (i) =>
+        shell.goBranch(i, initialLocation: i == shell.currentIndex),
+    destinations: [
+      NavigationDestination(
+        icon: const Icon(Icons.home_outlined),
+        selectedIcon: const Icon(Icons.home),
+        label: l.navHome,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.school_outlined),
+        selectedIcon: const Icon(Icons.school),
+        label: l.navPractice,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.auto_awesome_outlined),
+        selectedIcon: const Icon(Icons.auto_awesome),
+        label: l.navCoach,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.insights_outlined),
+        selectedIcon: const Icon(Icons.insights),
+        label: l.navStats,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.settings_outlined),
+        selectedIcon: const Icon(Icons.settings),
+        label: l.navSettings,
+      ),
+    ],
+  );
 }

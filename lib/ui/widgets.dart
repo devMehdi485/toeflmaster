@@ -920,36 +920,73 @@ class BottomActions extends StatelessWidget {
   }
 }
 
-class CenteredLoader extends StatelessWidget {
-  const CenteredLoader({super.key, this.message, this.hint});
+/// What a screen shows for the instant it takes to read from the phone, or
+/// while a short step is saved: a sentence when there is something to say,
+/// otherwise nothing. Never an endless spinner (real waits show a 0-100 %
+/// bar, see AnalysisScreen).
+class WaitingNote extends StatelessWidget {
+  const WaitingNote({super.key, this.message, this.hint});
   final String? message;
   final String? hint;
 
   @override
   Widget build(BuildContext context) {
+    if (message == null && hint == null) return const SizedBox.expand();
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(Space.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (message != null)
+                Text(
+                  message!,
+                  textAlign: TextAlign.center,
+                  style: context.text.titleMedium,
+                ),
+              if (hint != null) ...[
+                const SizedBox(height: Space.xs),
+                Text(
+                  hint!,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A short explanatory note: an icon and a sentence on a quiet background.
+class InfoNote extends StatelessWidget {
+  const InfoNote({super.key, required this.text, this.icon});
+  final String text;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const CircularProgressIndicator(),
-            if (message != null) ...[
-              const SizedBox(height: Space.lg),
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: context.text.titleMedium,
-              ),
-            ],
-            if (hint != null) ...[
-              const SizedBox(height: Space.xs),
-              Text(
-                hint!,
-                textAlign: TextAlign.center,
-                style: context.text.bodySmall,
-              ),
-            ],
+            Icon(
+              icon ?? Icons.info_outline,
+              size: 20,
+              color: context.colors.onSurfaceVariant,
+            ),
+            const SizedBox(width: Space.md),
+            Expanded(child: Text(text, style: context.text.bodyMedium)),
           ],
         ),
       ),

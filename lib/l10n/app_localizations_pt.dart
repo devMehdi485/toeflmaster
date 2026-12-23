@@ -46,9 +46,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get actionRetry => 'Tentar de novo';
 
   @override
-  String get actionClose => 'Fechar';
-
-  @override
   String get actionStart => 'Começar';
 
   @override
@@ -499,12 +496,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classmates => 'Colegas de turma';
 
   @override
-  String get analysing => 'O Coach IA está analisando sua resposta…';
-
-  @override
-  String get analysingHint => 'A análise no celular pode levar até um minuto.';
-
-  @override
   String get submitEmptyTitle => 'Enviar uma resposta curta?';
 
   @override
@@ -627,13 +618,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get addedToPlan =>
       'Seu plano de 7 dias agora foca nessas prioridades.';
-
-  @override
-  String get coachUnavailable =>
-      'O pacote de análise off-line não está instalado e a correção de reserva por regras está desativada. Baixe o pacote ou ative a reserva em Ajustes.';
-
-  @override
-  String get openSettings => 'Abrir Ajustes';
 
   @override
   String get feedbackLanguageNote =>
@@ -1421,4 +1405,134 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'Ritmo e fluência';
+
+  @override
+  String get analysisTitle => 'Análise da resposta';
+
+  @override
+  String get analysisStepPrepare => 'Preparando sua resposta';
+
+  @override
+  String get analysisStepSend => 'Enviando sua resposta';
+
+  @override
+  String get analysisStepAnalyse => 'Verificando gramática e estrutura';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Verificando gramática e estrutura neste celular';
+
+  @override
+  String get analysisStepPlan => 'Atualizando seu plano de 7 dias';
+
+  @override
+  String get analysisStepSave => 'Salvando seu resultado';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'Há $ahead respostas antes da sua.',
+      one: 'Há 1 resposta antes da sua.',
+      zero: 'Sua resposta é a próxima.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'Sem conexão. A análise começa assim que você voltar a ficar on-line.';
+
+  @override
+  String get analysisFailedBody =>
+      'Não foi possível concluir a análise. Tente de novo ou use a estimativa instantânea.';
+
+  @override
+  String get analysisCancelled =>
+      'Análise cancelada. Esta resposta não foi salva.';
+
+  @override
+  String get analysisReadyTitle => 'Seu feedback está pronto';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: veja sua pontuação e suas correções.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Cancelar esta análise?';
+
+  @override
+  String get analysisCancelBody =>
+      'Esta resposta não será avaliada nem salva no seu histórico.';
+
+  @override
+  String get analysisKeep => 'Continuar a análise';
+
+  @override
+  String get analysisCancel => 'Cancelar análise';
+
+  @override
+  String get analysisUseEstimate => 'Usar a estimativa instantânea';
+
+  @override
+  String get analysisOpenFeedback => 'Ver o feedback';
+
+  @override
+  String get analysisBackground => 'Continuar em segundo plano';
+
+  @override
+  String get analysisLimitReached =>
+      'Você já usou as análises de hoje no servidor. Por isso, esta resposta é avaliada neste celular.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'Você pode sair desta tela e continuar praticando. Avisaremos assim que seu feedback estiver pronto.';
+
+  @override
+  String get analysisNotFound => 'Esta análise não está mais disponível.';
+
+  @override
+  String get analysisStripWaiting => 'Análise aguardando conexão';
+
+  @override
+  String get analysingShort => 'Analisando…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Analisando $count respostas',
+      one: 'Analisando sua resposta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Sua estimativa geral aparece quando suas respostas de Writing e Speaking forem analisadas. Você pode sair desta tela: avisaremos você.';
+
+  @override
+  String get sectionPendingBody =>
+      'A pontuação da seção aparece quando suas respostas forem analisadas. Você pode sair desta tela: avisaremos você.';
+
+  @override
+  String get engineBadge => 'Mecanismo de análise pedagógica';
+
+  @override
+  String get engineNote =>
+      'Suas respostas de Writing e as transcrições das suas respostas de Speaking são enviadas ao nosso servidor, onde o mecanismo de análise pedagógica as avalia. Sua voz nunca é enviada. Sem conexão, o pacote de análise off-line assume, se estiver baixado; caso contrário, a análise espera você voltar a ficar on-line.';
+
+  @override
+  String get signingIn => 'Entrando…';
+
+  @override
+  String get micStarting => 'Ativando o microfone…';
 }

@@ -48,10 +48,6 @@
   "@actionRetry": {
     "description": "Button label: keep it short (about 20 characters)."
   },
-  "actionClose": "Close",
-  "@actionClose": {
-    "description": "Button label: keep it short (about 20 characters)."
-  },
   "actionStart": "Start",
   "@actionStart": {
     "description": "Button label: keep it short (about 20 characters)."
@@ -648,14 +644,6 @@
   "@classmates": {
     "description": "Title above the classmates' posts in 'Academic Discussion'."
   },
-  "analysing": "The AI Coach is analysing your answer…",
-  "@analysing": {
-    "description": "Shown while an answer is being analysed."
-  },
-  "analysingHint": "On-device analysis can take up to a minute.",
-  "@analysingHint": {
-    "description": "Note under the analysis message."
-  },
   "submitEmptyTitle": "Submit a short answer?",
   "@submitEmptyTitle": {
     "description": "Dialog title before sending a short answer."
@@ -836,14 +824,6 @@
   "addedToPlan": "Your 7-day plan now targets these priorities.",
   "@addedToPlan": {
     "description": "Confirmation after adding priorities to the plan."
-  },
-  "coachUnavailable": "The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.",
-  "@coachUnavailable": {
-    "description": "Error when no correction method is available. 'Rule-based fallback' is the name of a setting."
-  },
-  "openSettings": "Open Settings",
-  "@openSettings": {
-    "description": "Button label: keep it short (about 20 characters). Opens the settings."
   },
   "feedbackLanguageNote": "The model answer stays in English, the language of the test.",
   "@feedbackLanguageNote": {
@@ -1794,5 +1774,157 @@
   "criterionPaceFluency": "Pace & fluency",
   "@criterionPaceFluency": {
     "description": "Name of a scoring criterion shown with its score out of 5 on the feedback screen."
+  },
+  "analysisTitle": "Answer analysis",
+  "@analysisTitle": {
+    "description": "Title of the screen that follows the analysis of one Writing or Speaking answer, with a 0-100% bar."
+  },
+  "analysisStepPrepare": "Preparing your answer",
+  "@analysisStepPrepare": {
+    "description": "Step 1 of 4 of the analysis of an answer, in a checklist: the answer is saved and compressed on the phone."
+  },
+  "analysisStepSend": "Sending your answer",
+  "@analysisStepSend": {
+    "description": "Step 2 of 4 of the analysis: the answer is sent to the server."
+  },
+  "analysisStepAnalyse": "Checking grammar and structure",
+  "@analysisStepAnalyse": {
+    "description": "Step 3 of 4 of the analysis: the pedagogical analysis engine on the server checks the grammar and structure of the answer."
+  },
+  "analysisStepAnalyseDevice": "Checking grammar and structure on this phone",
+  "@analysisStepAnalyseDevice": {
+    "description": "Step 3 of 4 when there is no connection: the Offline Analysis Pack checks the answer on the phone."
+  },
+  "analysisStepPlan": "Updating your 7-day plan",
+  "@analysisStepPlan": {
+    "description": "Last step of the analysis of a practice task: the 7-day revision plan is updated from the new score."
+  },
+  "analysisStepSave": "Saving your result",
+  "@analysisStepSave": {
+    "description": "Last step of the analysis during the diagnostic or a timed section: the score is saved."
+  },
+  "analysisQueued": "{ahead, plural, =0{Your answer is next in line.} =1{1 answer ahead of yours.} other{{ahead} answers ahead of yours.}}",
+  "@analysisQueued": {
+    "description": "The answer waits its turn on the server. {ahead} is how many answers will be analysed before it (0: it is next).",
+    "placeholders": {
+      "ahead": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisWaitingNetwork": "No connection. The analysis starts as soon as you are back online.",
+  "@analysisWaitingNetwork": {
+    "description": "The phone is offline and the Offline Analysis Pack is not downloaded, so the analysis waits for the internet."
+  },
+  "analysisFailedBody": "The analysis could not be finished. Try again, or use the instant estimate.",
+  "@analysisFailedBody": {
+    "description": "The analysis failed. The instant estimate is the rule-based score, available at once."
+  },
+  "analysisCancelled": "Analysis cancelled. This answer was not saved.",
+  "@analysisCancelled": {
+    "description": "Status after the learner cancelled an analysis."
+  },
+  "analysisReadyTitle": "Your feedback is ready",
+  "@analysisReadyTitle": {
+    "description": "Banner title and status: the analysis is finished and the coach's feedback can be read."
+  },
+  "analysisReadyBody": "{task}: see your score and corrections.",
+  "@analysisReadyBody": {
+    "description": "Banner text under 'Your feedback is ready'. {task} is the official English task name, such as Write an Email; it is not translated.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisCancelTitle": "Cancel this analysis?",
+  "@analysisCancelTitle": {
+    "description": "Title of the dialog that confirms cancelling an analysis."
+  },
+  "analysisCancelBody": "This answer will not be scored or saved in your history.",
+  "@analysisCancelBody": {
+    "description": "Text of the dialog that confirms cancelling an analysis."
+  },
+  "analysisKeep": "Keep analysing",
+  "@analysisKeep": {
+    "description": "Button label: keep it short (about 20 characters). In the cancel dialog: do not cancel, the analysis goes on."
+  },
+  "analysisCancel": "Cancel analysis",
+  "@analysisCancel": {
+    "description": "Button label: keep it short (about 20 characters). Stops the analysis of the answer."
+  },
+  "analysisUseEstimate": "Use the instant estimate",
+  "@analysisUseEstimate": {
+    "description": "Button label: keep it short (about 20 characters). Skips the detailed analysis: the answer is scored at once by the rule-based rubric."
+  },
+  "analysisOpenFeedback": "See my feedback",
+  "@analysisOpenFeedback": {
+    "description": "Button label: keep it short (about 20 characters). Opens the coach's feedback once the analysis is done."
+  },
+  "analysisBackground": "Continue in the background",
+  "@analysisBackground": {
+    "description": "Button label: keep it short (about 20 characters). Leaves the waiting screen; the analysis carries on while the learner uses the app."
+  },
+  "analysisLimitReached": "You have used today's analyses on the server. This answer is scored on this phone instead.",
+  "@analysisLimitReached": {
+    "description": "The free plan's daily number of server analyses is used up, so the answer is scored on the phone."
+  },
+  "analysisBackgroundHint": "You can leave this screen and keep practising. We will tell you as soon as your feedback is ready.",
+  "@analysisBackgroundHint": {
+    "description": "Note on the waiting screen: the learner may leave it and will be told when the feedback is ready."
+  },
+  "analysisNotFound": "This analysis is no longer available.",
+  "@analysisNotFound": {
+    "description": "Shown when opening an analysis that was deleted, for example after signing out."
+  },
+  "analysisStripWaiting": "Analysis waiting for a connection",
+  "@analysisStripWaiting": {
+    "description": "Strip above the bottom tabs: the analyses in progress wait for the internet."
+  },
+  "analysingShort": "Analysing…",
+  "@analysingShort": {
+    "description": "Very short, in a results table: this skill's score is still being analysed."
+  },
+  "analysingCount": "{count, plural, =1{Analysing your answer} other{Analysing {count} answers}}",
+  "@analysingCount": {
+    "description": "Strip above the bottom tabs, and results screens: how many answers are being analysed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "percentValue": "{percent}%",
+  "@percentValue": {
+    "description": "A percentage, such as 62%. Write it the way your language does (space, sign before or after the number).",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticPendingBody": "Your overall estimate appears once your Writing and Speaking answers are analysed. You can leave this screen: we will tell you when it is ready.",
+  "@diagnosticPendingBody": {
+    "description": "Diagnostic results screen while the Writing and Speaking answers are still being analysed."
+  },
+  "sectionPendingBody": "Your section score appears once your answers are analysed. You can leave this screen: we will tell you when it is ready.",
+  "@sectionPendingBody": {
+    "description": "End of a timed section while Writing or Speaking answers are still being analysed."
+  },
+  "engineBadge": "Pedagogical Analysis Engine",
+  "@engineBadge": {
+    "description": "Name of the analysis engine on the server: a badge on feedback, and a Settings heading. Never name the AI model. Keep it parallel to 'Offline Analysis Pack'."
+  },
+  "engineNote": "Your Writing answers and the transcripts of your Speaking answers are sent to our server, where the pedagogical analysis engine scores them. Your voice is never sent. With no connection, the Offline Analysis Pack takes over if it is downloaded; otherwise the analysis waits until you are back online.",
+  "@engineNote": {
+    "description": "Settings: what is sent to the server to be analysed (privacy), and what happens with no connection."
+  },
+  "signingIn": "Signing in…",
+  "@signingIn": {
+    "description": "Shown in the Google button while the sign-in is in progress."
+  },
+  "micStarting": "Starting the microphone…",
+  "@micStarting": {
+    "description": "Speaking tasks: shown while speech recognition starts, before the learner can speak."
   }
 }

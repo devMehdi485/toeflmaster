@@ -122,6 +122,62 @@ class AppNotifications extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Writing and Speaking answers on their way to feedback. A row holds
+/// everything needed to finish the job after the app restarts: the
+/// request for the server, the prompt for the offline pack and the
+/// rubric's feedback as the last resort. Rows stay on this phone only.
+class AnalysisEntries extends Table {
+  /// Also the server's job id.
+  TextColumn get id => text()();
+  TextColumn get taskType => text()();
+
+  /// AnalysisPurpose name.
+  TextColumn get purpose => text()();
+  TextColumn get groupId => text().nullable()();
+
+  /// {title, level, contentIds}: the history row to write.
+  TextColumn get recordJson => text()();
+  TextColumn get requestJson => text()();
+  TextColumn get devicePrompt => text()();
+  TextColumn get defaultReformulation => text()();
+  TextColumn get fallbackJson => text()();
+
+  /// AnalysisStage and AnalysisEngine names.
+  TextColumn get stage => text()();
+  TextColumn get engine => text()();
+  IntColumn get progress => integer().withDefault(const Constant(0))();
+
+  /// The server accepted the answer: follow it there.
+  BoolColumn get sent => boolean().withDefault(const Constant(false))();
+  BoolColumn get limitReached => boolean().withDefault(const Constant(false))();
+  TextColumn get error => text().nullable()();
+
+  /// The feedback, kept until it is in the history.
+  TextColumn get resultJson => text().nullable()();
+  IntColumn get sessionId => integer().nullable()();
+  BoolColumn get opened => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// A diagnostic or a section whose final score waits for analyses: the
+/// scores known when it ended, completed as its analyses finish.
+class AnalysisGroups extends Table {
+  TextColumn get id => text()();
+
+  /// diagnostic or section.
+  TextColumn get kind => text()();
+  TextColumn get payloadJson => text()();
+  BoolColumn get finalized => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// Small key/value store for sync state (cursors, content version).
 class SyncMeta extends Table {
   TextColumn get key => text()();
@@ -191,6 +247,8 @@ class InboxNotification {
     Courses,
     AppNotifications,
     SyncMeta,
+    AnalysisEntries,
+    AnalysisGroups,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -198,7 +256,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'toefl_master'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -235,6 +293,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(courses);
         await m.createTable(appNotifications);
         await m.createTable(syncMeta);
+      }
+      if (from < 3) {
+        // Phase 3: analyses run in the background.
+        await m.createTable(analysisEntries);
+        await m.createTable(analysisGroups);
       }
     },
   );
@@ -801,6 +864,73 @@ class AppDatabase extends _$AppDatabase {
     await delete(skillLevels).go();
     await delete(planDays).go();
     await delete(diagnosticEntries).go();
+    await delete(analysisEntries).go();
+    await delete(analysisGroups).go();
+  });
+
+  // ---- Analyses -----------------------------------------------------------
+
+  Future<void> saveAnalysis(AnalysisEntriesCompanion row) =>
+      into(analysisEntries).insertOnConflictUpdate(row);
+
+  Future<void> updateAnalysis(String id, AnalysisEntriesCompanion changes) =>
+      (update(analysisEntries)..where((t) => t.id.equals(id))).write(
+        changes.copyWith(updatedAt: Value(DateTime.now())),
+      );
+
+  Future<AnalysisEntry?> analysisById(String id) => (select(
+    analysisEntries,
+  )..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  /// Unfinished analyses, and finished ones from the last [keep], oldest
+  /// first.
+  Future<List<AnalysisEntry>> recentAnalyses({
+    Duration keep = const Duration(days: 2),
+  }) {
+    final since = DateTime.now().subtract(keep);
+    return (select(analysisEntries)
+          ..where(
+            (t) =>
+                t.stage.isNotIn(const ['done', 'failed', 'cancelled']) |
+                t.createdAt.isBiggerOrEqualValue(since),
+          )
+          ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
+        .get();
+  }
+
+  Future<void> saveAnalysisGroup(AnalysisGroupsCompanion row) =>
+      into(analysisGroups).insertOnConflictUpdate(row);
+
+  Future<AnalysisGroup?> analysisGroupById(String id) =>
+      (select(analysisGroups)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<List<AnalysisGroup>> openAnalysisGroups() =>
+      (select(analysisGroups)..where((t) => t.finalized.equals(false))).get();
+
+  /// Updates the 7-day plan from a new analysis without undoing the days
+  /// already done: those keep their activity, the others take the new one.
+  Future<void> refreshPlan(List<RevisionDay> days) => transaction(() async {
+    final done = {
+      for (final r in await (select(
+        planDays,
+      )..where((t) => t.done.equals(true))).get())
+        r.day,
+    };
+    final now = DateTime.now();
+    for (final d in days) {
+      if (done.contains(d.day)) continue;
+      await into(planDays).insertOnConflictUpdate(
+        PlanDaysCompanion.insert(
+          day: Value(d.day),
+          skill: d.skill.name,
+          focus: d.focus,
+          blocker: Value(d.blocker?.name),
+          done: const Value(false),
+          updatedAt: Value(now),
+          dirty: const Value(true),
+        ),
+      );
+    }
   });
 
   /// [resetAll], plus the account's notifications and sync cursor: used at

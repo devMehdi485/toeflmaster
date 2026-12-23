@@ -11,6 +11,7 @@ import '../data/remote/auth_repository.dart';
 import '../data/remote/token_store.dart';
 import '../data/sync/sync_service.dart';
 import '../router.dart';
+import '../services/analysis/analysis_service.dart';
 import '../services/push_service.dart';
 import 'providers.dart';
 
@@ -111,6 +112,7 @@ class AuthNotifier extends Notifier<AuthState> {
     final settings = ref.read(settingsProvider.notifier);
     if (owner != null) {
       await _db.clearAccountData();
+      ref.read(analysisServiceProvider.notifier).forget();
       await settings.update((s) => s.copyWith(onboardingDone: false));
     }
     // Work done before the first sign-in (V1) is uploaded to this account.
@@ -148,11 +150,14 @@ class AuthNotifier extends Notifier<AuthState> {
   /// uploaded, unless [force] is set.
   Future<void> signOut({bool force = false}) async {
     await ref.read(syncServiceProvider).syncNow();
-    final pending = await _db.pendingCount();
+    // An answer still being analysed is work that would be lost too.
+    final pending =
+        await _db.pendingCount() + ref.read(activeAnalysesProvider).length;
     if (pending > 0 && !force) throw PendingChangesException(pending);
     await ref.read(pushServiceProvider).unregisterToken();
     await _repo.signOut();
     await _db.clearAccountData();
+    ref.read(analysisServiceProvider.notifier).forget();
     state = const AuthState(restored: true);
   }
 
@@ -160,6 +165,7 @@ class AuthNotifier extends Notifier<AuthState> {
     await ref.read(pushServiceProvider).unregisterToken();
     await _repo.deleteAccount();
     await _db.clearAccountData();
+    ref.read(analysisServiceProvider.notifier).forget();
     state = const AuthState(restored: true);
   }
 
@@ -257,6 +263,7 @@ Future<bool> resetProgress(WidgetRef ref) async {
   final db = ref.read(databaseProvider);
   await db.resetAll();
   await db.deleteMeta(MetaKeys.syncCursor);
+  ref.read(analysisServiceProvider.notifier).forget();
   return true;
 }
 
@@ -271,9 +278,24 @@ Future<void> startServices(ProviderContainer c) async {
   unawaited(c.read(pushServiceProvider).init());
   unawaited(sync.syncNow());
 
-  AppLifecycleListener(onResume: sync.syncNow);
+  // Analyses: the server half is on outside tests; unfinished answers
+  // carry on from where the app stopped.
+  c.read(analysisServerEnabledProvider.notifier).set(true);
+  final analyses = c.read(analysisServiceProvider.notifier);
+  unawaited(analyses.resume());
+
+  AppLifecycleListener(
+    onResume: () {
+      sync.syncNow();
+      analyses.setForeground(true);
+    },
+    onHide: () => analyses.setForeground(false),
+  );
   Connectivity().onConnectivityChanged.listen((links) {
-    if (!links.contains(ConnectivityResult.none)) sync.syncNow();
+    if (!links.contains(ConnectivityResult.none)) {
+      sync.syncNow();
+      analyses.networkBack();
+    }
   });
   // The server writes pushes in the phone's language.
   c.listen(

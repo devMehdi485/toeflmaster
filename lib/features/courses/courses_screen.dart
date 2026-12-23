@@ -111,7 +111,7 @@ class CourseScreen extends ConsumerWidget {
           ],
         ),
         AsyncData() => Center(child: Text(l.loadError)),
-        _ => const CenteredLoader(),
+        _ => const WaitingNote(),
       },
     );
   }

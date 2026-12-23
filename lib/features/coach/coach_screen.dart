@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
+import '../../services/analysis/analysis_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../analysis/analysis_widgets.dart';
 import 'model_status.dart';
 
 /// AI Coach tab: model status, coached tasks, blockers and past feedback.
@@ -22,6 +24,7 @@ class CoachScreen extends ConsumerWidget {
             .where((s) => s.feedback != null)
             .take(5)
             .toList();
+    final analysing = ref.watch(activeAnalysesProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.coachTitle)),
       body: ListView(
@@ -88,7 +91,12 @@ class CoachScreen extends ConsumerWidget {
           const SizedBox(height: Space.xl),
           SectionTitle(l.recentFeedback),
           const SizedBox(height: Space.sm),
-          if (coached.isEmpty)
+          // Answers still being analysed come first, with their progress.
+          for (final j in analysing) ...[
+            AnalysisResultRow(analysisId: j.id),
+            const SizedBox(height: Space.sm),
+          ],
+          if (coached.isEmpty && analysing.isEmpty)
             Text(l.noFeedback, style: context.text.bodyMedium)
           else
             for (final s in coached) ...[

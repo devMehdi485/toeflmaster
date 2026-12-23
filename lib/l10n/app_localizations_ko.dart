@@ -46,9 +46,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionRetry => '다시 시도';
 
   @override
-  String get actionClose => '닫기';
-
-  @override
   String get actionStart => '시작';
 
   @override
@@ -479,12 +476,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classmates => '같은 수업 학생들';
 
   @override
-  String get analysing => 'AI 코치가 답변을 분석하고 있어요…';
-
-  @override
-  String get analysingHint => '휴대폰에서 분석하는 데 최대 1분 정도 걸려요.';
-
-  @override
   String get submitEmptyTitle => '짧은 답변을 제출할까요?';
 
   @override
@@ -603,13 +594,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get addedToPlan => '이제 7일 플랜이 이 우선순위에 집중해요.';
-
-  @override
-  String get coachUnavailable =>
-      '오프라인 분석 팩이 설치되지 않았고 규칙 기반 보조 채점도 꺼져 있어요. 팩을 다운로드하거나 설정에서 보조 채점을 켜세요.';
-
-  @override
-  String get openSettings => '설정 열기';
 
   @override
   String get feedbackLanguageNote => '모범 답안은 시험 언어인 영어로 유지돼요.';
@@ -1345,4 +1329,129 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => '속도와 유창성';
+
+  @override
+  String get analysisTitle => '답변 분석';
+
+  @override
+  String get analysisStepPrepare => '답변을 준비하고 있어요';
+
+  @override
+  String get analysisStepSend => '답변을 보내고 있어요';
+
+  @override
+  String get analysisStepAnalyse => '문법과 구성을 확인하고 있어요';
+
+  @override
+  String get analysisStepAnalyseDevice => '이 휴대폰에서 문법과 구성을 확인하고 있어요';
+
+  @override
+  String get analysisStepPlan => '7일 플랜을 업데이트하고 있어요';
+
+  @override
+  String get analysisStepSave => '결과를 저장하고 있어요';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: '앞에 답변 $ahead개가 기다리고 있어요.',
+      zero: '곧 분석을 시작해요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      '인터넷에 연결되어 있지 않아요. 다시 온라인 상태가 되면 바로 분석을 시작해요.';
+
+  @override
+  String get analysisFailedBody => '분석을 끝내지 못했어요. 다시 시도하거나 즉시 예상 점수를 사용하세요.';
+
+  @override
+  String get analysisCancelled => '분석을 취소했어요. 이 답변은 저장되지 않았어요.';
+
+  @override
+  String get analysisReadyTitle => '피드백이 준비됐어요';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: 점수와 첨삭을 확인하세요.';
+  }
+
+  @override
+  String get analysisCancelTitle => '이 분석을 취소할까요?';
+
+  @override
+  String get analysisCancelBody => '이 답변은 채점되지 않고 기록에도 저장되지 않아요.';
+
+  @override
+  String get analysisKeep => '계속 분석';
+
+  @override
+  String get analysisCancel => '분석 취소';
+
+  @override
+  String get analysisUseEstimate => '즉시 예상 점수 사용';
+
+  @override
+  String get analysisOpenFeedback => '피드백 보기';
+
+  @override
+  String get analysisBackground => '백그라운드에서 계속';
+
+  @override
+  String get analysisLimitReached =>
+      '오늘 서버 분석 횟수를 모두 사용했어요. 그래서 이 답변은 이 휴대폰에서 채점해요.';
+
+  @override
+  String get analysisBackgroundHint =>
+      '이 화면을 나가서 계속 연습해도 돼요. 피드백이 준비되면 바로 알려 드릴게요.';
+
+  @override
+  String get analysisNotFound => '이 분석은 더 이상 볼 수 없어요.';
+
+  @override
+  String get analysisStripWaiting => '분석이 연결을 기다리고 있어요';
+
+  @override
+  String get analysingShort => '분석 중…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '답변 $count개를 분석하고 있어요',
+      one: '답변을 분석하고 있어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      '라이팅과 스피킹 답변 분석이 끝나면 전체 예상 점수가 나와요. 이 화면을 나가도 돼요. 준비되면 알려 드릴게요.';
+
+  @override
+  String get sectionPendingBody =>
+      '답변 분석이 끝나면 이 섹션의 점수가 나와요. 이 화면을 나가도 돼요. 준비되면 알려 드릴게요.';
+
+  @override
+  String get engineBadge => '학습 분석 엔진';
+
+  @override
+  String get engineNote =>
+      '라이팅 답변과 스피킹 답변을 글로 옮긴 내용은 저희 서버로 전송되고, 학습 분석 엔진이 채점해요. 음성은 절대 전송되지 않아요. 연결이 없을 때 오프라인 분석 팩을 내려받아 두었다면 팩이 대신 채점하고, 그렇지 않으면 다시 온라인 상태가 될 때까지 분석을 기다려요.';
+
+  @override
+  String get signingIn => '로그인하고 있어요…';
+
+  @override
+  String get micStarting => '마이크를 준비하고 있어요…';
 }

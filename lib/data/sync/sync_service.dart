@@ -159,6 +159,8 @@ class SyncService {
     final newest = fresh.first;
     await db.setMeta(MetaKeys.lastBannerNotification, '${newest['id']}');
     if (last == 0 && items.length > 1) return; // first sync on this phone
+    // The analysis service shows its own banner when a result is ready.
+    if (newest['kind'] == 'analysis_ready') return;
     onMessage(
       InAppMessage(
         title: newest['title'] as String,

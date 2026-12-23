@@ -46,9 +46,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get actionRetry => 'फेरि प्रयास गर्नुहोस्';
 
   @override
-  String get actionClose => 'बन्द गर्नुहोस्';
-
-  @override
   String get actionStart => 'सुरु गर्नुहोस्';
 
   @override
@@ -496,12 +493,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get classmates => 'सहपाठीहरू';
 
   @override
-  String get analysing => 'AI कोचले तपाईंको जवाफ विश्लेषण गर्दै छ…';
-
-  @override
-  String get analysingHint => 'फोनमा विश्लेषण गर्न करिब एक मिनेट लाग्न सक्छ।';
-
-  @override
   String get submitEmptyTitle => 'छोटो जवाफ पेस गर्ने हो?';
 
   @override
@@ -624,13 +615,6 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get addedToPlan =>
       'अब तपाईंको 7 दिने योजनाले यिनै कुरामा ध्यान दिन्छ।';
-
-  @override
-  String get coachUnavailable =>
-      'अफलाइन विश्लेषण प्याक इन्स्टल गरिएको छैन र नियममा आधारित वैकल्पिक मूल्याङ्कन बन्द छ। प्याक डाउनलोड गर्नुहोस् वा सेटिङमा वैकल्पिक मूल्याङ्कन खोल्नुहोस्।';
-
-  @override
-  String get openSettings => 'सेटिङ खोल्नुहोस्';
 
   @override
   String get feedbackLanguageNote =>
@@ -1412,4 +1396,133 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'गति र प्रवाह';
+
+  @override
+  String get analysisTitle => 'जवाफको विश्लेषण';
+
+  @override
+  String get analysisStepPrepare => 'तपाईंको जवाफ तयार गरिँदै छ';
+
+  @override
+  String get analysisStepSend => 'तपाईंको जवाफ पठाइँदै छ';
+
+  @override
+  String get analysisStepAnalyse => 'व्याकरण र संरचना जाँचिँदै छ';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'यो फोनमा व्याकरण र संरचना जाँचिँदै छ';
+
+  @override
+  String get analysisStepPlan => 'तपाईंको 7 दिने योजना अपडेट हुँदै छ';
+
+  @override
+  String get analysisStepSave => 'तपाईंको नतिजा सेभ हुँदै छ';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'तपाईंको जवाफभन्दा अगाडि लाइनमा $ahead जवाफ छन्।',
+      one: 'तपाईंको जवाफभन्दा अगाडि लाइनमा 1 जवाफ छ।',
+      zero: 'अब तपाईंको जवाफको पालो हो।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'जडान छैन। तपाईं फेरि अनलाइन हुनासाथ विश्लेषण सुरु हुन्छ।';
+
+  @override
+  String get analysisFailedBody =>
+      'विश्लेषण पूरा हुन सकेन। फेरि प्रयास गर्नुहोस् वा तत्काल अनुमान प्रयोग गर्नुहोस्।';
+
+  @override
+  String get analysisCancelled => 'विश्लेषण रद्द गरियो। यो जवाफ सेभ भएन।';
+
+  @override
+  String get analysisReadyTitle => 'तपाईंको प्रतिक्रिया तयार छ';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: आफ्नो स्कोर र सुधारहरू हेर्नुहोस्।';
+  }
+
+  @override
+  String get analysisCancelTitle => 'यो विश्लेषण रद्द गर्ने?';
+
+  @override
+  String get analysisCancelBody =>
+      'यो जवाफलाई स्कोर दिइने छैन, र यो तपाईंको इतिहासमा सेभ पनि हुने छैन।';
+
+  @override
+  String get analysisKeep => 'विश्लेषण जारी राख्नुहोस्';
+
+  @override
+  String get analysisCancel => 'विश्लेषण रद्द गर्नुहोस्';
+
+  @override
+  String get analysisUseEstimate => 'तत्काल अनुमान प्रयोग गर्नुहोस्';
+
+  @override
+  String get analysisOpenFeedback => 'प्रतिक्रिया हेर्नुहोस्';
+
+  @override
+  String get analysisBackground => 'पृष्ठभूमिमा जारी राख्नुहोस्';
+
+  @override
+  String get analysisLimitReached =>
+      'तपाईंले सर्भरमा आजका विश्लेषणहरू प्रयोग गरिसक्नुभयो, त्यसैले यो जवाफ यही फोनमा जाँचिँदै छ।';
+
+  @override
+  String get analysisBackgroundHint =>
+      'तपाईं यो स्क्रिन छोडेर अभ्यास जारी राख्न सक्नुहुन्छ। प्रतिक्रिया तयार हुनासाथ हामी तपाईंलाई जानकारी दिनेछौँ।';
+
+  @override
+  String get analysisNotFound => 'यो विश्लेषण अब उपलब्ध छैन।';
+
+  @override
+  String get analysisStripWaiting => 'विश्लेषण जडानको प्रतीक्षामा';
+
+  @override
+  String get analysingShort => 'विश्लेषण हुँदै छ…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count जवाफको विश्लेषण हुँदै छ',
+      one: 'तपाईंको जवाफको विश्लेषण हुँदै छ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'राइटिङ र स्पिकिङका जवाफको विश्लेषण भएपछि तपाईंको समग्र अनुमान देखिन्छ। तपाईं यो स्क्रिन छोड्न सक्नुहुन्छ; हामी जानकारी दिनेछौँ।';
+
+  @override
+  String get sectionPendingBody =>
+      'तपाईंका जवाफको विश्लेषण भएपछि यो खण्डको स्कोर देखिन्छ। तपाईं यो स्क्रिन छोड्न सक्नुहुन्छ; हामी जानकारी दिनेछौँ।';
+
+  @override
+  String get engineBadge => 'शैक्षिक विश्लेषण इन्जिन';
+
+  @override
+  String get engineNote =>
+      'तपाईंका राइटिङका जवाफ र स्पिकिङका जवाफको लिखित रूप हाम्रो सर्भरमा पठाइन्छ, जहाँ शैक्षिक विश्लेषण इन्जिनले तिनको मूल्याङ्कन गर्छ। तपाईंको आवाज कहिल्यै पठाइँदैन। जडान नभएमा, अफलाइन विश्लेषण प्याक डाउनलोड गरिएको छ भने त्यसले मूल्याङ्कन गर्छ; नत्र तपाईं फेरि अनलाइन नहुँदासम्म विश्लेषण पर्खन्छ।';
+
+  @override
+  String get signingIn => 'साइन इन हुँदै छ…';
+
+  @override
+  String get micStarting => 'माइक्रोफोन सुरु हुँदै छ…';
 }

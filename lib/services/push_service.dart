@@ -59,8 +59,18 @@ class PushService {
     await registerToken();
   }
 
-  // Every notification is listed in the inbox, which links onwards.
-  void _open(RemoteMessage message) => onOpened('/notifications');
+  void _open(RemoteMessage message) => onOpened(routeFor(message.data));
+
+  /// An analysis opens its result (through the waiting screen, which goes
+  /// on to the feedback); other notifications open the inbox, which links
+  /// onwards.
+  static String routeFor(Map<String, dynamic> data) {
+    final job = data['jobId'];
+    if (data['kind'] == 'analysis_ready' && job is String && job.isNotEmpty) {
+      return '/analysis/$job';
+    }
+    return '/notifications';
+  }
 
   /// Sends this phone's token and language to the server.
   Future<void> registerToken() async {

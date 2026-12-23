@@ -185,6 +185,32 @@ def import_(code: str, sheet: Path) -> None:
     )
 
 
+# Shared terms, side by side in docs/i18n/glossary.csv: (term, ARB key).
+GLOSSARY = [
+    ('AI Coach', 'navCoach'),
+    ('Offline Analysis Pack', 'offlineCoach'),
+    ('Pedagogical analysis engine', 'engineBadge'),
+    ('Rule-based rubric', 'rulesBadge'),
+    ('Pedagogical estimate', 'pedagogicalEstimate'),
+    ('Estimated band', 'estimatedBand'),
+    ('Diagnostic', 'diagnosticTitle'),
+    ('7-day revision plan', 'planTitle'),
+    ('Blocker (recurring weakness)', 'priorityBlocker'),
+    ('Guided practice', 'modeGuided'),
+    ('Timed section', 'modeTimed'),
+    ('Model answer', 'modelAnswer'),
+    ('Model reformulation', 'modelReformulation'),
+    ('Lessons', 'coursesTitle'),
+    ('Sync', 'syncNow'),
+    ('Reading', 'skillReading'),
+    ('Listening', 'skillListening'),
+    ('Writing', 'skillWriting'),
+    ('Speaking', 'skillSpeaking'),
+    ('Module', 'moduleLabel'),
+    ('Level', 'levelN'),
+]
+
+
 def glossary() -> None:
     codes = ["en"] + sorted(
         p.stem[len("app_"):] for p in L10N.glob("app_*.arb") if p.stem != "app_en"

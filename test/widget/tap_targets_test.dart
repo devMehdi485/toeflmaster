@@ -10,6 +10,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,10 +23,13 @@ import 'package:toefl_master/features/tasks/task_kit.dart';
 import 'package:toefl_master/l10n/app_localizations.dart';
 import 'package:toefl_master/l10n/languages.dart';
 import 'package:toefl_master/router.dart';
+import 'package:toefl_master/services/analysis/analysis_service.dart';
 import 'package:toefl_master/state/account_providers.dart';
 import 'package:toefl_master/state/app_gate.dart';
 import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/widgets.dart';
+
+import '../helpers/fake_analysis.dart';
 
 late AppDatabase db;
 
@@ -51,6 +55,7 @@ Future<ProviderContainer> _pump(
   bool signedIn = true,
   bool onboarded = true,
   String? language,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
@@ -68,6 +73,7 @@ Future<ProviderContainer> _pump(
         databaseProvider.overrideWithValue(db),
         authProvider.overrideWith(() => _Auth(signedIn: signedIn)),
         appGateProvider.overrideWith(_Gate.new),
+        ...overrides,
       ],
       child: const ToeflMasterApp(),
     ),
@@ -239,6 +245,62 @@ void main() {
           await _settle(tester);
           await _check(tester, name, failures);
         }
+
+        semantics.dispose();
+        expect(failures, isEmpty, reason: failures.join('\n\n'));
+      });
+
+      testWidgets('an analysis: waiting, failed, and the strip', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        final failures = <String>[];
+        final remote = FakeRemote();
+        var online = false;
+        final container = await _pump(
+          tester,
+          language: language,
+          overrides: [
+            analysisRemoteProvider.overrideWithValue(remote),
+            coachServiceProvider.overrideWithValue(FakeCoach()),
+            connectivityCheckProvider.overrideWithValue(() async => online),
+          ],
+        );
+        container.read(analysisServerEnabledProvider.notifier).set(true);
+        await container
+            .read(settingsProvider.notifier)
+            .update((s) => s.copyWith(ruleFallback: false));
+        final service = container.read(analysisServiceProvider.notifier);
+        final router = container.read(routerProvider);
+
+        // Offline, no pack: the answer waits for the network.
+        final job = (await tester.runAsync(
+          () => service.submit(sampleAnswer()),
+        ))!;
+        await _settle(tester);
+        await _check(tester, 'home with the analysis strip', failures);
+        router.push('/analysis/${job.id}');
+        await _settle(tester);
+        final l = AppLocalizations.of(
+          tester.element(find.byType(Scaffold).last),
+        );
+        expect(find.text(l.analysisWaitingNetwork), findsOneWidget);
+        expect(find.text(l.analysisUseEstimate), findsOneWidget);
+        await _check(tester, 'analysis (waiting for the network)', failures);
+
+        // Back online, the server fails and the rubric is off.
+        online = true;
+        remote.submitError = Exception('server down');
+        await tester.runAsync(() async {
+          service.networkBack();
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        });
+        await _settle(tester);
+        expect(find.text(l.analysisFailedBody), findsOneWidget);
+        expect(find.text(l.actionRetry), findsOneWidget);
+        await _check(tester, 'analysis (failed)', failures);
+        router.go('/');
+        await _settle(tester);
 
         semantics.dispose();
         expect(failures, isEmpty, reason: failures.join('\n\n'));

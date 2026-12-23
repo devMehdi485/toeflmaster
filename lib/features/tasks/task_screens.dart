@@ -83,13 +83,21 @@ class _TaskHostScreenState extends ConsumerState<TaskHostScreen> {
   }
 
   Future<void> _done(TaskOutcome outcome) async {
-    setState(() => _saving = true);
     final db = ref.read(databaseProvider);
-    final id = await ref.read(sessionRecorderProvider).record(outcome.record);
+    final analysis = outcome.analysisId;
+    if (analysis != null) {
+      // The learner did the day's task; its feedback arrives later.
+      if (widget.planDay != null) await db.markDayDone(widget.planDay!);
+      if (mounted) context.pushReplacement('/analysis/$analysis');
+      return;
+    }
+    setState(() => _saving = true);
+    final record = outcome.record!;
+    final id = await ref.read(sessionRecorderProvider).record(record);
     final newLevel = await db.levelOf(widget.type.skill);
     if (widget.planDay != null) await db.markDayDone(widget.planDay!);
     if (!mounted) return;
-    if (outcome.record.feedback != null) {
+    if (record.feedback != null) {
       context.pushReplacement('/feedback/$id');
     } else {
       context.pushReplacement(
@@ -126,7 +134,7 @@ class _TaskHostScreenState extends ConsumerState<TaskHostScreen> {
     }
     final content = _content;
     if (content == null || _saving) {
-      return const Scaffold(body: SafeArea(child: CenteredLoader()));
+      return const Scaffold(body: SafeArea(child: WaitingNote()));
     }
     return taskView(
       content,
@@ -152,7 +160,7 @@ class ResultScreen extends ConsumerWidget {
     final l = context.l10n;
     final session = ref.watch(sessionByIdProvider(sessionId)).value;
     if (session == null) {
-      return const Scaffold(body: SafeArea(child: CenteredLoader()));
+      return const Scaffold(body: SafeArea(child: WaitingNote()));
     }
     final a = args;
     final review = a?.review ?? const <ReviewItem>[];

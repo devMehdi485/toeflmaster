@@ -202,7 +202,33 @@ class CoachService {
     }
   }
 
-  Future<String> _generate(String prompt) async {
+  /// True when the offline pack is installed and ready on this phone.
+  Future<bool> deviceReady() async =>
+      await modelManager.status(settings().coachModel) is ModelReady;
+
+  /// Runs a stored prompt on the offline pack (background analyses).
+  /// [onProgress] gets the share of the expected reply written so far.
+  Future<CoachFeedback> evaluatePrompt(
+    String prompt,
+    TaskType type,
+    String defaultReformulation, {
+    void Function(double share)? onProgress,
+  }) async {
+    if (!await deviceReady()) throw const CoachUnavailableException();
+    final expected = 1100 + defaultReformulation.length;
+    final raw = await _generate(
+      prompt,
+      onChars: onProgress == null
+          ? null
+          : (n) => onProgress((n / expected).clamp(0, 1).toDouble()),
+    ).timeout(timeout * 3);
+    return GemmaPrompts.parse(raw, type, defaultReformulation);
+  }
+
+  Future<String> _generate(
+    String prompt, {
+    void Function(int chars)? onChars,
+  }) async {
     final model = await edge.FlutterEdgeAi.getActiveModel(maxTokens: 4096);
     final format = edge.ResponseFormat.jsonSchema(GemmaPrompts.schema);
     final chat = model.refusalFor(format) == null
@@ -221,7 +247,10 @@ class CoachService {
       await chat.addQueryChunk(edge.Message.text(text: prompt, isUser: true));
       final buffer = StringBuffer();
       await for (final r in chat.generateChatResponseAsync()) {
-        if (r is edge.TextResponse) buffer.write(r.token);
+        if (r is edge.TextResponse) {
+          buffer.write(r.token);
+          onChars?.call(buffer.length);
+        }
       }
       return buffer.toString();
     } finally {

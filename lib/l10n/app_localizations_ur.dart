@@ -46,9 +46,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get actionRetry => 'دوبارہ کوشش کریں';
 
   @override
-  String get actionClose => 'بند کریں';
-
-  @override
   String get actionStart => 'شروع کریں';
 
   @override
@@ -496,12 +493,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get classmates => 'ہم جماعت';
 
   @override
-  String get analysing => 'AI کوچ آپ کے جواب کا تجزیہ کر رہا ہے…';
-
-  @override
-  String get analysingHint => 'فون پر تجزیے میں تقریباً ایک منٹ لگ سکتا ہے۔';
-
-  @override
   String get submitEmptyTitle => 'مختصر جواب جمع کرائیں؟';
 
   @override
@@ -624,13 +615,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get addedToPlan => 'اب آپ کا 7 دن کا پلان انہی نکات پر توجہ دے گا۔';
-
-  @override
-  String get coachUnavailable =>
-      'آف لائن تجزیاتی پیک انسٹال نہیں ہے اور اصولوں پر مبنی متبادل جانچ بند ہے۔ پیک ڈاؤن لوڈ کریں یا ترتیبات میں متبادل جانچ آن کریں۔';
-
-  @override
-  String get openSettings => 'ترتیبات کھولیں';
 
   @override
   String get feedbackLanguageNote =>
@@ -1413,4 +1397,133 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'رفتار اور روانی';
+
+  @override
+  String get analysisTitle => 'جواب کا تجزیہ';
+
+  @override
+  String get analysisStepPrepare => 'آپ کا جواب تیار کیا جا رہا ہے';
+
+  @override
+  String get analysisStepSend => 'آپ کا جواب بھیجا جا رہا ہے';
+
+  @override
+  String get analysisStepAnalyse => 'گرامر اور ساخت کی جانچ ہو رہی ہے';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'اس فون پر گرامر اور ساخت کی جانچ ہو رہی ہے';
+
+  @override
+  String get analysisStepPlan => 'آپ کا 7 دن کا پلان اپ ڈیٹ ہو رہا ہے';
+
+  @override
+  String get analysisStepSave => 'آپ کا نتیجہ محفوظ ہو رہا ہے';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'آپ کے جواب سے پہلے قطار میں $ahead جوابات ہیں۔',
+      one: 'آپ کے جواب سے پہلے قطار میں 1 جواب ہے۔',
+      zero: 'اگلی باری آپ کے جواب کی ہے۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'کنکشن نہیں ہے۔ آپ کے دوبارہ آن لائن ہوتے ہی تجزیہ شروع ہو جائے گا۔';
+
+  @override
+  String get analysisFailedBody =>
+      'تجزیہ مکمل نہیں ہو سکا۔ دوبارہ کوشش کریں یا فوری اندازہ استعمال کریں۔';
+
+  @override
+  String get analysisCancelled => 'تجزیہ منسوخ ہو گیا۔ یہ جواب محفوظ نہیں ہوا۔';
+
+  @override
+  String get analysisReadyTitle => 'کوچ کی رائے تیار ہے';
+
+  @override
+  String analysisReadyBody(String task) {
+    return 'ٹاسک $task: اپنا اسکور اور اصلاحات دیکھیں۔';
+  }
+
+  @override
+  String get analysisCancelTitle => 'یہ تجزیہ منسوخ کریں؟';
+
+  @override
+  String get analysisCancelBody =>
+      'اس جواب کو نہ اسکور ملے گا اور نہ یہ آپ کی ہسٹری میں محفوظ ہوگا۔';
+
+  @override
+  String get analysisKeep => 'تجزیہ جاری رکھیں';
+
+  @override
+  String get analysisCancel => 'تجزیہ منسوخ کریں';
+
+  @override
+  String get analysisUseEstimate => 'فوری اندازہ استعمال کریں';
+
+  @override
+  String get analysisOpenFeedback => 'رائے دیکھیں';
+
+  @override
+  String get analysisBackground => 'پس منظر میں جاری رکھیں';
+
+  @override
+  String get analysisLimitReached =>
+      'آپ سرور پر آج کے تجزیے استعمال کر چکے ہیں، اس لیے اس جواب کی جانچ اسی فون پر ہو رہی ہے۔';
+
+  @override
+  String get analysisBackgroundHint =>
+      'آپ یہ اسکرین چھوڑ کر مشق جاری رکھ سکتے ہیں۔ رائے تیار ہوتے ہی ہم آپ کو بتا دیں گے۔';
+
+  @override
+  String get analysisNotFound => 'یہ تجزیہ اب دستیاب نہیں ہے۔';
+
+  @override
+  String get analysisStripWaiting => 'تجزیہ کنکشن کا منتظر ہے';
+
+  @override
+  String get analysingShort => 'تجزیہ ہو رہا ہے…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جوابات کا تجزیہ ہو رہا ہے',
+      one: 'آپ کے جواب کا تجزیہ ہو رہا ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'رائٹنگ اور اسپیکنگ کے جوابات کے تجزیے کے بعد آپ کا مجموعی اندازہ دکھایا جائے گا۔ آپ یہ اسکرین چھوڑ سکتے ہیں؛ ہم آپ کو بتا دیں گے۔';
+
+  @override
+  String get sectionPendingBody =>
+      'آپ کے جوابات کے تجزیے کے بعد اس سیکشن کا اسکور دکھایا جائے گا۔ آپ یہ اسکرین چھوڑ سکتے ہیں؛ ہم آپ کو بتا دیں گے۔';
+
+  @override
+  String get engineBadge => 'تعلیمی تجزیاتی انجن';
+
+  @override
+  String get engineNote =>
+      'آپ کے رائٹنگ کے جوابات اور اسپیکنگ کے جوابات کی تحریری نقل ہمارے سرور پر بھیجی جاتی ہے، جہاں تعلیمی تجزیاتی انجن ان کی جانچ کرتا ہے۔ آپ کی آواز کبھی نہیں بھیجی جاتی۔ کنکشن نہ ہو تو، آف لائن تجزیاتی پیک ڈاؤن لوڈ ہونے کی صورت میں یہ کام سنبھال لیتا ہے؛ ورنہ تجزیہ آپ کے دوبارہ آن لائن ہونے کا انتظار کرتا ہے۔';
+
+  @override
+  String get signingIn => 'سائن ان ہو رہا ہے…';
+
+  @override
+  String get micStarting => 'مائیکروفون شروع ہو رہا ہے…';
 }

@@ -26,10 +26,13 @@ import 'package:toefl_master/data/remote/token_store.dart';
 import 'package:toefl_master/domain/models.dart';
 import 'package:toefl_master/l10n/languages.dart';
 import 'package:toefl_master/router.dart';
+import 'package:toefl_master/services/analysis/analysis_service.dart';
 import 'package:toefl_master/state/account_providers.dart';
 import 'package:toefl_master/state/app_gate.dart';
 import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/theme.dart';
+
+import '../helpers/fake_analysis.dart';
 
 final _enabled = Platform.environment['SCREENSHOTS'] == '1';
 final _only = Platform.environment['SCREENSHOT_LANGS']?.split(',').toSet();
@@ -129,12 +132,14 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final boundary = GlobalKey();
   late AppDatabase db;
+  late FakeRemote remote;
 
   setUpAll(() async {
     if (_enabled) await _loadFonts();
   });
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
+    remote = FakeRemote();
     rootBundle.clear();
   });
   tearDown(() async => db.close());
@@ -187,6 +192,9 @@ void main() {
             databaseProvider.overrideWithValue(db),
             authProvider.overrideWith(() => _Auth(signedIn)),
             appGateProvider.overrideWith(_Gate.new),
+            analysisRemoteProvider.overrideWithValue(remote),
+            coachServiceProvider.overrideWithValue(FakeCoach()),
+            connectivityCheckProvider.overrideWithValue(() async => true),
           ],
           child: const ToeflMasterApp(),
         ),
@@ -249,6 +257,28 @@ void main() {
           .push('/task/completeTheWords?mode=timed');
       await settle(tester);
       await shoot(tester, lang, '08_complete_words');
+
+      // An answer analysed on the server: the 0-100 % screen, then the
+      // strip above the tabs once the learner leaves it.
+      final app = ProviderScope.containerOf(
+        tester.element(find.byType(ToeflMasterApp)),
+      );
+      final router = app.read(routerProvider)..go('/');
+      app.read(analysisServerEnabledProvider.notifier).set(true);
+      final analyses = app.read(analysisServiceProvider.notifier);
+      final job = (await tester.runAsync(
+        () => analyses.submit(sampleAnswer()),
+      ))!;
+      await settle(tester);
+      remote.run(job.id, 50);
+      analyses.setForeground(true);
+      await settle(tester);
+      router.push('/analysis/${job.id}');
+      await settle(tester);
+      await shoot(tester, lang, '09_analysis');
+      router.pop();
+      await settle(tester);
+      await shoot(tester, lang, '10_analysis_strip');
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(milliseconds: 10));

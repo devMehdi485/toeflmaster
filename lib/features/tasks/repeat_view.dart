@@ -154,9 +154,13 @@ class _RepeatViewState extends ConsumerState<RepeatView> with SpeakingTurns {
               onSkip: widget.args.skip,
             )
           else if (recognizerReady == null)
-            const Padding(
-              padding: EdgeInsets.all(Space.xl),
-              child: Center(child: CircularProgressIndicator()),
+            Padding(
+              padding: const EdgeInsets.all(Space.xl),
+              child: Text(
+                context.l10n.micStarting,
+                textAlign: TextAlign.center,
+                style: context.text.bodyLarge,
+              ),
             )
           else ...[
             RecorderPanel(

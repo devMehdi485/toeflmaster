@@ -5,11 +5,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/rule_based_coach.dart';
+import '../../services/analysis/analysis_requests.dart';
+import '../../services/analysis/analysis_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
-import 'coach_runner.dart';
 import 'task_kit.dart';
 
 /// Write an Email and Write for an Academic Discussion.
@@ -95,34 +96,29 @@ class _WritingViewState extends ConsumerState<WritingView> {
     _countdown?.stop();
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _analysing = true);
-    final text = _controller.text;
-    final coach = ref.read(coachServiceProvider);
-    final feedback = await runCoach(
-      context,
-      () => coach.evaluateWriting(_task, text),
+    // The analysis runs in the background: the answer is saved with the
+    // job, so the draft can go.
+    final request = AnalysisRequests.writing(
+      _task,
+      _controller.text,
+      language: ref.read(coachServiceProvider).feedbackLanguage(),
     );
-    if (!mounted) return;
-    if (feedback == null) {
-      setState(() => _analysing = false);
-      return;
-    }
+    final job = await ref
+        .read(analysisServiceProvider.notifier)
+        .submit(
+          request,
+          purpose: widget.args.purpose,
+          groupId: widget.args.groupId,
+        );
     _saveTimer?.cancel();
     await ref.read(sharedPreferencesProvider).remove(_draftKey);
-    widget.args.onDone(
-      TaskOutcome(record: coachedRecord(widget.content, feedback)),
-    );
+    if (!mounted) return;
+    widget.args.onDone(TaskOutcome.analysing(job.id));
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (_analysing) {
-      return Scaffold(
-        body: SafeArea(
-          child: CenteredLoader(message: l.analysing, hint: l.analysingHint),
-        ),
-      );
-    }
     final email = _task.type == TaskType.writeEmail;
     return TaskFrame(
       badge: widget.args.badge,
@@ -131,7 +127,9 @@ class _WritingViewState extends ConsumerState<WritingView> {
       bottom: BottomActions(
         children: [
           FilledButton.icon(
-            onPressed: _controller.text.trim().isEmpty ? null : _submit,
+            onPressed: _controller.text.trim().isEmpty || _analysing
+                ? null
+                : _submit,
             icon: const Icon(Icons.auto_awesome, size: 20),
             label: Text(l.submitToCoach),
           ),

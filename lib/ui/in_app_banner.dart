@@ -130,11 +130,16 @@ class _InAppBannerHostState extends ConsumerState<InAppBannerHost> {
                                   },
                                   child: Text(l.bannerOpen),
                                 ),
+                              // No tooltip: the banner sits above the
+                              // navigator, where there is no overlay for one.
                               IconButton(
-                                tooltip: MaterialLocalizations.of(context)
-                                    .closeButtonTooltip,
                                 color: context.colors.onInverseSurface,
-                                icon: const Icon(Icons.close),
+                                icon: Icon(
+                                  Icons.close,
+                                  semanticLabel: MaterialLocalizations.of(
+                                    context,
+                                  ).closeButtonTooltip,
+                                ),
                                 onPressed: ref
                                     .read(inAppMessageProvider.notifier)
                                     .dismiss,

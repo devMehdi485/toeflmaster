@@ -33,6 +33,11 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           const AccountSection(),
           const SizedBox(height: Space.xl),
+          // What leaves the phone to be analysed.
+          SectionTitle(l.engineBadge),
+          const SizedBox(height: Space.sm),
+          AppCard(child: Text(l.engineNote, style: context.text.bodyMedium)),
+          const SizedBox(height: Space.xl),
           SectionTitle(l.offlineCoach),
           const SizedBox(height: Space.sm),
           AppCard(

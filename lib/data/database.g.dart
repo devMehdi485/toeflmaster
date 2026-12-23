@@ -3716,6 +3716,1502 @@ class SyncMetaCompanion extends UpdateCompanion<SyncMetaData> {
   }
 }
 
+class $AnalysisEntriesTable extends AnalysisEntries
+    with TableInfo<$AnalysisEntriesTable, AnalysisEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnalysisEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taskTypeMeta = const VerificationMeta(
+    'taskType',
+  );
+  @override
+  late final GeneratedColumn<String> taskType = GeneratedColumn<String>(
+    'task_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purposeMeta = const VerificationMeta(
+    'purpose',
+  );
+  @override
+  late final GeneratedColumn<String> purpose = GeneratedColumn<String>(
+    'purpose',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  @override
+  late final GeneratedColumn<String> groupId = GeneratedColumn<String>(
+    'group_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _recordJsonMeta = const VerificationMeta(
+    'recordJson',
+  );
+  @override
+  late final GeneratedColumn<String> recordJson = GeneratedColumn<String>(
+    'record_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _requestJsonMeta = const VerificationMeta(
+    'requestJson',
+  );
+  @override
+  late final GeneratedColumn<String> requestJson = GeneratedColumn<String>(
+    'request_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _devicePromptMeta = const VerificationMeta(
+    'devicePrompt',
+  );
+  @override
+  late final GeneratedColumn<String> devicePrompt = GeneratedColumn<String>(
+    'device_prompt',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _defaultReformulationMeta =
+      const VerificationMeta('defaultReformulation');
+  @override
+  late final GeneratedColumn<String> defaultReformulation =
+      GeneratedColumn<String>(
+        'default_reformulation',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _fallbackJsonMeta = const VerificationMeta(
+    'fallbackJson',
+  );
+  @override
+  late final GeneratedColumn<String> fallbackJson = GeneratedColumn<String>(
+    'fallback_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stageMeta = const VerificationMeta('stage');
+  @override
+  late final GeneratedColumn<String> stage = GeneratedColumn<String>(
+    'stage',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _engineMeta = const VerificationMeta('engine');
+  @override
+  late final GeneratedColumn<String> engine = GeneratedColumn<String>(
+    'engine',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _progressMeta = const VerificationMeta(
+    'progress',
+  );
+  @override
+  late final GeneratedColumn<int> progress = GeneratedColumn<int>(
+    'progress',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _sentMeta = const VerificationMeta('sent');
+  @override
+  late final GeneratedColumn<bool> sent = GeneratedColumn<bool>(
+    'sent',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("sent" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _limitReachedMeta = const VerificationMeta(
+    'limitReached',
+  );
+  @override
+  late final GeneratedColumn<bool> limitReached = GeneratedColumn<bool>(
+    'limit_reached',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("limit_reached" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _errorMeta = const VerificationMeta('error');
+  @override
+  late final GeneratedColumn<String> error = GeneratedColumn<String>(
+    'error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resultJsonMeta = const VerificationMeta(
+    'resultJson',
+  );
+  @override
+  late final GeneratedColumn<String> resultJson = GeneratedColumn<String>(
+    'result_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<int> sessionId = GeneratedColumn<int>(
+    'session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _openedMeta = const VerificationMeta('opened');
+  @override
+  late final GeneratedColumn<bool> opened = GeneratedColumn<bool>(
+    'opened',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("opened" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    taskType,
+    purpose,
+    groupId,
+    recordJson,
+    requestJson,
+    devicePrompt,
+    defaultReformulation,
+    fallbackJson,
+    stage,
+    engine,
+    progress,
+    sent,
+    limitReached,
+    error,
+    resultJson,
+    sessionId,
+    opened,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'analysis_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnalysisEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('task_type')) {
+      context.handle(
+        _taskTypeMeta,
+        taskType.isAcceptableOrUnknown(data['task_type']!, _taskTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_taskTypeMeta);
+    }
+    if (data.containsKey('purpose')) {
+      context.handle(
+        _purposeMeta,
+        purpose.isAcceptableOrUnknown(data['purpose']!, _purposeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_purposeMeta);
+    }
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    }
+    if (data.containsKey('record_json')) {
+      context.handle(
+        _recordJsonMeta,
+        recordJson.isAcceptableOrUnknown(data['record_json']!, _recordJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordJsonMeta);
+    }
+    if (data.containsKey('request_json')) {
+      context.handle(
+        _requestJsonMeta,
+        requestJson.isAcceptableOrUnknown(
+          data['request_json']!,
+          _requestJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_requestJsonMeta);
+    }
+    if (data.containsKey('device_prompt')) {
+      context.handle(
+        _devicePromptMeta,
+        devicePrompt.isAcceptableOrUnknown(
+          data['device_prompt']!,
+          _devicePromptMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_devicePromptMeta);
+    }
+    if (data.containsKey('default_reformulation')) {
+      context.handle(
+        _defaultReformulationMeta,
+        defaultReformulation.isAcceptableOrUnknown(
+          data['default_reformulation']!,
+          _defaultReformulationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_defaultReformulationMeta);
+    }
+    if (data.containsKey('fallback_json')) {
+      context.handle(
+        _fallbackJsonMeta,
+        fallbackJson.isAcceptableOrUnknown(
+          data['fallback_json']!,
+          _fallbackJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fallbackJsonMeta);
+    }
+    if (data.containsKey('stage')) {
+      context.handle(
+        _stageMeta,
+        stage.isAcceptableOrUnknown(data['stage']!, _stageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stageMeta);
+    }
+    if (data.containsKey('engine')) {
+      context.handle(
+        _engineMeta,
+        engine.isAcceptableOrUnknown(data['engine']!, _engineMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_engineMeta);
+    }
+    if (data.containsKey('progress')) {
+      context.handle(
+        _progressMeta,
+        progress.isAcceptableOrUnknown(data['progress']!, _progressMeta),
+      );
+    }
+    if (data.containsKey('sent')) {
+      context.handle(
+        _sentMeta,
+        sent.isAcceptableOrUnknown(data['sent']!, _sentMeta),
+      );
+    }
+    if (data.containsKey('limit_reached')) {
+      context.handle(
+        _limitReachedMeta,
+        limitReached.isAcceptableOrUnknown(
+          data['limit_reached']!,
+          _limitReachedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('error')) {
+      context.handle(
+        _errorMeta,
+        error.isAcceptableOrUnknown(data['error']!, _errorMeta),
+      );
+    }
+    if (data.containsKey('result_json')) {
+      context.handle(
+        _resultJsonMeta,
+        resultJson.isAcceptableOrUnknown(data['result_json']!, _resultJsonMeta),
+      );
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    }
+    if (data.containsKey('opened')) {
+      context.handle(
+        _openedMeta,
+        opened.isAcceptableOrUnknown(data['opened']!, _openedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AnalysisEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnalysisEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      taskType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}task_type'],
+      )!,
+      purpose: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purpose'],
+      )!,
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}group_id'],
+      ),
+      recordJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_json'],
+      )!,
+      requestJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}request_json'],
+      )!,
+      devicePrompt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_prompt'],
+      )!,
+      defaultReformulation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}default_reformulation'],
+      )!,
+      fallbackJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fallback_json'],
+      )!,
+      stage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stage'],
+      )!,
+      engine: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}engine'],
+      )!,
+      progress: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}progress'],
+      )!,
+      sent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sent'],
+      )!,
+      limitReached: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}limit_reached'],
+      )!,
+      error: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error'],
+      ),
+      resultJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}result_json'],
+      ),
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_id'],
+      ),
+      opened: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}opened'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AnalysisEntriesTable createAlias(String alias) {
+    return $AnalysisEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class AnalysisEntry extends DataClass implements Insertable<AnalysisEntry> {
+  /// Also the server's job id.
+  final String id;
+  final String taskType;
+
+  /// AnalysisPurpose name.
+  final String purpose;
+  final String? groupId;
+
+  /// {title, level, contentIds}: the history row to write.
+  final String recordJson;
+  final String requestJson;
+  final String devicePrompt;
+  final String defaultReformulation;
+  final String fallbackJson;
+
+  /// AnalysisStage and AnalysisEngine names.
+  final String stage;
+  final String engine;
+  final int progress;
+
+  /// The server accepted the answer: follow it there.
+  final bool sent;
+  final bool limitReached;
+  final String? error;
+
+  /// The feedback, kept until it is in the history.
+  final String? resultJson;
+  final int? sessionId;
+  final bool opened;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const AnalysisEntry({
+    required this.id,
+    required this.taskType,
+    required this.purpose,
+    this.groupId,
+    required this.recordJson,
+    required this.requestJson,
+    required this.devicePrompt,
+    required this.defaultReformulation,
+    required this.fallbackJson,
+    required this.stage,
+    required this.engine,
+    required this.progress,
+    required this.sent,
+    required this.limitReached,
+    this.error,
+    this.resultJson,
+    this.sessionId,
+    required this.opened,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['task_type'] = Variable<String>(taskType);
+    map['purpose'] = Variable<String>(purpose);
+    if (!nullToAbsent || groupId != null) {
+      map['group_id'] = Variable<String>(groupId);
+    }
+    map['record_json'] = Variable<String>(recordJson);
+    map['request_json'] = Variable<String>(requestJson);
+    map['device_prompt'] = Variable<String>(devicePrompt);
+    map['default_reformulation'] = Variable<String>(defaultReformulation);
+    map['fallback_json'] = Variable<String>(fallbackJson);
+    map['stage'] = Variable<String>(stage);
+    map['engine'] = Variable<String>(engine);
+    map['progress'] = Variable<int>(progress);
+    map['sent'] = Variable<bool>(sent);
+    map['limit_reached'] = Variable<bool>(limitReached);
+    if (!nullToAbsent || error != null) {
+      map['error'] = Variable<String>(error);
+    }
+    if (!nullToAbsent || resultJson != null) {
+      map['result_json'] = Variable<String>(resultJson);
+    }
+    if (!nullToAbsent || sessionId != null) {
+      map['session_id'] = Variable<int>(sessionId);
+    }
+    map['opened'] = Variable<bool>(opened);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  AnalysisEntriesCompanion toCompanion(bool nullToAbsent) {
+    return AnalysisEntriesCompanion(
+      id: Value(id),
+      taskType: Value(taskType),
+      purpose: Value(purpose),
+      groupId: groupId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(groupId),
+      recordJson: Value(recordJson),
+      requestJson: Value(requestJson),
+      devicePrompt: Value(devicePrompt),
+      defaultReformulation: Value(defaultReformulation),
+      fallbackJson: Value(fallbackJson),
+      stage: Value(stage),
+      engine: Value(engine),
+      progress: Value(progress),
+      sent: Value(sent),
+      limitReached: Value(limitReached),
+      error: error == null && nullToAbsent
+          ? const Value.absent()
+          : Value(error),
+      resultJson: resultJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resultJson),
+      sessionId: sessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionId),
+      opened: Value(opened),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AnalysisEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnalysisEntry(
+      id: serializer.fromJson<String>(json['id']),
+      taskType: serializer.fromJson<String>(json['taskType']),
+      purpose: serializer.fromJson<String>(json['purpose']),
+      groupId: serializer.fromJson<String?>(json['groupId']),
+      recordJson: serializer.fromJson<String>(json['recordJson']),
+      requestJson: serializer.fromJson<String>(json['requestJson']),
+      devicePrompt: serializer.fromJson<String>(json['devicePrompt']),
+      defaultReformulation: serializer.fromJson<String>(
+        json['defaultReformulation'],
+      ),
+      fallbackJson: serializer.fromJson<String>(json['fallbackJson']),
+      stage: serializer.fromJson<String>(json['stage']),
+      engine: serializer.fromJson<String>(json['engine']),
+      progress: serializer.fromJson<int>(json['progress']),
+      sent: serializer.fromJson<bool>(json['sent']),
+      limitReached: serializer.fromJson<bool>(json['limitReached']),
+      error: serializer.fromJson<String?>(json['error']),
+      resultJson: serializer.fromJson<String?>(json['resultJson']),
+      sessionId: serializer.fromJson<int?>(json['sessionId']),
+      opened: serializer.fromJson<bool>(json['opened']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'taskType': serializer.toJson<String>(taskType),
+      'purpose': serializer.toJson<String>(purpose),
+      'groupId': serializer.toJson<String?>(groupId),
+      'recordJson': serializer.toJson<String>(recordJson),
+      'requestJson': serializer.toJson<String>(requestJson),
+      'devicePrompt': serializer.toJson<String>(devicePrompt),
+      'defaultReformulation': serializer.toJson<String>(defaultReformulation),
+      'fallbackJson': serializer.toJson<String>(fallbackJson),
+      'stage': serializer.toJson<String>(stage),
+      'engine': serializer.toJson<String>(engine),
+      'progress': serializer.toJson<int>(progress),
+      'sent': serializer.toJson<bool>(sent),
+      'limitReached': serializer.toJson<bool>(limitReached),
+      'error': serializer.toJson<String?>(error),
+      'resultJson': serializer.toJson<String?>(resultJson),
+      'sessionId': serializer.toJson<int?>(sessionId),
+      'opened': serializer.toJson<bool>(opened),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  AnalysisEntry copyWith({
+    String? id,
+    String? taskType,
+    String? purpose,
+    Value<String?> groupId = const Value.absent(),
+    String? recordJson,
+    String? requestJson,
+    String? devicePrompt,
+    String? defaultReformulation,
+    String? fallbackJson,
+    String? stage,
+    String? engine,
+    int? progress,
+    bool? sent,
+    bool? limitReached,
+    Value<String?> error = const Value.absent(),
+    Value<String?> resultJson = const Value.absent(),
+    Value<int?> sessionId = const Value.absent(),
+    bool? opened,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => AnalysisEntry(
+    id: id ?? this.id,
+    taskType: taskType ?? this.taskType,
+    purpose: purpose ?? this.purpose,
+    groupId: groupId.present ? groupId.value : this.groupId,
+    recordJson: recordJson ?? this.recordJson,
+    requestJson: requestJson ?? this.requestJson,
+    devicePrompt: devicePrompt ?? this.devicePrompt,
+    defaultReformulation: defaultReformulation ?? this.defaultReformulation,
+    fallbackJson: fallbackJson ?? this.fallbackJson,
+    stage: stage ?? this.stage,
+    engine: engine ?? this.engine,
+    progress: progress ?? this.progress,
+    sent: sent ?? this.sent,
+    limitReached: limitReached ?? this.limitReached,
+    error: error.present ? error.value : this.error,
+    resultJson: resultJson.present ? resultJson.value : this.resultJson,
+    sessionId: sessionId.present ? sessionId.value : this.sessionId,
+    opened: opened ?? this.opened,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AnalysisEntry copyWithCompanion(AnalysisEntriesCompanion data) {
+    return AnalysisEntry(
+      id: data.id.present ? data.id.value : this.id,
+      taskType: data.taskType.present ? data.taskType.value : this.taskType,
+      purpose: data.purpose.present ? data.purpose.value : this.purpose,
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      recordJson: data.recordJson.present
+          ? data.recordJson.value
+          : this.recordJson,
+      requestJson: data.requestJson.present
+          ? data.requestJson.value
+          : this.requestJson,
+      devicePrompt: data.devicePrompt.present
+          ? data.devicePrompt.value
+          : this.devicePrompt,
+      defaultReformulation: data.defaultReformulation.present
+          ? data.defaultReformulation.value
+          : this.defaultReformulation,
+      fallbackJson: data.fallbackJson.present
+          ? data.fallbackJson.value
+          : this.fallbackJson,
+      stage: data.stage.present ? data.stage.value : this.stage,
+      engine: data.engine.present ? data.engine.value : this.engine,
+      progress: data.progress.present ? data.progress.value : this.progress,
+      sent: data.sent.present ? data.sent.value : this.sent,
+      limitReached: data.limitReached.present
+          ? data.limitReached.value
+          : this.limitReached,
+      error: data.error.present ? data.error.value : this.error,
+      resultJson: data.resultJson.present
+          ? data.resultJson.value
+          : this.resultJson,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      opened: data.opened.present ? data.opened.value : this.opened,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnalysisEntry(')
+          ..write('id: $id, ')
+          ..write('taskType: $taskType, ')
+          ..write('purpose: $purpose, ')
+          ..write('groupId: $groupId, ')
+          ..write('recordJson: $recordJson, ')
+          ..write('requestJson: $requestJson, ')
+          ..write('devicePrompt: $devicePrompt, ')
+          ..write('defaultReformulation: $defaultReformulation, ')
+          ..write('fallbackJson: $fallbackJson, ')
+          ..write('stage: $stage, ')
+          ..write('engine: $engine, ')
+          ..write('progress: $progress, ')
+          ..write('sent: $sent, ')
+          ..write('limitReached: $limitReached, ')
+          ..write('error: $error, ')
+          ..write('resultJson: $resultJson, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('opened: $opened, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    taskType,
+    purpose,
+    groupId,
+    recordJson,
+    requestJson,
+    devicePrompt,
+    defaultReformulation,
+    fallbackJson,
+    stage,
+    engine,
+    progress,
+    sent,
+    limitReached,
+    error,
+    resultJson,
+    sessionId,
+    opened,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnalysisEntry &&
+          other.id == this.id &&
+          other.taskType == this.taskType &&
+          other.purpose == this.purpose &&
+          other.groupId == this.groupId &&
+          other.recordJson == this.recordJson &&
+          other.requestJson == this.requestJson &&
+          other.devicePrompt == this.devicePrompt &&
+          other.defaultReformulation == this.defaultReformulation &&
+          other.fallbackJson == this.fallbackJson &&
+          other.stage == this.stage &&
+          other.engine == this.engine &&
+          other.progress == this.progress &&
+          other.sent == this.sent &&
+          other.limitReached == this.limitReached &&
+          other.error == this.error &&
+          other.resultJson == this.resultJson &&
+          other.sessionId == this.sessionId &&
+          other.opened == this.opened &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AnalysisEntriesCompanion extends UpdateCompanion<AnalysisEntry> {
+  final Value<String> id;
+  final Value<String> taskType;
+  final Value<String> purpose;
+  final Value<String?> groupId;
+  final Value<String> recordJson;
+  final Value<String> requestJson;
+  final Value<String> devicePrompt;
+  final Value<String> defaultReformulation;
+  final Value<String> fallbackJson;
+  final Value<String> stage;
+  final Value<String> engine;
+  final Value<int> progress;
+  final Value<bool> sent;
+  final Value<bool> limitReached;
+  final Value<String?> error;
+  final Value<String?> resultJson;
+  final Value<int?> sessionId;
+  final Value<bool> opened;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const AnalysisEntriesCompanion({
+    this.id = const Value.absent(),
+    this.taskType = const Value.absent(),
+    this.purpose = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.recordJson = const Value.absent(),
+    this.requestJson = const Value.absent(),
+    this.devicePrompt = const Value.absent(),
+    this.defaultReformulation = const Value.absent(),
+    this.fallbackJson = const Value.absent(),
+    this.stage = const Value.absent(),
+    this.engine = const Value.absent(),
+    this.progress = const Value.absent(),
+    this.sent = const Value.absent(),
+    this.limitReached = const Value.absent(),
+    this.error = const Value.absent(),
+    this.resultJson = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.opened = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AnalysisEntriesCompanion.insert({
+    required String id,
+    required String taskType,
+    required String purpose,
+    this.groupId = const Value.absent(),
+    required String recordJson,
+    required String requestJson,
+    required String devicePrompt,
+    required String defaultReformulation,
+    required String fallbackJson,
+    required String stage,
+    required String engine,
+    this.progress = const Value.absent(),
+    this.sent = const Value.absent(),
+    this.limitReached = const Value.absent(),
+    this.error = const Value.absent(),
+    this.resultJson = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.opened = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       taskType = Value(taskType),
+       purpose = Value(purpose),
+       recordJson = Value(recordJson),
+       requestJson = Value(requestJson),
+       devicePrompt = Value(devicePrompt),
+       defaultReformulation = Value(defaultReformulation),
+       fallbackJson = Value(fallbackJson),
+       stage = Value(stage),
+       engine = Value(engine),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<AnalysisEntry> custom({
+    Expression<String>? id,
+    Expression<String>? taskType,
+    Expression<String>? purpose,
+    Expression<String>? groupId,
+    Expression<String>? recordJson,
+    Expression<String>? requestJson,
+    Expression<String>? devicePrompt,
+    Expression<String>? defaultReformulation,
+    Expression<String>? fallbackJson,
+    Expression<String>? stage,
+    Expression<String>? engine,
+    Expression<int>? progress,
+    Expression<bool>? sent,
+    Expression<bool>? limitReached,
+    Expression<String>? error,
+    Expression<String>? resultJson,
+    Expression<int>? sessionId,
+    Expression<bool>? opened,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (taskType != null) 'task_type': taskType,
+      if (purpose != null) 'purpose': purpose,
+      if (groupId != null) 'group_id': groupId,
+      if (recordJson != null) 'record_json': recordJson,
+      if (requestJson != null) 'request_json': requestJson,
+      if (devicePrompt != null) 'device_prompt': devicePrompt,
+      if (defaultReformulation != null)
+        'default_reformulation': defaultReformulation,
+      if (fallbackJson != null) 'fallback_json': fallbackJson,
+      if (stage != null) 'stage': stage,
+      if (engine != null) 'engine': engine,
+      if (progress != null) 'progress': progress,
+      if (sent != null) 'sent': sent,
+      if (limitReached != null) 'limit_reached': limitReached,
+      if (error != null) 'error': error,
+      if (resultJson != null) 'result_json': resultJson,
+      if (sessionId != null) 'session_id': sessionId,
+      if (opened != null) 'opened': opened,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AnalysisEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? taskType,
+    Value<String>? purpose,
+    Value<String?>? groupId,
+    Value<String>? recordJson,
+    Value<String>? requestJson,
+    Value<String>? devicePrompt,
+    Value<String>? defaultReformulation,
+    Value<String>? fallbackJson,
+    Value<String>? stage,
+    Value<String>? engine,
+    Value<int>? progress,
+    Value<bool>? sent,
+    Value<bool>? limitReached,
+    Value<String?>? error,
+    Value<String?>? resultJson,
+    Value<int?>? sessionId,
+    Value<bool>? opened,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AnalysisEntriesCompanion(
+      id: id ?? this.id,
+      taskType: taskType ?? this.taskType,
+      purpose: purpose ?? this.purpose,
+      groupId: groupId ?? this.groupId,
+      recordJson: recordJson ?? this.recordJson,
+      requestJson: requestJson ?? this.requestJson,
+      devicePrompt: devicePrompt ?? this.devicePrompt,
+      defaultReformulation: defaultReformulation ?? this.defaultReformulation,
+      fallbackJson: fallbackJson ?? this.fallbackJson,
+      stage: stage ?? this.stage,
+      engine: engine ?? this.engine,
+      progress: progress ?? this.progress,
+      sent: sent ?? this.sent,
+      limitReached: limitReached ?? this.limitReached,
+      error: error ?? this.error,
+      resultJson: resultJson ?? this.resultJson,
+      sessionId: sessionId ?? this.sessionId,
+      opened: opened ?? this.opened,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (taskType.present) {
+      map['task_type'] = Variable<String>(taskType.value);
+    }
+    if (purpose.present) {
+      map['purpose'] = Variable<String>(purpose.value);
+    }
+    if (groupId.present) {
+      map['group_id'] = Variable<String>(groupId.value);
+    }
+    if (recordJson.present) {
+      map['record_json'] = Variable<String>(recordJson.value);
+    }
+    if (requestJson.present) {
+      map['request_json'] = Variable<String>(requestJson.value);
+    }
+    if (devicePrompt.present) {
+      map['device_prompt'] = Variable<String>(devicePrompt.value);
+    }
+    if (defaultReformulation.present) {
+      map['default_reformulation'] = Variable<String>(
+        defaultReformulation.value,
+      );
+    }
+    if (fallbackJson.present) {
+      map['fallback_json'] = Variable<String>(fallbackJson.value);
+    }
+    if (stage.present) {
+      map['stage'] = Variable<String>(stage.value);
+    }
+    if (engine.present) {
+      map['engine'] = Variable<String>(engine.value);
+    }
+    if (progress.present) {
+      map['progress'] = Variable<int>(progress.value);
+    }
+    if (sent.present) {
+      map['sent'] = Variable<bool>(sent.value);
+    }
+    if (limitReached.present) {
+      map['limit_reached'] = Variable<bool>(limitReached.value);
+    }
+    if (error.present) {
+      map['error'] = Variable<String>(error.value);
+    }
+    if (resultJson.present) {
+      map['result_json'] = Variable<String>(resultJson.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<int>(sessionId.value);
+    }
+    if (opened.present) {
+      map['opened'] = Variable<bool>(opened.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnalysisEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('taskType: $taskType, ')
+          ..write('purpose: $purpose, ')
+          ..write('groupId: $groupId, ')
+          ..write('recordJson: $recordJson, ')
+          ..write('requestJson: $requestJson, ')
+          ..write('devicePrompt: $devicePrompt, ')
+          ..write('defaultReformulation: $defaultReformulation, ')
+          ..write('fallbackJson: $fallbackJson, ')
+          ..write('stage: $stage, ')
+          ..write('engine: $engine, ')
+          ..write('progress: $progress, ')
+          ..write('sent: $sent, ')
+          ..write('limitReached: $limitReached, ')
+          ..write('error: $error, ')
+          ..write('resultJson: $resultJson, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('opened: $opened, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AnalysisGroupsTable extends AnalysisGroups
+    with TableInfo<$AnalysisGroupsTable, AnalysisGroup> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnalysisGroupsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _finalizedMeta = const VerificationMeta(
+    'finalized',
+  );
+  @override
+  late final GeneratedColumn<bool> finalized = GeneratedColumn<bool>(
+    'finalized',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("finalized" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    payloadJson,
+    finalized,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'analysis_groups';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnalysisGroup> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('finalized')) {
+      context.handle(
+        _finalizedMeta,
+        finalized.isAcceptableOrUnknown(data['finalized']!, _finalizedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AnalysisGroup map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnalysisGroup(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      finalized: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}finalized'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AnalysisGroupsTable createAlias(String alias) {
+    return $AnalysisGroupsTable(attachedDatabase, alias);
+  }
+}
+
+class AnalysisGroup extends DataClass implements Insertable<AnalysisGroup> {
+  final String id;
+
+  /// diagnostic or section.
+  final String kind;
+  final String payloadJson;
+  final bool finalized;
+  final DateTime createdAt;
+  const AnalysisGroup({
+    required this.id,
+    required this.kind,
+    required this.payloadJson,
+    required this.finalized,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['finalized'] = Variable<bool>(finalized);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  AnalysisGroupsCompanion toCompanion(bool nullToAbsent) {
+    return AnalysisGroupsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      payloadJson: Value(payloadJson),
+      finalized: Value(finalized),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AnalysisGroup.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnalysisGroup(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      finalized: serializer.fromJson<bool>(json['finalized']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'finalized': serializer.toJson<bool>(finalized),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  AnalysisGroup copyWith({
+    String? id,
+    String? kind,
+    String? payloadJson,
+    bool? finalized,
+    DateTime? createdAt,
+  }) => AnalysisGroup(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    payloadJson: payloadJson ?? this.payloadJson,
+    finalized: finalized ?? this.finalized,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  AnalysisGroup copyWithCompanion(AnalysisGroupsCompanion data) {
+    return AnalysisGroup(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      finalized: data.finalized.present ? data.finalized.value : this.finalized,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnalysisGroup(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('finalized: $finalized, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, kind, payloadJson, finalized, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnalysisGroup &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.payloadJson == this.payloadJson &&
+          other.finalized == this.finalized &&
+          other.createdAt == this.createdAt);
+}
+
+class AnalysisGroupsCompanion extends UpdateCompanion<AnalysisGroup> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<String> payloadJson;
+  final Value<bool> finalized;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const AnalysisGroupsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.finalized = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AnalysisGroupsCompanion.insert({
+    required String id,
+    required String kind,
+    required String payloadJson,
+    this.finalized = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       payloadJson = Value(payloadJson),
+       createdAt = Value(createdAt);
+  static Insertable<AnalysisGroup> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<String>? payloadJson,
+    Expression<bool>? finalized,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (finalized != null) 'finalized': finalized,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AnalysisGroupsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<String>? payloadJson,
+    Value<bool>? finalized,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return AnalysisGroupsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      payloadJson: payloadJson ?? this.payloadJson,
+      finalized: finalized ?? this.finalized,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (finalized.present) {
+      map['finalized'] = Variable<bool>(finalized.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnalysisGroupsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('finalized: $finalized, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3731,6 +5227,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $SyncMetaTable syncMeta = $SyncMetaTable(this);
+  late final $AnalysisEntriesTable analysisEntries = $AnalysisEntriesTable(
+    this,
+  );
+  late final $AnalysisGroupsTable analysisGroups = $AnalysisGroupsTable(this);
   late final Index sessionUuid = Index(
     'session_uuid',
     'CREATE UNIQUE INDEX session_uuid ON session_entries (uuid)',
@@ -3748,6 +5248,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     courses,
     appNotifications,
     syncMeta,
+    analysisEntries,
+    analysisGroups,
     sessionUuid,
   ];
 }
@@ -5762,6 +7264,729 @@ typedef $$SyncMetaTableProcessedTableManager =
       SyncMetaData,
       PrefetchHooks Function()
     >;
+typedef $$AnalysisEntriesTableCreateCompanionBuilder =
+    AnalysisEntriesCompanion Function({
+      required String id,
+      required String taskType,
+      required String purpose,
+      Value<String?> groupId,
+      required String recordJson,
+      required String requestJson,
+      required String devicePrompt,
+      required String defaultReformulation,
+      required String fallbackJson,
+      required String stage,
+      required String engine,
+      Value<int> progress,
+      Value<bool> sent,
+      Value<bool> limitReached,
+      Value<String?> error,
+      Value<String?> resultJson,
+      Value<int?> sessionId,
+      Value<bool> opened,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$AnalysisEntriesTableUpdateCompanionBuilder =
+    AnalysisEntriesCompanion Function({
+      Value<String> id,
+      Value<String> taskType,
+      Value<String> purpose,
+      Value<String?> groupId,
+      Value<String> recordJson,
+      Value<String> requestJson,
+      Value<String> devicePrompt,
+      Value<String> defaultReformulation,
+      Value<String> fallbackJson,
+      Value<String> stage,
+      Value<String> engine,
+      Value<int> progress,
+      Value<bool> sent,
+      Value<bool> limitReached,
+      Value<String?> error,
+      Value<String?> resultJson,
+      Value<int?> sessionId,
+      Value<bool> opened,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$AnalysisEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $AnalysisEntriesTable> {
+  $$AnalysisEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get taskType => $composableBuilder(
+    column: $table.taskType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purpose => $composableBuilder(
+    column: $table.purpose,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get requestJson => $composableBuilder(
+    column: $table.requestJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get devicePrompt => $composableBuilder(
+    column: $table.devicePrompt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get defaultReformulation => $composableBuilder(
+    column: $table.defaultReformulation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fallbackJson => $composableBuilder(
+    column: $table.fallbackJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get engine => $composableBuilder(
+    column: $table.engine,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sent => $composableBuilder(
+    column: $table.sent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get limitReached => $composableBuilder(
+    column: $table.limitReached,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get error => $composableBuilder(
+    column: $table.error,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get opened => $composableBuilder(
+    column: $table.opened,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AnalysisEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnalysisEntriesTable> {
+  $$AnalysisEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get taskType => $composableBuilder(
+    column: $table.taskType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purpose => $composableBuilder(
+    column: $table.purpose,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get requestJson => $composableBuilder(
+    column: $table.requestJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get devicePrompt => $composableBuilder(
+    column: $table.devicePrompt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get defaultReformulation => $composableBuilder(
+    column: $table.defaultReformulation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fallbackJson => $composableBuilder(
+    column: $table.fallbackJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get engine => $composableBuilder(
+    column: $table.engine,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sent => $composableBuilder(
+    column: $table.sent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get limitReached => $composableBuilder(
+    column: $table.limitReached,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get error => $composableBuilder(
+    column: $table.error,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get opened => $composableBuilder(
+    column: $table.opened,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AnalysisEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnalysisEntriesTable> {
+  $$AnalysisEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get taskType =>
+      $composableBuilder(column: $table.taskType, builder: (column) => column);
+
+  GeneratedColumn<String> get purpose =>
+      $composableBuilder(column: $table.purpose, builder: (column) => column);
+
+  GeneratedColumn<String> get groupId =>
+      $composableBuilder(column: $table.groupId, builder: (column) => column);
+
+  GeneratedColumn<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get requestJson => $composableBuilder(
+    column: $table.requestJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get devicePrompt => $composableBuilder(
+    column: $table.devicePrompt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get defaultReformulation => $composableBuilder(
+    column: $table.defaultReformulation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fallbackJson => $composableBuilder(
+    column: $table.fallbackJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get stage =>
+      $composableBuilder(column: $table.stage, builder: (column) => column);
+
+  GeneratedColumn<String> get engine =>
+      $composableBuilder(column: $table.engine, builder: (column) => column);
+
+  GeneratedColumn<int> get progress =>
+      $composableBuilder(column: $table.progress, builder: (column) => column);
+
+  GeneratedColumn<bool> get sent =>
+      $composableBuilder(column: $table.sent, builder: (column) => column);
+
+  GeneratedColumn<bool> get limitReached => $composableBuilder(
+    column: $table.limitReached,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get error =>
+      $composableBuilder(column: $table.error, builder: (column) => column);
+
+  GeneratedColumn<String> get resultJson => $composableBuilder(
+    column: $table.resultJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<bool> get opened =>
+      $composableBuilder(column: $table.opened, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AnalysisEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnalysisEntriesTable,
+          AnalysisEntry,
+          $$AnalysisEntriesTableFilterComposer,
+          $$AnalysisEntriesTableOrderingComposer,
+          $$AnalysisEntriesTableAnnotationComposer,
+          $$AnalysisEntriesTableCreateCompanionBuilder,
+          $$AnalysisEntriesTableUpdateCompanionBuilder,
+          (
+            AnalysisEntry,
+            BaseReferences<_$AppDatabase, $AnalysisEntriesTable, AnalysisEntry>,
+          ),
+          AnalysisEntry,
+          PrefetchHooks Function()
+        > {
+  $$AnalysisEntriesTableTableManager(
+    _$AppDatabase db,
+    $AnalysisEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnalysisEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnalysisEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnalysisEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> taskType = const Value.absent(),
+                Value<String> purpose = const Value.absent(),
+                Value<String?> groupId = const Value.absent(),
+                Value<String> recordJson = const Value.absent(),
+                Value<String> requestJson = const Value.absent(),
+                Value<String> devicePrompt = const Value.absent(),
+                Value<String> defaultReformulation = const Value.absent(),
+                Value<String> fallbackJson = const Value.absent(),
+                Value<String> stage = const Value.absent(),
+                Value<String> engine = const Value.absent(),
+                Value<int> progress = const Value.absent(),
+                Value<bool> sent = const Value.absent(),
+                Value<bool> limitReached = const Value.absent(),
+                Value<String?> error = const Value.absent(),
+                Value<String?> resultJson = const Value.absent(),
+                Value<int?> sessionId = const Value.absent(),
+                Value<bool> opened = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AnalysisEntriesCompanion(
+                id: id,
+                taskType: taskType,
+                purpose: purpose,
+                groupId: groupId,
+                recordJson: recordJson,
+                requestJson: requestJson,
+                devicePrompt: devicePrompt,
+                defaultReformulation: defaultReformulation,
+                fallbackJson: fallbackJson,
+                stage: stage,
+                engine: engine,
+                progress: progress,
+                sent: sent,
+                limitReached: limitReached,
+                error: error,
+                resultJson: resultJson,
+                sessionId: sessionId,
+                opened: opened,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String taskType,
+                required String purpose,
+                Value<String?> groupId = const Value.absent(),
+                required String recordJson,
+                required String requestJson,
+                required String devicePrompt,
+                required String defaultReformulation,
+                required String fallbackJson,
+                required String stage,
+                required String engine,
+                Value<int> progress = const Value.absent(),
+                Value<bool> sent = const Value.absent(),
+                Value<bool> limitReached = const Value.absent(),
+                Value<String?> error = const Value.absent(),
+                Value<String?> resultJson = const Value.absent(),
+                Value<int?> sessionId = const Value.absent(),
+                Value<bool> opened = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AnalysisEntriesCompanion.insert(
+                id: id,
+                taskType: taskType,
+                purpose: purpose,
+                groupId: groupId,
+                recordJson: recordJson,
+                requestJson: requestJson,
+                devicePrompt: devicePrompt,
+                defaultReformulation: defaultReformulation,
+                fallbackJson: fallbackJson,
+                stage: stage,
+                engine: engine,
+                progress: progress,
+                sent: sent,
+                limitReached: limitReached,
+                error: error,
+                resultJson: resultJson,
+                sessionId: sessionId,
+                opened: opened,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnalysisEntriesTable, AnalysisEntry>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AnalysisEntriesTable,
+                    AnalysisEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AnalysisEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnalysisEntriesTable,
+      AnalysisEntry,
+      $$AnalysisEntriesTableFilterComposer,
+      $$AnalysisEntriesTableOrderingComposer,
+      $$AnalysisEntriesTableAnnotationComposer,
+      $$AnalysisEntriesTableCreateCompanionBuilder,
+      $$AnalysisEntriesTableUpdateCompanionBuilder,
+      (
+        AnalysisEntry,
+        BaseReferences<_$AppDatabase, $AnalysisEntriesTable, AnalysisEntry>,
+      ),
+      AnalysisEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$AnalysisGroupsTableCreateCompanionBuilder =
+    AnalysisGroupsCompanion Function({
+      required String id,
+      required String kind,
+      required String payloadJson,
+      Value<bool> finalized,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$AnalysisGroupsTableUpdateCompanionBuilder =
+    AnalysisGroupsCompanion Function({
+      Value<String> id,
+      Value<String> kind,
+      Value<String> payloadJson,
+      Value<bool> finalized,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$AnalysisGroupsTableFilterComposer
+    extends Composer<_$AppDatabase, $AnalysisGroupsTable> {
+  $$AnalysisGroupsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get finalized => $composableBuilder(
+    column: $table.finalized,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AnalysisGroupsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnalysisGroupsTable> {
+  $$AnalysisGroupsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get finalized => $composableBuilder(
+    column: $table.finalized,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AnalysisGroupsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnalysisGroupsTable> {
+  $$AnalysisGroupsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get finalized =>
+      $composableBuilder(column: $table.finalized, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$AnalysisGroupsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnalysisGroupsTable,
+          AnalysisGroup,
+          $$AnalysisGroupsTableFilterComposer,
+          $$AnalysisGroupsTableOrderingComposer,
+          $$AnalysisGroupsTableAnnotationComposer,
+          $$AnalysisGroupsTableCreateCompanionBuilder,
+          $$AnalysisGroupsTableUpdateCompanionBuilder,
+          (
+            AnalysisGroup,
+            BaseReferences<_$AppDatabase, $AnalysisGroupsTable, AnalysisGroup>,
+          ),
+          AnalysisGroup,
+          PrefetchHooks Function()
+        > {
+  $$AnalysisGroupsTableTableManager(
+    _$AppDatabase db,
+    $AnalysisGroupsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnalysisGroupsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnalysisGroupsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnalysisGroupsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<bool> finalized = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AnalysisGroupsCompanion(
+                id: id,
+                kind: kind,
+                payloadJson: payloadJson,
+                finalized: finalized,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String kind,
+                required String payloadJson,
+                Value<bool> finalized = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AnalysisGroupsCompanion.insert(
+                id: id,
+                kind: kind,
+                payloadJson: payloadJson,
+                finalized: finalized,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnalysisGroupsTable, AnalysisGroup>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AnalysisGroupsTable,
+                    AnalysisGroup
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AnalysisGroupsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnalysisGroupsTable,
+      AnalysisGroup,
+      $$AnalysisGroupsTableFilterComposer,
+      $$AnalysisGroupsTableOrderingComposer,
+      $$AnalysisGroupsTableAnnotationComposer,
+      $$AnalysisGroupsTableCreateCompanionBuilder,
+      $$AnalysisGroupsTableUpdateCompanionBuilder,
+      (
+        AnalysisGroup,
+        BaseReferences<_$AppDatabase, $AnalysisGroupsTable, AnalysisGroup>,
+      ),
+      AnalysisGroup,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5782,4 +8007,8 @@ class $AppDatabaseManager {
       $$AppNotificationsTableTableManager(_db, _db.appNotifications);
   $$SyncMetaTableTableManager get syncMeta =>
       $$SyncMetaTableTableManager(_db, _db.syncMeta);
+  $$AnalysisEntriesTableTableManager get analysisEntries =>
+      $$AnalysisEntriesTableTableManager(_db, _db.analysisEntries);
+  $$AnalysisGroupsTableTableManager get analysisGroups =>
+      $$AnalysisGroupsTableTableManager(_db, _db.analysisGroups);
 }

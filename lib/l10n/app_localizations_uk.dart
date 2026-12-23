@@ -46,9 +46,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get actionRetry => 'Повторити';
 
   @override
-  String get actionClose => 'Закрити';
-
-  @override
   String get actionStart => 'Почати';
 
   @override
@@ -506,12 +503,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get classmates => 'Одногрупники';
 
   @override
-  String get analysing => 'ШІ-коуч аналізує вашу відповідь…';
-
-  @override
-  String get analysingHint => 'Аналіз на телефоні може тривати до хвилини.';
-
-  @override
   String get submitEmptyTitle => 'Надіслати коротку відповідь?';
 
   @override
@@ -634,13 +625,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get addedToPlan =>
       'Тепер ваш 7-денний план зосереджено на цих пріоритетах.';
-
-  @override
-  String get coachUnavailable =>
-      'Пакет офлайн-аналізу не встановлено, а резервну перевірку за правилами вимкнено. Завантажте пакет або ввімкніть резервну перевірку в налаштуваннях.';
-
-  @override
-  String get openSettings => 'Відкрити налаштування';
 
   @override
   String get feedbackLanguageNote =>
@@ -1447,4 +1431,138 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'Темп і плавність';
+
+  @override
+  String get analysisTitle => 'Аналіз відповіді';
+
+  @override
+  String get analysisStepPrepare => 'Готуємо вашу відповідь';
+
+  @override
+  String get analysisStepSend => 'Надсилаємо вашу відповідь';
+
+  @override
+  String get analysisStepAnalyse => 'Перевіряємо граматику і структуру';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Перевіряємо граматику і структуру на цьому телефоні';
+
+  @override
+  String get analysisStepPlan => 'Оновлюємо ваш 7-денний план';
+
+  @override
+  String get analysisStepSave => 'Зберігаємо ваш результат';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'Перед вашою відповіддю в черзі $ahead відповіді.',
+      many: 'Перед вашою відповіддю в черзі $ahead відповідей.',
+      few: 'Перед вашою відповіддю в черзі $ahead відповіді.',
+      one: 'Перед вашою відповіддю в черзі $ahead відповідь.',
+      zero: 'Ваша відповідь наступна в черзі.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'Немає підключення. Аналіз почнеться, щойно ви знову будете онлайн.';
+
+  @override
+  String get analysisFailedBody =>
+      'Не вдалося завершити аналіз. Спробуйте ще раз або скористайтеся миттєвою оцінкою.';
+
+  @override
+  String get analysisCancelled =>
+      'Аналіз скасовано. Цю відповідь не збережено.';
+
+  @override
+  String get analysisReadyTitle => 'Відгук коуча готовий';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: перегляньте оцінку та виправлення.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Скасувати аналіз?';
+
+  @override
+  String get analysisCancelBody =>
+      'Цю відповідь не буде оцінено і збережено в історії.';
+
+  @override
+  String get analysisKeep => 'Продовжити аналіз';
+
+  @override
+  String get analysisCancel => 'Скасувати аналіз';
+
+  @override
+  String get analysisUseEstimate => 'Використати миттєву оцінку';
+
+  @override
+  String get analysisOpenFeedback => 'Переглянути відгук';
+
+  @override
+  String get analysisBackground => 'Продовжити у фоні';
+
+  @override
+  String get analysisLimitReached =>
+      'Ви використали всі аналізи на сервері на сьогодні. Тому цю відповідь буде оцінено на цьому телефоні.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'Можна залишити цей екран і далі займатися. Ми повідомимо, щойно відгук буде готовий.';
+
+  @override
+  String get analysisNotFound => 'Цей аналіз більше недоступний.';
+
+  @override
+  String get analysisStripWaiting => 'Аналіз чекає на підключення';
+
+  @override
+  String get analysingShort => 'Аналіз…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Аналізуємо $count відповіді',
+      many: 'Аналізуємо $count відповідей',
+      few: 'Аналізуємо $count відповіді',
+      one: 'Аналізуємо $count відповідь',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Загальна оцінка з’явиться, коли ваші відповіді з письма та говоріння буде проаналізовано. Можна залишити цей екран: ми повідомимо.';
+
+  @override
+  String get sectionPendingBody =>
+      'Результат розділу з’явиться, коли ваші відповіді буде проаналізовано. Можна залишити цей екран: ми повідомимо.';
+
+  @override
+  String get engineBadge => 'Система педагогічного аналізу';
+
+  @override
+  String get engineNote =>
+      'Ваші письмові відповіді та розшифровки усних відповідей надсилаються на наш сервер, де їх оцінює система педагогічного аналізу. Ваш голос ніколи не надсилається. Без підключення відповідь перевіряє пакет офлайн-аналізу, якщо його завантажено; інакше аналіз чекатиме, доки ви знову будете онлайн.';
+
+  @override
+  String get signingIn => 'Виконуємо вхід…';
+
+  @override
+  String get micStarting => 'Вмикаємо мікрофон…';
 }

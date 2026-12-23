@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../state/account_providers.dart';
 import '../../state/app_gate.dart';
 import '../../ui/brand.dart';
 import '../../ui/labels.dart';
@@ -28,7 +27,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final restored = ref.watch(authProvider.select((a) => a.restored));
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -54,18 +52,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       color: Colors.white,
                     ),
                   ),
-                ),
-                const SizedBox(height: 32),
-                // Only if reading the saved session takes unusually long.
-                SizedBox(
-                  height: 3,
-                  width: 96,
-                  child: _traced && !restored
-                      ? const LinearProgressIndicator(
-                          color: LogoGeometry.gold,
-                          backgroundColor: Color(0x33FFFFFF),
-                        )
-                      : null,
                 ),
               ],
             ),

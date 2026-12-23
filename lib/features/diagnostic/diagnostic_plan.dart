@@ -27,7 +27,9 @@ abstract final class DiagnosticPlan {
 
 /// What the results screen shows.
 class DiagnosticResult {
-  const DiagnosticResult({required this.bands, required this.blockers});
-  final Map<Skill, double> bands;
-  final List<Blocker> blockers;
+  const DiagnosticResult({required this.groupId});
+
+  /// The analysis group holding the scores; Writing and Speaking fill in
+  /// as their analyses finish.
+  final String groupId;
 }

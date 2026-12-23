@@ -4,6 +4,7 @@ import '../../data/content_repository.dart';
 import '../../domain/adaptive_engine.dart';
 import '../../domain/models.dart';
 import '../../domain/score_mapper.dart';
+import '../../services/analysis/analysis_models.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -29,8 +30,19 @@ class ReviewItem {
 
 /// What a finished task hands back: the record to store and the answers.
 class TaskOutcome {
-  const TaskOutcome({required this.record, this.review = const []});
-  final SessionRecord record;
+  const TaskOutcome({
+    required SessionRecord this.record,
+    this.review = const [],
+  }) : analysisId = null;
+
+  /// A Writing or Speaking answer now being analysed in the background:
+  /// its result is recorded by the analysis service when it is ready.
+  const TaskOutcome.analysing(String this.analysisId)
+    : record = null,
+      review = const [];
+
+  final SessionRecord? record;
+  final String? analysisId;
   final List<ReviewItem> review;
 }
 
@@ -320,12 +332,19 @@ class TaskViewArgs {
     required this.onDone,
     required this.onQuit,
     this.onSkip,
+    this.purpose = AnalysisPurpose.practice,
+    this.groupId,
   });
 
   final PracticeMode mode;
   final String badge;
   final ValueChanged<TaskOutcome> onDone;
   final VoidCallback onQuit;
+
+  /// How an analysed answer is recorded, and the diagnostic or section it
+  /// belongs to.
+  final AnalysisPurpose purpose;
+  final String? groupId;
 
   /// Moves past a task that cannot run (no microphone) without scoring it.
   /// Without it, skipping leaves the task like quitting does.

@@ -212,12 +212,6 @@ abstract class AppLocalizations {
   /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get actionClose;
-
-  /// Button label: keep it short (about 20 characters).
-  ///
-  /// In en, this message translates to:
   /// **'Start'**
   String get actionStart;
 
@@ -959,18 +953,6 @@ abstract class AppLocalizations {
   /// **'Classmates'**
   String get classmates;
 
-  /// Shown while an answer is being analysed.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI Coach is analysing your answer…'**
-  String get analysing;
-
-  /// Note under the analysis message.
-  ///
-  /// In en, this message translates to:
-  /// **'On-device analysis can take up to a minute.'**
-  String get analysingHint;
-
   /// Dialog title before sending a short answer.
   ///
   /// In en, this message translates to:
@@ -1180,18 +1162,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your 7-day plan now targets these priorities.'**
   String get addedToPlan;
-
-  /// Error when no correction method is available. 'Rule-based fallback' is the name of a setting.
-  ///
-  /// In en, this message translates to:
-  /// **'The offline analysis pack is not installed and the rule-based fallback is off. Download the pack or turn the fallback on in Settings.'**
-  String get coachUnavailable;
-
-  /// Button label: keep it short (about 20 characters). Opens the settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Settings'**
-  String get openSettings;
 
   /// Note under the model answer, which stays in English.
   ///
@@ -2440,6 +2410,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pace & fluency'**
   String get criterionPaceFluency;
+
+  /// Title of the screen that follows the analysis of one Writing or Speaking answer, with a 0-100% bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer analysis'**
+  String get analysisTitle;
+
+  /// Step 1 of 4 of the analysis of an answer, in a checklist: the answer is saved and compressed on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your answer'**
+  String get analysisStepPrepare;
+
+  /// Step 2 of 4 of the analysis: the answer is sent to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your answer'**
+  String get analysisStepSend;
+
+  /// Step 3 of 4 of the analysis: the pedagogical analysis engine on the server checks the grammar and structure of the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking grammar and structure'**
+  String get analysisStepAnalyse;
+
+  /// Step 3 of 4 when there is no connection: the Offline Analysis Pack checks the answer on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking grammar and structure on this phone'**
+  String get analysisStepAnalyseDevice;
+
+  /// Last step of the analysis of a practice task: the 7-day revision plan is updated from the new score.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your 7-day plan'**
+  String get analysisStepPlan;
+
+  /// Last step of the analysis during the diagnostic or a timed section: the score is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your result'**
+  String get analysisStepSave;
+
+  /// The answer waits its turn on the server. {ahead} is how many answers will be analysed before it (0: it is next).
+  ///
+  /// In en, this message translates to:
+  /// **'{ahead, plural, =0{Your answer is next in line.} =1{1 answer ahead of yours.} other{{ahead} answers ahead of yours.}}'**
+  String analysisQueued(int ahead);
+
+  /// The phone is offline and the Offline Analysis Pack is not downloaded, so the analysis waits for the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. The analysis starts as soon as you are back online.'**
+  String get analysisWaitingNetwork;
+
+  /// The analysis failed. The instant estimate is the rule-based score, available at once.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis could not be finished. Try again, or use the instant estimate.'**
+  String get analysisFailedBody;
+
+  /// Status after the learner cancelled an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis cancelled. This answer was not saved.'**
+  String get analysisCancelled;
+
+  /// Banner title and status: the analysis is finished and the coach's feedback can be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback is ready'**
+  String get analysisReadyTitle;
+
+  /// Banner text under 'Your feedback is ready'. {task} is the official English task name, such as Write an Email; it is not translated.
+  ///
+  /// In en, this message translates to:
+  /// **'{task}: see your score and corrections.'**
+  String analysisReadyBody(String task);
+
+  /// Title of the dialog that confirms cancelling an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this analysis?'**
+  String get analysisCancelTitle;
+
+  /// Text of the dialog that confirms cancelling an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer will not be scored or saved in your history.'**
+  String get analysisCancelBody;
+
+  /// Button label: keep it short (about 20 characters). In the cancel dialog: do not cancel, the analysis goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep analysing'**
+  String get analysisKeep;
+
+  /// Button label: keep it short (about 20 characters). Stops the analysis of the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel analysis'**
+  String get analysisCancel;
+
+  /// Button label: keep it short (about 20 characters). Skips the detailed analysis: the answer is scored at once by the rule-based rubric.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the instant estimate'**
+  String get analysisUseEstimate;
+
+  /// Button label: keep it short (about 20 characters). Opens the coach's feedback once the analysis is done.
+  ///
+  /// In en, this message translates to:
+  /// **'See my feedback'**
+  String get analysisOpenFeedback;
+
+  /// Button label: keep it short (about 20 characters). Leaves the waiting screen; the analysis carries on while the learner uses the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue in the background'**
+  String get analysisBackground;
+
+  /// The free plan's daily number of server analyses is used up, so the answer is scored on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s analyses on the server. This answer is scored on this phone instead.'**
+  String get analysisLimitReached;
+
+  /// Note on the waiting screen: the learner may leave it and will be told when the feedback is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this screen and keep practising. We will tell you as soon as your feedback is ready.'**
+  String get analysisBackgroundHint;
+
+  /// Shown when opening an analysis that was deleted, for example after signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'This analysis is no longer available.'**
+  String get analysisNotFound;
+
+  /// Strip above the bottom tabs: the analyses in progress wait for the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis waiting for a connection'**
+  String get analysisStripWaiting;
+
+  /// Very short, in a results table: this skill's score is still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing…'**
+  String get analysingShort;
+
+  /// Strip above the bottom tabs, and results screens: how many answers are being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Analysing your answer} other{Analysing {count} answers}}'**
+  String analysingCount(int count);
+
+  /// A percentage, such as 62%. Write it the way your language does (space, sign before or after the number).
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String percentValue(int percent);
+
+  /// Diagnostic results screen while the Writing and Speaking answers are still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your overall estimate appears once your Writing and Speaking answers are analysed. You can leave this screen: we will tell you when it is ready.'**
+  String get diagnosticPendingBody;
+
+  /// End of a timed section while Writing or Speaking answers are still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your section score appears once your answers are analysed. You can leave this screen: we will tell you when it is ready.'**
+  String get sectionPendingBody;
+
+  /// Name of the analysis engine on the server: a badge on feedback, and a Settings heading. Never name the AI model. Keep it parallel to 'Offline Analysis Pack'.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedagogical Analysis Engine'**
+  String get engineBadge;
+
+  /// Settings: what is sent to the server to be analysed (privacy), and what happens with no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Writing answers and the transcripts of your Speaking answers are sent to our server, where the pedagogical analysis engine scores them. Your voice is never sent. With no connection, the Offline Analysis Pack takes over if it is downloaded; otherwise the analysis waits until you are back online.'**
+  String get engineNote;
+
+  /// Shown in the Google button while the sign-in is in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get signingIn;
+
+  /// Speaking tasks: shown while speech recognition starts, before the learner can speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the microphone…'**
+  String get micStarting;
 }
 
 class _AppLocalizationsDelegate

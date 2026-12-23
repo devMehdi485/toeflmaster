@@ -46,9 +46,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionRetry => 'إعادة المحاولة';
 
   @override
-  String get actionClose => 'إغلاق';
-
-  @override
   String get actionStart => 'بدء';
 
   @override
@@ -506,12 +503,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classmates => 'الزملاء';
 
   @override
-  String get analysing => 'المدرب الذكي يحلّل الإجابة…';
-
-  @override
-  String get analysingHint => 'قد يستغرق التحليل على الهاتف دقيقة تقريبًا.';
-
-  @override
   String get submitEmptyTitle => 'إرسال إجابة قصيرة؟';
 
   @override
@@ -633,13 +624,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addedToPlan => 'ستركّز خطة الأيام السبعة الآن على هذه الأولويات.';
-
-  @override
-  String get coachUnavailable =>
-      'حزمة التحليل دون اتصال غير مثبّتة، والتقييم الاحتياطي القائم على القواعد متوقف. يمكن تنزيل الحزمة أو تفعيل التقييم الاحتياطي من الإعدادات.';
-
-  @override
-  String get openSettings => 'فتح الإعدادات';
 
   @override
   String get feedbackLanguageNote =>
@@ -1450,4 +1434,138 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'الإيقاع والطلاقة';
+
+  @override
+  String get analysisTitle => 'تحليل الإجابة';
+
+  @override
+  String get analysisStepPrepare => 'تجهيز الإجابة';
+
+  @override
+  String get analysisStepSend => 'إرسال الإجابة';
+
+  @override
+  String get analysisStepAnalyse => 'فحص القواعد والبنية';
+
+  @override
+  String get analysisStepAnalyseDevice => 'فحص القواعد والبنية على هذا الهاتف';
+
+  @override
+  String get analysisStepPlan => 'تحديث خطة الأيام السبعة';
+
+  @override
+  String get analysisStepSave => 'حفظ النتيجة';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'أمام هذه الإجابة $ahead إجابة في الدور.',
+      many: 'أمام هذه الإجابة $ahead إجابة في الدور.',
+      few: 'أمام هذه الإجابة $ahead إجابات في الدور.',
+      two: 'أمام هذه الإجابة إجابتان في الدور.',
+      one: 'أمام هذه الإجابة إجابة واحدة في الدور.',
+      zero: 'هذه الإجابة هي التالية في الدور.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'لا يوجد اتصال. يبدأ التحليل فور عودة الاتصال.';
+
+  @override
+  String get analysisFailedBody =>
+      'تعذّر إكمال التحليل. يمكن إعادة المحاولة أو استخدام التقدير الفوري.';
+
+  @override
+  String get analysisCancelled => 'أُلغي التحليل. لم تُحفظ هذه الإجابة.';
+
+  @override
+  String get analysisReadyTitle => 'ملاحظات المدرب جاهزة';
+
+  @override
+  String analysisReadyBody(String task) {
+    return 'مهمة $task: الدرجة والتصحيحات جاهزة للاطلاع.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'إلغاء هذا التحليل؟';
+
+  @override
+  String get analysisCancelBody => 'لن تُقيَّم هذه الإجابة ولن تُحفظ في السجل.';
+
+  @override
+  String get analysisKeep => 'متابعة التحليل';
+
+  @override
+  String get analysisCancel => 'إلغاء التحليل';
+
+  @override
+  String get analysisUseEstimate => 'استخدام التقدير الفوري';
+
+  @override
+  String get analysisOpenFeedback => 'عرض الملاحظات';
+
+  @override
+  String get analysisBackground => 'المتابعة في الخلفية';
+
+  @override
+  String get analysisLimitReached =>
+      'استُنفدت تحليلات اليوم على الخادم، لذا تُقيَّم هذه الإجابة على هذا الهاتف.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'يمكن مغادرة هذه الشاشة ومواصلة التدريب. يصل تنبيه فور جاهزية الملاحظات.';
+
+  @override
+  String get analysisNotFound => 'هذا التحليل لم يعد متاحًا.';
+
+  @override
+  String get analysisStripWaiting => 'التحليل بانتظار الاتصال';
+
+  @override
+  String get analysingShort => 'جارٍ التحليل…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جارٍ تحليل $count إجابة',
+      many: 'جارٍ تحليل $count إجابة',
+      few: 'جارٍ تحليل $count إجابات',
+      two: 'جارٍ تحليل إجابتين',
+      one: 'جارٍ تحليل الإجابة',
+      zero: 'لا توجد إجابات قيد التحليل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'يظهر التقدير العام بعد تحليل إجابات الكتابة والتحدث. يمكن مغادرة هذه الشاشة، وسيصل تنبيه عند جاهزيته.';
+
+  @override
+  String get sectionPendingBody =>
+      'تظهر درجة القسم بعد تحليل الإجابات. يمكن مغادرة هذه الشاشة، وسيصل تنبيه عند جاهزيتها.';
+
+  @override
+  String get engineBadge => 'محرك التحليل التعليمي';
+
+  @override
+  String get engineNote =>
+      'تُرسَل إجابات الكتابة والنصوص المكتوبة لإجابات التحدث إلى خادمنا، حيث يقيّمها محرك التحليل التعليمي. لا يُرسَل الصوت أبدًا. عند انقطاع الاتصال تتولى حزمة التحليل دون اتصال التقييم إن كانت منزّلة، وإلا ينتظر التحليل عودة الاتصال.';
+
+  @override
+  String get signingIn => 'جارٍ تسجيل الدخول…';
+
+  @override
+  String get micStarting => 'جارٍ تشغيل الميكروفون…';
 }

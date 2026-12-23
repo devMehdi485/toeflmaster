@@ -5,6 +5,7 @@ import 'l10n/app_localizations.dart';
 import 'l10n/languages.dart';
 import 'router.dart';
 import 'state/providers.dart';
+import 'ui/analysis_banner.dart';
 import 'ui/in_app_banner.dart';
 import 'ui/theme.dart';
 
@@ -37,7 +38,9 @@ class ToeflMasterApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
         final language = languageForLocale(Localizations.localeOf(context));
-        Widget app = InAppBannerHost(child: child ?? const SizedBox.shrink());
+        Widget app = InAppBannerHost(
+          child: AnalysisBannerHost(child: child ?? const SizedBox.shrink()),
+        );
         if (!language.brandFonts) {
           final dark = Theme.of(context).brightness == Brightness.dark;
           app = Theme(

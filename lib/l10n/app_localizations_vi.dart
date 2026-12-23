@@ -46,9 +46,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionRetry => 'Thử lại';
 
   @override
-  String get actionClose => 'Đóng';
-
-  @override
   String get actionStart => 'Bắt đầu';
 
   @override
@@ -497,13 +494,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classmates => 'Bạn cùng lớp';
 
   @override
-  String get analysing => 'Gia sư AI đang phân tích câu trả lời của bạn…';
-
-  @override
-  String get analysingHint =>
-      'Việc phân tích trên điện thoại có thể mất đến một phút.';
-
-  @override
   String get submitEmptyTitle => 'Nộp câu trả lời ngắn?';
 
   @override
@@ -626,13 +616,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get addedToPlan =>
       'Kế hoạch 7 ngày của bạn giờ tập trung vào các ưu tiên này.';
-
-  @override
-  String get coachUnavailable =>
-      'Chưa cài gói phân tích ngoại tuyến và chế độ chấm dự phòng theo quy tắc đang tắt. Hãy tải gói về hoặc bật chế độ dự phòng trong Cài đặt.';
-
-  @override
-  String get openSettings => 'Mở Cài đặt';
 
   @override
   String get feedbackLanguageNote =>
@@ -1408,4 +1391,133 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'Nhịp độ & độ trôi chảy';
+
+  @override
+  String get analysisTitle => 'Phân tích câu trả lời';
+
+  @override
+  String get analysisStepPrepare => 'Đang chuẩn bị câu trả lời';
+
+  @override
+  String get analysisStepSend => 'Đang gửi câu trả lời';
+
+  @override
+  String get analysisStepAnalyse => 'Đang kiểm tra ngữ pháp và cấu trúc';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Đang kiểm tra ngữ pháp và cấu trúc trên điện thoại này';
+
+  @override
+  String get analysisStepPlan => 'Đang cập nhật kế hoạch 7 ngày của bạn';
+
+  @override
+  String get analysisStepSave => 'Đang lưu kết quả của bạn';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'Còn $ahead câu trả lời đang chờ trước bạn.',
+      zero: 'Câu trả lời của bạn là lượt tiếp theo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'Không có kết nối. Phân tích sẽ bắt đầu ngay khi bạn trực tuyến trở lại.';
+
+  @override
+  String get analysisFailedBody =>
+      'Không thể hoàn tất phân tích. Hãy thử lại hoặc dùng ước tính tức thì.';
+
+  @override
+  String get analysisCancelled =>
+      'Đã hủy phân tích. Câu trả lời này chưa được lưu.';
+
+  @override
+  String get analysisReadyTitle => 'Đã có nhận xét cho bạn';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: xem điểm và các lỗi đã được sửa.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Hủy phân tích này?';
+
+  @override
+  String get analysisCancelBody =>
+      'Câu trả lời này sẽ không được chấm điểm và không được lưu vào lịch sử.';
+
+  @override
+  String get analysisKeep => 'Tiếp tục phân tích';
+
+  @override
+  String get analysisCancel => 'Hủy phân tích';
+
+  @override
+  String get analysisUseEstimate => 'Dùng ước tính tức thì';
+
+  @override
+  String get analysisOpenFeedback => 'Xem nhận xét';
+
+  @override
+  String get analysisBackground => 'Tiếp tục chạy nền';
+
+  @override
+  String get analysisLimitReached =>
+      'Bạn đã dùng hết lượt phân tích hôm nay trên máy chủ, nên câu trả lời này được chấm ngay trên điện thoại.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'Bạn có thể rời màn hình này và tiếp tục luyện tập. Chúng tôi sẽ báo ngay khi có nhận xét.';
+
+  @override
+  String get analysisNotFound => 'Phân tích này không còn khả dụng.';
+
+  @override
+  String get analysisStripWaiting => 'Phân tích đang chờ kết nối';
+
+  @override
+  String get analysingShort => 'Đang phân tích…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đang phân tích $count câu trả lời',
+      one: 'Đang phân tích câu trả lời của bạn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Ước tính tổng thể sẽ hiện ra khi các câu trả lời Writing và Speaking của bạn được phân tích xong. Bạn có thể rời màn hình này, chúng tôi sẽ báo cho bạn.';
+
+  @override
+  String get sectionPendingBody =>
+      'Điểm của phần này sẽ hiện ra khi các câu trả lời của bạn được phân tích xong. Bạn có thể rời màn hình này, chúng tôi sẽ báo cho bạn.';
+
+  @override
+  String get engineBadge => 'Công cụ phân tích sư phạm';
+
+  @override
+  String get engineNote =>
+      'Bài Writing và bản chép lời các câu trả lời Speaking của bạn được gửi đến máy chủ của chúng tôi, nơi công cụ phân tích sư phạm chấm điểm. Giọng nói của bạn không bao giờ được gửi đi. Khi không có kết nối, Gói phân tích ngoại tuyến sẽ đảm nhận nếu bạn đã tải về; nếu không, phân tích sẽ chờ đến khi bạn trực tuyến trở lại.';
+
+  @override
+  String get signingIn => 'Đang đăng nhập…';
+
+  @override
+  String get micStarting => 'Đang bật micrô…';
 }

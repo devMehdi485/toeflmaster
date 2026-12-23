@@ -46,9 +46,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get actionRetry => 'ลองอีกครั้ง';
 
   @override
-  String get actionClose => 'ปิด';
-
-  @override
   String get actionStart => 'เริ่ม';
 
   @override
@@ -489,12 +486,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classmates => 'เพื่อนร่วมชั้น';
 
   @override
-  String get analysing => 'โค้ช AI กำลังวิเคราะห์คำตอบของคุณ…';
-
-  @override
-  String get analysingHint => 'การวิเคราะห์ในเครื่องอาจใช้เวลาถึงหนึ่งนาที';
-
-  @override
   String get submitEmptyTitle => 'ส่งคำตอบที่สั้นไหม';
 
   @override
@@ -615,13 +606,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get addedToPlan => 'แผน 7 วันของคุณจะเน้นเรื่องเหล่านี้แล้ว';
-
-  @override
-  String get coachUnavailable =>
-      'ยังไม่ได้ติดตั้งชุดวิเคราะห์ออฟไลน์ และการตรวจสำรองแบบอิงกฎปิดอยู่ ดาวน์โหลดชุดวิเคราะห์ หรือเปิดการตรวจสำรองในการตั้งค่า';
-
-  @override
-  String get openSettings => 'เปิดการตั้งค่า';
 
   @override
   String get feedbackLanguageNote =>
@@ -1392,4 +1376,133 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'จังหวะและความคล่องแคล่ว';
+
+  @override
+  String get analysisTitle => 'วิเคราะห์คำตอบ';
+
+  @override
+  String get analysisStepPrepare => 'กำลังเตรียมคำตอบของคุณ';
+
+  @override
+  String get analysisStepSend => 'กำลังส่งคำตอบของคุณ';
+
+  @override
+  String get analysisStepAnalyse => 'กำลังตรวจไวยากรณ์และโครงสร้าง';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'กำลังตรวจไวยากรณ์และโครงสร้างในโทรศัพท์เครื่องนี้';
+
+  @override
+  String get analysisStepPlan => 'กำลังอัปเดตแผน 7 วันของคุณ';
+
+  @override
+  String get analysisStepSave => 'กำลังบันทึกผลของคุณ';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'มีคำตอบอีก $ahead รายการในคิวก่อนของคุณ',
+      zero: 'คำตอบของคุณเป็นคิวถัดไป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'ไม่มีการเชื่อมต่อ การวิเคราะห์จะเริ่มทันทีที่คุณกลับมาออนไลน์';
+
+  @override
+  String get analysisFailedBody =>
+      'วิเคราะห์ไม่สำเร็จ ลองอีกครั้งหรือใช้ผลประเมินทันที';
+
+  @override
+  String get analysisCancelled =>
+      'ยกเลิกการวิเคราะห์แล้ว คำตอบนี้ไม่ได้ถูกบันทึก';
+
+  @override
+  String get analysisReadyTitle => 'ความคิดเห็นจากโค้ชพร้อมแล้ว';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: ดูคะแนนและจุดที่ควรแก้ไขของคุณ';
+  }
+
+  @override
+  String get analysisCancelTitle => 'ยกเลิกการวิเคราะห์นี้ไหม';
+
+  @override
+  String get analysisCancelBody =>
+      'คำตอบนี้จะไม่ได้รับคะแนนและจะไม่ถูกบันทึกในประวัติของคุณ';
+
+  @override
+  String get analysisKeep => 'วิเคราะห์ต่อ';
+
+  @override
+  String get analysisCancel => 'ยกเลิกการวิเคราะห์';
+
+  @override
+  String get analysisUseEstimate => 'ใช้ผลประเมินทันที';
+
+  @override
+  String get analysisOpenFeedback => 'ดูความคิดเห็น';
+
+  @override
+  String get analysisBackground => 'ทำงานต่อเบื้องหลัง';
+
+  @override
+  String get analysisLimitReached =>
+      'คุณใช้การวิเคราะห์บนเซิร์ฟเวอร์ของวันนี้ครบแล้ว คำตอบนี้จึงได้รับการตรวจในโทรศัพท์เครื่องนี้แทน';
+
+  @override
+  String get analysisBackgroundHint =>
+      'คุณออกจากหน้านี้แล้วฝึกต่อได้ เราจะแจ้งให้ทราบทันทีที่ความคิดเห็นพร้อม';
+
+  @override
+  String get analysisNotFound => 'การวิเคราะห์นี้ไม่มีให้ดูแล้ว';
+
+  @override
+  String get analysisStripWaiting => 'การวิเคราะห์กำลังรอการเชื่อมต่อ';
+
+  @override
+  String get analysingShort => 'กำลังวิเคราะห์…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'กำลังวิเคราะห์ $count คำตอบ',
+      one: 'กำลังวิเคราะห์คำตอบของคุณ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'คะแนนประเมินรวมจะแสดงเมื่อวิเคราะห์คำตอบการเขียนและการพูดของคุณเสร็จแล้ว คุณออกจากหน้านี้ได้ เราจะแจ้งให้ทราบ';
+
+  @override
+  String get sectionPendingBody =>
+      'คะแนนของส่วนนี้จะแสดงเมื่อวิเคราะห์คำตอบของคุณเสร็จแล้ว คุณออกจากหน้านี้ได้ เราจะแจ้งให้ทราบ';
+
+  @override
+  String get engineBadge => 'ระบบวิเคราะห์เพื่อการเรียนรู้';
+
+  @override
+  String get engineNote =>
+      'คำตอบการเขียนและข้อความถอดเสียงของคำตอบการพูดของคุณจะถูกส่งไปยังเซิร์ฟเวอร์ของเรา เพื่อให้ระบบวิเคราะห์เพื่อการเรียนรู้ให้คะแนน เราไม่ส่งเสียงของคุณเลย หากไม่มีการเชื่อมต่อ ชุดวิเคราะห์ออฟไลน์จะทำงานแทนหากดาวน์โหลดไว้แล้ว มิฉะนั้นการวิเคราะห์จะรอจนกว่าคุณจะกลับมาออนไลน์';
+
+  @override
+  String get signingIn => 'กำลังลงชื่อเข้าใช้…';
+
+  @override
+  String get micStarting => 'กำลังเปิดไมโครโฟน…';
 }

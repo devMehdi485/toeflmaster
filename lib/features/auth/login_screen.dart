@@ -269,17 +269,11 @@ class _GoogleButton extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (busy)
-            const SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          else
-            const GoogleLogo(),
+          const GoogleLogo(),
           const SizedBox(width: Space.md),
           Flexible(
             child: Text(
-              context.l10n.signInGoogle,
+              busy ? context.l10n.signingIn : context.l10n.signInGoogle,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               overflow: TextOverflow.ellipsis,
             ),

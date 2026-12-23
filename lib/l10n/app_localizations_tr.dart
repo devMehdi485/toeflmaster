@@ -46,9 +46,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionRetry => 'Tekrar dene';
 
   @override
-  String get actionClose => 'Kapat';
-
-  @override
   String get actionStart => 'Başla';
 
   @override
@@ -499,13 +496,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classmates => 'Sınıf arkadaşları';
 
   @override
-  String get analysing => 'YZ Koçu cevabınızı analiz ediyor…';
-
-  @override
-  String get analysingHint =>
-      'Telefondaki analiz bir dakikaya kadar sürebilir.';
-
-  @override
   String get submitEmptyTitle => 'Kısa bir cevap gönderilsin mi?';
 
   @override
@@ -628,13 +618,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get addedToPlan =>
       '7 günlük planınız artık bu önceliklere odaklanıyor.';
-
-  @override
-  String get coachUnavailable =>
-      'Çevrimdışı analiz paketi yüklü değil ve kural tabanlı yedek düzeltme kapalı. Paketi indirin ya da Ayarlar\'dan yedeği açın.';
-
-  @override
-  String get openSettings => 'Ayarları aç';
 
   @override
   String get feedbackLanguageNote =>
@@ -1421,4 +1404,133 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'Hız ve akıcılık';
+
+  @override
+  String get analysisTitle => 'Cevap analizi';
+
+  @override
+  String get analysisStepPrepare => 'Cevabınız hazırlanıyor';
+
+  @override
+  String get analysisStepSend => 'Cevabınız gönderiliyor';
+
+  @override
+  String get analysisStepAnalyse => 'Dil bilgisi ve yapı kontrol ediliyor';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Dil bilgisi ve yapı bu telefonda kontrol ediliyor';
+
+  @override
+  String get analysisStepPlan => '7 günlük planınız güncelleniyor';
+
+  @override
+  String get analysisStepSave => 'Sonucunuz kaydediliyor';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'Sizden önce sırada $ahead cevap var.',
+      one: 'Sizden önce sırada 1 cevap var.',
+      zero: 'Sıradaki cevap sizinki.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'Bağlantı yok. Tekrar çevrimiçi olduğunuzda analiz hemen başlayacak.';
+
+  @override
+  String get analysisFailedBody =>
+      'Analiz tamamlanamadı. Tekrar deneyin ya da anlık tahmini kullanın.';
+
+  @override
+  String get analysisCancelled => 'Analiz iptal edildi. Bu cevap kaydedilmedi.';
+
+  @override
+  String get analysisReadyTitle => 'Geri bildiriminiz hazır';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: puanınızı ve düzeltmeleri görün.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Bu analiz iptal edilsin mi?';
+
+  @override
+  String get analysisCancelBody =>
+      'Bu cevap puanlanmayacak ve geçmişinize kaydedilmeyecek.';
+
+  @override
+  String get analysisKeep => 'Analize devam et';
+
+  @override
+  String get analysisCancel => 'Analizi iptal et';
+
+  @override
+  String get analysisUseEstimate => 'Anlık tahmini kullan';
+
+  @override
+  String get analysisOpenFeedback => 'Geri bildirimi gör';
+
+  @override
+  String get analysisBackground => 'Arka planda devam et';
+
+  @override
+  String get analysisLimitReached =>
+      'Sunucudaki bugünkü analiz hakkınızı kullandınız. Bu nedenle bu cevap bu telefonda değerlendiriliyor.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'Bu ekrandan çıkıp çalışmaya devam edebilirsiniz. Geri bildiriminiz hazır olur olmaz size haber vereceğiz.';
+
+  @override
+  String get analysisNotFound => 'Bu analiz artık mevcut değil.';
+
+  @override
+  String get analysisStripWaiting => 'Analiz bağlantı bekliyor';
+
+  @override
+  String get analysingShort => 'Analiz ediliyor…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cevap analiz ediliyor',
+      one: 'Cevabınız analiz ediliyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '%$percent';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Writing ve Speaking cevaplarınız analiz edildiğinde genel tahmininiz görünecek. Bu ekrandan çıkabilirsiniz: size haber vereceğiz.';
+
+  @override
+  String get sectionPendingBody =>
+      'Cevaplarınız analiz edildiğinde bölüm puanınız görünecek. Bu ekrandan çıkabilirsiniz: size haber vereceğiz.';
+
+  @override
+  String get engineBadge => 'Eğitsel analiz motoru';
+
+  @override
+  String get engineNote =>
+      'Writing cevaplarınız ve Speaking cevaplarınızın yazılı dökümleri sunucumuza gönderilir; orada eğitsel analiz motoru bunları değerlendirir. Sesiniz asla gönderilmez. Bağlantı yokken, indirilmişse çevrimdışı analiz paketi devreye girer; aksi hâlde analiz, tekrar çevrimiçi olmanızı bekler.';
+
+  @override
+  String get signingIn => 'Giriş yapılıyor…';
+
+  @override
+  String get micStarting => 'Mikrofon başlatılıyor…';
 }

@@ -46,9 +46,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionRetry => '重试';
 
   @override
-  String get actionClose => '关闭';
-
-  @override
   String get actionStart => '开始';
 
   @override
@@ -470,12 +467,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get classmates => '同学';
 
   @override
-  String get analysing => 'AI 教练正在分析你的回答…';
-
-  @override
-  String get analysingHint => '在手机上分析可能需要一分钟左右。';
-
-  @override
   String get submitEmptyTitle => '要提交较短的回答吗？';
 
   @override
@@ -593,12 +584,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get addedToPlan => '你的 7 天计划现在会针对这些重点。';
-
-  @override
-  String get coachUnavailable => '离线分析包尚未安装，规则备用批改也已关闭。请下载分析包，或在设置中开启备用批改。';
-
-  @override
-  String get openSettings => '打开设置';
 
   @override
   String get feedbackLanguageNote => '参考答案保留英文，即考试使用的语言。';
@@ -1321,6 +1306,127 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => '语速与流利度';
+
+  @override
+  String get analysisTitle => '回答分析';
+
+  @override
+  String get analysisStepPrepare => '正在准备你的回答';
+
+  @override
+  String get analysisStepSend => '正在发送你的回答';
+
+  @override
+  String get analysisStepAnalyse => '正在检查语法和结构';
+
+  @override
+  String get analysisStepAnalyseDevice => '正在这部手机上检查语法和结构';
+
+  @override
+  String get analysisStepPlan => '正在更新你的 7 天计划';
+
+  @override
+  String get analysisStepSave => '正在保存你的结果';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: '你的回答前面还有 $ahead 份回答在排队。',
+      zero: '下一个就轮到你的回答。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork => '没有网络连接。重新联网后，分析会立即开始。';
+
+  @override
+  String get analysisFailedBody => '分析未能完成。请重试，或使用即时估分。';
+
+  @override
+  String get analysisCancelled => '已取消分析。这份回答没有保存。';
+
+  @override
+  String get analysisReadyTitle => '你的反馈已生成';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task：查看你的分数和修改建议。';
+  }
+
+  @override
+  String get analysisCancelTitle => '要取消这次分析吗？';
+
+  @override
+  String get analysisCancelBody => '这份回答不会评分，也不会保存到你的记录中。';
+
+  @override
+  String get analysisKeep => '继续分析';
+
+  @override
+  String get analysisCancel => '取消分析';
+
+  @override
+  String get analysisUseEstimate => '使用即时估分';
+
+  @override
+  String get analysisOpenFeedback => '查看反馈';
+
+  @override
+  String get analysisBackground => '转到后台继续';
+
+  @override
+  String get analysisLimitReached => '今天在服务器上的分析次数已用完，所以这份回答改为在这部手机上评分。';
+
+  @override
+  String get analysisBackgroundHint => '你可以离开这个页面继续练习。反馈一生成，我们就会通知你。';
+
+  @override
+  String get analysisNotFound => '这次分析已无法查看。';
+
+  @override
+  String get analysisStripWaiting => '分析正在等待网络连接';
+
+  @override
+  String get analysingShort => '分析中…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在分析 $count 份回答',
+      one: '正在分析你的回答',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      '写作和口语回答分析完成后，会显示你的总体估分。你可以离开这个页面，完成后我们会通知你。';
+
+  @override
+  String get sectionPendingBody => '回答分析完成后，会显示本部分的分数。你可以离开这个页面，完成后我们会通知你。';
+
+  @override
+  String get engineBadge => '教学分析引擎';
+
+  @override
+  String get engineNote =>
+      '你的写作回答和口语回答的文字转录会发送到我们的服务器，由教学分析引擎评分。你的语音永远不会被发送。没有网络时，如果已下载离线分析包，就由它来评分；否则分析会等到你重新联网。';
+
+  @override
+  String get signingIn => '正在登录…';
+
+  @override
+  String get micStarting => '正在启动麦克风…';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1362,9 +1468,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get actionRetry => '再試一次';
-
-  @override
-  String get actionClose => '關閉';
 
   @override
   String get actionStart => '開始';
@@ -1788,12 +1891,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get classmates => '同學';
 
   @override
-  String get analysing => 'AI 教練正在分析你的回答…';
-
-  @override
-  String get analysingHint => '在手機上分析可能需要一分鐘左右。';
-
-  @override
   String get submitEmptyTitle => '要提交較短的回答嗎？';
 
   @override
@@ -1911,12 +2008,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get addedToPlan => '你的 7 天計畫現在會針對這些重點。';
-
-  @override
-  String get coachUnavailable => '尚未安裝離線分析套件，規則備援批改也已關閉。請下載分析套件，或在設定中開啟備援批改。';
-
-  @override
-  String get openSettings => '開啟設定';
 
   @override
   String get feedbackLanguageNote => '參考答案保留英文，也就是考試使用的語言。';
@@ -2639,4 +2730,125 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get criterionPaceFluency => '語速與流暢度';
+
+  @override
+  String get analysisTitle => '回答分析';
+
+  @override
+  String get analysisStepPrepare => '正在準備你的回答';
+
+  @override
+  String get analysisStepSend => '正在傳送你的回答';
+
+  @override
+  String get analysisStepAnalyse => '正在檢查文法和結構';
+
+  @override
+  String get analysisStepAnalyseDevice => '正在這支手機上檢查文法和結構';
+
+  @override
+  String get analysisStepPlan => '正在更新你的 7 天計畫';
+
+  @override
+  String get analysisStepSave => '正在儲存你的結果';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: '你的回答前面還有 $ahead 份回答在排隊。',
+      zero: '下一個就輪到你的回答。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork => '沒有網路連線。重新連線後，分析會立即開始。';
+
+  @override
+  String get analysisFailedBody => '分析未能完成。請再試一次，或使用即時估分。';
+
+  @override
+  String get analysisCancelled => '已取消分析。這份回答沒有儲存。';
+
+  @override
+  String get analysisReadyTitle => '你的回饋已完成';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task：查看你的分數和修改建議。';
+  }
+
+  @override
+  String get analysisCancelTitle => '要取消這次分析嗎？';
+
+  @override
+  String get analysisCancelBody => '這份回答不會評分，也不會儲存到你的紀錄中。';
+
+  @override
+  String get analysisKeep => '繼續分析';
+
+  @override
+  String get analysisCancel => '取消分析';
+
+  @override
+  String get analysisUseEstimate => '使用即時估分';
+
+  @override
+  String get analysisOpenFeedback => '查看回饋';
+
+  @override
+  String get analysisBackground => '在背景繼續';
+
+  @override
+  String get analysisLimitReached => '今天在伺服器上的分析次數已用完，所以這份回答改在這支手機上評分。';
+
+  @override
+  String get analysisBackgroundHint => '你可以離開這個畫面繼續練習。回饋一完成，我們就會通知你。';
+
+  @override
+  String get analysisNotFound => '這次分析已無法查看。';
+
+  @override
+  String get analysisStripWaiting => '分析正在等待網路連線';
+
+  @override
+  String get analysingShort => '分析中…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在分析 $count 份回答',
+      one: '正在分析你的回答',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      '寫作和口說回答分析完成後，會顯示你的整體估分。你可以離開這個畫面，完成後我們會通知你。';
+
+  @override
+  String get sectionPendingBody => '回答分析完成後，會顯示本單元的分數。你可以離開這個畫面，完成後我們會通知你。';
+
+  @override
+  String get engineBadge => '教學分析引擎';
+
+  @override
+  String get engineNote =>
+      '你的寫作回答和口說回答的文字轉錄會傳送到我們的伺服器，由教學分析引擎評分。你的語音絕對不會被傳送。沒有網路時，如果已下載離線分析套件，就由它來評分；否則分析會等到你重新連線。';
+
+  @override
+  String get signingIn => '正在登入…';
+
+  @override
+  String get micStarting => '正在啟動麥克風…';
 }

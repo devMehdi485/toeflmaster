@@ -46,9 +46,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionRetry => 'Coba lagi';
 
   @override
-  String get actionClose => 'Tutup';
-
-  @override
   String get actionStart => 'Mulai';
 
   @override
@@ -497,13 +494,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get classmates => 'Teman sekelas';
 
   @override
-  String get analysing => 'Pelatih AI sedang menganalisis jawaban Anda…';
-
-  @override
-  String get analysingHint =>
-      'Analisis di ponsel bisa memakan waktu hingga satu menit.';
-
-  @override
   String get submitEmptyTitle => 'Kirim jawaban yang pendek?';
 
   @override
@@ -626,13 +616,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get addedToPlan =>
       'Rencana 7 hari Anda kini berfokus pada prioritas ini.';
-
-  @override
-  String get coachUnavailable =>
-      'Paket analisis offline belum dipasang dan koreksi cadangan berbasis aturan nonaktif. Unduh paketnya atau aktifkan cadangan di Setelan.';
-
-  @override
-  String get openSettings => 'Buka Setelan';
 
   @override
   String get feedbackLanguageNote =>
@@ -1411,4 +1394,133 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get criterionPaceFluency => 'Tempo & kelancaran';
+
+  @override
+  String get analysisTitle => 'Analisis jawaban';
+
+  @override
+  String get analysisStepPrepare => 'Menyiapkan jawaban Anda';
+
+  @override
+  String get analysisStepSend => 'Mengirim jawaban Anda';
+
+  @override
+  String get analysisStepAnalyse => 'Memeriksa tata bahasa dan struktur';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Memeriksa tata bahasa dan struktur di ponsel ini';
+
+  @override
+  String get analysisStepPlan => 'Memperbarui rencana 7 hari Anda';
+
+  @override
+  String get analysisStepSave => 'Menyimpan hasil Anda';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: 'Ada $ahead jawaban dalam antrean sebelum jawaban Anda.',
+      zero: 'Jawaban Anda adalah yang berikutnya.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'Tidak ada koneksi. Analisis dimulai begitu Anda kembali online.';
+
+  @override
+  String get analysisFailedBody =>
+      'Analisis tidak dapat diselesaikan. Coba lagi, atau gunakan estimasi instan.';
+
+  @override
+  String get analysisCancelled =>
+      'Analisis dibatalkan. Jawaban ini tidak disimpan.';
+
+  @override
+  String get analysisReadyTitle => 'Umpan balik Anda sudah siap';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: lihat skor dan koreksi Anda.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Batalkan analisis ini?';
+
+  @override
+  String get analysisCancelBody =>
+      'Jawaban ini tidak akan dinilai atau disimpan di riwayat Anda.';
+
+  @override
+  String get analysisKeep => 'Lanjutkan analisis';
+
+  @override
+  String get analysisCancel => 'Batalkan analisis';
+
+  @override
+  String get analysisUseEstimate => 'Gunakan estimasi instan';
+
+  @override
+  String get analysisOpenFeedback => 'Lihat umpan balik';
+
+  @override
+  String get analysisBackground => 'Lanjutkan di latar belakang';
+
+  @override
+  String get analysisLimitReached =>
+      'Anda sudah memakai jatah analisis hari ini di server, jadi jawaban ini dinilai di ponsel ini.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'Anda bisa meninggalkan layar ini dan terus berlatih. Kami akan memberi tahu Anda begitu umpan balik siap.';
+
+  @override
+  String get analysisNotFound => 'Analisis ini tidak tersedia lagi.';
+
+  @override
+  String get analysisStripWaiting => 'Analisis menunggu koneksi';
+
+  @override
+  String get analysingShort => 'Menganalisis…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Menganalisis $count jawaban',
+      one: 'Menganalisis jawaban Anda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Estimasi keseluruhan Anda muncul setelah jawaban Writing dan Speaking Anda dianalisis. Anda bisa meninggalkan layar ini; kami akan memberi tahu Anda.';
+
+  @override
+  String get sectionPendingBody =>
+      'Skor bagian ini muncul setelah jawaban Anda dianalisis. Anda bisa meninggalkan layar ini; kami akan memberi tahu Anda.';
+
+  @override
+  String get engineBadge => 'Mesin Analisis Pedagogis';
+
+  @override
+  String get engineNote =>
+      'Jawaban Writing Anda dan transkrip jawaban Speaking Anda dikirim ke server kami, tempat mesin analisis pedagogis menilainya. Suara Anda tidak pernah dikirim. Tanpa koneksi, Paket Analisis Offline mengambil alih jika sudah diunduh; jika belum, analisis menunggu sampai Anda kembali online.';
+
+  @override
+  String get signingIn => 'Sedang masuk…';
+
+  @override
+  String get micStarting => 'Menyalakan mikrofon…';
 }
