@@ -7,8 +7,9 @@
 | Next phase | Phase 3: real 0–100 % progress and asynchronous AI processing |
 
 This phase gives the app its identity (logo, icon, animated splash), makes
-Google sign-in required, and translates the interface into 22 languages.
-The tests themselves stay in English.
+Google sign-in required, brings every touch target to 48 dp, animates the
+timers and gauges, and translates the interface into 22 languages. The
+tests themselves stay in English.
 
 ## Decisions taken for this phase
 
@@ -62,6 +63,47 @@ The tests themselves stay in English.
   3. "TOEFL MASTER" fades in.
 - It stays up while the saved session is read. A thin gold bar appears only
   if that takes unusually long.
+
+## Touch targets and micro-interactions
+
+### 48 dp touch targets
+
+- `test/widget/tap_targets_test.dart` applies Android's accessibility
+  guideline (`androidTapTargetGuideline`: every tappable element at least
+  48 × 48 dp) to every screen, scrolled from top to bottom:
+  - login, the language picker and the welcome screen;
+  - the five tabs, notifications, lessons, coach feedback, a result, the
+    diagnostic and a full section;
+  - the 12 tasks, guided and timed, plus two reading sets after an answer
+    (explanation, hint and "Next" on screen).
+- It runs in every offered language (today English and French).
+- The only failures were the blanks of Complete the Words: 25 to 58 dp wide
+  and 29 dp high. Each blank is now at least 48 dp wide, and a 48 dp high
+  area around the box also focuses the field. Screen readers report that
+  area as the field. Lines without a blank keep their spacing; lines with
+  one grow to fit.
+
+### Micro-interactions (`lib/ui/widgets.dart`)
+
+- **Gauges**:
+  - progress bars (`ThinProgress`) and skill rings (`RingProgress`) fill up
+    when they appear and glide to each new value;
+  - scores (`BandFigure`, as in "4.5 / 6.0") count up from 1.0;
+  - this covers the home screen, stats, results, the coach feedback and
+    the offline pack download.
+- **Exam timer** (`TimerPill`):
+  - a small disc empties continuously as time runs out, like a kitchen
+    timer (`CountdownRing`);
+  - the pill fades to red for the last minute;
+  - it pulses at each of the last 10 seconds.
+- **Speaking**: while recording, a ring around the microphone empties over
+  the answer time, and each second slides in.
+- Screen readers get the final values straight away, not the animated
+  ones.
+- Everything is static when the phone asks for reduced motion
+  (`Motion.of`).
+- `test/widget/motion_test.dart` checks each of these, reduced motion
+  included.
 
 ## Sign-in and navigation
 
@@ -215,9 +257,9 @@ The tests themselves stay in English.
   - `glossary` rebuilds `glossary.csv`.
 - **Screenshots** (`test/screenshots/screenshots_test.dart`, opt-in with
   `SCREENSHOTS=1`):
-  - seven screens per language with real fonts (login, welcome, home,
-    practice, coach, stats, settings), written to
-    `build/screenshots/<code>/`;
+  - eight screens per language with real fonts (login, welcome, home,
+    practice, coach, stats, settings, and a timed Complete the Words task),
+    written to `build/screenshots/<code>/`;
   - used to check layouts and attached to the review sheets;
   - `tool/screenshots/extract_cjk.py` prepares the Chinese, Japanese and
     Korean fonts for them.
@@ -252,24 +294,28 @@ The tests themselves stay in English.
   - the expired-session message;
   - the login screen following the chosen language;
   - the `appRedirect` rules.
+- `test/widget/tap_targets_test.dart` and `test/widget/motion_test.dart`:
+  see "Touch targets and micro-interactions" above.
 - `backend/tests/test_i18n.py` covers:
   - push texts complete in the 22 languages, with their placeholders;
   - plural rules, including Russian and Arabic;
   - tag normalisation and the English fallback.
 - Results at the end of the phase:
   - `flutter analyze`: no issues;
-  - `flutter test`: 229 passed, 23 skipped (the opt-in screenshot tests);
+  - `flutter test`: 244 passed, 23 skipped (the opt-in screenshot tests);
   - backend `pytest`: 78 passed.
-- Screenshots were rendered for Arabic, Persian, Urdu, Thai and German.
+- Screenshots were rendered for Arabic, Persian, Urdu, Thai, German and
+  French.
 
 ## Still open
 
-- **48 dp touch targets**: planned for this phase but not audited yet. The
-  theme's buttons are 48 dp high. No test checks every screen yet.
-- **Micro-animations** on timers and gauges: planned for this phase, not
-  done yet.
 - **Native review** of the 20 languages other than English and French. They
   stay hidden until reviewed (`docs/i18n/REVIEW.md`).
+  - The German "Settings" tab, "Einstellungen", is too long for the tab bar
+    and breaks before its last letter. The reviewer should pick a shorter
+    word.
+  - "Impostazioni" (Italian) and "Налаштування" (Ukrainian) are close to
+    the limit too; check them in the screenshots.
 - **Practice-test explanations**: they stay in English until the tests'
   licence is settled.
 - **Not verified on a device**: no emulator or phone run, and real Google

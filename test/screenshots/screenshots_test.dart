@@ -25,6 +25,7 @@ import 'package:toefl_master/data/database.dart';
 import 'package:toefl_master/data/remote/token_store.dart';
 import 'package:toefl_master/domain/models.dart';
 import 'package:toefl_master/l10n/languages.dart';
+import 'package:toefl_master/router.dart';
 import 'package:toefl_master/state/account_providers.dart';
 import 'package:toefl_master/state/app_gate.dart';
 import 'package:toefl_master/state/providers.dart';
@@ -240,6 +241,14 @@ void main() {
         await settle(tester);
         await shoot(tester, lang, name);
       }
+
+      // A timed task: the timer, and English test material inside the
+      // translated interface.
+      ProviderScope.containerOf(tester.element(find.byType(ToeflMasterApp)))
+          .read(routerProvider)
+          .push('/task/completeTheWords?mode=timed');
+      await settle(tester);
+      await shoot(tester, lang, '08_complete_words');
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(milliseconds: 10));

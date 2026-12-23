@@ -34,6 +34,20 @@ abstract final class Motion {
   static const stateChange = Duration(milliseconds: 120);
   static const surfaceEnter = Duration(milliseconds: 220);
   static const enterCurve = Cubic(0.2, 0, 0, 1);
+
+  /// A gauge filling up to its value: progress bars, rings, scores.
+  static const gauge = Duration(milliseconds: 700);
+  static const gaugeCurve = Curves.easeOutCubic;
+
+  /// One countdown tick: timer rings move continuously from second to
+  /// second.
+  static const tick = Duration(seconds: 1);
+
+  /// [duration], or none when the phone asks for reduced motion.
+  static Duration of(BuildContext context, Duration duration) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false
+      ? Duration.zero
+      : duration;
 }
 
 /// Extra colours that Material's scheme has no slot for.
