@@ -8,7 +8,9 @@ import '../data/sync/sync_service.dart' show InAppMessage;
 import '../router.dart';
 import '../services/analysis/analysis_models.dart';
 import '../services/analysis/analysis_service.dart';
+import '../services/sound_service.dart';
 import '../state/account_providers.dart';
+import '../state/providers.dart';
 import 'labels.dart';
 
 /// Says "your feedback is ready" when an analysis finishes, with a button
@@ -20,11 +22,12 @@ class AnalysisBannerHost extends ConsumerStatefulWidget {
   const AnalysisBannerHost({super.key, required this.child});
   final Widget child;
 
-  /// Routes where a banner would interrupt a test.
+  /// Routes where a banner would interrupt a test or a study session.
   static bool isFocusRoute(String path) =>
       path.startsWith('/task/') ||
       path == '/diagnostic' ||
-      path.startsWith('/section/');
+      path.startsWith('/section/') ||
+      path == '/session';
 
   @override
   ConsumerState<AnalysisBannerHost> createState() => _AnalysisBannerHostState();
@@ -103,6 +106,7 @@ class _AnalysisBannerHostState extends ConsumerState<AnalysisBannerHost> {
           ),
         );
     service.markOpened(id);
+    unawaited(ref.read(soundServiceProvider).play(Sfx.notify));
   }
 
   @override

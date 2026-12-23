@@ -19,6 +19,7 @@ import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/widgets.dart';
 
 import '../helpers/fake_analysis.dart';
+import '../helpers/quiet.dart';
 
 late AppDatabase db;
 late FakeRemote remote;
@@ -49,6 +50,7 @@ Future<ProviderContainer> _pump(WidgetTester tester) async {
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(p),
+        ...quietOverrides(),
         databaseProvider.overrideWithValue(db),
         authProvider.overrideWith(_SignedIn.new),
         appGateProvider.overrideWith(_SplashDone.new),

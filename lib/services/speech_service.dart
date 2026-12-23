@@ -6,6 +6,7 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../domain/models.dart';
+import 'sound_service.dart';
 
 /// Audio for Listening scripts and spoken prompts, and speech recognition
 /// for Speaking answers.
@@ -19,9 +20,28 @@ class SpeechService {
     FlutterTts? tts,
     SpeechToText? stt,
     AudioPlayer Function()? player,
+    this._focus,
   }) : _tts = tts ?? FlutterTts(),
        _stt = stt ?? SpeechToText(),
        _newPlayer = player ?? AudioPlayer.new;
+
+  /// Quiets the interface sounds and music while this service needs the
+  /// speaker or the microphone.
+  final AudioFocus? _focus;
+  bool _holdingForSpeech = false;
+  bool _holdingForMic = false;
+
+  void _holdSpeech(bool on) {
+    if (on == _holdingForSpeech) return;
+    _holdingForSpeech = on;
+    on ? _focus?.hold() : _focus?.release();
+  }
+
+  void _holdMic(bool on) {
+    if (on == _holdingForMic) return;
+    _holdingForMic = on;
+    on ? _focus?.hold() : _focus?.release();
+  }
 
   final FlutterTts _tts;
   final SpeechToText _stt;
@@ -72,6 +92,7 @@ class SpeechService {
   }) async {
     _speaking = true;
     _cancelled = false;
+    _holdSpeech(true);
     StreamSubscription<PlayerState>? states;
     StreamSubscription<Duration>? positions;
     try {
@@ -107,6 +128,7 @@ class SpeechService {
       await states?.cancel();
       await positions?.cancel();
       _speaking = false;
+      _holdSpeech(false);
     }
   }
 
@@ -129,6 +151,7 @@ class SpeechService {
     await _initTts();
     _speaking = true;
     _cancelled = false;
+    _holdSpeech(true);
     await _tts.setSpeechRate(androidRate(speed));
     try {
       for (var i = 0; i < lines.length; i++) {
@@ -140,6 +163,7 @@ class SpeechService {
       }
     } finally {
       _speaking = false;
+      _holdSpeech(false);
     }
   }
 
@@ -154,6 +178,7 @@ class SpeechService {
   Future<void> stopSpeaking() async {
     _cancelled = true;
     _speaking = false;
+    _holdSpeech(false);
     await _player?.stop();
     await _tts.stop();
   }
@@ -217,6 +242,7 @@ class SpeechService {
     _partial = '';
     _onText = onText;
     _session = true;
+    _holdMic(true);
     _startedAt = DateTime.now();
     _deadline = _startedAt!.add(listenFor);
     await _listenOnce();
@@ -226,6 +252,7 @@ class SpeechService {
   Future<({String text, int seconds})> stopListening() async {
     _session = false;
     await _stt.stop();
+    _holdMic(false);
     // Give the recognizer a moment to deliver its final result.
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final seconds = _startedAt == null
@@ -241,6 +268,7 @@ class SpeechService {
 
   Future<void> dispose() async {
     _session = false;
+    _holdMic(false);
     await stopSpeaking();
     await _player?.dispose();
     _player = null;

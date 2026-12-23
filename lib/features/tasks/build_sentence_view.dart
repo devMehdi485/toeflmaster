@@ -54,6 +54,7 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
 
   void _primary() {
     if (widget.args.guided && !_checked[_index]) {
+      TaskSounds.checked(context, right: _isRight(_index));
       setState(() => _checked[_index] = true);
       return;
     }

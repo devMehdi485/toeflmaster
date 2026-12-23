@@ -64,6 +64,10 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
   void _primary() {
     if (widget.args.guided && !_checked) {
       FocusScope.of(context).unfocus();
+      TaskSounds.checked(
+        context,
+        right: List.generate(_gaps.length, _isRight).every((r) => r),
+      );
       setState(() => _checked = true);
       return;
     }

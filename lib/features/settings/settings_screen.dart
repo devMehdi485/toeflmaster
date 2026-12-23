@@ -14,6 +14,7 @@ import '../../ui/widgets.dart';
 import '../../state/account_providers.dart';
 import '../coach/model_status.dart';
 import 'account_section.dart';
+import 'study_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -182,34 +183,6 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l.reminderTime),
-                  subtitle: Text(l.reminderNote),
-                  trailing: Text(
-                    TimeOfDay(
-                      hour: s.reminderMinutes ~/ 60,
-                      minute: s.reminderMinutes % 60,
-                    ).format(context),
-                    style: monoStyle(context, size: 15),
-                  ),
-                  onTap: () async {
-                    final t = await showTimePicker(
-                      context: context,
-                      initialTime: TimeOfDay(
-                        hour: s.reminderMinutes ~/ 60,
-                        minute: s.reminderMinutes % 60,
-                      ),
-                    );
-                    if (t != null) {
-                      await notifier.update(
-                        (x) =>
-                            x.copyWith(reminderMinutes: t.hour * 60 + t.minute),
-                      );
-                    }
-                  },
-                ),
-                const Divider(),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l.explanationsInEnglish),
@@ -231,6 +204,8 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: Space.xl),
+          const StudySection(),
           const SizedBox(height: Space.xl),
           SectionTitle(l.progressHeader),
           const SizedBox(height: Space.sm),

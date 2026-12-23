@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/score_mapper.dart';
+import '../../services/sound_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
@@ -97,6 +100,7 @@ class _TaskHostScreenState extends ConsumerState<TaskHostScreen> {
     final newLevel = await db.levelOf(widget.type.skill);
     if (widget.planDay != null) await db.markDayDone(widget.planDay!);
     if (!mounted) return;
+    unawaited(ref.read(soundServiceProvider).play(Sfx.moduleDone));
     if (record.feedback != null) {
       context.pushReplacement('/feedback/$id');
     } else {

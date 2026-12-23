@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/content_repository.dart';
@@ -5,6 +6,8 @@ import '../../domain/adaptive_engine.dart';
 import '../../domain/models.dart';
 import '../../domain/score_mapper.dart';
 import '../../services/analysis/analysis_models.dart';
+import '../../services/sound_service.dart';
+import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -353,4 +356,19 @@ class TaskViewArgs {
   VoidCallback get skip => onSkip ?? onQuit;
 
   bool get guided => mode == PracticeMode.guided;
+}
+
+/// Interface sounds of the exercises. A soft chime for a right answer in
+/// guided practice; nothing for a wrong one.
+abstract final class TaskSounds {
+  static SoundService _of(BuildContext context) => ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(soundServiceProvider);
+
+  static void select(BuildContext context) => _of(context).play(Sfx.select);
+
+  static void checked(BuildContext context, {required bool right}) {
+    if (right) _of(context).play(Sfx.correct);
+  }
 }

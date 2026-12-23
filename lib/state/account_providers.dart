@@ -13,7 +13,9 @@ import '../data/sync/sync_service.dart';
 import '../router.dart';
 import '../services/analysis/analysis_service.dart';
 import '../services/push_service.dart';
+import 'progress_providers.dart';
 import 'providers.dart';
+import 'reminder_providers.dart';
 
 // ---- Plumbing ---------------------------------------------------------------
 
@@ -158,6 +160,7 @@ class AuthNotifier extends Notifier<AuthState> {
     await _repo.signOut();
     await _db.clearAccountData();
     ref.read(analysisServiceProvider.notifier).forget();
+    ref.read(rewardsProvider.notifier).reset();
     state = const AuthState(restored: true);
   }
 
@@ -166,6 +169,7 @@ class AuthNotifier extends Notifier<AuthState> {
     await _repo.deleteAccount();
     await _db.clearAccountData();
     ref.read(analysisServiceProvider.notifier).forget();
+    ref.read(rewardsProvider.notifier).reset();
     state = const AuthState(restored: true);
   }
 
@@ -277,6 +281,7 @@ Future<void> startServices(ProviderContainer c) async {
   c.read(sessionRecorderProvider).onChanged = sync.syncSoon;
   unawaited(c.read(pushServiceProvider).init());
   unawaited(sync.syncNow());
+  unawaited(c.read(reminderControllerProvider).start());
 
   // Analyses: the server half is on outside tests; unfinished answers
   // carry on from where the app stopped.
@@ -288,6 +293,8 @@ Future<void> startServices(ProviderContainer c) async {
     onResume: () {
       sync.syncNow();
       analyses.setForeground(true);
+      // A new day may have started while the app was in the background.
+      c.read(reminderControllerProvider).schedule();
     },
     onHide: () => analyses.setForeground(false),
   );

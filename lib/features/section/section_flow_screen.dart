@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import '../../domain/models.dart';
 import '../../domain/score_mapper.dart';
 import '../../services/analysis/analysis_models.dart';
 import '../../services/analysis/analysis_service.dart';
+import '../../services/sound_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
@@ -132,7 +135,9 @@ class _SectionFlowScreenState extends ConsumerState<SectionFlowScreen> {
     if (widget.planDay != null) {
       await ref.read(databaseProvider).markDayDone(widget.planDay!);
     }
-    if (mounted) setState(() => _phase = _Phase.summary);
+    if (!mounted) return;
+    unawaited(ref.read(soundServiceProvider).play(Sfx.moduleDone));
+    setState(() => _phase = _Phase.summary);
   }
 
   static double _accuracy(Iterable<SessionRecord> records) {

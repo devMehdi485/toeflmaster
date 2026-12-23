@@ -125,6 +125,13 @@ extension ThemeX on BuildContext {
 }
 
 /// Numbers (scores, timers) use Source Code Pro with tabular figures.
+/// [base] with digits of equal width, for numbers inside a sentence
+/// ("33 / 60 XP today"): the monospaced face is kept for bare figures.
+TextStyle? figures(TextStyle? base, {Color? color}) => base?.copyWith(
+  color: color,
+  fontFeatures: const [FontFeature.tabularFigures()],
+);
+
 TextStyle monoStyle(BuildContext context, {double size = 13, Color? color}) =>
     TextStyle(
       fontFamily: 'SourceCodePro',

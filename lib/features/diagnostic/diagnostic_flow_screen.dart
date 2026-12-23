@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models.dart';
 import '../../services/analysis/analysis_models.dart';
 import '../../services/analysis/analysis_service.dart';
+import '../../services/sound_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
@@ -60,6 +63,7 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
     // Sets the starting levels now, or when the last analysis finishes.
     await _analyses.closeGroup(_group, _records);
     if (!mounted) return;
+    unawaited(ref.read(soundServiceProvider).play(Sfx.moduleDone));
     context.pushReplacement(
       '/diagnostic/results',
       extra: DiagnosticResult(groupId: _group),

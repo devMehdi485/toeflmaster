@@ -18,6 +18,8 @@ import 'features/home/home_screen.dart';
 import 'features/notifications/notifications_screen.dart';
 import 'features/practice/practice_hub_screen.dart';
 import 'features/section/section_flow_screen.dart';
+import 'features/session/session_flow_screen.dart';
+import 'features/session/session_summary_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/stats/stats_screen.dart';
 import 'features/tasks/task_screens.dart';
@@ -149,6 +151,18 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
           skill: Skill.values.byName(state.pathParameters['skill']!),
           planDay: int.tryParse(state.uri.queryParameters['day'] ?? ''),
         ),
+      ),
+      GoRoute(
+        path: '/session',
+        builder: (_, state) => SessionFlowScreen(
+          minutes:
+              int.tryParse(state.uri.queryParameters['minutes'] ?? '') ?? 30,
+        ),
+      ),
+      GoRoute(
+        path: '/session/summary',
+        builder: (_, state) =>
+            SessionSummaryScreen(args: state.extra as SessionSummaryArgs?),
       ),
       GoRoute(
         path: '/result/:id',

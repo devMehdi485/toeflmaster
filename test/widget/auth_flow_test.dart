@@ -13,6 +13,8 @@ import 'package:toefl_master/state/account_providers.dart';
 import 'package:toefl_master/state/app_gate.dart';
 import 'package:toefl_master/state/providers.dart';
 
+import '../helpers/quiet.dart';
+
 late AppDatabase db;
 
 class SignedOut extends AuthNotifier {
@@ -36,6 +38,7 @@ Future<void> pumpSignedOut(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(p),
+        ...quietOverrides(),
         databaseProvider.overrideWithValue(db),
         authProvider.overrideWith(() => SignedOut(expired: expired)),
       ],

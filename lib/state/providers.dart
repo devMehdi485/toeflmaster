@@ -14,6 +14,7 @@ import '../domain/revision_plan.dart';
 import '../domain/score_mapper.dart';
 import '../l10n/languages.dart';
 import '../services/coach_service.dart';
+import '../services/sound_service.dart';
 import '../services/speech_service.dart';
 
 /// Overridden in main() with the loaded instance.
@@ -101,7 +102,26 @@ final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
 );
 
 final speechServiceProvider = Provider<SpeechService>((ref) {
-  final s = SpeechService();
+  final s = SpeechService(focus: ref.watch(soundServiceProvider));
+  ref.onDispose(s.dispose);
+  return s;
+});
+
+/// Makes the sound service: [SoundService.silent] in widget tests.
+final soundFactoryProvider = Provider<SoundService Function()>(
+  (ref) => SoundService.new,
+);
+
+/// Interface sounds and study music, following the settings.
+final soundServiceProvider = Provider<SoundService>((ref) {
+  final s = ref.watch(soundFactoryProvider)();
+  void apply(AppSettings x) => s.configure(
+    effects: x.soundEffects,
+    music: x.music,
+    musicVolume: x.musicVolume,
+  );
+  apply(ref.read(settingsProvider));
+  ref.listen(settingsProvider, (_, x) => apply(x));
   ref.onDispose(s.dispose);
   return s;
 });

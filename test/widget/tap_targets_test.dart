@@ -19,6 +19,8 @@ import 'package:toefl_master/data/database.dart';
 import 'package:toefl_master/data/remote/token_store.dart';
 import 'package:toefl_master/domain/models.dart';
 import 'package:toefl_master/domain/rule_based_coach.dart';
+import 'package:toefl_master/features/session/session_sheet.dart';
+import 'package:toefl_master/features/session/session_summary_screen.dart';
 import 'package:toefl_master/features/tasks/task_kit.dart';
 import 'package:toefl_master/l10n/app_localizations.dart';
 import 'package:toefl_master/l10n/languages.dart';
@@ -30,6 +32,7 @@ import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/widgets.dart';
 
 import '../helpers/fake_analysis.dart';
+import '../helpers/quiet.dart';
 
 late AppDatabase db;
 
@@ -70,6 +73,7 @@ Future<ProviderContainer> _pump(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(p),
+        ...quietOverrides(),
         databaseProvider.overrideWithValue(db),
         authProvider.overrideWith(() => _Auth(signedIn: signedIn)),
         appGateProvider.overrideWith(_Gate.new),
@@ -245,6 +249,64 @@ void main() {
           await _settle(tester);
           await _check(tester, name, failures);
         }
+
+        semantics.dispose();
+        expect(failures, isEmpty, reason: failures.join('\n\n'));
+      });
+
+      testWidgets('the daily session: time, brief, celebration, summary', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        final failures = <String>[];
+        await _storeProgress(tester);
+        final container = await _pump(tester, language: language);
+        final router = container.read(routerProvider);
+        final l = lookupAppLocalizations(languageByCode(language)!.locale);
+
+        final start = find.text(l.sessionStart(durationLabel(l, 30)));
+        await tester.tap(
+          start.evaluate().isEmpty ? find.text(l.sessionAgain) : start,
+        );
+        await _settle(tester);
+        await _check(tester, 'session time sheet', failures);
+        await tester.tap(find.text(l.actionStart).last);
+        await _settle(tester);
+        await _check(tester, 'session brief', failures);
+
+        router.go('/');
+        await _settle(tester);
+        final records = [
+          for (final type in [
+            TaskType.completeTheWords,
+            TaskType.listenChooseResponse,
+            TaskType.readDailyLife,
+          ])
+            SessionRecord(
+              type: type,
+              title: type.name,
+              level: 3,
+              band: 4.5,
+              createdAt: DateTime.now(),
+              points: 5,
+              maxPoints: 5,
+            ),
+        ];
+        final results = <SessionResult>[];
+        for (final r in records) {
+          final id = await tester.runAsync(() => db.addSession(r));
+          results.add(SessionResult(type: r.type, id: id, record: r));
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        router.push(
+          '/session/summary',
+          extra: SessionSummaryArgs(minutes: 30, results: results),
+        );
+        await _settle(tester);
+        await _check(tester, 'celebration', failures);
+        await tester.tap(find.text(l.actionContinue));
+        await _settle(tester);
+        await _check(tester, 'session summary', failures);
 
         semantics.dispose();
         expect(failures, isEmpty, reason: failures.join('\n\n'));

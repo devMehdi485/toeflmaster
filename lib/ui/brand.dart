@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui' show PathMetric;
+import 'dart:ui' show PathMetric, Tangent;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -210,14 +210,38 @@ class BrandLockup extends StatelessWidget {
   }
 }
 
-/// The splash animation: the M is traced along its path, then the gold dot
-/// lands on the right peak. Calls [onDone] once, at the end.
+/// The splash animation, one orchestrated moment in three beats:
+///
+/// 1. 0–0.80 s: a point of light traces the M; the line brightens from
+///    lavender to white behind it.
+/// 2. 0.85 s: the gold dot lands on the right peak with a burst of light (a
+///    warm glow and two light streaks) and the logo settles from a slight
+///    zoom.
+/// 3. The light fades out by 1.6 s.
+///
+/// The animation waits for [start] (the splash uses it to load its sound),
+/// then calls [onStart], [onLanded] when the dot lands, and [onDone] at the
+/// end. With "remove animations" on, it shows the finished logo at once.
 class AnimatedLogo extends StatefulWidget {
-  const AnimatedLogo({super.key, this.size = 120, this.onDone});
+  const AnimatedLogo({
+    super.key,
+    this.size = 120,
+    this.start,
+    this.onStart,
+    this.onLanded,
+    this.onDone,
+  });
   final double size;
+  final Future<void>? start;
+  final VoidCallback? onStart;
+  final VoidCallback? onLanded;
   final VoidCallback? onDone;
 
-  static const duration = Duration(milliseconds: 1100);
+  static const duration = Duration(milliseconds: 1600);
+
+  /// When the dot lands, as a share of [duration] (0.85 s): the logo sound
+  /// (assets/sounds/logo.ogg) blooms at the same moment.
+  static const landing = 0.85 / 1.6;
 
   @override
   State<AnimatedLogo> createState() => _AnimatedLogoState();
@@ -229,14 +253,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
     vsync: this,
     duration: AnimatedLogo.duration,
   );
-  late final _stroke = CurvedAnimation(
-    parent: _c,
-    curve: const Interval(0, 0.7, curve: Curves.easeInOutCubic),
-  );
-  late final _dot = CurvedAnimation(
-    parent: _c,
-    curve: const Interval(0.62, 1, curve: Curves.elasticOut),
-  );
+  var _landed = false;
 
   @override
   void initState() {
@@ -248,12 +265,25 @@ class _AnimatedLogoState extends State<AnimatedLogo>
         .disableAnimations;
     if (reduceMotion) {
       _c.value = 1;
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => widget.onDone?.call(),
-      );
-    } else {
-      _c.forward().whenComplete(() => widget.onDone?.call());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        widget.onLanded?.call();
+        widget.onDone?.call();
+      });
+      return;
     }
+    _c.addListener(() {
+      if (!_landed && _c.value >= AnimatedLogo.landing) {
+        _landed = true;
+        widget.onLanded?.call();
+      }
+    });
+    (widget.start ?? Future<void>.value()).whenComplete(() {
+      if (!mounted) return;
+      widget.onStart?.call();
+      _c.forward().whenComplete(() {
+        if (mounted) widget.onDone?.call();
+      });
+    });
   }
 
   @override
@@ -263,11 +293,207 @@ class _AnimatedLogoState extends State<AnimatedLogo>
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _c,
-    builder: (_, _) => CustomPaint(
-      size: Size.square(widget.size),
-      painter: LogoMarkPainter(progress: _stroke.value, dot: _dot.value),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: AnimatedBuilder(
+      animation: _c,
+      builder: (_, _) => CustomPaint(
+        size: Size.square(widget.size),
+        painter: LogoRevealPainter(_c.value),
+      ),
     ),
   );
+}
+
+/// Paints the splash animation at time [t] (0 to 1 of
+/// [AnimatedLogo.duration]). The light may spill outside the square.
+class LogoRevealPainter extends CustomPainter {
+  const LogoRevealPainter(this.t);
+  final double t;
+
+  static const _lavender = Color(0xFFA5B4FC);
+  static const _traceEnd = 0.8 / 1.6;
+
+  static double _seg(double t, double a, double b) =>
+      ((t - a) / (b - a)).clamp(0.0, 1.0);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final trace = Curves.easeInOutCubic.transform(_seg(t, 0.03, _traceEnd));
+    final dot = t < 0.48
+        ? 0.0
+        : Curves.elasticOut.transform(_seg(t, 0.48, 0.78));
+    final burst = _seg(t, AnimatedLogo.landing, 1);
+    final scale = math.min(size.width, size.height) / 100;
+    final center = size.center(Offset.zero);
+    final origin = center - Offset(50 * scale, 50 * scale);
+    final dotCenter = origin + LogoGeometry.dotCenter * scale;
+
+    // The burst of light behind the logo.
+    if (burst > 0 && burst < 1) {
+      final fade = math.pow(1 - burst, 1.4).toDouble();
+      final grow = Curves.easeOutCubic.transform(burst);
+      final r = size.width * (0.3 + 1.2 * grow);
+      canvas.drawCircle(
+        dotCenter,
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              LogoGeometry.gold.withValues(alpha: 0.75 * fade),
+              _lavender.withValues(alpha: 0.3 * fade),
+              _lavender.withValues(alpha: 0),
+            ],
+            stops: const [0, 0.32, 1],
+          ).createShader(Rect.fromCircle(center: dotCenter, radius: r)),
+      );
+      final streak = Curves.easeOutExpo.transform(burst);
+      final rays = fade * fade;
+      _streak(
+        canvas,
+        dotCenter,
+        width: size.width * (0.4 + 2.6 * streak),
+        height: 4 * scale,
+        angle: 0,
+        color: Colors.white.withValues(alpha: rays),
+        blur: 1.4 * scale,
+      );
+      for (final angle in const [-0.55, 0.55]) {
+        _streak(
+          canvas,
+          dotCenter,
+          width: size.width * (0.25 + 1.6 * streak),
+          height: 2.6 * scale,
+          angle: angle,
+          color: _lavender.withValues(alpha: 0.8 * rays),
+          blur: 1.8 * scale,
+        );
+      }
+      // A white flash at the impact.
+      final flash = (1 - burst * 4).clamp(0.0, 1.0);
+      if (flash > 0) {
+        final fr = LogoGeometry.dotRadius * scale * (2 + 3 * burst * 4);
+        canvas.drawCircle(
+          dotCenter,
+          fr,
+          Paint()
+            ..shader = RadialGradient(
+              colors: [
+                Colors.white.withValues(alpha: flash),
+                Colors.white.withValues(alpha: 0),
+              ],
+            ).createShader(Rect.fromCircle(center: dotCenter, radius: fr)),
+        );
+      }
+    }
+
+    // A slight zoom when the dot lands, settling back.
+    final punch = burst <= 0
+        ? 0.0
+        : burst < 0.08
+        ? burst / 0.08
+        : math.pow(1 - (burst - 0.08) / 0.92, 3).toDouble();
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.scale(1 + 0.06 * punch);
+    canvas.translate(-center.dx, -center.dy);
+
+    if (trace > 0) {
+      final full = LogoGeometry.strokePath(scale, origin);
+      final metrics = full.computeMetrics().toList();
+      final total = metrics.fold<double>(0, (a, PathMetric m) => a + m.length);
+      final drawn = Path();
+      var left = total * trace;
+      Tangent? head;
+      for (final m in metrics) {
+        final take = math.min(left, m.length);
+        drawn.addPath(m.extractPath(0, take), Offset.zero);
+        head = m.getTangentForOffset(take);
+        left -= take;
+        if (left <= 0) break;
+      }
+      final width = LogoGeometry.strokeWidth * scale;
+      final color = Color.lerp(_lavender, Colors.white, trace)!;
+      // A soft glow under the line while it is being drawn.
+      final glow = (1 - burst) * 0.35;
+      if (glow > 0) {
+        canvas.drawPath(
+          drawn,
+          Paint()
+            ..color = color.withValues(alpha: glow)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = width * 1.8
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round
+            ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3 * scale),
+        );
+      }
+      canvas.drawPath(
+        drawn,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      // The point of light leading the line.
+      if (trace < 1 && head != null) {
+        final r = width * 1.9;
+        canvas.drawCircle(
+          head.position,
+          r,
+          Paint()
+            ..shader = RadialGradient(
+              colors: [
+                Colors.white.withValues(alpha: 0.95),
+                Colors.white.withValues(alpha: 0),
+              ],
+            ).createShader(Rect.fromCircle(center: head.position, radius: r)),
+        );
+      }
+    }
+    if (dot > 0) {
+      canvas.drawCircle(
+        dotCenter,
+        LogoGeometry.dotRadius * scale * dot,
+        Paint()..color = LogoGeometry.gold,
+      );
+    }
+    canvas.restore();
+  }
+
+  void _streak(
+    Canvas canvas,
+    Offset at, {
+    required double width,
+    required double height,
+    required double angle,
+    required Color color,
+    required double blur,
+  }) {
+    final rect = Rect.fromCenter(
+      center: Offset.zero,
+      width: width,
+      height: height,
+    );
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.rotate(angle);
+    canvas.drawOval(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            color.withValues(alpha: 0),
+            color,
+            color.withValues(alpha: 0),
+          ],
+        ).createShader(rect)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(LogoRevealPainter old) => old.t != t;
 }

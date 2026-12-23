@@ -107,11 +107,16 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
 
   void _select(int option) {
     if (_guided && _checked[_index]) return;
+    TaskSounds.select(context);
     setState(() => _selected[_index] = option);
   }
 
   void _next() {
     if (_guided && !_checked[_index]) {
+      TaskSounds.checked(
+        context,
+        right: _selected[_index] == _items[_index].question.answerIndex,
+      );
       setState(() => _checked[_index] = true);
       return;
     }

@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'features/rewards/rewards_host.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/languages.dart';
 import 'router.dart';
 import 'state/providers.dart';
 import 'ui/analysis_banner.dart';
 import 'ui/in_app_banner.dart';
+import 'ui/music_host.dart';
 import 'ui/theme.dart';
 
 class ToeflMasterApp extends ConsumerWidget {
@@ -39,7 +41,11 @@ class ToeflMasterApp extends ConsumerWidget {
       builder: (context, child) {
         final language = languageForLocale(Localizations.localeOf(context));
         Widget app = InAppBannerHost(
-          child: AnalysisBannerHost(child: child ?? const SizedBox.shrink()),
+          child: AnalysisBannerHost(
+            child: RewardsHost(
+              child: MusicHost(child: child ?? const SizedBox.shrink()),
+            ),
+          ),
         );
         if (!language.brandFonts) {
           final dark = Theme.of(context).brightness == Brightness.dark;

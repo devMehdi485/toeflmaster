@@ -10,12 +10,17 @@ import 'package:toefl_master/data/database.dart';
 import 'package:toefl_master/data/remote/token_store.dart';
 import 'package:toefl_master/domain/models.dart';
 import 'package:toefl_master/domain/rule_based_coach.dart';
+import 'package:toefl_master/features/rewards/rewards_host.dart';
+import 'package:toefl_master/features/session/session_summary_screen.dart';
 import 'package:toefl_master/features/tasks/task_kit.dart';
 import 'package:toefl_master/router.dart';
 import 'package:toefl_master/state/account_providers.dart';
 import 'package:toefl_master/state/app_gate.dart';
+import 'package:toefl_master/state/progress_providers.dart';
 import 'package:toefl_master/state/providers.dart';
 import 'package:toefl_master/ui/widgets.dart';
+
+import '../helpers/quiet.dart';
 
 late AppDatabase db;
 
@@ -46,6 +51,7 @@ Future<ProviderContainer> pumpApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(p),
+        ...quietOverrides(),
         databaseProvider.overrideWithValue(db),
         authProvider.overrideWith(SignedIn.new),
         appGateProvider.overrideWith(SplashDone.new),
@@ -290,5 +296,66 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('registered trademarks of ETS'), findsOneWidget);
+  });
+
+  testWidgets('the daily session follows the time chosen', (tester) async {
+    final container = await pumpApp(tester);
+    await tester.tap(find.text('Start a 30 min Session'));
+    await settle(tester);
+    expect(find.text('How much time do you have?'), findsOneWidget);
+    await tester.tap(find.text('Flash'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Start').last);
+    await settle(tester);
+
+    expect(container.read(settingsProvider).sessionMinutes, 10);
+    expect(find.text("Today's Session"), findsOneWidget);
+    expect(find.text('Flash'), findsOneWidget);
+    expect(find.text('Guided Practice'), findsOneWidget);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    expect(find.textContaining('Item 1 of'), findsOneWidget);
+
+    // Leaving before any answer goes straight back home.
+    await tester.tap(find.byIcon(Icons.close).first);
+    await settle(tester);
+    await tester.tap(find.text('Leave'));
+    await settle(tester);
+    expect(find.text('Start a 10 min Session'), findsOneWidget);
+  });
+
+  testWidgets('the summary counts the XP; a new badge is celebrated', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    final record = SessionRecord(
+      type: TaskType.completeTheWords,
+      title: 'Complete the Words',
+      level: 1,
+      band: 4,
+      createdAt: DateTime.now(),
+      points: 1,
+      maxPoints: 1,
+    );
+    final id = await tester.runAsync(() => db.addSession(record));
+    container
+        .read(routerProvider)
+        .push(
+          '/session/summary',
+          extra: SessionSummaryArgs(
+            minutes: 10,
+            results: [SessionResult(type: record.type, id: id, record: record)],
+          ),
+        );
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+
+    expect(find.text('Session complete'), findsOneWidget);
+    expect(find.text('+30 XP'), findsWidgets);
+    expect(find.text('Daily goal'), findsWidgets);
+    expect(find.byType(CelebrationSheet), findsOneWidget);
+    expect(find.text('First Steps'), findsOneWidget);
+    expect(container.read(rewardsProvider), isEmpty);
   });
 }
