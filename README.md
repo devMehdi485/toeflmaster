@@ -33,6 +33,12 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
   Progress, diagnostics, levels and the 7-day plan are backed up to the
   TOEFL MASTER API and synced across phones; after sign-in the app also works
   offline.
+- **Background analysis (V2)**: Writing answers and Speaking transcripts are
+  analysed on the server by the "Pedagogical Analysis Engine", an
+  open-source model. A bar shows the real progress from 0 to 100 %; the
+  learner can leave and keep practising, and the feedback opens (or a banner
+  offers it) as soon as it is ready. With no connection, the offline pack
+  takes over. The voice is never sent.
 - **Live content (V2)**: new exercises and lessons published on the server
   reach the phones at their next sync, with a push notification (Firebase)
   and an in-app banner and inbox.
@@ -102,8 +108,9 @@ lib/
   data/       Drift database, content bank, settings
     remote/   API client, Google sign-in, secure token storage
     sync/     two-way sync of progress, content and notifications
-  services/   AI coach (offline pack + rubric fallback), push notifications,
-              audio (recordings, TTS, speech recognition)
+  services/   background analysis (server, offline pack, rubric), AI coach,
+              push notifications, audio (recordings, TTS, speech
+              recognition)
   state/      Riverpod providers
   features/   screens: home, practice, tasks, section, diagnostic, coach,
               stats, settings, notifications, courses
@@ -114,7 +121,8 @@ assets/content/  question banks (JSON); practice_tests/ holds the imported tests
 assets/audio/    recordings of the practice tests (Opus)
 docs/            CONTENT_FORMAT.md: how to add your own questions;
                  i18n/: translation rules, glossary and review workflow
-                 v2/: what each V2 phase adds (PHASE1.md, PHASE2.md, …)
+                 v2/: what each V2 phase adds (PHASE1.md, PHASE2.md,
+                 PHASE3.md, …)
 tool/            importers for practice tests and Complete the Words text;
                  l10n/: translators' review sheets
 ```
