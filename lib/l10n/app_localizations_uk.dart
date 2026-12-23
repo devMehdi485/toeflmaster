@@ -302,9 +302,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'План виконано. Створіть новий за останніми результатами.';
 
   @override
-  String get continueToday => 'Продовжити сьогоднішнє заняття';
-
-  @override
   String get newPlan => 'Створити новий план';
 
   @override
@@ -869,10 +866,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reminderTime => 'Щоденне нагадування про заняття';
 
   @override
-  String get reminderNote =>
-      'Збережено для майбутньої версії: нагадування поки не надсилаються.';
-
-  @override
   String get explanationsInEnglish => 'Пояснення англійською';
 
   @override
@@ -967,10 +960,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get actionSave => 'Зберегти';
 
   @override
-  String get packStandard => 'Стандартний';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'Компактний';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'Ваш особистий коуч для підготовки до TOEFL iBT';
@@ -1565,4 +1558,384 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get micStarting => 'Вмикаємо мікрофон…';
+
+  @override
+  String get sessionTitle => 'Заняття на сьогодні';
+
+  @override
+  String sessionStart(String duration) {
+    return 'Почати заняття на $duration';
+  }
+
+  @override
+  String get sessionAgain => 'Ще одне заняття';
+
+  @override
+  String get sessionSheetTitle => 'Скільки у вас часу?';
+
+  @override
+  String get sessionSheetHint =>
+      'Заняття підлаштується під ваш час. Вибір збережеться до наступного разу.';
+
+  @override
+  String get sessionFlash => 'Експрес';
+
+  @override
+  String get sessionStandard => 'Стандарт';
+
+  @override
+  String get sessionFull => 'Повне';
+
+  @override
+  String get sessionFlashHint => '2–3 короткі вправи на ваше слабке місце';
+
+  @override
+  String get sessionStandardHint =>
+      'Повний модуль з навички дня, потім швидке повторення';
+
+  @override
+  String get sessionFullHint =>
+      'Модулі на час, як у день іспиту, і завдання з письма або говоріння';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count вправи',
+      many: '$count вправ',
+      few: '$count вправи',
+      one: '$count вправа',
+    );
+    return '$_temp0 • близько $minutes хв';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'За планом, день $day: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'Заняття завершено';
+
+  @override
+  String get sessionXpPending =>
+      'XP за відповіді з письма та говоріння нарахуються, коли буде готовий розбір.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes хв';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours год';
+  }
+
+  @override
+  String get planTaskOnly => 'Лише вправа дня';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'До іспиту $days дня',
+      many: 'До іспиту $days днів',
+      few: 'До іспиту $days дні',
+      one: 'До іспиту $days день',
+      zero: 'Іспит сьогодні',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'Інтенсивний режим';
+
+  @override
+  String get intensiveNote =>
+      'Інтенсивний режим: усі вправи на час, як у день іспиту.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'Рівень $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return 'До рівня $level: $xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return 'До ступеня «$tier»: $xp XP';
+  }
+
+  @override
+  String get goalTitle => 'Мета дня';
+
+  @override
+  String get goalReached => 'Мету дня досягнуто';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP сьогодні';
+  }
+
+  @override
+  String get tierFoundations => 'Основи';
+
+  @override
+  String get tierIntermediate => 'Середній';
+
+  @override
+  String get tierAdvanced => 'Просунутий';
+
+  @override
+  String get tierExpert => 'Експерт';
+
+  @override
+  String get tierMastery => 'Майстерність';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, ступінь майстерності $index з 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'Перші кроки';
+
+  @override
+  String get badgeFirstStepsHint => 'Виконайте першу вправу.';
+
+  @override
+  String get badgeDiagnostic => 'Точка відліку';
+
+  @override
+  String get badgeDiagnosticHint => 'Пройдіть діагностику.';
+
+  @override
+  String get badgeAllSkills => 'Усі навички';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'Попрактикуйте кожну з чотирьох навичок хоча б раз.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня поспіль',
+      many: '$count днів поспіль',
+      few: '$count дні поспіль',
+      one: '$count день поспіль',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Займайтеся $count дня поспіль. Один день відпочинку на тиждень не перериває серію.',
+      many:
+          'Займайтеся $count днів поспіль. Один день відпочинку на тиждень не перериває серію.',
+      few:
+          'Займайтеся $count дні поспіль. Один день відпочинку на тиждень не перериває серію.',
+      one:
+          'Займайтеся $count день поспіль. Один день відпочинку на тиждень не перериває серію.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'Без помилок';
+
+  @override
+  String get badgeFlawlessHint =>
+      'Наберіть усі бали у вправі на 5 балів або більше.';
+
+  @override
+  String get badgeCoached => '10 розборів коуча';
+
+  @override
+  String get badgeCoachedHint =>
+      'Надішліть на розбір 10 відповідей з письма або говоріння.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'Наберіть загалом $xp XP.';
+  }
+
+  @override
+  String get badgeAdvanced => 'Ступінь «Просунутий»';
+
+  @override
+  String get badgeAdvancedHint =>
+      'Досягніть ступеня «Просунутий» в одній навичці.';
+
+  @override
+  String get badgeMastery => 'Повна майстерність';
+
+  @override
+  String get badgeMasteryHint =>
+      'Досягніть ступеня «Майстерність» в одній навичці.';
+
+  @override
+  String badgeBand(String band) {
+    return 'Бал $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'Досягніть загальної оцінки $band.';
+  }
+
+  @override
+  String get badgeGoal => 'Стабільний тиждень';
+
+  @override
+  String get badgeGoalHint => 'Досягніть мети дня в 7 різних днів.';
+
+  @override
+  String get badgeEarned => 'Отримано';
+
+  @override
+  String get badgeLocked => 'Ще не отримано';
+
+  @override
+  String get badgesTitle => 'Значки';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count з $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'Досягнуто рівня $level';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'Регулярність дає результат. Складніші вправи дають більше XP.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return 'Новий ступінь: «$tier»';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: ви піднялися на ступінь майстерності.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return 'Сьогодні $xp XP. Повертайтеся завтра, щоб продовжити серію.';
+  }
+
+  @override
+  String get rewardAlso => 'Також отримано';
+
+  @override
+  String get studyHeader => 'Заняття';
+
+  @override
+  String get examDate => 'Дата іспиту';
+
+  @override
+  String get examDateHint =>
+      'Не вказано. За два тижні до іспиту заняття переходять в інтенсивний режим.';
+
+  @override
+  String get examDateClear => 'Прибрати дату іспиту';
+
+  @override
+  String get sessionLengthSetting => 'Звичайна тривалість заняття';
+
+  @override
+  String reminderHint(String time) {
+    return 'Сповіщення о $time у дні, коли ви ще не займалися.';
+  }
+
+  @override
+  String get reminderAt => 'Час нагадування';
+
+  @override
+  String get soundHeader => 'Звук';
+
+  @override
+  String get soundEffects => 'Звукові ефекти';
+
+  @override
+  String get soundEffectsHint =>
+      'Неголосні звуки за правильні відповіді, пройдені модулі та нові рівні.';
+
+  @override
+  String get studyMusic => 'Музика для концентрації';
+
+  @override
+  String get studyMusicHint =>
+      'Легка музика в стилі лоу-фай під час вправ. Вона ставиться на паузу під час аудіозаписів і коли ви говорите.';
+
+  @override
+  String get reminderChannel => 'Нагадування про заняття';
+
+  @override
+  String get reminderChannelHint =>
+      'Одне нагадування на день, у вибраний вами час.';
+
+  @override
+  String get reminderTitle => 'Ваше заняття TOEFL готове';
+
+  @override
+  String reminderBody(String duration) {
+    return 'Заняття на $duration сьогодні, і ви рухаєтеся далі.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережіть серію в $count дня: вистачить короткого заняття.',
+      many: 'Збережіть серію в $count днів: вистачить короткого заняття.',
+      few: 'Збережіть серію в $count дні: вистачить короткого заняття.',
+      one: 'Збережіть серію в $count день: вистачить короткого заняття.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'До іспиту $days дня: заняття на сьогодні готове.',
+      many: 'До іспиту $days днів: заняття на сьогодні готове.',
+      few: 'До іспиту $days дні: заняття на сьогодні готове.',
+      one: 'До іспиту $days день: заняття на сьогодні готове.',
+      zero: 'День іспиту: вистачить легкого повторення. Успіхів!',
+    );
+    return '$_temp0';
+  }
 }

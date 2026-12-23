@@ -300,9 +300,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Piano completato. Generane uno nuovo dai tuoi ultimi risultati.';
 
   @override
-  String get continueToday => 'Continua la sessione di oggi';
-
-  @override
   String get newPlan => 'Genera un nuovo piano';
 
   @override
@@ -865,10 +862,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reminderTime => 'Promemoria di studio giornaliero';
 
   @override
-  String get reminderNote =>
-      'Salvato per una versione futura: i promemoria non vengono ancora inviati.';
-
-  @override
   String get explanationsInEnglish => 'Spiegazioni in inglese';
 
   @override
@@ -964,10 +957,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get actionSave => 'Salva';
 
   @override
-  String get packStandard => 'Standard';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'Compatto';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'Il tuo coach personale per il TOEFL iBT';
@@ -1538,4 +1531,370 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get micStarting => 'Avvio del microfono…';
+
+  @override
+  String get sessionTitle => 'Sessione di oggi';
+
+  @override
+  String sessionStart(String duration) {
+    return 'Inizia sessione da $duration';
+  }
+
+  @override
+  String get sessionAgain => 'Un\'altra sessione';
+
+  @override
+  String get sessionSheetTitle => 'Quanto tempo hai?';
+
+  @override
+  String get sessionSheetHint =>
+      'La sessione si adatta al tuo tempo. La tua scelta resta salvata per la prossima volta.';
+
+  @override
+  String get sessionFlash => 'Lampo';
+
+  @override
+  String get sessionStandard => 'Standard';
+
+  @override
+  String get sessionFull => 'Completa';
+
+  @override
+  String get sessionFlashHint => '2 o 3 esercizi brevi sul tuo punto debole';
+
+  @override
+  String get sessionStandardHint =>
+      'Un modulo completo sull\'abilità del giorno, poi un ripasso veloce';
+
+  @override
+  String get sessionFullHint =>
+      'Moduli a tempo come il giorno dell\'esame, con un compito di Writing o Speaking';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esercizi',
+      one: '1 esercizio',
+    );
+    return '$_temp0 • circa $minutes min';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'Creata dal giorno $day del tuo piano: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'Sessione completata';
+
+  @override
+  String get sessionXpPending =>
+      'Gli XP delle risposte di Writing e Speaking si aggiungono quando il feedback è pronto.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get planTaskOnly => 'Solo l\'esercizio del giorno';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Esame tra $days giorni',
+      one: 'Esame domani',
+      zero: 'Esame oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'Modalità intensiva';
+
+  @override
+  String get intensiveNote =>
+      'Modalità intensiva: ogni esercizio è a tempo, come il giorno dell\'esame.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '$xp XP al livello $level';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$xp XP a $tier';
+  }
+
+  @override
+  String get goalTitle => 'Obiettivo del giorno';
+
+  @override
+  String get goalReached => 'Obiettivo del giorno raggiunto';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP oggi';
+  }
+
+  @override
+  String get tierFoundations => 'Fondamenti';
+
+  @override
+  String get tierIntermediate => 'Intermedio';
+
+  @override
+  String get tierAdvanced => 'Avanzato';
+
+  @override
+  String get tierExpert => 'Esperto';
+
+  @override
+  String get tierMastery => 'Padronanza';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, grado di padronanza $index su 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'Primi passi';
+
+  @override
+  String get badgeFirstStepsHint => 'Completa il tuo primo esercizio.';
+
+  @override
+  String get badgeDiagnostic => 'Punto di partenza';
+
+  @override
+  String get badgeDiagnosticHint => 'Completa il test diagnostico.';
+
+  @override
+  String get badgeAllSkills => 'Versatilità';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'Esercitati almeno una volta in ciascuna delle quattro abilità.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Serie di $count giorni',
+      one: 'Serie di 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Studia $count giorni di fila. Un giorno di riposo a settimana non interrompe la serie.',
+      one: 'Studia 1 giorno di fila. Un giorno di riposo a settimana non interrompe la serie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'Senza errori';
+
+  @override
+  String get badgeFlawlessHint =>
+      'Ottieni tutti i punti in un esercizio da almeno 5 punti.';
+
+  @override
+  String get badgeCoached => '10 feedback del coach';
+
+  @override
+  String get badgeCoachedHint =>
+      'Invia 10 risposte di Writing o Speaking per ricevere un feedback.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'Guadagna $xp XP in totale.';
+  }
+
+  @override
+  String get badgeAdvanced => 'Grado Avanzato';
+
+  @override
+  String get badgeAdvancedHint => 'Raggiungi il grado Avanzato in un\'abilità.';
+
+  @override
+  String get badgeMastery => 'Padronanza totale';
+
+  @override
+  String get badgeMasteryHint =>
+      'Raggiungi il grado Padronanza in un\'abilità.';
+
+  @override
+  String badgeBand(String band) {
+    return 'Banda $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'Raggiungi una stima complessiva di $band.';
+  }
+
+  @override
+  String get badgeGoal => 'Settimana costante';
+
+  @override
+  String get badgeGoalHint =>
+      'Raggiungi l\'obiettivo del giorno in 7 giorni diversi.';
+
+  @override
+  String get badgeEarned => 'Ottenuto';
+
+  @override
+  String get badgeLocked => 'Non ancora ottenuto';
+
+  @override
+  String get badgesTitle => 'Badge';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count su $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'Livello $level raggiunto';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'La costanza ripaga. Gli esercizi più difficili danno più XP.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return 'Grado $tier raggiunto';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: sei salito di un grado di padronanza.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '$xp XP oggi. Torna domani per continuare la serie.';
+  }
+
+  @override
+  String get rewardAlso => 'Hai ottenuto anche';
+
+  @override
+  String get studyHeader => 'Studio';
+
+  @override
+  String get examDate => 'Data dell\'esame';
+
+  @override
+  String get examDateHint =>
+      'Non impostata. Nelle due settimane prima dell\'esame, le sessioni passano in modalità intensiva.';
+
+  @override
+  String get examDateClear => 'Rimuovi la data dell\'esame';
+
+  @override
+  String get sessionLengthSetting => 'Durata abituale della sessione';
+
+  @override
+  String reminderHint(String time) {
+    return 'Una notifica alle $time nei giorni in cui non hai ancora studiato.';
+  }
+
+  @override
+  String get reminderAt => 'Ora del promemoria';
+
+  @override
+  String get soundHeader => 'Audio';
+
+  @override
+  String get soundEffects => 'Effetti sonori';
+
+  @override
+  String get soundEffectsHint =>
+      'Suoni discreti per risposte corrette, moduli completati e nuovi livelli.';
+
+  @override
+  String get studyMusic => 'Musica per la concentrazione';
+
+  @override
+  String get studyMusicHint =>
+      'Musica lo-fi leggera durante gli esercizi. Si mette in pausa con gli audio di Listening e mentre parli.';
+
+  @override
+  String get reminderChannel => 'Promemoria di studio';
+
+  @override
+  String get reminderChannelHint =>
+      'Un promemoria al giorno, all\'ora che hai scelto.';
+
+  @override
+  String get reminderTitle => 'La tua sessione TOEFL ti aspetta';
+
+  @override
+  String reminderBody(String duration) {
+    return 'Una sessione da $duration oggi e continui a fare progressi.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Mantieni la tua serie di $count giorni: basta una sessione breve.',
+      one: 'Mantieni la tua serie di 1 giorno: basta una sessione breve.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Esame tra $days giorni: la sessione di oggi è pronta.',
+      one: 'Esame domani: la sessione di oggi è pronta.',
+      zero: 'Giorno dell\'esame: basta un ripasso leggero. In bocca al lupo!',
+    );
+    return '$_temp0';
+  }
 }

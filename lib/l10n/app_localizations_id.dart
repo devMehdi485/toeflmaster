@@ -297,9 +297,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Rencana selesai. Buat rencana baru dari hasil terbaru Anda.';
 
   @override
-  String get continueToday => 'Lanjutkan Sesi Hari Ini';
-
-  @override
   String get newPlan => 'Buat Rencana Baru';
 
   @override
@@ -861,10 +858,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get reminderTime => 'Pengingat belajar harian';
 
   @override
-  String get reminderNote =>
-      'Disimpan untuk versi mendatang: pengingat belum dikirim.';
-
-  @override
   String get explanationsInEnglish => 'Penjelasan dalam bahasa Inggris';
 
   @override
@@ -959,10 +952,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionSave => 'Simpan';
 
   @override
-  String get packStandard => 'Standar';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'Ringkas';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'Pelatih pribadi Anda untuk TOEFL iBT';
@@ -1523,4 +1516,365 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get micStarting => 'Menyalakan mikrofon…';
+
+  @override
+  String get sessionTitle => 'Sesi Hari Ini';
+
+  @override
+  String sessionStart(String duration) {
+    return 'Mulai sesi $duration';
+  }
+
+  @override
+  String get sessionAgain => 'Sesi lagi';
+
+  @override
+  String get sessionSheetTitle => 'Berapa banyak waktu Anda?';
+
+  @override
+  String get sessionSheetHint =>
+      'Sesi menyesuaikan dengan waktu Anda. Pilihan Anda disimpan untuk lain kali.';
+
+  @override
+  String get sessionFlash => 'Kilat';
+
+  @override
+  String get sessionStandard => 'Standar';
+
+  @override
+  String get sessionFull => 'Lengkap';
+
+  @override
+  String get sessionFlashHint =>
+      '2 atau 3 latihan singkat untuk titik lemah Anda';
+
+  @override
+  String get sessionStandardHint =>
+      'Satu modul penuh untuk keterampilan hari ini, lalu ulasan singkat';
+
+  @override
+  String get sessionFullHint =>
+      'Modul berwaktu seperti saat tes, dengan satu tugas Writing atau Speaking';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count latihan',
+    );
+    return '$_temp0 • sekitar $minutes mnt';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'Disusun dari hari ke-$day rencana Anda: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'Sesi selesai';
+
+  @override
+  String get sessionXpPending =>
+      'XP untuk jawaban Writing dan Speaking ditambahkan saat umpan baliknya siap.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String get planTaskOnly => 'Hanya latihan hari ini';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ujian $days hari lagi',
+      one: 'Ujian besok',
+      zero: 'Ujian hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'Mode intensif';
+
+  @override
+  String get intensiveNote =>
+      'Mode intensif: setiap latihan berwaktu, seperti saat tes.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '$xp XP lagi menuju level $level';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$xp XP lagi menuju $tier';
+  }
+
+  @override
+  String get goalTitle => 'Target harian';
+
+  @override
+  String get goalReached => 'Target harian tercapai';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP hari ini';
+  }
+
+  @override
+  String get tierFoundations => 'Dasar';
+
+  @override
+  String get tierIntermediate => 'Menengah';
+
+  @override
+  String get tierAdvanced => 'Mahir';
+
+  @override
+  String get tierExpert => 'Ahli';
+
+  @override
+  String get tierMastery => 'Penguasaan';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, tingkat penguasaan $index dari 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'Langkah Pertama';
+
+  @override
+  String get badgeFirstStepsHint => 'Selesaikan latihan pertama Anda.';
+
+  @override
+  String get badgeDiagnostic => 'Titik Awal';
+
+  @override
+  String get badgeDiagnosticHint => 'Selesaikan tes diagnostik.';
+
+  @override
+  String get badgeAllSkills => 'Serba Bisa';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'Latih masing-masing dari keempat keterampilan setidaknya sekali.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Hari Beruntun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Belajar $count hari berturut-turut. Satu hari istirahat per minggu tidak memutus rangkaian.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'Sempurna';
+
+  @override
+  String get badgeFlawlessHint =>
+      'Raih semua poin di latihan bernilai minimal 5 poin.';
+
+  @override
+  String get badgeCoached => '10 Ulasan Pelatih';
+
+  @override
+  String get badgeCoachedHint =>
+      'Kirim 10 jawaban Writing atau Speaking untuk mendapat umpan balik.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'Kumpulkan total $xp XP.';
+  }
+
+  @override
+  String get badgeAdvanced => 'Tingkat Mahir';
+
+  @override
+  String get badgeAdvancedHint => 'Capai tingkat Mahir di satu keterampilan.';
+
+  @override
+  String get badgeMastery => 'Penguasaan Penuh';
+
+  @override
+  String get badgeMasteryHint =>
+      'Capai tingkat Penguasaan di satu keterampilan.';
+
+  @override
+  String badgeBand(String band) {
+    return 'Band $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'Capai perkiraan keseluruhan $band.';
+  }
+
+  @override
+  String get badgeGoal => 'Pekan Konsisten';
+
+  @override
+  String get badgeGoalHint => 'Capai target harian Anda pada 7 hari berbeda.';
+
+  @override
+  String get badgeEarned => 'Didapat';
+
+  @override
+  String get badgeLocked => 'Belum didapat';
+
+  @override
+  String get badgesTitle => 'Lencana';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count dari $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'Level $level tercapai';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'Belajar rutin membuahkan hasil. Latihan yang lebih sulit memberi lebih banyak XP.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return 'Tingkat $tier tercapai';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: Anda naik satu tingkat penguasaan.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '$xp XP hari ini. Kembali besok untuk menjaga rangkaian Anda.';
+  }
+
+  @override
+  String get rewardAlso => 'Juga didapat';
+
+  @override
+  String get studyHeader => 'Belajar';
+
+  @override
+  String get examDate => 'Tanggal ujian';
+
+  @override
+  String get examDateHint =>
+      'Belum diatur. Dua minggu sebelum ujian, sesi beralih ke mode intensif.';
+
+  @override
+  String get examDateClear => 'Hapus tanggal ujian';
+
+  @override
+  String get sessionLengthSetting => 'Durasi sesi biasanya';
+
+  @override
+  String reminderHint(String time) {
+    return 'Notifikasi pukul $time pada hari Anda belum belajar.';
+  }
+
+  @override
+  String get reminderAt => 'Jam pengingat';
+
+  @override
+  String get soundHeader => 'Suara';
+
+  @override
+  String get soundEffects => 'Efek suara';
+
+  @override
+  String get soundEffectsHint =>
+      'Suara lembut untuk jawaban benar, modul selesai, dan level baru.';
+
+  @override
+  String get studyMusic => 'Musik fokus';
+
+  @override
+  String get studyMusicHint =>
+      'Musik lo-fi ringan selama latihan. Musik berhenti sejenak saat audio Listening dan saat Anda berbicara.';
+
+  @override
+  String get reminderChannel => 'Pengingat belajar';
+
+  @override
+  String get reminderChannelHint =>
+      'Satu pengingat sehari, pada jam yang Anda pilih.';
+
+  @override
+  String get reminderTitle => 'Sesi TOEFL Anda sudah siap';
+
+  @override
+  String reminderBody(String duration) {
+    return 'Sesi $duration hari ini membuat Anda terus maju.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jaga rangkaian $count hari Anda: sesi singkat sudah cukup.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ujian $days hari lagi: sesi hari ini sudah siap.',
+      one: 'Ujian besok: sesi hari ini sudah siap.',
+      zero: 'Hari ujian: ulasan ringan sudah cukup. Semoga sukses!',
+    );
+    return '$_temp0';
+  }
 }

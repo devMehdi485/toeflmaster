@@ -190,6 +190,8 @@ GLOSSARY = [
     ('AI Coach', 'navCoach'),
     ('Offline Analysis Pack', 'offlineCoach'),
     ('Pedagogical analysis engine', 'engineBadge'),
+    ('Coach Mehdi (larger offline pack, never translated)', 'packStandard'),
+    ('Coach Aaron (lighter offline pack, never translated)', 'packCompact'),
     ('Rule-based rubric', 'rulesBadge'),
     ('Pedagogical estimate', 'pedagogicalEstimate'),
     ('Estimated band', 'estimatedBand'),

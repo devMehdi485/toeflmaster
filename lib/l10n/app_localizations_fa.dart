@@ -299,9 +299,6 @@ class AppLocalizationsFa extends AppLocalizations {
       'برنامه تمام شد. با نتایج تازه‌تان برنامهٔ جدیدی بسازید.';
 
   @override
-  String get continueToday => 'ادامهٔ تمرین امروز';
-
-  @override
   String get newPlan => 'ساخت برنامهٔ جدید';
 
   @override
@@ -862,10 +859,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reminderTime => 'یادآور روزانهٔ تمرین';
 
   @override
-  String get reminderNote =>
-      'برای نسخه‌های بعدی ذخیره شد: فعلاً یادآوری ارسال نمی‌شود.';
-
-  @override
   String get explanationsInEnglish => 'نمایش توضیحات به انگلیسی';
 
   @override
@@ -960,10 +953,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get actionSave => 'ذخیره';
 
   @override
-  String get packStandard => 'استاندارد';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'فشرده';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'مربی شخصی شما برای TOEFL iBT';
@@ -1534,4 +1527,368 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get micStarting => 'در حال روشن کردن میکروفون…';
+
+  @override
+  String get sessionTitle => 'جلسهٔ امروز';
+
+  @override
+  String sessionStart(String duration) {
+    return 'شروع جلسهٔ $duration';
+  }
+
+  @override
+  String get sessionAgain => 'یک جلسهٔ دیگر';
+
+  @override
+  String get sessionSheetTitle => 'چقدر وقت دارید؟';
+
+  @override
+  String get sessionSheetHint =>
+      'جلسه با وقت شما تنظیم می‌شود. انتخابتان برای دفعهٔ بعد ذخیره می‌شود.';
+
+  @override
+  String get sessionFlash => 'سریع';
+
+  @override
+  String get sessionStandard => 'استاندارد';
+
+  @override
+  String get sessionFull => 'کامل';
+
+  @override
+  String get sessionFlashHint => '2 یا 3 تمرین کوتاه روی نقطه‌ضعف شما';
+
+  @override
+  String get sessionStandardHint =>
+      'یک واحد کامل از مهارت امروز، بعد یک مرور سریع';
+
+  @override
+  String get sessionFullHint =>
+      'واحدهای زمان‌دار مثل روز آزمون، همراه با یک تکلیف رایتینگ یا اسپیکینگ';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تمرین',
+      one: '$count تمرین',
+    );
+    return '$_temp0 • حدود $minutes دقیقه';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'بر اساس روز $day برنامهٔ شما: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'جلسه تمام شد';
+
+  @override
+  String get sessionXpPending =>
+      'XP پاسخ‌های رایتینگ و اسپیکینگ شما وقتی بازخوردشان آماده شد اضافه می‌شود.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes دقیقه';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours ساعت';
+  }
+
+  @override
+  String get planTaskOnly => 'فقط تمرین امروز';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days روز تا آزمون',
+      one: 'آزمون فرداست',
+      zero: 'آزمون امروز است',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'حالت فشرده';
+
+  @override
+  String get intensiveNote =>
+      'حالت فشرده: همهٔ تمرین‌ها مثل روز آزمون زمان‌دار هستند.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'سطح $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '$xp XP تا سطح $level';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$xp XP تا «$tier»';
+  }
+
+  @override
+  String get goalTitle => 'هدف امروز';
+
+  @override
+  String get goalReached => 'به هدف امروز رسیدید';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP امروز';
+  }
+
+  @override
+  String get tierFoundations => 'پایه';
+
+  @override
+  String get tierIntermediate => 'متوسط';
+
+  @override
+  String get tierAdvanced => 'پیشرفته';
+
+  @override
+  String get tierExpert => 'خبره';
+
+  @override
+  String get tierMastery => 'تسلط';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier، مرحلهٔ تسلط $index از 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'قدم‌های اول';
+
+  @override
+  String get badgeFirstStepsHint => 'اولین تمرینتان را تمام کنید.';
+
+  @override
+  String get badgeDiagnostic => 'نقطهٔ شروع';
+
+  @override
+  String get badgeDiagnosticHint => 'آزمون تعیین سطح را کامل کنید.';
+
+  @override
+  String get badgeAllSkills => 'همه‌فن‌حریف';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'هر یک از چهار مهارت را دست‌کم یک بار تمرین کنید.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count روز پیاپی',
+      one: '$count روز پیاپی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count روز پیاپی تمرین کنید. یک روز استراحت در هفته رشته را قطع نمی‌کند.',
+      one:
+          '$count روز پیاپی تمرین کنید. یک روز استراحت در هفته رشته را قطع نمی‌کند.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'بدون خطا';
+
+  @override
+  String get badgeFlawlessHint =>
+      'در تمرینی با دست‌کم 5 امتیاز، همهٔ امتیازها را بگیرید.';
+
+  @override
+  String get badgeCoached => '10 بازخورد مربی';
+
+  @override
+  String get badgeCoachedHint =>
+      '10 پاسخ رایتینگ یا اسپیکینگ برای بازخورد بفرستید.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'در مجموع $xp XP به دست آورید.';
+  }
+
+  @override
+  String get badgeAdvanced => 'مرحلهٔ پیشرفته';
+
+  @override
+  String get badgeAdvancedHint => 'در یک مهارت به مرحلهٔ «پیشرفته» برسید.';
+
+  @override
+  String get badgeMastery => 'تسلط کامل';
+
+  @override
+  String get badgeMasteryHint => 'در یک مهارت به مرحلهٔ «تسلط» برسید.';
+
+  @override
+  String badgeBand(String band) {
+    return 'نمرهٔ $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'به برآورد کلی $band برسید.';
+  }
+
+  @override
+  String get badgeGoal => 'هفتهٔ منظم';
+
+  @override
+  String get badgeGoalHint => 'در 7 روز مختلف به هدف روزانه برسید.';
+
+  @override
+  String get badgeEarned => 'کسب شده';
+
+  @override
+  String get badgeLocked => 'هنوز کسب نشده';
+
+  @override
+  String get badgesTitle => 'نشان‌ها';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count از $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'به سطح $level رسیدید';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'استمرار نتیجه می‌دهد. تمرین‌های سخت‌تر XP بیشتری دارند.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return 'به مرحلهٔ «$tier» رسیدید';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: یک مرحله در تسلط بالا رفتید.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return 'امروز $xp XP. فردا برگردید تا رشتهٔ روزهایتان ادامه پیدا کند.';
+  }
+
+  @override
+  String get rewardAlso => 'همچنین کسب کردید';
+
+  @override
+  String get studyHeader => 'مطالعه';
+
+  @override
+  String get examDate => 'تاریخ آزمون';
+
+  @override
+  String get examDateHint =>
+      'تعیین نشده. در دو هفتهٔ پیش از آزمون، جلسه‌ها به حالت فشرده می‌روند.';
+
+  @override
+  String get examDateClear => 'حذف تاریخ آزمون';
+
+  @override
+  String get sessionLengthSetting => 'مدت معمول هر جلسه';
+
+  @override
+  String reminderHint(String time) {
+    return 'اعلانی در ساعت $time در روزهایی که هنوز تمرین نکرده‌اید.';
+  }
+
+  @override
+  String get reminderAt => 'ساعت یادآوری';
+
+  @override
+  String get soundHeader => 'صدا';
+
+  @override
+  String get soundEffects => 'جلوه‌های صوتی';
+
+  @override
+  String get soundEffectsHint =>
+      'صداهای ملایم برای پاسخ‌های درست، واحدهای تمام‌شده و سطح‌های جدید.';
+
+  @override
+  String get studyMusic => 'موسیقی تمرکز';
+
+  @override
+  String get studyMusicHint =>
+      'موسیقی لوفای ملایم هنگام تمرین. هنگام پخش صوت لیسنینگ و وقتی صحبت می‌کنید مکث می‌کند.';
+
+  @override
+  String get reminderChannel => 'یادآورهای مطالعه';
+
+  @override
+  String get reminderChannelHint =>
+      'روزی یک یادآوری، در ساعتی که انتخاب کرده‌اید.';
+
+  @override
+  String get reminderTitle => 'جلسهٔ TOEFL شما آماده است';
+
+  @override
+  String reminderBody(String duration) {
+    return 'یک جلسهٔ $duration امروز، و همچنان پیشرفت می‌کنید.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'رشتهٔ $count روزهٔ خود را حفظ کنید: یک جلسهٔ کوتاه کافی است.',
+      one: 'رشتهٔ $count روزهٔ خود را حفظ کنید: یک جلسهٔ کوتاه کافی است.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days روز تا آزمون: جلسهٔ امروز آماده است.',
+      one: 'آزمون فرداست: جلسهٔ امروز آماده است.',
+      zero: 'روز آزمون: یک مرور سبک کافی است. موفق باشید!',
+    );
+    return '$_temp0';
+  }
 }

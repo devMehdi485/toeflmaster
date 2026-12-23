@@ -298,9 +298,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get planDone => 'प्लान पूरा हुआ। अपने नए नतीजों से नया प्लान बनाएँ।';
 
   @override
-  String get continueToday => 'आज का अभ्यास जारी रखें';
-
-  @override
   String get newPlan => 'नया प्लान बनाएँ';
 
   @override
@@ -858,10 +855,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reminderTime => 'रोज़ाना अभ्यास रिमाइंडर';
 
   @override
-  String get reminderNote =>
-      'अगले वर्ज़न के लिए सेव किया गया: अभी कोई रिमाइंडर नहीं भेजा जाता।';
-
-  @override
   String get explanationsInEnglish => 'व्याख्याएँ अंग्रेज़ी में दिखाएँ';
 
   @override
@@ -956,10 +949,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionSave => 'सेव करें';
 
   @override
-  String get packStandard => 'स्टैंडर्ड';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'कॉम्पैक्ट';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'TOEFL iBT के लिए आपका अपना कोच';
@@ -1529,4 +1522,368 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get micStarting => 'माइक्रोफ़ोन चालू हो रहा है…';
+
+  @override
+  String get sessionTitle => 'आज का सेशन';
+
+  @override
+  String sessionStart(String duration) {
+    return '$duration का सेशन शुरू करें';
+  }
+
+  @override
+  String get sessionAgain => 'एक और सेशन';
+
+  @override
+  String get sessionSheetTitle => 'आपके पास कितना समय है?';
+
+  @override
+  String get sessionSheetHint =>
+      'सेशन आपके समय के हिसाब से ढल जाता है। आपकी पसंद अगली बार के लिए सेव रहती है।';
+
+  @override
+  String get sessionFlash => 'झटपट';
+
+  @override
+  String get sessionStandard => 'मानक';
+
+  @override
+  String get sessionFull => 'पूरा';
+
+  @override
+  String get sessionFlashHint => 'आपकी कमज़ोरी पर 2 या 3 छोटे अभ्यास';
+
+  @override
+  String get sessionStandardHint =>
+      'आज के कौशल का एक पूरा मॉड्यूल, फिर तेज़ दोहराव';
+
+  @override
+  String get sessionFullHint =>
+      'परीक्षा के दिन जैसे समयबद्ध मॉड्यूल, साथ में एक राइटिंग या स्पीकिंग टास्क';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count अभ्यास',
+      one: '$count अभ्यास',
+    );
+    return '$_temp0 • लगभग $minutes मिनट';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'आपके प्लान के दिन $day के आधार पर: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'सेशन पूरा हुआ';
+
+  @override
+  String get sessionXpPending =>
+      'राइटिंग और स्पीकिंग जवाबों के XP फ़ीडबैक तैयार होने पर जुड़ेंगे।';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours घंटा';
+  }
+
+  @override
+  String get planTaskOnly => 'सिर्फ़ आज का अभ्यास';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'परीक्षा में $days दिन बाकी',
+      one: 'परीक्षा कल है',
+      zero: 'परीक्षा आज है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'इंटेंसिव मोड';
+
+  @override
+  String get intensiveNote =>
+      'इंटेंसिव मोड: परीक्षा के दिन की तरह हर अभ्यास समयबद्ध है।';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'लेवल $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return 'लेवल $level तक $xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$tier तक $xp XP';
+  }
+
+  @override
+  String get goalTitle => 'आज का लक्ष्य';
+
+  @override
+  String get goalReached => 'आज का लक्ष्य पूरा';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return 'आज $xp / $goal XP';
+  }
+
+  @override
+  String get tierFoundations => 'बुनियाद';
+
+  @override
+  String get tierIntermediate => 'मध्यम';
+
+  @override
+  String get tierAdvanced => 'उन्नत';
+
+  @override
+  String get tierExpert => 'विशेषज्ञ';
+
+  @override
+  String get tierMastery => 'महारत';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, महारत का स्तर $index / 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'पहले कदम';
+
+  @override
+  String get badgeFirstStepsHint => 'अपना पहला अभ्यास पूरा करें।';
+
+  @override
+  String get badgeDiagnostic => 'शुरुआती बिंदु';
+
+  @override
+  String get badgeDiagnosticHint => 'डायग्नोस्टिक टेस्ट पूरा करें।';
+
+  @override
+  String get badgeAllSkills => 'हरफ़नमौला';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'चारों कौशलों में से हर एक का कम से कम एक बार अभ्यास करें।';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'लगातार $count दिन',
+      one: 'लगातार $count दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'लगातार $count दिन अभ्यास करें। हफ़्ते में एक दिन आराम से सिलसिला नहीं टूटता।',
+      one:
+          'लगातार $count दिन अभ्यास करें। हफ़्ते में एक दिन आराम से सिलसिला नहीं टूटता।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'बेदाग़';
+
+  @override
+  String get badgeFlawlessHint =>
+      'कम से कम 5 अंकों वाले अभ्यास में सारे अंक पाएँ।';
+
+  @override
+  String get badgeCoached => 'कोच की 10 समीक्षाएँ';
+
+  @override
+  String get badgeCoachedHint =>
+      'फ़ीडबैक के लिए राइटिंग या स्पीकिंग के 10 जवाब भेजें।';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'कुल $xp XP कमाएँ।';
+  }
+
+  @override
+  String get badgeAdvanced => 'उन्नत स्तर';
+
+  @override
+  String get badgeAdvancedHint => 'किसी एक कौशल में “उन्नत” स्तर तक पहुँचें।';
+
+  @override
+  String get badgeMastery => 'पूरी महारत';
+
+  @override
+  String get badgeMasteryHint => 'किसी एक कौशल में “महारत” स्तर तक पहुँचें।';
+
+  @override
+  String badgeBand(String band) {
+    return 'बैंड $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'कुल अनुमानित स्कोर $band तक पहुँचाएँ।';
+  }
+
+  @override
+  String get badgeGoal => 'नियमित हफ़्ता';
+
+  @override
+  String get badgeGoalHint =>
+      '7 अलग-अलग दिनों में अपना दैनिक लक्ष्य पूरा करें।';
+
+  @override
+  String get badgeEarned => 'मिल गया';
+
+  @override
+  String get badgeLocked => 'अभी नहीं मिला';
+
+  @override
+  String get badgesTitle => 'बैज';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$total में से $count';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'लेवल $level हासिल';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'नियमित मेहनत रंग लाती है। कठिन अभ्यासों से ज़्यादा XP मिलते हैं।';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '$tier स्तर हासिल';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: महारत में एक स्तर ऊपर।';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return 'आज $xp XP। अपना सिलसिला जारी रखने के लिए कल फिर आएँ।';
+  }
+
+  @override
+  String get rewardAlso => 'यह भी मिला';
+
+  @override
+  String get studyHeader => 'पढ़ाई';
+
+  @override
+  String get examDate => 'परीक्षा की तारीख़';
+
+  @override
+  String get examDateHint =>
+      'तय नहीं। परीक्षा से दो हफ़्ते पहले सेशन इंटेंसिव मोड में चले जाते हैं।';
+
+  @override
+  String get examDateClear => 'परीक्षा की तारीख़ हटाएँ';
+
+  @override
+  String get sessionLengthSetting => 'सेशन की सामान्य अवधि';
+
+  @override
+  String reminderHint(String time) {
+    return 'जिन दिनों अभी पढ़ाई नहीं हुई हो, उन दिनों $time पर एक सूचना।';
+  }
+
+  @override
+  String get reminderAt => 'रिमाइंडर का समय';
+
+  @override
+  String get soundHeader => 'आवाज़';
+
+  @override
+  String get soundEffects => 'साउंड इफ़ेक्ट';
+
+  @override
+  String get soundEffectsHint =>
+      'सही जवाबों, पूरे हुए मॉड्यूल और नए लेवल के लिए हल्की आवाज़ें।';
+
+  @override
+  String get studyMusic => 'फ़ोकस म्यूज़िक';
+
+  @override
+  String get studyMusicHint =>
+      'अभ्यास के दौरान हल्का लो-फ़ाई संगीत। लिसनिंग ऑडियो के दौरान और बोलते समय यह रुक जाता है।';
+
+  @override
+  String get reminderChannel => 'पढ़ाई के रिमाइंडर';
+
+  @override
+  String get reminderChannelHint => 'आपके चुने हुए समय पर रोज़ एक रिमाइंडर।';
+
+  @override
+  String get reminderTitle => 'आपका TOEFL सेशन तैयार है';
+
+  @override
+  String reminderBody(String duration) {
+    return 'आज $duration का सेशन, और प्रगति जारी।';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अपना $count दिन का सिलसिला बनाए रखें: एक छोटा सेशन काफ़ी है।',
+      one: 'अपना $count दिन का सिलसिला बनाए रखें: एक छोटा सेशन काफ़ी है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'परीक्षा में $days दिन बाकी: आज का सेशन तैयार है।',
+      one: 'परीक्षा कल है: आज का सेशन तैयार है।',
+      zero: 'परीक्षा का दिन: हल्का दोहराव काफ़ी है। शुभकामनाएँ!',
+    );
+    return '$_temp0';
+  }
 }

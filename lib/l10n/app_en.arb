@@ -363,10 +363,6 @@
   "@planDone": {
     "description": "Shown when every day of the 7-day plan is done."
   },
-  "continueToday": "Continue Today's Session",
-  "@continueToday": {
-    "description": "Button label: keep it short (about 20 characters). Continues today's study session."
-  },
   "newPlan": "Generate a New Plan",
   "@newPlan": {
     "description": "Button label: keep it short (about 20 characters). Creates a new 7-day plan."
@@ -1146,10 +1142,6 @@
   "@reminderTime": {
     "description": "Settings row: time of the daily study reminder."
   },
-  "reminderNote": "Saved for a later version: reminders are not sent yet.",
-  "@reminderNote": {
-    "description": "Note under the reminder setting."
-  },
   "explanationsInEnglish": "Explanations in English",
   "@explanationsInEnglish": {
     "description": "Settings switch (title)."
@@ -1278,13 +1270,13 @@
   "@actionSave": {
     "description": "Button label: keep it short (about 20 characters). Saves."
   },
-  "packStandard": "Standard",
+  "packStandard": "Coach Mehdi",
   "@packStandard": {
-    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+    "description": "Name of the larger offline analysis pack (best feedback). A coach's name: write \"Coach Mehdi\" exactly like this in every language. Never name the underlying AI model."
   },
-  "packCompact": "Compact",
+  "packCompact": "Coach Aaron",
   "@packCompact": {
-    "description": "Offline analysis pack (downloadable on-device engine). Never name the underlying AI model."
+    "description": "Name of the lighter offline analysis pack. A coach's name: write \"Coach Aaron\" exactly like this in every language. Never name the underlying AI model."
   },
   "loginTagline": "Your personal coach for the TOEFL iBT",
   "@loginTagline": {
@@ -1926,5 +1918,506 @@
   "micStarting": "Starting the microphone…",
   "@micStarting": {
     "description": "Speaking tasks: shown while speech recognition starts, before the learner can speak."
+  },
+  "sessionTitle": "Today's Session",
+  "@sessionTitle": {
+    "description": "Title of the home card and of the screen of the daily session, which adapts to the time the learner has."
+  },
+  "sessionStart": "Start a {duration} Session",
+  "@sessionStart": {
+    "description": "Button label: keep it short (about 20 characters). Opens the daily session. {duration} is a length such as '30 min' or '1 h'.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAgain": "Another Session",
+  "@sessionAgain": {
+    "description": "Button label: keep it short (about 20 characters). Starts one more daily session after one was already done today."
+  },
+  "sessionSheetTitle": "How much time do you have?",
+  "@sessionSheetTitle": {
+    "description": "Title of the sheet that asks how long the daily session should be (10 min, 30 min or 1 h)."
+  },
+  "sessionSheetHint": "The session adapts to your time. Your choice is kept for next time.",
+  "@sessionSheetHint": {
+    "description": "Under the question about the time available."
+  },
+  "sessionFlash": "Flash",
+  "@sessionFlash": {
+    "description": "Name of the 10-minute session format: short and intensive. One word if possible."
+  },
+  "sessionStandard": "Standard",
+  "@sessionStandard": {
+    "description": "Name of the 30-minute session format. One word if possible."
+  },
+  "sessionFull": "Complete",
+  "@sessionFull": {
+    "description": "Name of the 1-hour session format: full modules, like the real test. One word if possible (agrees with 'session' if your language needs it)."
+  },
+  "sessionFlashHint": "2 or 3 short exercises on your weak point",
+  "@sessionFlashHint": {
+    "description": "Description of the 10-minute 'Flash' session, under its name."
+  },
+  "sessionStandardHint": "A full module on today's skill, then quick review",
+  "@sessionStandardHint": {
+    "description": "Description of the 30-minute 'Standard' session, under its name."
+  },
+  "sessionFullHint": "Timed modules as on test day, with a Writing or Speaking task",
+  "@sessionFullHint": {
+    "description": "Description of the 1-hour 'Complete' session. Writing and Speaking are skill names: write them as in the rest of the app."
+  },
+  "sessionLength": "{count, plural, =1{1 exercise} other{{count} exercises}} • about {minutes} min",
+  "@sessionLength": {
+    "description": "Size of the daily session before it starts. {count} is the number of exercises, {minutes} a number of minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFromPlan": "Built from day {day} of your plan: {skill}",
+  "@sessionFromPlan": {
+    "description": "The daily session follows the 7-day plan. {day} is 1 to 7; {skill} is a skill name.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDoneTitle": "Session complete",
+  "@sessionDoneTitle": {
+    "description": "Title of the screen at the end of the daily session."
+  },
+  "sessionXpPending": "The XP for your Writing and Speaking answers is added when their feedback is ready.",
+  "@sessionXpPending": {
+    "description": "End of the daily session: Writing and Speaking answers are still being analysed, so their experience points (XP) come later."
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "description": "A short length in minutes, such as '10 min'. Use your language's abbreviation.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "description": "A length in hours, such as '1 h'. Use your language's abbreviation.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "planTaskOnly": "Only Today's Exercise",
+  "@planTaskOnly": {
+    "description": "Button label: keep it short (about 20 characters). In the 7-day plan card: does only the plan's exercise for the day, instead of the full daily session."
+  },
+  "examIn": "{days, plural, =0{Exam today} =1{Exam tomorrow} other{Exam in {days} days}}",
+  "@examIn": {
+    "description": "Countdown to the learner's TOEFL exam date, in a small pill.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "intensiveMode": "Intensive mode",
+  "@intensiveMode": {
+    "description": "Short label: within two weeks of the exam, every exercise is timed."
+  },
+  "intensiveNote": "Intensive mode: every exercise is timed, as on test day.",
+  "@intensiveNote": {
+    "description": "Shown within two weeks of the exam date."
+  },
+  "xpEarned": "+{xp} XP",
+  "@xpEarned": {
+    "description": "Experience points just earned, such as '+45 XP'. 'XP' (experience points) may be kept or replaced by your language's usual abbreviation.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpValue": "{xp} XP",
+  "@xpValue": {
+    "description": "An amount of experience points, such as '320 XP'. Use the same abbreviation as in '+{xp} XP'.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpLevel": "Level {level}",
+  "@xpLevel": {
+    "description": "The learner's overall level, earned with experience points (XP). Not the difficulty of an exercise.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToNext": "{xp} XP to level {level}",
+  "@xpToNext": {
+    "description": "Experience points still needed to reach the next overall level.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToTier": "{xp} XP to {tier}",
+  "@xpToTier": {
+    "description": "Experience points still needed in a skill to reach its next mastery tier. {tier} is a tier name, such as Advanced.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTitle": "Daily goal",
+  "@goalTitle": {
+    "description": "The day's experience-point goal, which follows the session length chosen (10, 30 or 60 minutes)."
+  },
+  "goalReached": "Daily goal reached",
+  "@goalReached": {
+    "description": "The day's experience-point goal is reached. Also the title of the small celebration."
+  },
+  "goalProgress": "{xp} / {goal} XP today",
+  "@goalProgress": {
+    "description": "Experience points earned today against the daily goal.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "tierFoundations": "Foundations",
+  "@tierFoundations": {
+    "description": "Mastery tier 1 of 5 in a skill, earned with practice. Sober, academic tone; 1 or 2 words."
+  },
+  "tierIntermediate": "Intermediate",
+  "@tierIntermediate": {
+    "description": "Mastery tier 2 of 5 in a skill. 1 or 2 words."
+  },
+  "tierAdvanced": "Advanced",
+  "@tierAdvanced": {
+    "description": "Mastery tier 3 of 5 in a skill. 1 or 2 words."
+  },
+  "tierExpert": "Expert",
+  "@tierExpert": {
+    "description": "Mastery tier 4 of 5 in a skill. 1 or 2 words."
+  },
+  "tierMastery": "Mastery",
+  "@tierMastery": {
+    "description": "Mastery tier 5 of 5, the highest, in a skill. 1 or 2 words."
+  },
+  "tierSemantics": "{tier}, mastery tier {index} of 5",
+  "@tierSemantics": {
+    "description": "Screen reader text for the tier pips. {tier} is a tier name; {index} is 1 to 5.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeFirstSteps": "First Steps",
+  "@badgeFirstSteps": {
+    "description": "Badge name. Sober, academic tone, 1 to 3 words."
+  },
+  "badgeFirstStepsHint": "Finish your first exercise.",
+  "@badgeFirstStepsHint": {
+    "description": "How to earn the 'First Steps' badge."
+  },
+  "badgeDiagnostic": "Starting Point",
+  "@badgeDiagnostic": {
+    "description": "Badge name: the diagnostic test was done. 1 to 3 words."
+  },
+  "badgeDiagnosticHint": "Complete the diagnostic test.",
+  "@badgeDiagnosticHint": {
+    "description": "How to earn the 'Starting Point' badge."
+  },
+  "badgeAllSkills": "All-Rounder",
+  "@badgeAllSkills": {
+    "description": "Badge name: all four skills were practised. 1 to 3 words, gender-neutral."
+  },
+  "badgeAllSkillsHint": "Practise each of the four skills at least once.",
+  "@badgeAllSkillsHint": {
+    "description": "How to earn the 'All-Rounder' badge."
+  },
+  "badgeStreak": "{count, plural, =1{1-Day Streak} other{{count}-Day Streak}}",
+  "@badgeStreak": {
+    "description": "Badge name: studied {count} days in a row (3, 7 or 30).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeStreakHint": "{count, plural, =1{Study 1 day in a row. One rest day a week does not break a streak.} other{Study {count} days in a row. One rest day a week does not break a streak.}}",
+  "@badgeStreakHint": {
+    "description": "How to earn a streak badge. {count} is 3, 7 or 30.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeFlawless": "Flawless",
+  "@badgeFlawless": {
+    "description": "Badge name: every point on one exercise. 1 to 3 words."
+  },
+  "badgeFlawlessHint": "Get every point on an exercise worth at least 5 points.",
+  "@badgeFlawlessHint": {
+    "description": "How to earn the 'Flawless' badge."
+  },
+  "badgeCoached": "10 Coach Reviews",
+  "@badgeCoached": {
+    "description": "Badge name: 10 Writing or Speaking answers were sent for feedback."
+  },
+  "badgeCoachedHint": "Send 10 Writing or Speaking answers for feedback.",
+  "@badgeCoachedHint": {
+    "description": "How to earn the '10 Coach Reviews' badge."
+  },
+  "badgeXp": "{xp} XP",
+  "@badgeXp": {
+    "description": "Badge name: total experience points, such as '1000 XP'.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeXpHint": "Earn {xp} XP in total.",
+  "@badgeXpHint": {
+    "description": "How to earn an experience-point badge.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeAdvanced": "Advanced Tier",
+  "@badgeAdvanced": {
+    "description": "Badge name: the Advanced mastery tier in one skill. Use the same word as the tier name."
+  },
+  "badgeAdvancedHint": "Reach the Advanced tier in one skill.",
+  "@badgeAdvancedHint": {
+    "description": "How to earn the 'Advanced Tier' badge. Use the tier name as written for the tiers."
+  },
+  "badgeMastery": "Full Mastery",
+  "@badgeMastery": {
+    "description": "Badge name: the Mastery tier, the highest, in one skill."
+  },
+  "badgeMasteryHint": "Reach the Mastery tier in one skill.",
+  "@badgeMasteryHint": {
+    "description": "How to earn the 'Full Mastery' badge. Use the tier name as written for the tiers."
+  },
+  "badgeBand": "Band {band}",
+  "@badgeBand": {
+    "description": "Badge name: an overall band estimate, such as 'Band 4.0'. Use the word for 'band' used elsewhere in the app.",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeBandHint": "Reach an overall estimate of {band}.",
+  "@badgeBandHint": {
+    "description": "How to earn a band badge. {band} is a score such as 4.0 (pedagogical estimate).",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeGoal": "Steady Week",
+  "@badgeGoal": {
+    "description": "Badge name: the daily goal was reached on 7 days. 1 to 3 words."
+  },
+  "badgeGoalHint": "Reach your daily goal on 7 different days.",
+  "@badgeGoalHint": {
+    "description": "How to earn the 'Steady Week' badge."
+  },
+  "badgeEarned": "Earned",
+  "@badgeEarned": {
+    "description": "State of a badge: the learner has it."
+  },
+  "badgeLocked": "Not earned yet",
+  "@badgeLocked": {
+    "description": "State of a badge: the learner does not have it yet."
+  },
+  "badgesTitle": "Badges",
+  "@badgesTitle": {
+    "description": "Heading of the badge grid on the progress screen."
+  },
+  "badgesCount": "{count} of {total}",
+  "@badgesCount": {
+    "description": "How many badges are earned out of all of them, such as '4 of 15'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardLevelTitle": "Level {level} reached",
+  "@rewardLevelTitle": {
+    "description": "Title of the small celebration for a new overall level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardLevelBody": "Steady work pays off. Harder exercises earn more XP.",
+  "@rewardLevelBody": {
+    "description": "Text under 'Level {level} reached'. Warm, adult tone."
+  },
+  "rewardTierTitle": "{tier} tier reached",
+  "@rewardTierTitle": {
+    "description": "Title of the celebration for a new mastery tier in a skill. {tier} is a tier name, such as Advanced.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardTierBody": "{skill}: you have moved up a mastery tier.",
+  "@rewardTierBody": {
+    "description": "Text under the new-tier title. {skill} is a skill name.",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardGoalBody": "{xp} XP today. Come back tomorrow to keep your streak going.",
+  "@rewardGoalBody": {
+    "description": "Text of the daily-goal celebration. Encouraging, never guilt-tripping.",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardAlso": "Also earned",
+  "@rewardAlso": {
+    "description": "Heading above the other rewards earned at the same time."
+  },
+  "studyHeader": "Study",
+  "@studyHeader": {
+    "description": "Settings heading: exam date, session length and the daily reminder."
+  },
+  "examDate": "Exam date",
+  "@examDate": {
+    "description": "Settings: the date of the learner's TOEFL exam. Also the title of the date picker."
+  },
+  "examDateHint": "Not set. Within two weeks of the exam, sessions switch to intensive mode.",
+  "@examDateHint": {
+    "description": "Settings, under 'Exam date' when no date is set."
+  },
+  "examDateClear": "Remove the exam date",
+  "@examDateClear": {
+    "description": "Tooltip of the button that clears the exam date."
+  },
+  "sessionLengthSetting": "Usual session length",
+  "@sessionLengthSetting": {
+    "description": "Settings: the length preselected for the daily session (10 min, 30 min or 1 h)."
+  },
+  "reminderHint": "A notification at {time} on days you have not studied yet.",
+  "@reminderHint": {
+    "description": "Settings, under the daily reminder switch. {time} is a time of day, such as 19:00.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderAt": "Reminder time",
+  "@reminderAt": {
+    "description": "Settings: the time of day of the daily reminder."
+  },
+  "soundHeader": "Sound",
+  "@soundHeader": {
+    "description": "Settings heading: sound effects and study music."
+  },
+  "soundEffects": "Sound effects",
+  "@soundEffects": {
+    "description": "Settings switch: short interface sounds."
+  },
+  "soundEffectsHint": "Subtle sounds for right answers, finished modules and new levels.",
+  "@soundEffectsHint": {
+    "description": "Settings, under the sound effects switch."
+  },
+  "studyMusic": "Focus music",
+  "@studyMusic": {
+    "description": "Settings switch: calm background music while studying."
+  },
+  "studyMusicHint": "Light lo-fi music during exercises. It pauses for listening audio and while you speak.",
+  "@studyMusicHint": {
+    "description": "Settings, under the focus music switch. 'Lo-fi' is a music style; keep the usual word."
+  },
+  "reminderChannel": "Study reminders",
+  "@reminderChannel": {
+    "description": "Name of the Android notification category, shown in the phone's settings."
+  },
+  "reminderChannelHint": "One reminder a day, at the time you chose.",
+  "@reminderChannelHint": {
+    "description": "Description of the Android notification category."
+  },
+  "reminderTitle": "Your TOEFL session is ready",
+  "@reminderTitle": {
+    "description": "Title of the daily study reminder notification. Keep 'TOEFL'."
+  },
+  "reminderBody": "A {duration} session today keeps you moving forward.",
+  "@reminderBody": {
+    "description": "Text of the daily reminder. {duration} is a length such as '30 min'. Encouraging, never guilt-tripping.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyStreak": "{count, plural, =1{Keep your 1-day streak going: a short session is enough.} other{Keep your {count}-day streak going: a short session is enough.}}",
+  "@reminderBodyStreak": {
+    "description": "Text of the daily reminder when the learner has a study streak of {count} days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderBodyExam": "{days, plural, =0{Exam day: a light review is enough. Good luck!} =1{Exam tomorrow: today's session is ready.} other{Exam in {days} days: today's session is ready.}}",
+  "@reminderBodyExam": {
+    "description": "Text of the daily reminder in the two weeks before the exam.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

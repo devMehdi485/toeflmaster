@@ -4,7 +4,9 @@
     "planFreeName",
     "planPassName",
     "signInDev",
-    "cefrLevel"
+    "cefrLevel",
+    "packStandard",
+    "packCompact"
   ],
   "fr": [
     "navStats",
@@ -18,21 +20,26 @@
     "diagnosticTitle",
     "versionLabel",
     "moduleLabel",
-    "packStandard",
-    "packCompact",
-    "notificationsTitle"
+    "notificationsTitle",
+    "sessionFlash",
+    "sessionStandard",
+    "minutesShort",
+    "tierExpert",
+    "badgesTitle"
   ],
   "es": [
     "skillReading",
     "skillListening",
     "skillWriting",
-    "skillSpeaking"
+    "skillSpeaking",
+    "minutesShort"
   ],
   "pt": [
     "skillReading",
     "skillListening",
     "skillWriting",
-    "skillSpeaking"
+    "skillSpeaking",
+    "minutesShort"
   ],
   "de": [
     "skillReading",
@@ -42,8 +49,9 @@
     "blockerArgumentation",
     "pauseAudio",
     "versionLabel",
-    "packStandard",
-    "languageSystem"
+    "languageSystem",
+    "sessionStandard",
+    "xpLevel"
   ],
   "it": [
     "navHome",
@@ -51,7 +59,8 @@
     "skillListening",
     "skillWriting",
     "skillSpeaking",
-    "packStandard"
+    "sessionStandard",
+    "minutesShort"
   ],
   "tr": [
     "skillReading",
@@ -66,13 +75,16 @@
     "skillSpeaking",
     "levelN",
     "targetBand",
-    "itemOf"
+    "itemOf",
+    "xpLevel",
+    "badgeBand"
   ],
   "vi": [
     "skillReading",
     "skillListening",
     "skillWriting",
     "skillSpeaking",
-    "moduleLabel"
+    "moduleLabel",
+    "badgeBand"
   ]
 }

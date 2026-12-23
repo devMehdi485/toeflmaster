@@ -284,9 +284,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planDone => '플랜을 완료했어요. 최근 결과로 새 플랜을 만들어 보세요.';
 
   @override
-  String get continueToday => '오늘 학습 이어 하기';
-
-  @override
   String get newPlan => '새 플랜 만들기';
 
   @override
@@ -827,9 +824,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reminderTime => '매일 학습 알림';
 
   @override
-  String get reminderNote => '다음 버전에서 쓰도록 저장돼요. 아직 알림은 보내지 않아요.';
-
-  @override
   String get explanationsInEnglish => '해설을 영어로 보기';
 
   @override
@@ -921,10 +915,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionSave => '저장';
 
   @override
-  String get packStandard => '스탠다드';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => '컴팩트';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'TOEFL iBT를 위한 나만의 코치';
@@ -1454,4 +1448,350 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get micStarting => '마이크를 준비하고 있어요…';
+
+  @override
+  String get sessionTitle => '오늘의 세션';
+
+  @override
+  String sessionStart(String duration) {
+    return '$duration 세션 시작';
+  }
+
+  @override
+  String get sessionAgain => '세션 한 번 더';
+
+  @override
+  String get sessionSheetTitle => '시간이 얼마나 있나요?';
+
+  @override
+  String get sessionSheetHint => '세션이 시간에 맞춰 조정돼요. 선택한 시간은 다음에도 그대로 적용돼요.';
+
+  @override
+  String get sessionFlash => '퀵';
+
+  @override
+  String get sessionStandard => '기본';
+
+  @override
+  String get sessionFull => '풀 코스';
+
+  @override
+  String get sessionFlashHint => '약점을 겨냥한 짧은 연습 2~3개';
+
+  @override
+  String get sessionStandardHint => '오늘의 영역 모듈 하나를 끝까지, 그다음 짧은 복습';
+
+  @override
+  String get sessionFullHint => '실전처럼 시간을 재는 모듈과 라이팅 또는 스피킹 과제 하나';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '연습 $count개',
+    );
+    return '$_temp0 • 약 $minutes분';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return '플랜 $day일 차 기준: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => '세션 완료';
+
+  @override
+  String get sessionXpPending => '라이팅·스피킹 답안의 XP는 피드백이 준비되면 더해져요.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours시간';
+  }
+
+  @override
+  String get planTaskOnly => '오늘의 연습만';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '시험까지 $days일',
+      one: '내일 시험',
+      zero: '오늘 시험',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => '집중 모드';
+
+  @override
+  String get intensiveNote => '집중 모드: 실전처럼 모든 연습에 시간 제한이 있어요.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '레벨 $level까지 $xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$tier 단계까지 $xp XP';
+  }
+
+  @override
+  String get goalTitle => '오늘의 목표';
+
+  @override
+  String get goalReached => '오늘의 목표 달성';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '오늘 $xp / $goal XP';
+  }
+
+  @override
+  String get tierFoundations => '기초';
+
+  @override
+  String get tierIntermediate => '중급';
+
+  @override
+  String get tierAdvanced => '고급';
+
+  @override
+  String get tierExpert => '전문가';
+
+  @override
+  String get tierMastery => '마스터';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, 숙련 단계 $index / 5';
+  }
+
+  @override
+  String get badgeFirstSteps => '첫걸음';
+
+  @override
+  String get badgeFirstStepsHint => '첫 연습을 마쳐 보세요.';
+
+  @override
+  String get badgeDiagnostic => '출발점';
+
+  @override
+  String get badgeDiagnosticHint => '진단 테스트를 완료해 보세요.';
+
+  @override
+  String get badgeAllSkills => '올라운더';
+
+  @override
+  String get badgeAllSkillsHint => '네 영역을 각각 한 번 이상 연습해 보세요.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일 연속',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일 연속으로 공부해 보세요. 일주일에 하루 쉬어도 연속 기록은 이어져요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => '만점';
+
+  @override
+  String get badgeFlawlessHint => '5점 이상인 연습에서 만점을 받아 보세요.';
+
+  @override
+  String get badgeCoached => '코치 피드백 10회';
+
+  @override
+  String get badgeCoachedHint => '라이팅이나 스피킹 답안 10개를 제출해 피드백을 받아 보세요.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return '총 $xp XP를 모아 보세요.';
+  }
+
+  @override
+  String get badgeAdvanced => '고급 단계';
+
+  @override
+  String get badgeAdvancedHint => '한 영역에서 “고급” 단계에 도달해 보세요.';
+
+  @override
+  String get badgeMastery => '완전한 마스터';
+
+  @override
+  String get badgeMasteryHint => '한 영역에서 “마스터” 단계에 도달해 보세요.';
+
+  @override
+  String badgeBand(String band) {
+    return '밴드 $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return '종합 예상 점수 $band에 도달해 보세요.';
+  }
+
+  @override
+  String get badgeGoal => '꾸준한 한 주';
+
+  @override
+  String get badgeGoalHint => '서로 다른 7일 동안 하루 목표를 달성해 보세요.';
+
+  @override
+  String get badgeEarned => '획득';
+
+  @override
+  String get badgeLocked => '미획득';
+
+  @override
+  String get badgesTitle => '배지';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return '레벨 $level 달성';
+  }
+
+  @override
+  String get rewardLevelBody => '꾸준함이 결실을 맺고 있어요. 어려운 연습일수록 XP를 더 받아요.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '$tier 단계 달성';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: 숙련 단계가 한 단계 올랐어요.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '오늘 $xp XP. 내일도 이어서 연속 기록을 지켜 보세요.';
+  }
+
+  @override
+  String get rewardAlso => '함께 획득';
+
+  @override
+  String get studyHeader => '학습';
+
+  @override
+  String get examDate => '시험 날짜';
+
+  @override
+  String get examDateHint => '설정 안 됨. 시험 2주 전부터 세션이 집중 모드로 바뀌어요.';
+
+  @override
+  String get examDateClear => '시험 날짜 삭제';
+
+  @override
+  String get sessionLengthSetting => '평소 세션 길이';
+
+  @override
+  String reminderHint(String time) {
+    return '아직 공부하지 않은 날 $time에 알림을 보내요.';
+  }
+
+  @override
+  String get reminderAt => '알림 시간';
+
+  @override
+  String get soundHeader => '소리';
+
+  @override
+  String get soundEffects => '효과음';
+
+  @override
+  String get soundEffectsHint => '정답, 모듈 완료, 레벨 업 때 은은한 소리가 나요.';
+
+  @override
+  String get studyMusic => '집중 음악';
+
+  @override
+  String get studyMusicHint =>
+      '연습하는 동안 잔잔한 로파이 음악이 흘러요. 리스닝 음성이 나올 때와 말하는 동안에는 잠시 멈춰요.';
+
+  @override
+  String get reminderChannel => '학습 알림';
+
+  @override
+  String get reminderChannelHint => '선택한 시간에 하루 한 번 알려 드려요.';
+
+  @override
+  String get reminderTitle => '오늘의 TOEFL 세션이 준비됐어요';
+
+  @override
+  String reminderBody(String duration) {
+    return '오늘 $duration 세션으로 꾸준히 나아가요.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일 연속 기록을 이어 가세요. 짧은 세션이면 충분해요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '시험까지 $days일 남았어요. 오늘의 세션이 준비됐어요.',
+      one: '내일이 시험이에요. 오늘의 세션이 준비됐어요.',
+      zero: '시험 날이에요. 가볍게 복습하면 충분해요. 응원할게요!',
+    );
+    return '$_temp0';
+  }
 }

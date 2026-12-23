@@ -276,9 +276,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planDone => '计划已完成。根据最新成绩生成新计划吧。';
 
   @override
-  String get continueToday => '继续今天的学习';
-
-  @override
   String get newPlan => '生成新计划';
 
   @override
@@ -814,9 +811,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reminderTime => '每日学习提醒';
 
   @override
-  String get reminderNote => '已保存，将在后续版本中使用：目前还不会发送提醒。';
-
-  @override
   String get explanationsInEnglish => '用英文显示解析';
 
   @override
@@ -907,10 +901,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionSave => '保存';
 
   @override
-  String get packStandard => '标准版';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => '精简版';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => '你的 TOEFL iBT 私人教练';
@@ -1427,6 +1421,351 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get micStarting => '正在启动麦克风…';
+
+  @override
+  String get sessionTitle => '今日学习';
+
+  @override
+  String sessionStart(String duration) {
+    return '开始 $duration 学习';
+  }
+
+  @override
+  String get sessionAgain => '再学一次';
+
+  @override
+  String get sessionSheetTitle => '你有多少时间？';
+
+  @override
+  String get sessionSheetHint => '学习内容会按你的时间调整。你的选择会保留到下次。';
+
+  @override
+  String get sessionFlash => '快速';
+
+  @override
+  String get sessionStandard => '标准';
+
+  @override
+  String get sessionFull => '完整';
+
+  @override
+  String get sessionFlashHint => '针对薄弱点的 2 到 3 道短练习';
+
+  @override
+  String get sessionStandardHint => '今日技能的一个完整模块，再加快速复习';
+
+  @override
+  String get sessionFullHint => '像考试当天一样计时的模块，外加一项写作或口语任务';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 道练习',
+    );
+    return '$_temp0 • 约 $minutes 分钟';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return '根据计划第 $day 天安排：$skill';
+  }
+
+  @override
+  String get sessionDoneTitle => '本次学习完成';
+
+  @override
+  String get sessionXpPending => '写作和口语回答的 XP 会在反馈生成后计入。';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get planTaskOnly => '只做今日计划练习';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '距考试还有 $days 天',
+      one: '明天考试',
+      zero: '今天考试',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => '冲刺模式';
+
+  @override
+  String get intensiveNote => '冲刺模式：每项练习都计时，和考试当天一样。';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '距等级 $level 还差 $xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '距“$tier”还差 $xp XP';
+  }
+
+  @override
+  String get goalTitle => '每日目标';
+
+  @override
+  String get goalReached => '已完成每日目标';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '今日 $xp / $goal XP';
+  }
+
+  @override
+  String get tierFoundations => '基础';
+
+  @override
+  String get tierIntermediate => '中级';
+
+  @override
+  String get tierAdvanced => '高级';
+
+  @override
+  String get tierExpert => '专家';
+
+  @override
+  String get tierMastery => '精通';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier，掌握阶段 $index/5';
+  }
+
+  @override
+  String get badgeFirstSteps => '第一步';
+
+  @override
+  String get badgeFirstStepsHint => '完成你的第一项练习。';
+
+  @override
+  String get badgeDiagnostic => '起点';
+
+  @override
+  String get badgeDiagnosticHint => '完成诊断测试。';
+
+  @override
+  String get badgeAllSkills => '全面发展';
+
+  @override
+  String get badgeAllSkillsHint => '四项技能各练习至少一次。';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续 $count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续学习 $count 天。每周休息一天不会中断连续记录。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => '满分';
+
+  @override
+  String get badgeFlawlessHint => '在一项不少于 5 分的练习中拿到满分。';
+
+  @override
+  String get badgeCoached => '10 次教练点评';
+
+  @override
+  String get badgeCoachedHint => '提交 10 份写作或口语回答以获得反馈。';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return '累计获得 $xp XP。';
+  }
+
+  @override
+  String get badgeAdvanced => '高级阶段';
+
+  @override
+  String get badgeAdvancedHint => '在任意一项技能中达到“高级”阶段。';
+
+  @override
+  String get badgeMastery => '完全精通';
+
+  @override
+  String get badgeMasteryHint => '在任意一项技能中达到“精通”阶段。';
+
+  @override
+  String badgeBand(String band) {
+    return '$band 分';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return '整体估分达到 $band。';
+  }
+
+  @override
+  String get badgeGoal => '稳定一周';
+
+  @override
+  String get badgeGoalHint => '在 7 个不同的日子完成每日目标。';
+
+  @override
+  String get badgeEarned => '已获得';
+
+  @override
+  String get badgeLocked => '尚未获得';
+
+  @override
+  String get badgesTitle => '徽章';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return '达到等级 $level';
+  }
+
+  @override
+  String get rewardLevelBody => '坚持就有回报。越难的练习，获得的 XP 越多。';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '达到“$tier”阶段';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill：你的掌握阶段提升了一级。';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '今天获得 $xp XP。明天继续，保持连续记录。';
+  }
+
+  @override
+  String get rewardAlso => '同时获得';
+
+  @override
+  String get studyHeader => '学习';
+
+  @override
+  String get examDate => '考试日期';
+
+  @override
+  String get examDateHint => '未设置。考前两周内，学习会自动切换到冲刺模式。';
+
+  @override
+  String get examDateClear => '删除考试日期';
+
+  @override
+  String get sessionLengthSetting => '常用学习时长';
+
+  @override
+  String reminderHint(String time) {
+    return '当天还没学习时，于 $time 发送通知。';
+  }
+
+  @override
+  String get reminderAt => '提醒时间';
+
+  @override
+  String get soundHeader => '声音';
+
+  @override
+  String get soundEffects => '音效';
+
+  @override
+  String get soundEffectsHint => '答对、完成模块和升级时播放轻柔的提示音。';
+
+  @override
+  String get studyMusic => '专注音乐';
+
+  @override
+  String get studyMusicHint => '练习时播放轻柔的 lo-fi 音乐。播放听力音频和你说话时会暂停。';
+
+  @override
+  String get reminderChannel => '学习提醒';
+
+  @override
+  String get reminderChannelHint => '每天在你选择的时间提醒一次。';
+
+  @override
+  String get reminderTitle => '你的 TOEFL 学习已准备好';
+
+  @override
+  String reminderBody(String duration) {
+    return '今天学习 $duration，保持进步。';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '保持连续 $count 天的记录：短短一次学习就够了。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '距考试还有 $days 天：今天的学习已准备好。',
+      one: '明天考试：今天的学习已准备好。',
+      zero: '考试日：轻松复习一下就好。祝你好运！',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1698,9 +2037,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get planDone => '計畫已完成。根據最新成績產生新計畫吧。';
-
-  @override
-  String get continueToday => '繼續今天的學習';
 
   @override
   String get newPlan => '產生新計畫';
@@ -2238,9 +2574,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get reminderTime => '每日學習提醒';
 
   @override
-  String get reminderNote => '已儲存，將在之後的版本使用：目前還不會傳送提醒。';
-
-  @override
   String get explanationsInEnglish => '用英文顯示詳解';
 
   @override
@@ -2331,10 +2664,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get actionSave => '儲存';
 
   @override
-  String get packStandard => '標準版';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => '精簡版';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => '你的 TOEFL iBT 私人教練';
@@ -2851,4 +3184,349 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get micStarting => '正在啟動麥克風…';
+
+  @override
+  String get sessionTitle => '今日學習';
+
+  @override
+  String sessionStart(String duration) {
+    return '開始 $duration 學習';
+  }
+
+  @override
+  String get sessionAgain => '再學一次';
+
+  @override
+  String get sessionSheetTitle => '你有多少時間？';
+
+  @override
+  String get sessionSheetHint => '學習內容會依你的時間調整。你的選擇會保留到下次。';
+
+  @override
+  String get sessionFlash => '快速';
+
+  @override
+  String get sessionStandard => '標準';
+
+  @override
+  String get sessionFull => '完整';
+
+  @override
+  String get sessionFlashHint => '針對弱點的 2 到 3 題短練習';
+
+  @override
+  String get sessionStandardHint => '今日技能的一個完整模組，再加上快速複習';
+
+  @override
+  String get sessionFullHint => '像考試當天一樣計時的模組，外加一項寫作或口說任務';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 題練習',
+    );
+    return '$_temp0 • 約 $minutes 分鐘';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return '依照計畫第 $day 天安排：$skill';
+  }
+
+  @override
+  String get sessionDoneTitle => '本次學習完成';
+
+  @override
+  String get sessionXpPending => '寫作和口說回答的 XP 會在回饋產生後計入。';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String get planTaskOnly => '只做今日計畫練習';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '距離考試還有 $days 天',
+      one: '明天考試',
+      zero: '今天考試',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => '衝刺模式';
+
+  @override
+  String get intensiveNote => '衝刺模式：每項練習都計時，和考試當天一樣。';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return '等級 $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '距離等級 $level 還差 $xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '距離「$tier」還差 $xp XP';
+  }
+
+  @override
+  String get goalTitle => '每日目標';
+
+  @override
+  String get goalReached => '已達成每日目標';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '今日 $xp / $goal XP';
+  }
+
+  @override
+  String get tierFoundations => '基礎';
+
+  @override
+  String get tierIntermediate => '中級';
+
+  @override
+  String get tierAdvanced => '高級';
+
+  @override
+  String get tierExpert => '專家';
+
+  @override
+  String get tierMastery => '精通';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier，掌握階段 $index/5';
+  }
+
+  @override
+  String get badgeFirstSteps => '第一步';
+
+  @override
+  String get badgeFirstStepsHint => '完成你的第一項練習。';
+
+  @override
+  String get badgeDiagnostic => '起點';
+
+  @override
+  String get badgeDiagnosticHint => '完成診斷測驗。';
+
+  @override
+  String get badgeAllSkills => '全面發展';
+
+  @override
+  String get badgeAllSkillsHint => '四項技能各練習至少一次。';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '連續 $count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '連續學習 $count 天。每週休息一天不會中斷連續紀錄。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => '滿分';
+
+  @override
+  String get badgeFlawlessHint => '在一項不少於 5 分的練習中拿到滿分。';
+
+  @override
+  String get badgeCoached => '10 次教練講評';
+
+  @override
+  String get badgeCoachedHint => '提交 10 份寫作或口說回答以取得回饋。';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return '累計獲得 $xp XP。';
+  }
+
+  @override
+  String get badgeAdvanced => '高級階段';
+
+  @override
+  String get badgeAdvancedHint => '在任一項技能中達到「高級」階段。';
+
+  @override
+  String get badgeMastery => '完全精通';
+
+  @override
+  String get badgeMasteryHint => '在任一項技能中達到「精通」階段。';
+
+  @override
+  String badgeBand(String band) {
+    return '$band 分';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return '整體估分達到 $band。';
+  }
+
+  @override
+  String get badgeGoal => '穩定的一週';
+
+  @override
+  String get badgeGoalHint => '在 7 個不同的日子達成每日目標。';
+
+  @override
+  String get badgeEarned => '已獲得';
+
+  @override
+  String get badgeLocked => '尚未獲得';
+
+  @override
+  String get badgesTitle => '徽章';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return '達到等級 $level';
+  }
+
+  @override
+  String get rewardLevelBody => '持之以恆就有回報。越難的練習，獲得的 XP 越多。';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '達到「$tier」階段';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill：你的掌握階段提升了一級。';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '今天獲得 $xp XP。明天繼續，保持連續紀錄。';
+  }
+
+  @override
+  String get rewardAlso => '同時獲得';
+
+  @override
+  String get studyHeader => '學習';
+
+  @override
+  String get examDate => '考試日期';
+
+  @override
+  String get examDateHint => '尚未設定。考前兩週內，學習會自動切換到衝刺模式。';
+
+  @override
+  String get examDateClear => '刪除考試日期';
+
+  @override
+  String get sessionLengthSetting => '常用學習時長';
+
+  @override
+  String reminderHint(String time) {
+    return '當天還沒學習時，於 $time 傳送通知。';
+  }
+
+  @override
+  String get reminderAt => '提醒時間';
+
+  @override
+  String get soundHeader => '聲音';
+
+  @override
+  String get soundEffects => '音效';
+
+  @override
+  String get soundEffectsHint => '答對、完成模組和升級時播放輕柔的提示音。';
+
+  @override
+  String get studyMusic => '專注音樂';
+
+  @override
+  String get studyMusicHint => '練習時播放輕柔的 lo-fi 音樂。播放聽力音訊和你說話時會暫停。';
+
+  @override
+  String get reminderChannel => '學習提醒';
+
+  @override
+  String get reminderChannelHint => '每天在你選擇的時間提醒一次。';
+
+  @override
+  String get reminderTitle => '你的 TOEFL 學習已準備好';
+
+  @override
+  String reminderBody(String duration) {
+    return '今天學習 $duration，持續進步。';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '保持連續 $count 天的紀錄：短短一次學習就夠了。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '距離考試還有 $days 天：今天的學習已準備好。',
+      one: '明天考試：今天的學習已準備好。',
+      zero: '考試日：輕鬆複習一下就好。祝你好運！',
+    );
+    return '$_temp0';
+  }
 }

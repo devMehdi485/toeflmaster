@@ -296,9 +296,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đã hoàn thành kế hoạch. Hãy tạo kế hoạch mới từ kết quả gần nhất.';
 
   @override
-  String get continueToday => 'Tiếp tục buổi học hôm nay';
-
-  @override
   String get newPlan => 'Tạo kế hoạch mới';
 
   @override
@@ -859,10 +856,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reminderTime => 'Nhắc học hằng ngày';
 
   @override
-  String get reminderNote =>
-      'Đã lưu cho phiên bản sau: hiện chưa gửi lời nhắc.';
-
-  @override
   String get explanationsInEnglish => 'Giải thích bằng tiếng Anh';
 
   @override
@@ -957,10 +950,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionSave => 'Lưu';
 
   @override
-  String get packStandard => 'Tiêu chuẩn';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'Thu gọn';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'Gia sư riêng của bạn cho kỳ thi TOEFL iBT';
@@ -1520,4 +1513,362 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get micStarting => 'Đang bật micrô…';
+
+  @override
+  String get sessionTitle => 'Buổi học hôm nay';
+
+  @override
+  String sessionStart(String duration) {
+    return 'Bắt đầu buổi $duration';
+  }
+
+  @override
+  String get sessionAgain => 'Thêm một buổi';
+
+  @override
+  String get sessionSheetTitle => 'Bạn có bao nhiêu thời gian?';
+
+  @override
+  String get sessionSheetHint =>
+      'Buổi học điều chỉnh theo thời gian của bạn. Lựa chọn được lưu cho lần sau.';
+
+  @override
+  String get sessionFlash => 'Cấp tốc';
+
+  @override
+  String get sessionStandard => 'Tiêu chuẩn';
+
+  @override
+  String get sessionFull => 'Đầy đủ';
+
+  @override
+  String get sessionFlashHint => '2 hoặc 3 bài ngắn vào điểm yếu của bạn';
+
+  @override
+  String get sessionStandardHint =>
+      'Một học phần trọn vẹn về kỹ năng hôm nay, rồi ôn nhanh';
+
+  @override
+  String get sessionFullHint =>
+      'Các học phần tính giờ như ngày thi, kèm một bài Writing hoặc Speaking';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bài',
+    );
+    return '$_temp0 • khoảng $minutes phút';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'Dựa trên ngày $day trong kế hoạch: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'Đã xong buổi học';
+
+  @override
+  String get sessionXpPending =>
+      'XP cho các câu trả lời Writing và Speaking sẽ được cộng khi có nhận xét.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String get planTaskOnly => 'Chỉ bài của hôm nay';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày đến kỳ thi',
+      one: 'Thi ngày mai',
+      zero: 'Thi hôm nay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'Chế độ tăng tốc';
+
+  @override
+  String get intensiveNote =>
+      'Chế độ tăng tốc: mọi bài đều tính giờ, như ngày thi.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return 'Còn $xp XP để lên cấp $level';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return 'Còn $xp XP để đạt $tier';
+  }
+
+  @override
+  String get goalTitle => 'Mục tiêu hôm nay';
+
+  @override
+  String get goalReached => 'Đã đạt mục tiêu hôm nay';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP hôm nay';
+  }
+
+  @override
+  String get tierFoundations => 'Nền tảng';
+
+  @override
+  String get tierIntermediate => 'Trung cấp';
+
+  @override
+  String get tierAdvanced => 'Nâng cao';
+
+  @override
+  String get tierExpert => 'Chuyên sâu';
+
+  @override
+  String get tierMastery => 'Thành thạo';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, bậc thành thạo $index/5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'Bước đầu tiên';
+
+  @override
+  String get badgeFirstStepsHint => 'Hoàn thành bài tập đầu tiên.';
+
+  @override
+  String get badgeDiagnostic => 'Điểm xuất phát';
+
+  @override
+  String get badgeDiagnosticHint => 'Hoàn thành bài kiểm tra đầu vào.';
+
+  @override
+  String get badgeAllSkills => 'Toàn diện';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'Luyện mỗi kỹ năng trong bốn kỹ năng ít nhất một lần.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Chuỗi $count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Học $count ngày liên tiếp. Một ngày nghỉ mỗi tuần không làm đứt chuỗi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'Không sai câu nào';
+
+  @override
+  String get badgeFlawlessHint => 'Đạt trọn điểm một bài có từ 5 điểm trở lên.';
+
+  @override
+  String get badgeCoached => '10 lần gia sư nhận xét';
+
+  @override
+  String get badgeCoachedHint =>
+      'Gửi 10 câu trả lời Writing hoặc Speaking để nhận nhận xét.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'Đạt tổng cộng $xp XP.';
+  }
+
+  @override
+  String get badgeAdvanced => 'Bậc Nâng cao';
+
+  @override
+  String get badgeAdvancedHint => 'Đạt bậc Nâng cao ở một kỹ năng.';
+
+  @override
+  String get badgeMastery => 'Thành thạo trọn vẹn';
+
+  @override
+  String get badgeMasteryHint => 'Đạt bậc Thành thạo ở một kỹ năng.';
+
+  @override
+  String badgeBand(String band) {
+    return 'Band $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'Đạt điểm ước tính tổng $band.';
+  }
+
+  @override
+  String get badgeGoal => 'Tuần đều đặn';
+
+  @override
+  String get badgeGoalHint => 'Đạt mục tiêu hằng ngày trong 7 ngày khác nhau.';
+
+  @override
+  String get badgeEarned => 'Đã đạt';
+
+  @override
+  String get badgeLocked => 'Chưa đạt';
+
+  @override
+  String get badgesTitle => 'Huy hiệu';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'Đã lên cấp $level';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'Học đều đặn đã có kết quả. Bài khó hơn cho nhiều XP hơn.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return 'Đã đạt bậc $tier';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: bạn đã lên một bậc thành thạo.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '$xp XP hôm nay. Mai quay lại để giữ chuỗi nhé.';
+  }
+
+  @override
+  String get rewardAlso => 'Bạn cũng đạt được';
+
+  @override
+  String get studyHeader => 'Học tập';
+
+  @override
+  String get examDate => 'Ngày thi';
+
+  @override
+  String get examDateHint =>
+      'Chưa đặt. Trong hai tuần trước kỳ thi, các buổi học chuyển sang chế độ tăng tốc.';
+
+  @override
+  String get examDateClear => 'Xóa ngày thi';
+
+  @override
+  String get sessionLengthSetting => 'Thời lượng buổi học thường dùng';
+
+  @override
+  String reminderHint(String time) {
+    return 'Một thông báo lúc $time vào những ngày bạn chưa học.';
+  }
+
+  @override
+  String get reminderAt => 'Giờ nhắc';
+
+  @override
+  String get soundHeader => 'Âm thanh';
+
+  @override
+  String get soundEffects => 'Hiệu ứng âm thanh';
+
+  @override
+  String get soundEffectsHint =>
+      'Âm thanh nhẹ cho câu trả lời đúng, học phần hoàn thành và cấp mới.';
+
+  @override
+  String get studyMusic => 'Nhạc tập trung';
+
+  @override
+  String get studyMusicHint =>
+      'Nhạc lo-fi nhẹ trong khi làm bài. Nhạc tạm dừng khi phát audio Listening và khi bạn nói.';
+
+  @override
+  String get reminderChannel => 'Nhắc học';
+
+  @override
+  String get reminderChannelHint =>
+      'Mỗi ngày một lời nhắc, vào giờ bạn đã chọn.';
+
+  @override
+  String get reminderTitle => 'Buổi học TOEFL của bạn đã sẵn sàng';
+
+  @override
+  String reminderBody(String duration) {
+    return 'Học $duration hôm nay để tiếp tục tiến bộ.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Giữ chuỗi $count ngày của bạn: chỉ cần một buổi ngắn.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày đến kỳ thi: buổi học hôm nay đã sẵn sàng.',
+      one: 'Thi ngày mai: buổi học hôm nay đã sẵn sàng.',
+      zero: 'Ngày thi: ôn nhẹ là đủ. Chúc bạn thành công!',
+    );
+    return '$_temp0';
+  }
 }

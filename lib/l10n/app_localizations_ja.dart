@@ -282,9 +282,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planDone => 'プランを完了しました。最新の結果から新しいプランを作りましょう。';
 
   @override
-  String get continueToday => '今日の学習を続ける';
-
-  @override
   String get newPlan => '新しいプランを作成';
 
   @override
@@ -823,9 +820,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reminderTime => '毎日の学習リマインダー';
 
   @override
-  String get reminderNote => '今後のバージョン用に保存されます。リマインダーはまだ送信されません。';
-
-  @override
   String get explanationsInEnglish => '解説を英語で表示';
 
   @override
@@ -917,10 +911,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionSave => '保存';
 
   @override
-  String get packStandard => 'スタンダード';
+  String get packStandard => 'Coach Mehdi';
 
   @override
-  String get packCompact => 'コンパクト';
+  String get packCompact => 'Coach Aaron';
 
   @override
   String get loginTagline => 'TOEFL iBTのためのあなた専用コーチ';
@@ -1448,4 +1442,350 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get micStarting => 'マイクを準備しています…';
+
+  @override
+  String get sessionTitle => '今日のセッション';
+
+  @override
+  String sessionStart(String duration) {
+    return '$durationのセッションを始める';
+  }
+
+  @override
+  String get sessionAgain => 'もう1セッション';
+
+  @override
+  String get sessionSheetTitle => '使える時間はどれくらいですか？';
+
+  @override
+  String get sessionSheetHint => 'セッションは時間に合わせて調整されます。選んだ時間は次回も使われます。';
+
+  @override
+  String get sessionFlash => 'クイック';
+
+  @override
+  String get sessionStandard => 'スタンダード';
+
+  @override
+  String get sessionFull => 'フル';
+
+  @override
+  String get sessionFlashHint => '苦手分野の短い練習を2〜3問';
+
+  @override
+  String get sessionStandardHint => '今日の技能を1モジュールしっかり、そのあと手短に復習';
+
+  @override
+  String get sessionFullHint => '本番と同じ時間制限のモジュールと、ライティングかスピーキングの課題';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count問',
+    );
+    return '$_temp0 • 約$minutes分';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'プランの$day日目に基づく内容：$skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'セッション完了';
+
+  @override
+  String get sessionXpPending => 'ライティングとスピーキングの解答のXPは、フィードバックの準備ができ次第加算されます。';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours時間';
+  }
+
+  @override
+  String get planTaskOnly => '今日の練習だけ';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '試験まであと$days日',
+      one: '試験は明日',
+      zero: '今日が試験日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => '集中モード';
+
+  @override
+  String get intensiveNote => '集中モード：本番と同じく、すべての練習に時間制限があります。';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'レベル $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return 'レベル $levelまであと$xp XP';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$tierまであと$xp XP';
+  }
+
+  @override
+  String get goalTitle => '今日の目標';
+
+  @override
+  String get goalReached => '今日の目標を達成';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '今日 $xp / $goal XP';
+  }
+
+  @override
+  String get tierFoundations => '基礎';
+
+  @override
+  String get tierIntermediate => '中級';
+
+  @override
+  String get tierAdvanced => '上級';
+
+  @override
+  String get tierExpert => 'エキスパート';
+
+  @override
+  String get tierMastery => 'マスター';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier、習熟度 $index / 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'はじめの一歩';
+
+  @override
+  String get badgeFirstStepsHint => '最初の練習を終えましょう。';
+
+  @override
+  String get badgeDiagnostic => 'スタート地点';
+
+  @override
+  String get badgeDiagnosticHint => '診断テストを受けましょう。';
+
+  @override
+  String get badgeAllSkills => 'オールラウンダー';
+
+  @override
+  String get badgeAllSkillsHint => '4技能それぞれを少なくとも1回練習しましょう。';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日連続',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日続けて学習しましょう。週に1日休んでも連続記録は途切れません。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'パーフェクト';
+
+  @override
+  String get badgeFlawlessHint => '5点以上の練習で満点を取りましょう。';
+
+  @override
+  String get badgeCoached => 'コーチの講評10回';
+
+  @override
+  String get badgeCoachedHint => 'ライティングかスピーキングの解答を10回提出して、フィードバックを受けましょう。';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return '合計$xp XPを獲得しましょう。';
+  }
+
+  @override
+  String get badgeAdvanced => '上級に到達';
+
+  @override
+  String get badgeAdvancedHint => 'いずれかの技能で「上級」に到達しましょう。';
+
+  @override
+  String get badgeMastery => '完全マスター';
+
+  @override
+  String get badgeMasteryHint => 'いずれかの技能で「マスター」に到達しましょう。';
+
+  @override
+  String badgeBand(String band) {
+    return 'バンド $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return '総合推定スコア $band に到達しましょう。';
+  }
+
+  @override
+  String get badgeGoal => '安定した1週間';
+
+  @override
+  String get badgeGoalHint => '1日の目標を合計7日達成しましょう。';
+
+  @override
+  String get badgeEarned => '獲得済み';
+
+  @override
+  String get badgeLocked => '未獲得';
+
+  @override
+  String get badgesTitle => 'バッジ';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'レベル $level に到達';
+  }
+
+  @override
+  String get rewardLevelBody => 'コツコツ続けた成果です。難しい練習ほど多くのXPがもらえます。';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '$tierに到達';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill：習熟度が1段階上がりました。';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '今日は$xp XP。明日も続けて、連続記録をのばしましょう。';
+  }
+
+  @override
+  String get rewardAlso => '同時に獲得';
+
+  @override
+  String get studyHeader => '学習';
+
+  @override
+  String get examDate => '試験日';
+
+  @override
+  String get examDateHint => '未設定です。試験の2週間前からは、セッションが集中モードになります。';
+
+  @override
+  String get examDateClear => '試験日を削除';
+
+  @override
+  String get sessionLengthSetting => '通常のセッションの長さ';
+
+  @override
+  String reminderHint(String time) {
+    return 'まだ学習していない日の$timeに通知します。';
+  }
+
+  @override
+  String get reminderAt => 'リマインダーの時刻';
+
+  @override
+  String get soundHeader => 'サウンド';
+
+  @override
+  String get soundEffects => '効果音';
+
+  @override
+  String get soundEffectsHint => '正解、モジュール完了、レベルアップのときに控えめな音が鳴ります。';
+
+  @override
+  String get studyMusic => '集中用BGM';
+
+  @override
+  String get studyMusicHint =>
+      '練習中に軽いローファイ音楽を流します。リスニング音声の再生中と、話している間は一時停止します。';
+
+  @override
+  String get reminderChannel => '学習リマインダー';
+
+  @override
+  String get reminderChannelHint => '選んだ時刻に1日1回お知らせします。';
+
+  @override
+  String get reminderTitle => '今日のTOEFLセッションの準備ができました';
+
+  @override
+  String reminderBody(String duration) {
+    return '今日$durationのセッションで、着実に前進しましょう。';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日連続の記録を続けましょう。短いセッションで十分です。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '試験まであと$days日。今日のセッションの準備ができています。',
+      one: '試験は明日です。今日のセッションの準備ができています。',
+      zero: '今日は試験日です。軽い復習で十分です。がんばってください！',
+    );
+    return '$_temp0';
+  }
 }

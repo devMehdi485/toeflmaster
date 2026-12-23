@@ -22,8 +22,9 @@ The test itself is always in English. Learners prepare for an English exam.
 - The official task names: *Complete the Words*, *Read in Daily Life*,
   *Write an Email*, *Take an Interview*, and so on.
 - These names, written exactly as here ✔: **TOEFL**, **TOEFL iBT**,
-  **TOEFL MASTER**, **ETS**, and the plan names **Free Starter** and
-  **Exam Pass**.
+  **TOEFL MASTER**, **ETS**, the plan names **Free Starter** and
+  **Exam Pass**, and the two offline packs, **Coach Mehdi** (the larger
+  one) and **Coach Aaron** (the lighter one).
 
 ## What must never appear
 

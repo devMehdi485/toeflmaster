@@ -216,9 +216,14 @@ void main() {
 
       test('keeps brand and test names, never names the engine', () {
         final problems = <String>[
-          // Written the same in every language: the app name, and the
-          // score scale (scores always use a decimal point).
-          for (final k in ['appTitle', 'bandScale'])
+          // Written the same in every language: the app name, the score
+          // scale (scores always use a decimal point) and the coaches' names.
+          for (final k in [
+            'appTitle',
+            'bandScale',
+            'packStandard',
+            'packCompact',
+          ])
             if (arb[k] != en[k]) '$k: must stay "${en[k]}"',
         ];
         for (final k in keys) {

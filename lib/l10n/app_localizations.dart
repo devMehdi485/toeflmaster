@@ -617,12 +617,6 @@ abstract class AppLocalizations {
   /// **'Plan complete. Generate a new one from your latest results.'**
   String get planDone;
 
-  /// Button label: keep it short (about 20 characters). Continues today's study session.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue Today\'s Session'**
-  String get continueToday;
-
   /// Button label: keep it short (about 20 characters). Creates a new 7-day plan.
   ///
   /// In en, this message translates to:
@@ -1595,12 +1589,6 @@ abstract class AppLocalizations {
   /// **'Daily study reminder'**
   String get reminderTime;
 
-  /// Note under the reminder setting.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved for a later version: reminders are not sent yet.'**
-  String get reminderNote;
-
   /// Settings switch (title).
   ///
   /// In en, this message translates to:
@@ -1763,16 +1751,16 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get actionSave;
 
-  /// Offline analysis pack (downloadable on-device engine). Never name the underlying AI model.
+  /// Name of the larger offline analysis pack (best feedback). A coach's name: write "Coach Mehdi" exactly like this in every language. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
-  /// **'Standard'**
+  /// **'Coach Mehdi'**
   String get packStandard;
 
-  /// Offline analysis pack (downloadable on-device engine). Never name the underlying AI model.
+  /// Name of the lighter offline analysis pack. A coach's name: write "Coach Aaron" exactly like this in every language. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
-  /// **'Compact'**
+  /// **'Coach Aaron'**
   String get packCompact;
 
   /// Login screen, under the logo. Keep 'TOEFL iBT'.
@@ -2608,6 +2596,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starting the microphone…'**
   String get micStarting;
+
+  /// Title of the home card and of the screen of the daily session, which adapts to the time the learner has.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Session'**
+  String get sessionTitle;
+
+  /// Button label: keep it short (about 20 characters). Opens the daily session. {duration} is a length such as '30 min' or '1 h'.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a {duration} Session'**
+  String sessionStart(String duration);
+
+  /// Button label: keep it short (about 20 characters). Starts one more daily session after one was already done today.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Session'**
+  String get sessionAgain;
+
+  /// Title of the sheet that asks how long the daily session should be (10 min, 30 min or 1 h).
+  ///
+  /// In en, this message translates to:
+  /// **'How much time do you have?'**
+  String get sessionSheetTitle;
+
+  /// Under the question about the time available.
+  ///
+  /// In en, this message translates to:
+  /// **'The session adapts to your time. Your choice is kept for next time.'**
+  String get sessionSheetHint;
+
+  /// Name of the 10-minute session format: short and intensive. One word if possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get sessionFlash;
+
+  /// Name of the 30-minute session format. One word if possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get sessionStandard;
+
+  /// Name of the 1-hour session format: full modules, like the real test. One word if possible (agrees with 'session' if your language needs it).
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get sessionFull;
+
+  /// Description of the 10-minute 'Flash' session, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'2 or 3 short exercises on your weak point'**
+  String get sessionFlashHint;
+
+  /// Description of the 30-minute 'Standard' session, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'A full module on today\'s skill, then quick review'**
+  String get sessionStandardHint;
+
+  /// Description of the 1-hour 'Complete' session. Writing and Speaking are skill names: write them as in the rest of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed modules as on test day, with a Writing or Speaking task'**
+  String get sessionFullHint;
+
+  /// Size of the daily session before it starts. {count} is the number of exercises, {minutes} a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exercise} other{{count} exercises}} • about {minutes} min'**
+  String sessionLength(int count, int minutes);
+
+  /// The daily session follows the 7-day plan. {day} is 1 to 7; {skill} is a skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from day {day} of your plan: {skill}'**
+  String sessionFromPlan(int day, String skill);
+
+  /// Title of the screen at the end of the daily session.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get sessionDoneTitle;
+
+  /// End of the daily session: Writing and Speaking answers are still being analysed, so their experience points (XP) come later.
+  ///
+  /// In en, this message translates to:
+  /// **'The XP for your Writing and Speaking answers is added when their feedback is ready.'**
+  String get sessionXpPending;
+
+  /// A short length in minutes, such as '10 min'. Use your language's abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// A length in hours, such as '1 h'. Use your language's abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursShort(int hours);
+
+  /// Button label: keep it short (about 20 characters). In the 7-day plan card: does only the plan's exercise for the day, instead of the full daily session.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Today\'s Exercise'**
+  String get planTaskOnly;
+
+  /// Countdown to the learner's TOEFL exam date, in a small pill.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Exam today} =1{Exam tomorrow} other{Exam in {days} days}}'**
+  String examIn(int days);
+
+  /// Short label: within two weeks of the exam, every exercise is timed.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensive mode'**
+  String get intensiveMode;
+
+  /// Shown within two weeks of the exam date.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensive mode: every exercise is timed, as on test day.'**
+  String get intensiveNote;
+
+  /// Experience points just earned, such as '+45 XP'. 'XP' (experience points) may be kept or replaced by your language's usual abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpEarned(int xp);
+
+  /// An amount of experience points, such as '320 XP'. Use the same abbreviation as in '+{xp} XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String xpValue(int xp);
+
+  /// The learner's overall level, earned with experience points (XP). Not the difficulty of an exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String xpLevel(int level);
+
+  /// Experience points still needed to reach the next overall level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String xpToNext(int xp, int level);
+
+  /// Experience points still needed in a skill to reach its next mastery tier. {tier} is a tier name, such as Advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to {tier}'**
+  String xpToTier(int xp, String tier);
+
+  /// The day's experience-point goal, which follows the session length chosen (10, 30 or 60 minutes).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get goalTitle;
+
+  /// The day's experience-point goal is reached. Also the title of the small celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached'**
+  String get goalReached;
+
+  /// Experience points earned today against the daily goal.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} / {goal} XP today'**
+  String goalProgress(int xp, int goal);
+
+  /// Mastery tier 1 of 5 in a skill, earned with practice. Sober, academic tone; 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundations'**
+  String get tierFoundations;
+
+  /// Mastery tier 2 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get tierIntermediate;
+
+  /// Mastery tier 3 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get tierAdvanced;
+
+  /// Mastery tier 4 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get tierExpert;
+
+  /// Mastery tier 5 of 5, the highest, in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery'**
+  String get tierMastery;
+
+  /// Screen reader text for the tier pips. {tier} is a tier name; {index} is 1 to 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier}, mastery tier {index} of 5'**
+  String tierSemantics(String tier, int index);
+
+  /// Badge name. Sober, academic tone, 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'First Steps'**
+  String get badgeFirstSteps;
+
+  /// How to earn the 'First Steps' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first exercise.'**
+  String get badgeFirstStepsHint;
+
+  /// Badge name: the diagnostic test was done. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting Point'**
+  String get badgeDiagnostic;
+
+  /// How to earn the 'Starting Point' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the diagnostic test.'**
+  String get badgeDiagnosticHint;
+
+  /// Badge name: all four skills were practised. 1 to 3 words, gender-neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'All-Rounder'**
+  String get badgeAllSkills;
+
+  /// How to earn the 'All-Rounder' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise each of the four skills at least once.'**
+  String get badgeAllSkillsHint;
+
+  /// Badge name: studied {count} days in a row (3, 7 or 30).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1-Day Streak} other{{count}-Day Streak}}'**
+  String badgeStreak(int count);
+
+  /// How to earn a streak badge. {count} is 3, 7 or 30.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Study 1 day in a row. One rest day a week does not break a streak.} other{Study {count} days in a row. One rest day a week does not break a streak.}}'**
+  String badgeStreakHint(int count);
+
+  /// Badge name: every point on one exercise. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Flawless'**
+  String get badgeFlawless;
+
+  /// How to earn the 'Flawless' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Get every point on an exercise worth at least 5 points.'**
+  String get badgeFlawlessHint;
+
+  /// Badge name: 10 Writing or Speaking answers were sent for feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'10 Coach Reviews'**
+  String get badgeCoached;
+
+  /// How to earn the '10 Coach Reviews' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Send 10 Writing or Speaking answers for feedback.'**
+  String get badgeCoachedHint;
+
+  /// Badge name: total experience points, such as '1000 XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String badgeXp(int xp);
+
+  /// How to earn an experience-point badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn {xp} XP in total.'**
+  String badgeXpHint(int xp);
+
+  /// Badge name: the Advanced mastery tier in one skill. Use the same word as the tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Tier'**
+  String get badgeAdvanced;
+
+  /// How to earn the 'Advanced Tier' badge. Use the tier name as written for the tiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the Advanced tier in one skill.'**
+  String get badgeAdvancedHint;
+
+  /// Badge name: the Mastery tier, the highest, in one skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Mastery'**
+  String get badgeMastery;
+
+  /// How to earn the 'Full Mastery' badge. Use the tier name as written for the tiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the Mastery tier in one skill.'**
+  String get badgeMasteryHint;
+
+  /// Badge name: an overall band estimate, such as 'Band 4.0'. Use the word for 'band' used elsewhere in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Band {band}'**
+  String badgeBand(String band);
+
+  /// How to earn a band badge. {band} is a score such as 4.0 (pedagogical estimate).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach an overall estimate of {band}.'**
+  String badgeBandHint(String band);
+
+  /// Badge name: the daily goal was reached on 7 days. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady Week'**
+  String get badgeGoal;
+
+  /// How to earn the 'Steady Week' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach your daily goal on 7 different days.'**
+  String get badgeGoalHint;
+
+  /// State of a badge: the learner has it.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get badgeEarned;
+
+  /// State of a badge: the learner does not have it yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not earned yet'**
+  String get badgeLocked;
+
+  /// Heading of the badge grid on the progress screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get badgesTitle;
+
+  /// How many badges are earned out of all of them, such as '4 of 15'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String badgesCount(int count, int total);
+
+  /// Title of the small celebration for a new overall level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} reached'**
+  String rewardLevelTitle(int level);
+
+  /// Text under 'Level {level} reached'. Warm, adult tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady work pays off. Harder exercises earn more XP.'**
+  String get rewardLevelBody;
+
+  /// Title of the celebration for a new mastery tier in a skill. {tier} is a tier name, such as Advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} tier reached'**
+  String rewardTierTitle(String tier);
+
+  /// Text under the new-tier title. {skill} is a skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill}: you have moved up a mastery tier.'**
+  String rewardTierBody(String skill);
+
+  /// Text of the daily-goal celebration. Encouraging, never guilt-tripping.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP today. Come back tomorrow to keep your streak going.'**
+  String rewardGoalBody(int xp);
+
+  /// Heading above the other rewards earned at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Also earned'**
+  String get rewardAlso;
+
+  /// Settings heading: exam date, session length and the daily reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get studyHeader;
+
+  /// Settings: the date of the learner's TOEFL exam. Also the title of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get examDate;
+
+  /// Settings, under 'Exam date' when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set. Within two weeks of the exam, sessions switch to intensive mode.'**
+  String get examDateHint;
+
+  /// Tooltip of the button that clears the exam date.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the exam date'**
+  String get examDateClear;
+
+  /// Settings: the length preselected for the daily session (10 min, 30 min or 1 h).
+  ///
+  /// In en, this message translates to:
+  /// **'Usual session length'**
+  String get sessionLengthSetting;
+
+  /// Settings, under the daily reminder switch. {time} is a time of day, such as 19:00.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification at {time} on days you have not studied yet.'**
+  String reminderHint(String time);
+
+  /// Settings: the time of day of the daily reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderAt;
+
+  /// Settings heading: sound effects and study music.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get soundHeader;
+
+  /// Settings switch: short interface sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffects;
+
+  /// Settings, under the sound effects switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle sounds for right answers, finished modules and new levels.'**
+  String get soundEffectsHint;
+
+  /// Settings switch: calm background music while studying.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus music'**
+  String get studyMusic;
+
+  /// Settings, under the focus music switch. 'Lo-fi' is a music style; keep the usual word.
+  ///
+  /// In en, this message translates to:
+  /// **'Light lo-fi music during exercises. It pauses for listening audio and while you speak.'**
+  String get studyMusicHint;
+
+  /// Name of the Android notification category, shown in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Study reminders'**
+  String get reminderChannel;
+
+  /// Description of the Android notification category.
+  ///
+  /// In en, this message translates to:
+  /// **'One reminder a day, at the time you chose.'**
+  String get reminderChannelHint;
+
+  /// Title of the daily study reminder notification. Keep 'TOEFL'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your TOEFL session is ready'**
+  String get reminderTitle;
+
+  /// Text of the daily reminder. {duration} is a length such as '30 min'. Encouraging, never guilt-tripping.
+  ///
+  /// In en, this message translates to:
+  /// **'A {duration} session today keeps you moving forward.'**
+  String reminderBody(String duration);
+
+  /// Text of the daily reminder when the learner has a study streak of {count} days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Keep your 1-day streak going: a short session is enough.} other{Keep your {count}-day streak going: a short session is enough.}}'**
+  String reminderBodyStreak(int count);
+
+  /// Text of the daily reminder in the two weeks before the exam.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Exam day: a light review is enough. Good luck!} =1{Exam tomorrow: today\'s session is ready.} other{Exam in {days} days: today\'s session is ready.}}'**
+  String reminderBodyExam(int days);
 }
 
 class _AppLocalizationsDelegate
