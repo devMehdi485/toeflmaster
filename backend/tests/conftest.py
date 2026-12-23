@@ -23,6 +23,8 @@ os.environ.update(
     DEV_LOGIN="true",
     ADMIN_API_KEY="admin-test-key",
     CONTENT_LISTENER="false",
+    ANALYSIS_WORKER="false",
+    ANALYSIS_DAILY_LIMIT="20",
     GOOGLE_CLIENT_IDS="test-client.apps.googleusercontent.com",
     FCM_PROJECT_ID="",
     FCM_CREDENTIALS_FILE="",

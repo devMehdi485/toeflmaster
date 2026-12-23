@@ -76,6 +76,9 @@ PLAN_KINDS = ("free", "subscription", "pass")
 SUBSCRIPTION_STATUSES = ("active", "expired", "cancelled", "refunded")
 PAYMENT_PROVIDERS = ("google_play", "stripe", "revenuecat", "manual")
 JOB_STATUSES = ("queued", "running", "succeeded", "failed", "cancelled")
+JOB_STAGES = ("queued", "analysing", "saving", "done", "failed", "cancelled")
+# The tasks the analysis engine scores; the others are scored on the phone.
+ANALYSED_TASKS = ("writeEmail", "academicDiscussion", "takeInterview")
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:
@@ -421,22 +424,31 @@ class Subscription(Base):
     )
 
 
-# ---- AI analyses (processing comes in Phase 3) -------------------------------
+# ---- AI analyses ------------------------------------------------------------
 
 
 class AnalysisJob(Base):
     """A Writing or Speaking analysis run in the background.
 
-    `engine` records which analysis engine ran it, for internal use only:
-    the API never returns it.
+    The id is generated on the phone, so sending the same answer twice
+    (lost reply, retry) creates one job. `engine` records which analysis
+    engine ran it, for internal use only: the API never returns it.
     """
 
     __tablename__ = "analysis_jobs"
     __table_args__ = (
         CheckConstraint(_in("status", JOB_STATUSES), name="status"),
+        CheckConstraint(_in("stage", JOB_STAGES), name="stage"),
         CheckConstraint(_in("task_type", TASK_TYPES), name="task_type"),
         CheckConstraint("progress BETWEEN 0 AND 100", name="progress"),
         Index("ix_analysis_jobs_user_created", "user_id", "created_at"),
+        Index(
+            "ix_analysis_jobs_queue",
+            "status",
+            "run_after",
+            "created_at",
+            postgresql_where=text("status IN ('queued', 'running')"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = _uuid_pk()
@@ -450,7 +462,10 @@ class AnalysisJob(Base):
     result: Mapped[dict[str, Any] | None]
     error: Mapped[str | None]
     engine: Mapped[str | None]
+    attempts: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    run_after: Mapped[datetime] = mapped_column(server_default=func.now())
     created_at: Mapped[datetime] = _created()
+    # Also the worker's heartbeat while it runs the job.
     updated_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), onupdate=func.now()
     )

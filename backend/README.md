@@ -3,7 +3,8 @@
 FastAPI + PostgreSQL. Stores accounts, synced progress (sessions, diagnostics,
 levels, 7-day plan), the dynamic content bank, notifications, plans and
 subscriptions. Sends push notifications through Firebase Cloud Messaging as
-soon as new content is published.
+soon as new content is published. Analyses Writing and Speaking answers in
+the background with an open-source model (see section 7).
 
 The app works offline first: the phone keeps its own database and syncs when
 it can. A Google account is required once, on first launch; after that the
@@ -102,6 +103,30 @@ revokes the whole session family).
 
 Without these, pushes are written to the server log instead of being sent.
 
+## 7. Analysis engine (Writing and Speaking feedback)
+
+Answers are analysed in the background by an open-source model behind any
+OpenAI-compatible server. With [Ollama](https://ollama.com) on this machine:
+
+```sh
+ollama pull gemma4:e4b        # runs on a laptop CPU, slowly
+```
+
+The `ANALYSIS_*` lines of `.env.example` already point at it. On a server
+with a GPU, a larger open model gives better feedback: set
+`ANALYSIS_ENGINE_MODEL=gemma4:26b` (or another model your server serves).
+The app never shows the model's name.
+
+- The queue is the `analysis_jobs` table; the worker runs inside the API
+  process (`ANALYSIS_WORKER=true`) and takes `ANALYSIS_CONCURRENCY` jobs at
+  a time.
+- Free plan: `ANALYSIS_DAILY_LIMIT` analyses a day (3 by default, 0 = no
+  limit). Past it, the phone scores the answer itself.
+- Without a running engine, jobs fail after `ANALYSIS_MAX_ATTEMPTS` and the
+  phone falls back to its offline pack or the rubric.
+
+How it works, and how progress is measured: `docs/v2/PHASE3.md`.
+
 ## Schema
 
 | Area | Tables |
@@ -111,7 +136,7 @@ Without these, pushes are written to the server log instead of being sent.
 | Content | `content_releases` (id = content version), `content_items` (payload = app JSON), `courses` |
 | Notifications | `notifications` (null user = broadcast), `notification_reads` |
 | Billing (Phase 5) | `plans` (seeded; paid plans inactive), `subscriptions` |
-| AI (Phase 3) | `analysis_jobs` (status, stage, progress 0–100) |
+| AI (Phase 3) | `analysis_jobs` (the queue: status, stage, progress 0–100, attempts, result) |
 
 Sync rules: sessions and diagnostics are append-only with UUIDs made on the
 phone (re-sending is harmless); levels and plan days are last-write-wins on
@@ -130,5 +155,6 @@ writes are never skipped.
 | GET | `/content/version`, `/content/changes?since=N` | – |
 | GET | `/notifications` · POST `/notifications/read` | user |
 | GET | `/plans` | – |
+| POST/GET | `/analyses` (gzip body accepted), GET `/analyses/{id}`, POST `/analyses/{id}/cancel` | user |
 | GET/POST | `/admin/releases`, POST `/admin/releases/{id}/publish` | admin key |
 | GET | `/media/...` (audio of remote items) | – |

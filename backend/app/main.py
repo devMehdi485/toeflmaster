@@ -13,9 +13,21 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from . import db
+from .analysis.worker import Worker
 from .config import get_settings
+from .gzip_request import GzipRequestMiddleware
 from .listener import listen_forever
-from .routers import admin, auth, content, devices, me, notifications, plans, sync
+from .routers import (
+    admin,
+    analyses,
+    auth,
+    content,
+    devices,
+    me,
+    notifications,
+    plans,
+    sync,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -23,14 +35,16 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 @contextlib.asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
-    listener = (
-        asyncio.create_task(listen_forever()) if settings.content_listener else None
-    )
+    tasks = []
+    if settings.content_listener:
+        tasks.append(asyncio.create_task(listen_forever()))
+    if settings.analysis_worker:
+        tasks.append(asyncio.create_task(Worker().run_forever()))
     yield
-    if listener:
-        listener.cancel()
+    for task in tasks:
+        task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
-            await listener
+            await task
     await db.dispose()
 
 
@@ -43,7 +57,8 @@ def create_app() -> FastAPI:
         docs_url=None if settings.env == "prod" else "/docs",
         redoc_url=None,
     )
-    for r in (auth, me, devices, sync, content, notifications, plans, admin):
+    app.add_middleware(GzipRequestMiddleware)
+    for r in (auth, me, devices, sync, content, notifications, plans, analyses, admin):
         app.include_router(r.router)
 
     @app.get("/health", tags=["meta"])

@@ -31,6 +31,26 @@ class Settings(BaseSettings):
     content_listener: bool = True
     media_dir: str = "media"
 
+    # The analysis engine: an open-source model behind an OpenAI-compatible
+    # server (Ollama, llama.cpp, vLLM, or a host that serves open models).
+    # Its name stays on the server; the app never shows it.
+    analysis_engine_url: str = "http://127.0.0.1:11434/v1"
+    analysis_engine_model: str = "gemma4:e4b"
+    analysis_engine_key: str | None = None
+    # Constrain the reply to the feedback JSON schema. Turn off for a
+    # server that rejects response_format.
+    analysis_json_schema: bool = True
+    # Runs the queue inside this API process.
+    analysis_worker: bool = True
+    # Analyses run at the same time (one per model instance is usual).
+    analysis_concurrency: int = 1
+    # A slow CPU-only model can take minutes per answer.
+    analysis_timeout_seconds: int = 900
+    analysis_max_attempts: int = 3
+    # Server analyses per learner per day (UTC) on the free plan; 0 = no
+    # limit. Plans with unlimitedAnalyses are never limited.
+    analysis_daily_limit: int = 3
+
     @field_validator("google_client_ids", mode="before")
     @classmethod
     def _split(cls, v: object) -> object:
