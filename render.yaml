@@ -1,0 +1,42 @@
+# Render Blueprint for the TOEFL MASTER API. Step-by-step guide:
+# docs/DEPLOY.md.
+#
+# The database is not created here: it is a Supabase project, and its
+# "Session pooler" connection string goes in DATABASE_URL when Render asks.
+services:
+  - type: web
+    name: toeflmaster-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt
+    # Migrations and the hand-written bank run at each start: both are
+    # no-ops when already up to date. Pre-deploy commands need a paid plan.
+    startCommand: >-
+      cd backend &&
+      alembic upgrade head &&
+      python -m app.cli seed-content &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    # Deploy only when the server or the bank it seeds changes.
+    buildFilter:
+      paths:
+        - backend/**
+        - assets/content/*.json
+    envVars:
+      - key: ENV
+        value: prod
+      # Asked by Render when the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_IDS
+        sync: false
+      # Random values made by Render, readable in the dashboard.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_API_KEY
+        generateValue: true
+      # No analysis engine yet: jobs fail after their attempts and the
+      # phone scores the answer itself. docs/DEPLOY.md shows how to add a
+      # hosted open model (ANALYSIS_ENGINE_URL, _MODEL and _KEY).

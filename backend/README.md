@@ -10,6 +10,9 @@ The app works offline first: the phone keeps its own database and syncs when
 it can. A Google account is required once, on first launch; after that the
 app also works offline.
 
+Online hosting with Render and Supabase: [docs/DEPLOY.md](../docs/DEPLOY.md)
+(in French) and [render.yaml](../render.yaml).
+
 ## 1. Set up (once)
 
 Python 3.12+ and your local PostgreSQL (tested with 18).

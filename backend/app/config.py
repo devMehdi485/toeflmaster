@@ -51,6 +51,16 @@ class Settings(BaseSettings):
     # limit. Plans with unlimitedAnalyses are never limited.
     analysis_daily_limit: int = 3
 
+    @field_validator("database_url")
+    @classmethod
+    def _psycopg_driver(cls, v: str) -> str:
+        # Hosts such as Supabase and Render give a plain postgresql:// (or
+        # postgres://) URL. SQLAlchemy needs the psycopg driver in it.
+        for prefix in ("postgresql://", "postgres://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v.removeprefix(prefix)
+        return v
+
     @field_validator("google_client_ids", mode="before")
     @classmethod
     def _split(cls, v: object) -> object:

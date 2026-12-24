@@ -104,6 +104,9 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 \
 
 Push notifications turn on when `android/app/google-services.json` is added.
 
+To put the API online (Render for the server, Supabase for the database),
+follow [docs/DEPLOY.md](docs/DEPLOY.md) (in French).
+
 To offer every language, including those not reviewed yet (for reviewers),
 add `--dart-define=SHOW_UNREVIEWED_LANGUAGES=true`.
 
