@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/revision_plan.dart';
-import '../../services/coach_service.dart';
 import '../../state/providers.dart';
+import '../../ui/feedback_text.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -22,9 +22,8 @@ class FeedbackScreen extends ConsumerWidget {
     final session = ref.watch(sessionByIdProvider(sessionId)).value;
     final feedback = session?.feedback;
     if (session == null || feedback == null) {
-      return const Scaffold(body: SafeArea(child: CenteredLoader()));
+      return const Scaffold(body: SafeArea(child: WaitingNote()));
     }
-    final model = ref.watch(settingsProvider.select((s) => s.coachModel));
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -51,14 +50,25 @@ class FeedbackScreen extends ConsumerWidget {
             runSpacing: Space.xs,
             children: [
               Pill.amber(context, l.notOfficial),
-              feedback.source == FeedbackSource.onDeviceModel
-                  ? Pill(
-                      label: l.onDeviceBadge(model.displayName),
-                      icon: Icons.offline_pin_outlined,
-                      foreground: context.brand.success,
-                      outlined: true,
-                    )
-                  : Pill(label: l.rulesBadge, icon: Icons.rule, outlined: true),
+              switch (feedback.source) {
+                FeedbackSource.analysisEngine => Pill(
+                  label: l.engineBadge,
+                  icon: Icons.auto_awesome,
+                  foreground: context.brand.royal,
+                  outlined: true,
+                ),
+                FeedbackSource.onDeviceModel => Pill(
+                  label: l.onDeviceBadge,
+                  icon: Icons.offline_pin_outlined,
+                  foreground: context.brand.success,
+                  outlined: true,
+                ),
+                FeedbackSource.rules => Pill(
+                  label: l.rulesBadge,
+                  icon: Icons.rule,
+                  outlined: true,
+                ),
+              },
             ],
           ),
           const SizedBox(height: Space.md),
@@ -114,6 +124,7 @@ class FeedbackScreen extends ConsumerWidget {
             ),
             child: SelectableText(
               feedback.reformulation,
+              textDirection: TextDirection.ltr,
               style: context.text.bodyMedium,
             ),
           ),
@@ -169,11 +180,11 @@ class FeedbackScreen extends ConsumerWidget {
                   r.score < 3
                       ? Pill.amber(
                           context,
-                          '${r.criterion} (${r.score.toStringAsFixed(1)})',
+                          '${criterionIn(feedbackL10n(context), r.criterion)} (${r.score.toStringAsFixed(1)})',
                         )
                       : Pill.royal(
                           context,
-                          '${r.criterion} (${r.score.toStringAsFixed(1)})',
+                          '${criterionIn(feedbackL10n(context), r.criterion)} (${r.score.toStringAsFixed(1)})',
                         ),
               ],
             ),
@@ -207,10 +218,13 @@ class FeedbackScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(points[i].title, style: context.text.labelLarge),
+                    Text(
+                      points[i].titleIn(feedbackL10n(context)),
+                      style: context.text.labelLarge,
+                    ),
                     const SizedBox(height: Space.xs),
                     Text(
-                      points[i].detail,
+                      points[i].detailIn(feedbackL10n(context)),
                       style: context.text.bodyMedium?.copyWith(
                         color: context.colors.onSurfaceVariant,
                       ),

@@ -34,6 +34,20 @@ abstract final class Motion {
   static const stateChange = Duration(milliseconds: 120);
   static const surfaceEnter = Duration(milliseconds: 220);
   static const enterCurve = Cubic(0.2, 0, 0, 1);
+
+  /// A gauge filling up to its value: progress bars, rings, scores.
+  static const gauge = Duration(milliseconds: 700);
+  static const gaugeCurve = Curves.easeOutCubic;
+
+  /// One countdown tick: timer rings move continuously from second to
+  /// second.
+  static const tick = Duration(seconds: 1);
+
+  /// [duration], or none when the phone asks for reduced motion.
+  static Duration of(BuildContext context, Duration duration) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false
+      ? Duration.zero
+      : duration;
 }
 
 /// Extra colours that Material's scheme has no slot for.
@@ -111,6 +125,13 @@ extension ThemeX on BuildContext {
 }
 
 /// Numbers (scores, timers) use Source Code Pro with tabular figures.
+/// [base] with digits of equal width, for numbers inside a sentence
+/// ("33 / 60 XP today"): the monospaced face is kept for bare figures.
+TextStyle? figures(TextStyle? base, {Color? color}) => base?.copyWith(
+  color: color,
+  fontFeatures: const [FontFeature.tabularFigures()],
+);
+
 TextStyle monoStyle(BuildContext context, {double size = 13, Color? color}) =>
     TextStyle(
       fontFamily: 'SourceCodePro',
@@ -122,6 +143,11 @@ TextStyle monoStyle(BuildContext context, {double size = 13, Color? color}) =>
     );
 
 abstract final class AppTheme {
+  /// Screenshot tests only: test runs have no system fonts, so they name the
+  /// phone's fonts (Roboto, then Noto for other scripts) explicitly.
+  static String? debugSystemFont;
+  static List<String>? debugFontFallback;
+
   static const _light = ColorScheme(
     brightness: Brightness.light,
     primary: Color(0xFF0037B0),
@@ -192,13 +218,18 @@ abstract final class AppTheme {
     inversePrimary: Color(0xFF2151DA),
   );
 
-  static ThemeData light() => _build(_light, AppColors.light);
-  static ThemeData dark() => _build(_dark, AppColors.dark);
+  /// [brandFonts] false uses the phone's font everywhere, for languages
+  /// whose alphabet Jost and Instrument Sans do not fully cover.
+  static ThemeData light({bool brandFonts = true}) =>
+      _build(_light, AppColors.light, brandFonts);
+  static ThemeData dark({bool brandFonts = true}) =>
+      _build(_dark, AppColors.dark, brandFonts);
 
-  static TextTheme _text(Color on, Color variant) {
+  static TextTheme _text(Color on, Color variant, bool brandFonts) {
     TextStyle jost(double size, double height, FontWeight w, double ls) =>
         TextStyle(
-          fontFamily: 'Jost',
+          fontFamily: brandFonts ? 'Jost' : debugSystemFont,
+          fontFamilyFallback: debugFontFallback,
           fontSize: size,
           height: height / size,
           fontWeight: w,
@@ -212,7 +243,8 @@ abstract final class AppTheme {
       double ls, [
       Color? c,
     ]) => TextStyle(
-      fontFamily: 'InstrumentSans',
+      fontFamily: brandFonts ? 'InstrumentSans' : debugSystemFont,
+      fontFamilyFallback: debugFontFallback,
       fontSize: size,
       height: height / size,
       fontWeight: w,
@@ -238,8 +270,8 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData _build(ColorScheme c, AppColors brand) {
-    final text = _text(c.onSurface, c.onSurfaceVariant);
+  static ThemeData _build(ColorScheme c, AppColors brand, bool brandFonts) {
+    final text = _text(c.onSurface, c.onSurfaceVariant, brandFonts);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(Radii.md),
     );
@@ -255,7 +287,8 @@ abstract final class AppTheme {
       useMaterial3: true,
       colorScheme: c,
       scaffoldBackgroundColor: c.surface,
-      fontFamily: 'InstrumentSans',
+      fontFamily: brandFonts ? 'InstrumentSans' : debugSystemFont,
+      fontFamilyFallback: debugFontFallback,
       textTheme: text,
       extensions: [brand],
       appBarTheme: AppBarTheme(

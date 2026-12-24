@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "标题和第一句话宣布了新的开放时间。学生助理只是一个细节。",
+    "hint": "标题通常会说明一则通知的目的。"
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "通知说图书馆 “will now close at 5 p.m. instead of 6 p.m.”：下午 6 点是原来的时间。",
+    "hint": "注意 “instead of”：它把新时间和旧时间区分开。"
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo 解释说 “my lab ran over”，意思是实验课比预期的时间长。"
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "“I owe you one” 是一种口语化的道谢方式，表示以后会回报对方。",
+    "hint": "这是一个习语：不要按字面意思理解。"
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Leo 请 Maya 去拿钥匙时，她回答 “I'll pick it up”。"
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "B 线在 12 月 28 日上午 8 点至下午 6 点运行，没有学生证的乘客需付 2 美元。",
+    "hint": "把两条信息结合起来：线路的运行时间和票价规定。"
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "假期期间暂停一条线路，说明需求较低。页面并没有说公园关闭了。"
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "她希望 “before I sign the form” 先和他谈谈课业负担，之后会支持这项申请。",
+    "hint": "找出她要求 Daniel 做什么，以及之后会发生什么。"
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "“Drop by” 指随意地顺道拜访，这里指在答疑时间过去。"
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "她强调了课业负担：“especially since two of the courses have weekly labs”。"
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "第 2 段说 “the longer the run, the farther away the food”。方向由角度决定，而不是长度。",
+    "hint": "这一段给出了两条信息：一条来自角度，一条来自长度。"
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "文章解释说蜜蜂 “cannot see well in the dark”，所以它们通过别的方式感知动作。",
+    "hint": "在第 2 段中找到 “because” 这个词。"
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "如果蜜蜂会随着太阳的移动调整舞蹈，它们一定在追踪时间。",
+    "hint": "推断题的答案不会逐字写在文中。如果蜜蜂会随太阳移动而调整，那么什么一定是真的？"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "垂直的表面笔直向上，所以 “upright” 意思最接近。"
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "三段都在解释舞蹈如何告诉其他蜜蜂食物在哪里。"
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "第 1 段介绍了珊瑚与藻类的共生关系，后文都以此为基础展开。",
+    "hint": "想一想这一段为读者理解第 2 段做了什么铺垫。"
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "白化的珊瑚 “is not dead”，但处于 “without its main food source” 的状态。选项 A 与原文矛盾。",
+    "hint": "注意 “not” 这个词：有一个选项说的与原文相反。"
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "泻湖由 “such as” 引出，作为温度波动地区的例子。",
+    "hint": "“Such as” 引出前面观点的例子。"
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "批评者认为这种方法 “treats the symptom rather than the cause”。"
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "珊瑚把藻类从组织中排出，所以会变白。"
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "这一段以 “Whereas” 开头，引出两种屋顶方案的对比。",
+    "hint": "注意开头的 “Whereas”：它表示直接对比。"
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "这些材料在下午吸收辐射，日落后再慢慢释放出来。"
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "植物叶片在阳光到达屋顶之前就把它挡住了。"
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "文中提到了重量和灌溉，第 3 段也暗示仅靠屋顶是不够的。成本从未被提及。",
+    "hint": "做 NOT 题时，把每个选项与原文核对，排除在文中找到的选项。"
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "把热量视为整个街区（“entire neighborhoods”）的属性，意味着单靠一栋建筑是不够的。"
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "这一段认为差异很常见，而标准化是一个长期的追求。",
+    "hint": "找到给出本段结论、以 “in this view” 引出的句子。"
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "“Aspiration” 是人们努力追求的目标；文章把它和已经存在的属性作对比。"
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "有错误的印本反而促进了批判性阅读，这出人意料：这种反差就是悖论。"
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "勘误表 “became a public record of correction”。"
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "第 1 段给出传统观点；第 2、3 段说明近期研究如何让这一观点变得更复杂。"
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "说话人问午餐是否还在供应；只有 A 用时间作答。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "说出一个问题，是在寻求解决办法：B 提供了一个。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "否定疑问句是在确认一个事实；A 解释了说话人缺席的原因。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "“Would you mind if…” 是礼貌的请求；“Not at all” 表示同意。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "“Pushed back” 意思是推迟；A 是对多出时间的回应。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "说话人表示怀疑；A 通过限定要重写的部分来让他放心。",
+    "hint": "想一想说话人真正想要什么：信息、帮助、许可，还是安慰。"
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "在申请期之前，学生需要先尝试签订室友协议。",
+    "hint": "注意听学生被要求 “before that” 做什么。"
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "她说单人间更贵，双人间 “might suit you better”。",
+    "hint": "句末的 “though” 对前面的观点作了限定。"
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "她说 “the chain came off on the hill”。男生以为是爆胎，但她说情况更糟。"
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "男生提到了免费的修车点，女生说 “after we fix it”。",
+    "hint": "推测要依据两人最后商定的计划。"
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "招聘启事写的是大三和大四学生，她问自己是否值得申请。"
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "他请她发一份项目过来，但说 “I can't promise anything”。",
+    "hint": "注意他的邀请与谨慎态度之间的反差。"
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "活动时间不变，但换到了更大的教室。"
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "通知给出了原因：“Because so many of you signed up, it's moving to the large lecture hall.”"
+  },
+  "la-l3-award-q1": {
+    "explanation": "说话人祝贺 Priya 获得了一项全国性奖项。"
+  },
+  "la-l3-award-q2": {
+    "explanation": "他称之为 “a great example of what you can accomplish with the department's facilities”。"
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "教授解释了为什么发光现象在深海很常见，并举例说明它的用途。"
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "鮟鱇鱼利用诱饵中细菌发出的光来吸引猎物。",
+    "hint": "教授用 “Take…” 引出这个例子：它支持的是哪个观点？"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "发光的云雾就像墨汁一样，是一种迷惑捕食者的防御手段。"
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "腹部的发光器官与上方的光线相匹配，下方的捕食者就看不到它的轮廓。"
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "说话人先定义这个概念，再讨论一个隐含的假设和一个公平问题。"
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "他说这个概念 “presumes that jobs can be spread across neighborhoods”。",
+    "hint": "注意听 “presumes” 这个词。"
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "它们是 “cluster together” 的行业的例子。"
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "他介绍了它的好处，但强调了一个假设和一种不公平的风险。"
+  },
+  "bs-l1-weekend": {
+    "explanation": "过去发生的事要用过去式 “went”，而不是 “go”。"
+  },
+  "bs-l1-library": {
+    "explanation": "“On the third floor”：表示建筑物的楼层要用介词 “on”。"
+  },
+  "bs-l2-trip": {
+    "explanation": "主语是 “the museum”（单数），所以动词用 “was”。“We visited on the last day” 修饰博物馆。"
+  },
+  "bs-l2-class": {
+    "explanation": "“The morning class” 是单数，所以动词要加 -s：“conflicts”。"
+  },
+  "bs-l3-advisor": {
+    "explanation": "“Ask someone to do something” 后面要接不定式 “to drop”。"
+  },
+  "bs-l3-recommend": {
+    "explanation": "“That” 指物（咖啡馆）；“who” 用来指人。"
+  },
+  "bs-l4-results": {
+    "explanation": "间接从句保持陈述句语序：“what we had expected”，而不是疑问句形式。"
+  },
+  "bs-l4-deadline": {
+    "explanation": "在 “I am not sure whether” 之后，用陈述句语序：“the deadline has been extended”。"
+  },
+  "bs-l5-funding": {
+    "explanation": "倒装的第三类条件句（“Had the proposal arrived…”）要与 “would have been” 搭配。"
+  },
+  "bs-l5-professor": {
+    "explanation": "“Not only” 放在句首时，助动词要放在主语前面：“is she teaching”。"
+  }
+}

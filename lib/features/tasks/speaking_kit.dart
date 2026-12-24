@@ -88,6 +88,38 @@ class RecorderPanel extends StatelessWidget {
   final VoidCallback onStop;
   final Countdown? clock;
 
+  Widget _button(BuildContext context, Color color) {
+    return InkResponse(
+      onTap: recording ? onStop : null,
+      radius: 48,
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.stateChange),
+        width: 88,
+        height: 88,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: recording ? color : context.brand.royalTint,
+          boxShadow: recording
+              ? [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.25),
+                    blurRadius: 0,
+                    spreadRadius: 10,
+                  ),
+                ]
+              : null,
+        ),
+        child: Icon(
+          speaking
+              ? Icons.volume_up_rounded
+              : (recording ? Icons.stop_rounded : Icons.mic_none_rounded),
+          size: 40,
+          color: recording ? Colors.white : context.brand.royal,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -98,12 +130,28 @@ class RecorderPanel extends StatelessWidget {
           if (recording && clock != null)
             ListenableBuilder(
               listenable: clock!,
-              builder: (context, _) => Text(
-                clock!.remaining.toString(),
-                style: monoStyle(
-                  context,
-                  size: 28,
-                  color: context.colors.onSurface,
+              // Each second slides in from below.
+              builder: (context, _) => AnimatedSwitcher(
+                duration: Motion.of(context, Motion.surfaceEnter),
+                switchInCurve: Motion.enterCurve,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween(
+                      begin: const Offset(0, 0.3),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+                ),
+                child: Text(
+                  clock!.remaining.toString(),
+                  key: ValueKey(clock!.remaining),
+                  style: monoStyle(
+                    context,
+                    size: 28,
+                    color: context.colors.onSurface,
+                  ),
                 ),
               ),
             ),
@@ -113,35 +161,21 @@ class RecorderPanel extends StatelessWidget {
             label: recording
                 ? l.recordingTapToFinish
                 : (speaking ? l.listenNow : l.getReady),
-            child: InkResponse(
-              onTap: recording ? onStop : null,
-              radius: 48,
-              child: AnimatedContainer(
-                duration: Motion.stateChange,
-                width: 88,
-                height: 88,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: recording ? color : context.brand.royalTint,
-                  boxShadow: recording
-                      ? [
-                          BoxShadow(
-                            color: color.withValues(alpha: 0.25),
-                            blurRadius: 0,
-                            spreadRadius: 10,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Icon(
-                  speaking
-                      ? Icons.volume_up_rounded
-                      : (recording
-                            ? Icons.stop_rounded
-                            : Icons.mic_none_rounded),
-                  size: 40,
-                  color: recording ? Colors.white : context.brand.royal,
-                ),
+            child: SizedBox.square(
+              // Room for the ring around the button and its halo.
+              dimension: 120,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  if (recording && clock != null)
+                    CountdownRing(
+                      countdown: clock!,
+                      color: color,
+                      size: 120,
+                      stroke: 4,
+                    ),
+                  _button(context, color),
+                ],
               ),
             ),
           ),
@@ -158,6 +192,7 @@ class RecorderPanel extends StatelessWidget {
             const SizedBox(height: Space.md),
             Text(
               liveText,
+              textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium?.copyWith(
                 color: context.colors.onSurfaceVariant,

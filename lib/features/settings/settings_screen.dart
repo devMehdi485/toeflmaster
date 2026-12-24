@@ -2,15 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app_info.dart';
 import '../../data/settings_repository.dart';
 import '../../services/coach_service.dart';
+import '../../l10n/languages.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
+import '../../ui/language_picker.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../../state/account_providers.dart';
 import '../coach/model_status.dart';
-
-const appVersion = '1.0.0';
+import 'account_section.dart';
+import 'study_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -28,6 +32,13 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(Space.page),
         children: [
+          const AccountSection(),
+          const SizedBox(height: Space.xl),
+          // What leaves the phone to be analysed.
+          SectionTitle(l.engineBadge),
+          const SizedBox(height: Space.sm),
+          AppCard(child: Text(l.engineNote, style: context.text.bodyMedium)),
+          const SizedBox(height: Space.xl),
           SectionTitle(l.offlineCoach),
           const SizedBox(height: Space.sm),
           AppCard(
@@ -52,14 +63,10 @@ class SettingsScreen extends ConsumerWidget {
                           enabled: !busy,
                           contentPadding: EdgeInsets.zero,
                           title: Text(
-                            '${m.displayName} • ${l.modelSize((m.sizeBytes / 1e9).toStringAsFixed(1))}',
+                            '${m.label(l)} • ${l.modelSize((m.sizeBytes / 1e9).toStringAsFixed(1))}',
                             style: context.text.titleMedium,
                           ),
-                          subtitle: Text(
-                            m == CoachModel.gemma4E4b
-                                ? l.modelE4bHint
-                                : l.modelE2bHint,
-                          ),
+                          subtitle: Text(m.hint(l)),
                         ),
                     ],
                   ),
@@ -138,39 +145,18 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => _editName(context, ref, s.userName),
                 ),
                 const Divider(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Space.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.language, style: context.text.bodyLarge),
-                      const SizedBox(height: Space.sm),
-                      SegmentedButton<String>(
-                        segments: [
-                          ButtonSegment(
-                            value: 'system',
-                            label: Text(l.languageSystem),
-                          ),
-                          const ButtonSegment(
-                            value: 'en',
-                            label: Text('English'),
-                          ),
-                          const ButtonSegment(
-                            value: 'fr',
-                            label: Text('Français'),
-                          ),
-                        ],
-                        selected: {s.languageCode ?? 'system'},
-                        showSelectedIcon: false,
-                        onSelectionChanged: (v) => notifier.update(
-                          (x) => x.copyWith(
-                            languageCode: () =>
-                                v.first == 'system' ? null : v.first,
-                          ),
-                        ),
-                      ),
-                    ],
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.language),
+                  title: Text(l.language),
+                  subtitle: Text(
+                    s.languageCode == null
+                        ? l.languageSystem
+                        : (languageByCode(s.languageCode)?.nativeName ??
+                              l.languageSystem),
                   ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showLanguagePicker(context, ref),
                 ),
                 const Divider(),
                 ListTile(
@@ -197,32 +183,14 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(),
-                ListTile(
+                SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(l.reminderTime),
-                  subtitle: Text(l.reminderNote),
-                  trailing: Text(
-                    TimeOfDay(
-                      hour: s.reminderMinutes ~/ 60,
-                      minute: s.reminderMinutes % 60,
-                    ).format(context),
-                    style: monoStyle(context, size: 15),
+                  title: Text(l.explanationsInEnglish),
+                  subtitle: Text(l.explanationsInEnglishHint),
+                  value: s.explanationsInEnglish,
+                  onChanged: (v) => notifier.update(
+                    (x) => x.copyWith(explanationsInEnglish: v),
                   ),
-                  onTap: () async {
-                    final t = await showTimePicker(
-                      context: context,
-                      initialTime: TimeOfDay(
-                        hour: s.reminderMinutes ~/ 60,
-                        minute: s.reminderMinutes % 60,
-                      ),
-                    );
-                    if (t != null) {
-                      await notifier.update(
-                        (x) =>
-                            x.copyWith(reminderMinutes: t.hour * 60 + t.minute),
-                      );
-                    }
-                  },
                 ),
                 const Divider(),
                 SwitchListTile(
@@ -236,6 +204,8 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: Space.xl),
+          const StudySection(),
           const SizedBox(height: Space.xl),
           SectionTitle(l.progressHeader),
           const SizedBox(height: Space.sm),
@@ -264,12 +234,16 @@ class SettingsScreen extends ConsumerWidget {
                     style: TextStyle(color: context.colors.error),
                   ),
                   onTap: () async {
+                    final messenger = ScaffoldMessenger.of(context);
                     if (await _confirm(
-                      context,
-                      l.resetConfirm,
-                      l.resetAction,
-                    )) {
-                      await ref.read(databaseProvider).resetAll();
+                          context,
+                          l.resetConfirm,
+                          l.resetAction,
+                        ) &&
+                        !await resetProgress(ref)) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l.resetNeedsNetwork)),
+                      );
                     }
                   },
                 ),

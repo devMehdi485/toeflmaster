@@ -2,15 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/gamification.dart';
 import '../../domain/models.dart';
 import '../../domain/progress_stats.dart';
 import '../../domain/revision_plan.dart';
 import '../../domain/score_mapper.dart';
+import '../../state/account_providers.dart';
+import '../../state/progress_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
-import '../../ui/language_toggle.dart';
+import '../../ui/rewards_widgets.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../session/session_sheet.dart';
+import '../session/session_summary_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,12 +24,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final name = ref.watch(settingsProvider.select((s) => s.userName));
-    final sessions =
-        ref.watch(sessionsProvider).value ?? const <SessionRecord>[];
-    final streak = ProgressStats.streak(
-      sessions.map((s) => s.createdAt),
-      DateTime.now(),
-    );
+    final streak = ref.watch(progressProvider)?.streak ?? 0;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 72,
@@ -56,20 +56,107 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
+          const _InboxButton(),
           const SizedBox(width: Space.sm),
-          const LanguageToggle(),
-          const SizedBox(width: Space.page),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(Space.page),
         children: const [
+          _TodayCard(),
+          SizedBox(height: Space.lg),
           _ScoreCard(),
           SizedBox(height: Space.lg),
           _PlanCard(),
           SizedBox(height: Space.lg),
           _SkillBreakdown(),
         ],
+      ),
+    );
+  }
+}
+
+/// The daily session: the day's goal, the level, the exam countdown and
+/// the button that asks how much time the learner has.
+class _TodayCard extends ConsumerWidget {
+  const _TodayCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final progress = ref.watch(progressProvider);
+    final countdown = ref.watch(examCountdownProvider);
+    final intensive = ref.watch(intensiveModeProvider);
+    final minutes = ref.watch(settingsProvider.select((s) => s.sessionMinutes));
+    return AppCard(
+      highlighted: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(l.sessionTitle, style: context.text.titleLarge),
+                ),
+              ),
+              if (countdown != null)
+                Pill(
+                  label: l.examIn(countdown),
+                  icon: Icons.event,
+                  foreground: intensive
+                      ? context.brand.amber
+                      : context.colors.onSurfaceVariant,
+                  outlined: !intensive,
+                ),
+            ],
+          ),
+          if (intensive) ...[
+            const SizedBox(height: Space.xs),
+            Text(
+              l.intensiveNote,
+              style: context.text.bodySmall?.copyWith(
+                color: context.brand.amber,
+              ),
+            ),
+          ],
+          if (progress != null) ...[
+            const SizedBox(height: Space.md),
+            DailyGoalRow(progress: progress, showStreak: false),
+            const SizedBox(height: Space.md),
+            LevelBar(progress: progress),
+          ],
+          const SizedBox(height: Space.lg),
+          FilledButton.icon(
+            onPressed: () => showSessionSheet(context, ref),
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(
+              progress?.studiedToday ?? false
+                  ? l.sessionAgain
+                  : l.sessionStart(durationLabel(l, minutes)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bell with the number of unread notifications.
+class _InboxButton extends ConsumerWidget {
+  const _InboxButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadCountProvider).value ?? 0;
+    return IconButton(
+      tooltip: context.l10n.notificationsSemantics(unread),
+      onPressed: () => context.push('/notifications'),
+      icon: Badge(
+        isLabelVisible: unread > 0,
+        label: Text('$unread'),
+        child: const Icon(Icons.notifications_outlined),
       ),
     );
   }
@@ -215,10 +302,10 @@ class _PlanCard extends ConsumerWidget {
                   ),
                 ),
               ),
-            FilledButton.icon(
+            OutlinedButton.icon(
               onPressed: () => context.push(PlanRoutes.routeFor(today)),
               icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(l.continueToday),
+              label: Text(l.planTaskOnly),
             ),
           ] else if (bands.isNotEmpty)
             OutlinedButton.icon(
@@ -280,7 +367,58 @@ class _SkillBreakdown extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final bands = ref.watch(bandsProvider);
-    final levels = ref.watch(levelsProvider).value ?? const <Skill, int>{};
+    final progress = ref.watch(progressProvider);
+    Widget tile(Skill skill) => AppCard(
+      padding: const EdgeInsets.all(Space.md),
+      onTap: () => context.go('/practice'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(skill.icon, size: 20, color: context.brand.royal),
+              const SizedBox(width: Space.xs),
+              Expanded(
+                child: Text(
+                  skill.label(l),
+                  style: context.text.labelLarge,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.md),
+          Row(
+            children: [
+              RingProgress(
+                value: bands[skill] == null ? 0 : (bands[skill]! - 1) / 5,
+                center: Text(
+                  bands[skill] == null ? '–' : bandText(context, bands[skill]!),
+                  style: monoStyle(context, size: 13),
+                ),
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: Text(
+                  bands[skill] == null
+                      ? l.notAssessed
+                      : l.cefrLevel(
+                          ScoreMapper.cefr(bands[skill]!).name.toUpperCase(),
+                        ),
+                  style: context.text.labelMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.sm),
+          // The mastery tier gets the tile's full width: some names are long.
+          TierPips(
+            tier: progress?.tier(skill) ?? MasteryTier.foundations,
+            progress: progress?.tierProgress(skill),
+          ),
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -292,76 +430,19 @@ class _SkillBreakdown extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Space.sm),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: Space.md,
-          crossAxisSpacing: Space.md,
-          childAspectRatio: 1.5,
-          children: [
-            for (final skill in Skill.values)
-              AppCard(
-                padding: const EdgeInsets.all(Space.md),
-                onTap: () => context.go('/practice'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(skill.icon, size: 20, color: context.brand.royal),
-                        const SizedBox(width: Space.xs),
-                        Expanded(
-                          child: Text(
-                            skill.label(l),
-                            style: context.text.labelLarge,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Row(
-                      children: [
-                        RingProgress(
-                          value: bands[skill] == null
-                              ? 0
-                              : (bands[skill]! - 1) / 5,
-                          center: Text(
-                            bands[skill] == null
-                                ? '–'
-                                : bandText(context, bands[skill]!),
-                            style: monoStyle(context, size: 13),
-                          ),
-                        ),
-                        const SizedBox(width: Space.sm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                bands[skill] == null
-                                    ? l.notAssessed
-                                    : l.cefrLevel(
-                                        ScoreMapper.cefr(bands[skill]!).name
-                                            .toUpperCase(),
-                                      ),
-                                style: context.text.labelMedium,
-                              ),
-                              Text(
-                                l.levelOutOf5(levels[skill] ?? 1),
-                                style: context.text.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
+        for (var i = 0; i < Skill.values.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: Space.md),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: tile(Skill.values[i])),
+                const SizedBox(width: Space.md),
+                Expanded(child: tile(Skill.values[i + 1])),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

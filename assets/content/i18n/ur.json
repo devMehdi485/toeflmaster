@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "عنوان اور پہلا جملہ نئے اوقات کا اعلان کرتے ہیں۔ طالب علم معاون صرف ایک تفصیل ہے۔",
+    "hint": "عنوان اکثر نوٹس کا مقصد بتاتا ہے۔"
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "نوٹس کہتا ہے کہ لائبریری «will now close at 5 p.m. instead of 6 p.m.‎»: شام 6 بجے پرانا وقت ہے۔",
+    "hint": "«instead of» پر توجہ دیں: یہ نئے وقت کو پرانے وقت سے الگ کرتا ہے۔"
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo بتاتا ہے کہ «my lab ran over»، یعنی اس کی لیب مقررہ وقت سے زیادہ چلی۔"
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "«I owe you one» شکریہ ادا کرنے اور بعد میں احسان چکانے کا وعدہ کرنے کا غیر رسمی طریقہ ہے۔",
+    "hint": "یہ ایک محاورہ ہے: اسے لفظی معنی میں نہ پڑھیں۔"
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "جب Leo اس سے چابی لانے کو کہتا ہے تو Maya جواب دیتی ہے «I'll pick it up»۔"
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "لائن B 28 دسمبر کو صبح 8 بجے سے شام 6 بجے تک چلتی ہے، اور اسٹوڈنٹ کارڈ کے بغیر مسافر 2 ڈالر دیتے ہیں۔",
+    "hint": "دو معلومات ملائیں: لائن کے اوقات اور کرائے کا اصول۔"
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "چھٹیوں میں ایک لائن بند کرنا کم طلب کی طرف اشارہ کرتا ہے۔ صفحہ یہ نہیں کہتا کہ پارک بند ہے۔"
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "وہ «before I sign the form» اس کے کورس کے بوجھ پر بات کرنا چاہتی ہیں، اور اس کے بعد درخواست کی حمایت کریں گی۔",
+    "hint": "دیکھیں کہ وہ Daniel سے کیا کرنے کو کہتی ہیں اور اس کے بعد کیا ہوگا۔"
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "«Drop by» کا مطلب ہے بے تکلفی سے ملنے آ جانا، یہاں دفتری اوقات کے دوران۔"
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "وہ کورس کے بوجھ پر زور دیتی ہیں: «especially since two of the courses have weekly labs»۔"
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "پیراگراف 2 کہتا ہے «the longer the run, the farther away the food»۔ سمت زاویے سے معلوم ہوتی ہے، لمبائی سے نہیں۔",
+    "hint": "پیراگراف دو معلومات دیتا ہے: ایک زاویے سے اور ایک لمبائی سے۔"
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "متن بتاتا ہے کہ شہد کی مکھیاں «cannot see well in the dark»، اس لیے وہ حرکت کو کسی اور طریقے سے محسوس کرتی ہیں۔",
+    "hint": "پیراگراف 2 میں لفظ «because» تلاش کریں۔"
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "اگر شہد کی مکھیاں سورج کے سرکنے کے ساتھ اپنا رقص بدلتی ہیں تو وہ ضرور وقت کا حساب رکھتی ہوں گی۔",
+    "hint": "نتیجہ متن میں لفظ بہ لفظ نہیں لکھا ہوتا۔ اگر مکھیاں سورج کی حرکت کے مطابق تبدیلی کرتی ہیں تو کیا لازماً درست ہوگا؟"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "عمودی سطح سیدھی اوپر کی طرف جاتی ہے، اس لیے «upright» معنی میں سب سے قریب ہے۔"
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "تینوں پیراگراف بتاتے ہیں کہ رقص دوسری مکھیوں کو خوراک کی جگہ کیسے بتاتا ہے۔"
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "پیراگراف 1 مرجان اور کائی کی شراکت کا تعارف کراتا ہے، جس پر باقی متن کی بنیاد ہے۔",
+    "hint": "سوچیں کہ یہ پیراگراف قاری کو پیراگراف 2 سمجھنے کے لیے کیا تیاری کراتا ہے۔"
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "بلیچ شدہ مرجان «is not dead»، لیکن وہ «without its main food source» ہے۔ آپشن A متن کے برعکس ہے۔",
+    "hint": "لفظ «not» سے محتاط رہیں: ایک آپشن متن کے الٹ بات کہتا ہے۔"
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "لیگون «such as» کے ساتھ، درجۂ حرارت میں اتار چڑھاؤ والی جگہوں کی مثال کے طور پر آتے ہیں۔",
+    "hint": "«Such as» پچھلی بات کی مثال دیتا ہے۔"
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "ناقدین کہتے ہیں کہ یہ طریقہ «treats the symptom rather than the cause»۔"
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "مرجان اپنے بافتوں سے کائی کو باہر نکال دیتا ہے، اس لیے وہ سفید ہو جاتا ہے۔"
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "پیراگراف «Whereas» سے شروع ہو کر چھت کے دو طریقوں کا موازنہ کرتا ہے۔",
+    "hint": "شروع کے «Whereas» پر توجہ دیں: یہ براہِ راست موازنے کی علامت ہے۔"
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "یہ مواد دوپہر میں حرارتی شعاعیں جذب کرتے ہیں اور سورج ڈوبنے کے بعد انہیں آہستہ آہستہ خارج کرتے ہیں۔"
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "پتے دھوپ کو چھت تک پہنچنے سے پہلے ہی روک لیتے ہیں۔"
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "وزن اور آب پاشی کا ذکر ہے، اور پیراگراف 3 اشارہ کرتا ہے کہ صرف چھتیں کافی نہیں۔ لاگت کا ذکر کہیں نہیں۔",
+    "hint": "NOT والے سوال میں ہر آپشن کو متن سے ملائیں اور جو متن میں مل جائے اسے خارج کر دیں۔"
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "حرارت کو پورے محلوں («entire neighborhoods») کی خصوصیت سمجھنے کا مطلب ہے کہ اکیلی عمارت کافی نہیں۔"
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "پیراگراف کی دلیل یہ ہے کہ فرق عام تھے اور یکسانیت ایک طویل مدتی ہدف تھی۔",
+    "hint": "«in this view» سے شروع ہونے والا وہ جملہ تلاش کریں جو پیراگراف کا نتیجہ بتاتا ہے۔"
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "«aspiration» وہ ہدف ہے جس کے لیے کوشش کی جاتی ہے؛ متن اس کا موازنہ پہلے سے موجود خصوصیت سے کرتا ہے۔"
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "یہ غیر متوقع ہے کہ غلطیوں والے نسخوں نے تنقیدی مطالعے کو فروغ دیا: یہی تضاد ہے۔"
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "غلط نامہ «became a public record of correction»۔"
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "پیراگراف 1 روایتی نقطۂ نظر بیان کرتا ہے؛ پیراگراف 2 اور 3 دکھاتے ہیں کہ حالیہ تحقیق نے اسے کیسے پیچیدہ بنا دیا۔"
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "سوال یہ ہے کہ دوپہر کا کھانا ابھی مل رہا ہے یا نہیں؛ صرف A وقت بتا کر جواب دیتا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "کسی مسئلے کا ذکر کرنا حل مانگنا ہے: B ایک حل پیش کرتا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "منفی سوال کسی حقیقت کی تصدیق کرتا ہے؛ A بولنے والے کی غیر حاضری کی وجہ بتاتا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "«Would you mind if…‎» ایک شائستہ درخواست ہے؛ «Not at all» اجازت دیتا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "«Pushed back» کا مطلب ہے آگے کر دیا گیا؛ A اضافی وقت پر ردِعمل دیتا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "بولنے والے کے ذہن میں شک ہے؛ A یہ محدود کر کے تسلی دیتا ہے کہ کیا دوبارہ لکھنا ہے۔",
+    "hint": "سوچیں کہ بولنے والے کو اصل میں کیا چاہیے: معلومات، مدد، اجازت یا تسلی۔"
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "درخواست کی مدت سے پہلے طلبہ کو روم میٹ معاہدہ آزمانا ہوتا ہے۔",
+    "hint": "سنیں کہ طالب علم سے «before that» کیا کرنے کو کہا جاتا ہے۔"
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "وہ کہتی ہیں کہ سنگل کمرے مہنگے ہیں اور ڈبل کمرہ «might suit you better»۔",
+    "hint": "آخر میں آنے والا «though» پچھلی بات کو محدود کرتا ہے۔"
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "وہ کہتی ہے «the chain came off on the hill»۔ لڑکے کو لگا کہ پنکچر ہے، مگر وہ کہتی ہے کہ صورتِ حال اس سے بدتر ہے۔"
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "لڑکا مفت مرمتی اسٹینڈ کا ذکر کرتا ہے، اور لڑکی کہتی ہے «after we fix it»۔",
+    "hint": "اندازہ اس منصوبے پر مبنی ہے جس پر دونوں آخر میں متفق ہوتے ہیں۔"
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "اشتہار تیسرے اور چوتھے سال کے طلبہ کے لیے ہے، اور وہ پوچھتی ہے کہ کیا پھر بھی درخواست دینا مناسب ہوگا۔"
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "وہ اسے ایک پروجیکٹ بھیجنے کو کہتے ہیں، لیکن کہتے ہیں «I can't promise anything»۔",
+    "hint": "ان کی دعوت اور احتیاط کے درمیان فرق پر توجہ دیں۔"
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "تقریب کا وقت وہی رہتا ہے، مگر وہ بڑے کمرے میں ہوگی۔"
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "اعلان وجہ بتاتا ہے: «Because so many of you signed up, it's moving to the large lecture hall.‎»"
+  },
+  "la-l3-award-q1": {
+    "explanation": "بولنے والے Priya کو قومی انعام جیتنے پر مبارک باد دیتے ہیں۔"
+  },
+  "la-l3-award-q2": {
+    "explanation": "وہ اسے «a great example of what you can accomplish with the department's facilities» کہتے ہیں۔"
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "لیکچر بتاتا ہے کہ گہرے سمندر میں جانداروں کا روشنی پیدا کرنا کیوں عام ہے، اور اس کے استعمال کی مثالیں دیتا ہے۔"
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "اینگلر فش اپنے چارے میں موجود بیکٹیریا کی روشنی سے شکار کو لبھاتی ہے۔",
+    "hint": "مثال «Take…‎» سے شروع ہوتی ہے: یہ کس خیال کی تائید کرتی ہے؟"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "چمکتا ہوا بادل سیاہی کی طرح کام کرتا ہے: یہ شکاری کو الجھانے والا دفاع ہے۔"
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "پیٹ کی طرف روشنی پیدا کرنے والے اعضا اوپر کی روشنی سے مل جاتے ہیں، اس لیے نیچے کا شکاری اس کا خاکہ نہیں دیکھ پاتا۔"
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "بولنے والے تصور کی تعریف کرتے ہیں، پھر ایک پوشیدہ مفروضے اور انصاف کے ایک مسئلے پر بات کرتے ہیں۔"
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "وہ کہتے ہیں کہ یہ تصور «presumes that jobs can be spread across neighborhoods»۔",
+    "hint": "لفظ «presumes» کو غور سے سنیں۔"
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "یہ ان صنعتوں کی مثالیں ہیں جو «cluster together»۔"
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "وہ اس کے فوائد بتاتے ہیں، لیکن ایک مفروضے اور عدم مساوات کے خطرے پر زور دیتے ہیں۔"
+  },
+  "bs-l1-weekend": {
+    "explanation": "گزرے ہوئے واقعے کے لیے «go» نہیں، ماضی کی شکل «went» درکار ہے۔"
+  },
+  "bs-l1-library": {
+    "explanation": "«On the third floor»: عمارت کی منزل کے لیے «on» آتا ہے۔"
+  },
+  "bs-l2-trip": {
+    "explanation": "فاعل «the museum» (واحد) ہے، اس لیے فعل «was» ہوگا۔ «We visited on the last day» عجائب گھر کے بارے میں بتاتا ہے۔"
+  },
+  "bs-l2-class": {
+    "explanation": "«The morning class» واحد ہے، اس لیے فعل کے ساتھ ‎-s لگتا ہے: «conflicts»۔"
+  },
+  "bs-l3-advisor": {
+    "explanation": "«Ask someone to do something» کی ساخت میں مصدر «to drop» آتا ہے۔"
+  },
+  "bs-l3-recommend": {
+    "explanation": "«That» چیز (کیفے) کے لیے ہے؛ «who» لوگوں کے لیے استعمال ہوتا ہے۔"
+  },
+  "bs-l4-results": {
+    "explanation": "بالواسطہ جملے میں عام جملے کی ترتیب رہتی ہے: «what we had expected»، سوالیہ شکل نہیں۔"
+  },
+  "bs-l4-deadline": {
+    "explanation": "«I am not sure whether» کے بعد عام جملے کی ترتیب آتی ہے: «the deadline has been extended»۔"
+  },
+  "bs-l5-funding": {
+    "explanation": "الٹی ترتیب والا تیسرا شرطیہ جملہ («Had the proposal arrived…‎») «would have been» کے ساتھ آتا ہے۔"
+  },
+  "bs-l5-professor": {
+    "explanation": "جملے کے شروع میں «Not only» ہو تو معاون فعل فاعل سے پہلے آتا ہے: «is she teaching»۔"
+  }
+}

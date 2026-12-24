@@ -40,16 +40,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionSubmit => 'Submit';
 
   @override
-  String get actionFinish => 'Finish';
-
-  @override
   String get actionCancel => 'Cancel';
 
   @override
   String get actionRetry => 'Try again';
-
-  @override
-  String get actionClose => 'Close';
 
   @override
   String get actionStart => 'Start';
@@ -91,11 +85,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adaptive => 'Adaptive';
-
-  @override
-  String minutesShort(int minutes) {
-    return '$minutes min';
-  }
 
   @override
   String get quitTitle => 'Leave this exercise?';
@@ -309,9 +298,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Plan complete. Generate a new one from your latest results.';
 
   @override
-  String get continueToday => 'Continue Today\'s Session';
-
-  @override
   String get newPlan => 'Generate a New Plan';
 
   @override
@@ -359,7 +345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String sectionLength(int minutes, int items) {
+  String sectionLength(int items, int minutes) {
     return 'About $minutes min • $items tasks';
   }
 
@@ -396,9 +382,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeResults => 'See Results';
-
-  @override
-  String get timeUp => 'Time is up. Your answers were submitted.';
 
   @override
   String get timeLeft => 'Time left';
@@ -510,12 +493,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classmates => 'Classmates';
 
   @override
-  String get analysing => 'The AI Coach is analysing your answer…';
-
-  @override
-  String get analysingHint => 'On-device analysis can take up to a minute.';
-
-  @override
   String get submitEmptyTitle => 'Submit a short answer?';
 
   @override
@@ -536,9 +513,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordingTapToFinish => 'Recording… Tap to finish';
-
-  @override
-  String get speakNow => 'Speak now';
 
   @override
   String get sttReady => 'Local Speech-to-Text Ready';
@@ -564,11 +538,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getReady => 'Get ready…';
 
   @override
-  String secondsLeft(int seconds) {
-    return '$seconds s';
-  }
-
-  @override
   String repeatScore(String score) {
     return 'Score $score / 5';
   }
@@ -580,7 +549,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsTitle => 'Results';
 
   @override
-  String pointsOutOf(String points, String max) {
+  String pointsOutOf(String max, String points) {
     return '$points / $max';
   }
 
@@ -615,9 +584,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackTitle => 'AI Coaching Feedback';
 
   @override
-  String onDeviceBadge(String model) {
-    return '$model On-Device';
-  }
+  String get onDeviceBadge => 'Offline Analysis Pack';
 
   @override
   String get rulesBadge => 'Rule-based rubric';
@@ -626,9 +593,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String taskScore(String score) {
     return 'Task score $score / 5';
   }
-
-  @override
-  String get criteria => 'Criteria';
 
   @override
   String get whatWentWell => 'What You Did Well';
@@ -652,15 +616,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addedToPlan => 'Your 7-day plan now targets these priorities.';
 
   @override
-  String get coachUnavailable =>
-      'The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.';
-
-  @override
-  String get openSettings => 'Open Settings';
-
-  @override
   String get feedbackLanguageNote =>
-      'Feedback is written in English, the language of the test.';
+      'The model answer stays in English, the language of the test.';
 
   @override
   String get coachTitle => 'AI Coach';
@@ -690,11 +647,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelErrorDevice =>
-      'This phone cannot run the on-device model. The rule-based rubric will correct your answers.';
+      'This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.';
 
   @override
   String get usingRules =>
-      'Until the model is ready, the rule-based rubric corrects your answers.';
+      'Until the pack is ready, the rule-based rubric corrects your answers.';
 
   @override
   String get coachedTasks => 'Coached tasks';
@@ -713,7 +670,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Submit a Writing or Speaking task to get your first feedback.';
 
   @override
-  String get downloadModel => 'Download Model';
+  String get downloadModel => 'Download the Pack';
 
   @override
   String get welcomeTitle => 'Find your TOEFL level';
@@ -836,9 +793,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSessions => 'No sessions yet.';
 
   @override
-  String get diagnosticTag => 'Diagnostic';
-
-  @override
   String get today => 'Today';
 
   @override
@@ -858,14 +812,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get offlineCoach => 'Offline AI Coach';
+  String get offlineCoach => 'Offline Analysis Pack';
 
   @override
-  String get modelE4bHint =>
+  String get packStandardHint =>
       'Best feedback. Suits phones with 8 GB of RAM or more.';
 
   @override
-  String get modelE2bHint => 'Lighter model for phones with less memory.';
+  String get packCompactHint => 'Lighter pack for phones with less memory.';
 
   @override
   String modelSize(String size) {
@@ -883,7 +837,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeModelConfirm =>
-      'Remove the model from this phone? You can download it again later.';
+      'Remove the pack from this phone? You can download it again later.';
 
   @override
   String get preferences => 'Preferences';
@@ -901,8 +855,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTime => 'Daily study reminder';
 
   @override
-  String get reminderNote =>
-      'Saved for a later version: reminders are not sent yet.';
+  String get explanationsInEnglish => 'Explanations in English';
+
+  @override
+  String get explanationsInEnglishHint =>
+      'Show hints, explanations and coach feedback in English instead of the interface language. The tests are always in English.';
 
   @override
   String get ruleFallback => 'Rule-based fallback';
@@ -983,11 +940,947 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressHeader => 'Progress';
 
   @override
-  String get modelChoiceLabel => 'Model';
+  String get modelChoiceLabel => 'Pack version';
 
   @override
   String get nameNotSet => 'Not set';
 
   @override
   String get actionSave => 'Save';
+
+  @override
+  String get packStandard => 'Coach Mehdi';
+
+  @override
+  String get packCompact => 'Coach Aaron';
+
+  @override
+  String get loginTagline => 'Your personal coach for the TOEFL iBT';
+
+  @override
+  String get loginTitle => 'Welcome';
+
+  @override
+  String get loginBody =>
+      'Sign in with your Google account to start. Your progress and your plan stay safe and follow you on every phone.';
+
+  @override
+  String get loginBenefitSync => 'Progress saved and synced across your phones';
+
+  @override
+  String get loginBenefitPlan => 'A 7-day plan that adapts to your results';
+
+  @override
+  String get loginBenefitAlerts =>
+      'Notified as soon as new exercises and lessons arrive';
+
+  @override
+  String get loginOffline =>
+      'No internet connection. Signing in needs the internet; afterwards the app also works offline.';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired. Please sign in again: your progress on this phone is kept.';
+
+  @override
+  String get accountHeader => 'Account & Sync';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get signInDev => 'Developer sign-in';
+
+  @override
+  String signInFailed(String reason) {
+    return 'Sign-in failed: $reason';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncLast(String time) {
+    return 'Last sync: $time';
+  }
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncOffline =>
+      'Offline. Your work is saved on this phone and will sync later.';
+
+  @override
+  String get syncFailed => 'Sync failed. It will be retried automatically.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String signOutPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count results have not reached the server yet. Signing out now deletes them from this phone.',
+      one: '1 result has not reached the server yet. Signing out now deletes it from this phone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutAnyway => 'Sign out anyway';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Delete your account and all your progress on our server? This cannot be undone.';
+
+  @override
+  String get deleteAccountFailed =>
+      'The account could not be deleted. Check your connection and try again.';
+
+  @override
+  String get resetNeedsNetwork =>
+      'Connect to the internet to reset your account\'s progress.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty =>
+      'No notifications yet. New lessons and exercises will show up here.';
+
+  @override
+  String notificationsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count unread',
+      one: 'Notifications, 1 unread',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bannerOpen => 'Open';
+
+  @override
+  String get newContentTitle => 'New content available';
+
+  @override
+  String newContentBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new items are ready.',
+      one: '1 new item is ready.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coursesTitle => 'Lessons';
+
+  @override
+  String get coursesEmpty =>
+      'No lessons yet. They download automatically when you are online.';
+
+  @override
+  String get coursesEntry => 'Lessons & Methods';
+
+  @override
+  String coursesEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons, readable offline',
+      one: '1 lesson, readable offline',
+      zero: 'Downloaded when you are online',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fbClearPositionTitle => 'Clear position';
+
+  @override
+  String get fbClearPositionBody =>
+      'You state where you stand early, so your contribution is easy to follow.';
+
+  @override
+  String get fbJoinDiscussionTitle => 'You join the discussion';
+
+  @override
+  String get fbJoinDiscussionBody =>
+      'Referring to a classmate\'s post shows you are contributing to a real conversation.';
+
+  @override
+  String get fbConcreteSupportTitle => 'Concrete support';
+
+  @override
+  String get fbConcreteSupportBody =>
+      'Your example or detail makes the argument convincing.';
+
+  @override
+  String get fbEveryPointCoveredTitle => 'Every point covered';
+
+  @override
+  String get fbEveryPointCoveredBody =>
+      'Your email addresses each thing the task asks you to do.';
+
+  @override
+  String get fbPoliteRequestsTitle => 'Polite requests';
+
+  @override
+  String get fbPoliteRequestsBody =>
+      'Phrases such as \"Could you…\" keep the tone appropriate for the reader.';
+
+  @override
+  String get fbLinkedIdeasTitle => 'Linked ideas';
+
+  @override
+  String get fbLinkedIdeasBody =>
+      'You use several different transitions to connect your sentences.';
+
+  @override
+  String get fbWellDevelopedTitle => 'Well developed';
+
+  @override
+  String fbWellDevelopedBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words words',
+      one: '1 word',
+    );
+    return 'At $_temp0 you go beyond the minimum for this task.';
+  }
+
+  @override
+  String get fbCompletedTaskTitle => 'You completed the task';
+
+  @override
+  String get fbCompletedTaskBody =>
+      'Writing a full answer under time pressure is the first step; now let us make it stronger.';
+
+  @override
+  String get fbCoverBulletsTitle => 'Cover every bullet point';
+
+  @override
+  String get fbCoverBulletsBody =>
+      'Raters check that the email does all three things asked. Give each one at least a sentence.';
+
+  @override
+  String get fbOpenGreetingTitle => 'Open with a greeting';
+
+  @override
+  String get fbOpenGreetingBody =>
+      'Start with \"Dear…\" or \"Hi…\" followed by the reader\'s name or role.';
+
+  @override
+  String get fbCloseEmailTitle => 'Close the email properly';
+
+  @override
+  String get fbCloseEmailBody =>
+      'End with a line such as \"Thank you for your help. Best regards,\" and your name.';
+
+  @override
+  String get fbOpinionFirstTitle => 'State your opinion first';
+
+  @override
+  String get fbOpinionFirstBody =>
+      'Open with one sentence that answers the professor\'s question, for example \"I believe…\".';
+
+  @override
+  String get fbAddExampleTitle => 'Add a specific example';
+
+  @override
+  String get fbAddExampleBody =>
+      'Support your main reason with one concrete case introduced by \"For example\".';
+
+  @override
+  String get fbRespondClassmateTitle => 'Respond to a classmate';
+
+  @override
+  String fbRespondClassmateBody(String name) {
+    return 'Mention $name\'s idea, then agree or explain why you see it differently.';
+  }
+
+  @override
+  String get fbDevelopAnswerTitle => 'Develop your answer';
+
+  @override
+  String fbDevelopAnswerBody(int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words words',
+      one: '1 word',
+    );
+    return 'Aim for at least $_temp0: add a reason and explain why it matters.';
+  }
+
+  @override
+  String get fbVaryTransitionsTitle => 'Vary your transitions';
+
+  @override
+  String fbVaryTransitionsBody(String word) {
+    return 'You repeat \"$word\". Alternate with \"In addition\", \"Consequently\" or \"As a result\".';
+  }
+
+  @override
+  String get fbCapitalizationTitle => 'Check capitalization';
+
+  @override
+  String get fbCapitalizationBody =>
+      'Start every sentence with a capital letter and always write \"I\" in capitals.';
+
+  @override
+  String get fbBroadenVocabularyTitle => 'Broaden your vocabulary';
+
+  @override
+  String get fbBroadenVocabularyBody =>
+      'Several words come back often. Use synonyms to show range.';
+
+  @override
+  String get fbConversationalPaceTitle => 'Conversational pace';
+
+  @override
+  String fbConversationalPaceBody(int wpm) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wpm,
+      locale: localeName,
+      other: '$wpm words',
+      one: '1 word',
+    );
+    return 'About $_temp0 per minute: natural and easy to follow.';
+  }
+
+  @override
+  String get fbPersonalExamplesTitle => 'Personal examples';
+
+  @override
+  String get fbPersonalExamplesBody =>
+      'You support your answers with your own experience, as the interview invites.';
+
+  @override
+  String get fbClearOpinionsTitle => 'Clear opinions';
+
+  @override
+  String get fbClearOpinionsBody =>
+      'When asked for your view, you state it directly before explaining.';
+
+  @override
+  String get fbFewHesitationsTitle => 'Few hesitations';
+
+  @override
+  String get fbFewHesitationsBody =>
+      'Fillers such as \"um\" are rare and do not get in the way of meaning.';
+
+  @override
+  String get fbAnsweredEveryTitle => 'You answered every question';
+
+  @override
+  String get fbAnsweredEveryBody =>
+      'Keeping the conversation going under time pressure is the core skill. Keep practising aloud daily.';
+
+  @override
+  String get fbUseFullTimeTitle => 'Use the full 45 seconds';
+
+  @override
+  String fbUseFullTimeBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'You spoke for about $_temp0 per question. Add a reason and an example to each answer.';
+  }
+
+  @override
+  String get fbBuildFluencyTitle => 'Build fluency';
+
+  @override
+  String get fbBuildFluencyBody =>
+      'Your pace was slow. Rehearse openers such as \"The main reason is…\" until they come automatically.';
+
+  @override
+  String get fbReduceFillersTitle => 'Reduce fillers';
+
+  @override
+  String fbReduceFillersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fillers',
+      one: '1 filler',
+    );
+    return 'We counted $_temp0. A short silent pause sounds more confident than \"um\".';
+  }
+
+  @override
+  String get fbGiveExamplesTitle => 'Give examples';
+
+  @override
+  String get fbGiveExamplesBody =>
+      'The first questions ask about your experience: describe one specific moment for each.';
+
+  @override
+  String get fbLinkIdeasTitle => 'Link your ideas';
+
+  @override
+  String get fbLinkIdeasBody =>
+      'Use connectors such as \"because\", \"for example\" and \"on the other hand\" between sentences.';
+
+  @override
+  String get fbFirstAttemptTitle => 'A first attempt';
+
+  @override
+  String get fbFirstAttemptBody =>
+      'There was almost nothing to assess this time. Try again and write or speak as much as you can.';
+
+  @override
+  String get fbFullAnswerTitle => 'Produce a full answer';
+
+  @override
+  String get fbFullAnswerBody =>
+      'A blank or very short answer scores 0. Start with one sentence that answers the question.';
+
+  @override
+  String get fbUseModelTitle => 'Use the model answer';
+
+  @override
+  String get fbUseModelBody =>
+      'Read the reformulation below aloud, then try the task again in your own words.';
+
+  @override
+  String get fbVaryStructureTitle => 'Vary sentence structure';
+
+  @override
+  String get fbVaryStructureBody =>
+      'Mix short sentences with longer ones that use \"although\", \"which\" or \"because\".';
+
+  @override
+  String get fbPreciseWordsTitle => 'Use more precise words';
+
+  @override
+  String get fbPreciseWordsBody =>
+      'Replace general words such as \"good\" or \"things\" with precise vocabulary.';
+
+  @override
+  String get criterionElaboration => 'Elaboration';
+
+  @override
+  String get criterionLanguageRange => 'Language range';
+
+  @override
+  String get criterionAccuracy => 'Accuracy';
+
+  @override
+  String get criterionSocialConventions => 'Social conventions';
+
+  @override
+  String get criterionPaceFluency => 'Pace & fluency';
+
+  @override
+  String get analysisTitle => 'Answer analysis';
+
+  @override
+  String get analysisStepPrepare => 'Preparing your answer';
+
+  @override
+  String get analysisStepSend => 'Sending your answer';
+
+  @override
+  String get analysisStepAnalyse => 'Checking grammar and structure';
+
+  @override
+  String get analysisStepAnalyseDevice =>
+      'Checking grammar and structure on this phone';
+
+  @override
+  String get analysisStepPlan => 'Updating your 7-day plan';
+
+  @override
+  String get analysisStepSave => 'Saving your result';
+
+  @override
+  String analysisQueued(int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: '$ahead answers ahead of yours.',
+      one: '1 answer ahead of yours.',
+      zero: 'Your answer is next in line.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analysisWaitingNetwork =>
+      'No connection. The analysis starts as soon as you are back online.';
+
+  @override
+  String get analysisFailedBody =>
+      'The analysis could not be finished. Try again, or use the instant estimate.';
+
+  @override
+  String get analysisCancelled =>
+      'Analysis cancelled. This answer was not saved.';
+
+  @override
+  String get analysisReadyTitle => 'Your feedback is ready';
+
+  @override
+  String analysisReadyBody(String task) {
+    return '$task: see your score and corrections.';
+  }
+
+  @override
+  String get analysisCancelTitle => 'Cancel this analysis?';
+
+  @override
+  String get analysisCancelBody =>
+      'This answer will not be scored or saved in your history.';
+
+  @override
+  String get analysisKeep => 'Keep analysing';
+
+  @override
+  String get analysisCancel => 'Cancel analysis';
+
+  @override
+  String get analysisUseEstimate => 'Use the instant estimate';
+
+  @override
+  String get analysisOpenFeedback => 'See my feedback';
+
+  @override
+  String get analysisBackground => 'Continue in the background';
+
+  @override
+  String get analysisLimitReached =>
+      'You have used today\'s analyses on the server. This answer is scored on this phone instead.';
+
+  @override
+  String get analysisBackgroundHint =>
+      'You can leave this screen and keep practising. We will tell you as soon as your feedback is ready.';
+
+  @override
+  String get analysisNotFound => 'This analysis is no longer available.';
+
+  @override
+  String get analysisStripWaiting => 'Analysis waiting for a connection';
+
+  @override
+  String get analysingShort => 'Analysing…';
+
+  @override
+  String analysingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Analysing $count answers',
+      one: 'Analysing your answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get diagnosticPendingBody =>
+      'Your overall estimate appears once your Writing and Speaking answers are analysed. You can leave this screen: we will tell you when it is ready.';
+
+  @override
+  String get sectionPendingBody =>
+      'Your section score appears once your answers are analysed. You can leave this screen: we will tell you when it is ready.';
+
+  @override
+  String get engineBadge => 'Pedagogical Analysis Engine';
+
+  @override
+  String get engineNote =>
+      'Your Writing answers and the transcripts of your Speaking answers are sent to our server, where the pedagogical analysis engine scores them. Your voice is never sent. With no connection, the Offline Analysis Pack takes over if it is downloaded; otherwise the analysis waits until you are back online.';
+
+  @override
+  String get signingIn => 'Signing in…';
+
+  @override
+  String get micStarting => 'Starting the microphone…';
+
+  @override
+  String get sessionTitle => 'Today\'s Session';
+
+  @override
+  String sessionStart(String duration) {
+    return 'Start a $duration Session';
+  }
+
+  @override
+  String get sessionAgain => 'Another Session';
+
+  @override
+  String get sessionSheetTitle => 'How much time do you have?';
+
+  @override
+  String get sessionSheetHint =>
+      'The session adapts to your time. Your choice is kept for next time.';
+
+  @override
+  String get sessionFlash => 'Flash';
+
+  @override
+  String get sessionStandard => 'Standard';
+
+  @override
+  String get sessionFull => 'Complete';
+
+  @override
+  String get sessionFlashHint => '2 or 3 short exercises on your weak point';
+
+  @override
+  String get sessionStandardHint =>
+      'A full module on today\'s skill, then quick review';
+
+  @override
+  String get sessionFullHint =>
+      'Timed modules as on test day, with a Writing or Speaking task';
+
+  @override
+  String sessionLength(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+    );
+    return '$_temp0 • about $minutes min';
+  }
+
+  @override
+  String sessionFromPlan(int day, String skill) {
+    return 'Built from day $day of your plan: $skill';
+  }
+
+  @override
+  String get sessionDoneTitle => 'Session complete';
+
+  @override
+  String get sessionXpPending =>
+      'The XP for your Writing and Speaking answers is added when their feedback is ready.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get planTaskOnly => 'Only Today\'s Exercise';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Exam in $days days',
+      one: 'Exam tomorrow',
+      zero: 'Exam today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get intensiveMode => 'Intensive mode';
+
+  @override
+  String get intensiveNote =>
+      'Intensive mode: every exercise is timed, as on test day.';
+
+  @override
+  String xpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String xpLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String xpToNext(int xp, int level) {
+    return '$xp XP to level $level';
+  }
+
+  @override
+  String xpToTier(int xp, String tier) {
+    return '$xp XP to $tier';
+  }
+
+  @override
+  String get goalTitle => 'Daily goal';
+
+  @override
+  String get goalReached => 'Daily goal reached';
+
+  @override
+  String goalProgress(int xp, int goal) {
+    return '$xp / $goal XP today';
+  }
+
+  @override
+  String get tierFoundations => 'Foundations';
+
+  @override
+  String get tierIntermediate => 'Intermediate';
+
+  @override
+  String get tierAdvanced => 'Advanced';
+
+  @override
+  String get tierExpert => 'Expert';
+
+  @override
+  String get tierMastery => 'Mastery';
+
+  @override
+  String tierSemantics(String tier, int index) {
+    return '$tier, mastery tier $index of 5';
+  }
+
+  @override
+  String get badgeFirstSteps => 'First Steps';
+
+  @override
+  String get badgeFirstStepsHint => 'Finish your first exercise.';
+
+  @override
+  String get badgeDiagnostic => 'Starting Point';
+
+  @override
+  String get badgeDiagnosticHint => 'Complete the diagnostic test.';
+
+  @override
+  String get badgeAllSkills => 'All-Rounder';
+
+  @override
+  String get badgeAllSkillsHint =>
+      'Practise each of the four skills at least once.';
+
+  @override
+  String badgeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-Day Streak',
+      one: '1-Day Streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeStreakHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Study $count days in a row. One rest day a week does not break a streak.',
+      one: 'Study 1 day in a row. One rest day a week does not break a streak.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgeFlawless => 'Flawless';
+
+  @override
+  String get badgeFlawlessHint =>
+      'Get every point on an exercise worth at least 5 points.';
+
+  @override
+  String get badgeCoached => '10 Coach Reviews';
+
+  @override
+  String get badgeCoachedHint =>
+      'Send 10 Writing or Speaking answers for feedback.';
+
+  @override
+  String badgeXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String badgeXpHint(int xp) {
+    return 'Earn $xp XP in total.';
+  }
+
+  @override
+  String get badgeAdvanced => 'Advanced Tier';
+
+  @override
+  String get badgeAdvancedHint => 'Reach the Advanced tier in one skill.';
+
+  @override
+  String get badgeMastery => 'Full Mastery';
+
+  @override
+  String get badgeMasteryHint => 'Reach the Mastery tier in one skill.';
+
+  @override
+  String badgeBand(String band) {
+    return 'Band $band';
+  }
+
+  @override
+  String badgeBandHint(String band) {
+    return 'Reach an overall estimate of $band.';
+  }
+
+  @override
+  String get badgeGoal => 'Steady Week';
+
+  @override
+  String get badgeGoalHint => 'Reach your daily goal on 7 different days.';
+
+  @override
+  String get badgeEarned => 'Earned';
+
+  @override
+  String get badgeLocked => 'Not earned yet';
+
+  @override
+  String get badgesTitle => 'Badges';
+
+  @override
+  String badgesCount(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String rewardLevelTitle(int level) {
+    return 'Level $level reached';
+  }
+
+  @override
+  String get rewardLevelBody =>
+      'Steady work pays off. Harder exercises earn more XP.';
+
+  @override
+  String rewardTierTitle(String tier) {
+    return '$tier tier reached';
+  }
+
+  @override
+  String rewardTierBody(String skill) {
+    return '$skill: you have moved up a mastery tier.';
+  }
+
+  @override
+  String rewardGoalBody(int xp) {
+    return '$xp XP today. Come back tomorrow to keep your streak going.';
+  }
+
+  @override
+  String get rewardAlso => 'Also earned';
+
+  @override
+  String get studyHeader => 'Study';
+
+  @override
+  String get examDate => 'Exam date';
+
+  @override
+  String get examDateHint =>
+      'Not set. Within two weeks of the exam, sessions switch to intensive mode.';
+
+  @override
+  String get examDateClear => 'Remove the exam date';
+
+  @override
+  String get sessionLengthSetting => 'Usual session length';
+
+  @override
+  String reminderHint(String time) {
+    return 'A notification at $time on days you have not studied yet.';
+  }
+
+  @override
+  String get reminderAt => 'Reminder time';
+
+  @override
+  String get soundHeader => 'Sound';
+
+  @override
+  String get soundEffects => 'Sound effects';
+
+  @override
+  String get soundEffectsHint =>
+      'Subtle sounds for right answers, finished modules and new levels.';
+
+  @override
+  String get studyMusic => 'Focus music';
+
+  @override
+  String get studyMusicHint =>
+      'Light lo-fi music during exercises. It pauses for listening audio and while you speak.';
+
+  @override
+  String get reminderChannel => 'Study reminders';
+
+  @override
+  String get reminderChannelHint =>
+      'One reminder a day, at the time you chose.';
+
+  @override
+  String get reminderTitle => 'Your TOEFL session is ready';
+
+  @override
+  String reminderBody(String duration) {
+    return 'A $duration session today keeps you moving forward.';
+  }
+
+  @override
+  String reminderBodyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep your $count-day streak going: a short session is enough.',
+      one: 'Keep your 1-day streak going: a short session is enough.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderBodyExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Exam in $days days: today\'s session is ready.',
+      one: 'Exam tomorrow: today\'s session is ready.',
+      zero: 'Exam day: a light review is enough. Good luck!',
+    );
+    return '$_temp0';
+  }
 }

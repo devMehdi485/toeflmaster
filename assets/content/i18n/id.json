@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "Judul dan kalimat pertama mengumumkan jam buka yang baru. Asisten mahasiswa hanyalah detail.",
+    "hint": "Judul sering menyatakan tujuan sebuah pengumuman."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "Pengumuman menyebutkan perpustakaan “will now close at 5 p.m. instead of 6 p.m.”: pukul 18.00 adalah jam lama.",
+    "hint": "Perhatikan “instead of”: ungkapan ini memisahkan jam baru dari jam lama."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo menjelaskan “my lab ran over”: praktikumnya berlangsung lebih lama dari perkiraan."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "“I owe you one” adalah cara santai untuk berterima kasih sekaligus berjanji membalas bantuan nanti.",
+    "hint": "Ini ungkapan idiomatis: jangan dibaca secara harfiah."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Maya menjawab “I'll pick it up” ketika Leo memintanya mengambil kunci."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "Rute B beroperasi pada 28 Desember pukul 08.00–18.00, dan penumpang tanpa kartu mahasiswa membayar $2.",
+    "hint": "Gabungkan dua informasi: jam operasional rute dan aturan tarif."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "Menghentikan rute selama libur menandakan permintaan yang rendah. Halaman itu tidak menyebut taman ditutup."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "Ia ingin membahas beban studi Daniel “before I sign the form”, lalu akan mendukung permohonannya.",
+    "hint": "Cari apa yang ia minta Daniel lakukan, dan apa yang terjadi sesudahnya."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "“Drop by” berarti mampir secara santai, di sini pada jam konsultasi."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "Ia menekankan beban studi, “especially since two of the courses have weekly labs”."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "Paragraf 2 menyebut “the longer the run, the farther away the food”. Arah ditentukan oleh sudut, bukan panjang.",
+    "hint": "Paragraf ini memberi dua informasi: satu dari sudut, satu dari panjang."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "Teks menjelaskan bahwa lebah “cannot see well in the dark”, jadi mereka merasakan gerakannya dengan cara lain.",
+    "hint": "Cari kata “because” di paragraf 2."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "Jika lebah menyesuaikan tariannya dengan gerak matahari, mereka pasti memantau waktu.",
+    "hint": "Inferensi tidak tertulis kata demi kata. Apa yang pasti benar jika lebah menyesuaikan diri dengan gerak matahari?"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "Permukaan vertikal tegak lurus ke atas, jadi “upright” adalah pilihan yang paling dekat."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "Ketiga paragraf menjelaskan bagaimana tarian memberi tahu lebah lain letak makanan."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "Paragraf 1 memperkenalkan kerja sama karang dan alga yang menjadi dasar seluruh teks.",
+    "hint": "Tanyakan apa yang disiapkan paragraf ini agar pembaca memahami paragraf 2."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "Karang yang memutih “is not dead”, tetapi “without its main food source”. Pilihan A bertentangan dengan teks.",
+    "hint": "Perhatikan kata “not”: salah satu pilihan menyatakan kebalikan dari teks."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "Laguna diperkenalkan dengan “such as” sebagai contoh wilayah dengan suhu yang berubah-ubah.",
+    "hint": "“Such as” memperkenalkan contoh dari gagasan sebelumnya."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "Para kritikus menyebut metode ini “treats the symptom rather than the cause”."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "Karang mengeluarkan alga dari jaringannya, itulah sebabnya ia memutih."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "Paragraf dibuka dengan “Whereas”, yang membandingkan dua pendekatan atap.",
+    "hint": "Perhatikan kata pembuka “Whereas”: kata ini menandakan perbandingan langsung."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "Material ini menyerap radiasi pada sore hari dan melepaskannya perlahan setelah matahari terbenam."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "Dedaunan menahan sinar matahari sebelum mencapai atap."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "Berat dan irigasi disebutkan, dan paragraf 3 menyiratkan atap saja tidak cukup. Biaya tidak pernah disebut.",
+    "hint": "Untuk soal NOT, cek setiap pilihan di teks dan coret yang Anda temukan."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "Memandang panas sebagai sifat seluruh lingkungan (“entire neighborhoods”) menyiratkan bahwa satu bangunan saja tidak cukup."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "Paragraf ini berpendapat bahwa variasi sudah biasa dan standardisasi adalah cita-cita jangka panjang.",
+    "hint": "Temukan kalimat yang menyatakan kesimpulan paragraf, diawali “in this view”."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "Aspirasi adalah sesuatu yang ingin dicapai; teks membandingkannya dengan sifat yang sudah ada."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "Tidak terduga bahwa salinan yang cacat justru mendorong pembacaan kritis: kontras itulah paradoksnya."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "Daftar ralat “became a public record of correction”."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "Paragraf 1 menyampaikan pandangan lama; paragraf 2 dan 3 menunjukkan bagaimana penelitian terbaru membuatnya lebih kompleks."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "Pembicara bertanya apakah makan siang masih disajikan; hanya A yang menjawab dengan jam.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "Pernyataan tentang masalah mengundang solusi: B menawarkan satu.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "Pertanyaan negatif memastikan sebuah fakta; A menjelaskan ketidakhadiran pembicara.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "“Would you mind if…” adalah permintaan yang sopan; “Not at all” berarti izin diberikan.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "“Pushed back” berarti diundur; A menanggapi adanya waktu tambahan.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "Pembicara menyatakan keraguan; A menenangkannya dengan membatasi bagian yang akan ditulis ulang.",
+    "hint": "Pikirkan apa yang sebenarnya diinginkan pembicara: informasi, bantuan, izin, atau ditenangkan."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "Sebelum masa pengajuan, mahasiswa diminta mencoba kesepakatan antarteman sekamar.",
+    "hint": "Dengarkan apa yang diminta dari mahasiswa “before that”."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "Ia mengatakan kamar single lebih mahal dan kamar double “might suit you better”.",
+    "hint": "“Though” di akhir kalimat membatasi gagasan sebelumnya."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "Ia berkata “the chain came off on the hill”. Si pria menduga bannya kempes, tetapi ia bilang lebih parah dari itu."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "Si pria menyebut tempat perbaikan gratis, dan si wanita berkata “after we fix it”.",
+    "hint": "Prediksi didasarkan pada rencana yang mereka sepakati di akhir."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "Ia bertanya apakah layak melamar, meskipun lowongan itu untuk mahasiswa tahun ketiga dan keempat."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "Ia mengundangnya mengirim proyek, tetapi berkata “I can't promise anything”.",
+    "hint": "Perhatikan kontras antara undangannya dan sikap hati-hatinya."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "Jadwal sesi tetap, tetapi pindah ke ruangan yang lebih besar."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "Pengumuman menyebutkan alasannya: “Because so many of you signed up, it's moving to the large lecture hall.”"
+  },
+  "la-l3-award-q1": {
+    "explanation": "Pembicara memberi selamat kepada Priya karena memenangkan penghargaan nasional."
+  },
+  "la-l3-award-q2": {
+    "explanation": "Ia menyebutnya “a great example of what you can accomplish with the department's facilities”."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "Dosen menjelaskan mengapa produksi cahaya umum di laut dalam dan memberi contoh kegunaannya."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "Ikan pemancing memakai cahaya yang dihasilkan bakteri di umpannya untuk menarik mangsa.",
+    "hint": "Dosen memperkenalkan contoh dengan “Take…”: gagasan apa yang didukungnya?"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "Awan yang bercahaya bekerja seperti tinta: pertahanan yang membingungkan pemangsa."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "Organ cahaya di perut menyamai cahaya dari atas sehingga pemangsa di bawah tidak bisa melihat siluetnya."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "Pembicara mendefinisikan konsepnya, lalu membahas asumsi tersembunyi dan masalah keadilan."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "Ia mengatakan konsep itu “presumes that jobs can be spread across neighborhoods”.",
+    "hint": "Perhatikan kata “presumes”."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "Itu contoh industri yang “cluster together”."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "Ia memaparkan manfaatnya, tetapi menekankan sebuah asumsi dan risiko ketidakadilan."
+  },
+  "bs-l1-weekend": {
+    "explanation": "Peristiwa lampau memerlukan bentuk lampau “went”, bukan “go”."
+  },
+  "bs-l1-library": {
+    "explanation": "“On the third floor”: preposisi “on” dipakai untuk lantai bangunan."
+  },
+  "bs-l2-trip": {
+    "explanation": "Subjeknya “the museum” (tunggal), jadi kata kerjanya “was”. “We visited on the last day” menerangkan museum."
+  },
+  "bs-l2-class": {
+    "explanation": "“The morning class” bersifat tunggal, jadi kata kerjanya mendapat -s: “conflicts”."
+  },
+  "bs-l3-advisor": {
+    "explanation": "“Ask someone to do something” memerlukan bentuk infinitif “to drop”."
+  },
+  "bs-l3-recommend": {
+    "explanation": "“That” merujuk pada benda (kafe); “who” dipakai untuk orang."
+  },
+  "bs-l4-results": {
+    "explanation": "Klausa tidak langsung memakai urutan kalimat pernyataan: “what we had expected”, bukan bentuk pertanyaan."
+  },
+  "bs-l4-deadline": {
+    "explanation": "Setelah “I am not sure whether”, gunakan urutan kalimat pernyataan: “the deadline has been extended”."
+  },
+  "bs-l5-funding": {
+    "explanation": "Kalimat pengandaian tipe 3 yang diinversi (“Had the proposal arrived…”) dipasangkan dengan “would have been”."
+  },
+  "bs-l5-professor": {
+    "explanation": "Jika “Not only” berada di awal kalimat, kata kerja bantu diletakkan sebelum subjek: “is she teaching”."
+  }
+}

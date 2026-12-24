@@ -1,8 +1,16 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The two Gemma builds the app offers. E4B gives the best feedback;
-/// E2B suits phones with less than 8 GB of RAM.
-enum CoachModel { gemma4E4b, gemma4E2b }
+/// The two offline analysis packs. Standard gives the best feedback;
+/// Compact suits phones with less than 8 GB of RAM. Which engine each pack
+/// installs is an implementation detail of coach_service.dart and is never
+/// shown in the interface.
+enum CoachModel { standard, compact }
+
+/// Values stored by V1, before the packs were renamed.
+const _legacyPacks = {
+  'gemma4E4b': CoachModel.standard,
+  'gemma4E2b': CoachModel.compact,
+};
 
 class AppSettings {
   const AppSettings({
@@ -12,8 +20,15 @@ class AppSettings {
     this.wifiOnlyDownload = true,
     this.reminderMinutes = 19 * 60,
     this.ruleFallback = true,
-    this.coachModel = CoachModel.gemma4E4b,
+    this.coachModel = CoachModel.standard,
     this.targetBand = 5.0,
+    this.explanationsInEnglish = false,
+    this.soundEffects = true,
+    this.music = false,
+    this.musicVolume = 0.35,
+    this.sessionMinutes = 30,
+    this.examDate,
+    this.reminderOn = true,
   });
 
   /// null follows the phone's language.
@@ -30,6 +45,26 @@ class AppSettings {
   final CoachModel coachModel;
   final double targetBand;
 
+  /// Hints, explanations and coach feedback in English instead of the
+  /// interface language (immersion). The tests are always in English.
+  final bool explanationsInEnglish;
+
+  /// Short sounds for right answers, finished modules and rewards.
+  final bool soundEffects;
+
+  /// Calm background music on study screens, at [musicVolume] (0 to 1).
+  final bool music;
+  final double musicVolume;
+
+  /// The time offered first for the daily session: 10, 30 or 60 minutes.
+  final int sessionMinutes;
+
+  /// The day of the learner's TOEFL, if they told us (a local date).
+  final DateTime? examDate;
+
+  /// Whether the daily study reminder is scheduled, at [reminderMinutes].
+  final bool reminderOn;
+
   AppSettings copyWith({
     String? Function()? languageCode,
     String? userName,
@@ -39,6 +74,13 @@ class AppSettings {
     bool? ruleFallback,
     CoachModel? coachModel,
     double? targetBand,
+    bool? explanationsInEnglish,
+    bool? soundEffects,
+    bool? music,
+    double? musicVolume,
+    int? sessionMinutes,
+    DateTime? Function()? examDate,
+    bool? reminderOn,
   }) => AppSettings(
     languageCode: languageCode == null ? this.languageCode : languageCode(),
     userName: userName ?? this.userName,
@@ -48,6 +90,13 @@ class AppSettings {
     ruleFallback: ruleFallback ?? this.ruleFallback,
     coachModel: coachModel ?? this.coachModel,
     targetBand: targetBand ?? this.targetBand,
+    explanationsInEnglish: explanationsInEnglish ?? this.explanationsInEnglish,
+    soundEffects: soundEffects ?? this.soundEffects,
+    music: music ?? this.music,
+    musicVolume: musicVolume ?? this.musicVolume,
+    sessionMinutes: sessionMinutes ?? this.sessionMinutes,
+    examDate: examDate == null ? this.examDate : examDate(),
+    reminderOn: reminderOn ?? this.reminderOn,
   );
 }
 
@@ -63,6 +112,15 @@ class SettingsRepository {
   static const _fallback = 'ruleFallback';
   static const _model = 'coachModel';
   static const _target = 'targetBand';
+  static const _explanationsEn = 'explanationsInEnglish';
+  static const _effects = 'soundEffects';
+  static const _music = 'music';
+  static const _musicVolume = 'musicVolume';
+  static const _session = 'sessionMinutes';
+  static const _exam = 'examDate';
+  static const _reminderOn = 'reminderOn';
+
+  static const sessionChoices = [10, 30, 60];
 
   AppSettings load() => AppSettings(
     languageCode: _prefs.getString(_lang),
@@ -73,8 +131,18 @@ class SettingsRepository {
     ruleFallback: _prefs.getBool(_fallback) ?? true,
     coachModel:
         CoachModel.values.asNameMap()[_prefs.getString(_model)] ??
-        CoachModel.gemma4E4b,
+        _legacyPacks[_prefs.getString(_model)] ??
+        CoachModel.standard,
     targetBand: _prefs.getDouble(_target) ?? 5.0,
+    explanationsInEnglish: _prefs.getBool(_explanationsEn) ?? false,
+    soundEffects: _prefs.getBool(_effects) ?? true,
+    music: _prefs.getBool(_music) ?? false,
+    musicVolume: _prefs.getDouble(_musicVolume) ?? 0.35,
+    sessionMinutes: sessionChoices.contains(_prefs.getInt(_session))
+        ? _prefs.getInt(_session)!
+        : 30,
+    examDate: DateTime.tryParse(_prefs.getString(_exam) ?? ''),
+    reminderOn: _prefs.getBool(_reminderOn) ?? true,
   );
 
   Future<void> save(AppSettings s) async {
@@ -90,5 +158,20 @@ class SettingsRepository {
     await _prefs.setBool(_fallback, s.ruleFallback);
     await _prefs.setString(_model, s.coachModel.name);
     await _prefs.setDouble(_target, s.targetBand);
+    await _prefs.setBool(_explanationsEn, s.explanationsInEnglish);
+    await _prefs.setBool(_effects, s.soundEffects);
+    await _prefs.setBool(_music, s.music);
+    await _prefs.setDouble(_musicVolume, s.musicVolume);
+    await _prefs.setInt(_session, s.sessionMinutes);
+    final exam = s.examDate;
+    if (exam == null) {
+      await _prefs.remove(_exam);
+    } else {
+      await _prefs.setString(
+        _exam,
+        DateTime(exam.year, exam.month, exam.day).toIso8601String(),
+      );
+    }
+    await _prefs.setBool(_reminderOn, s.reminderOn);
   }
 }

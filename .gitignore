@@ -49,3 +49,6 @@ app.*.map.json
 
 # Python helper caches
 __pycache__/
+
+# Firebase config of each developer's own project (see backend/README.md)
+/android/app/google-services.json

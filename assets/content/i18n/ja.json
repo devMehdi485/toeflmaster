@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "タイトルと最初の文で新しい開館時間を知らせています。学生アシスタントは細かい情報にすぎません。",
+    "hint": "タイトルはお知らせの目的を示していることが多いです。"
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "お知らせには「will now close at 5 p.m. instead of 6 p.m.」とあります。午後6時は以前の時間です。",
+    "hint": "「instead of」に注目しましょう。新しい時間と以前の時間を区別しています。"
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leoは「my lab ran over」と説明しています。実験の授業が予定より長引いたという意味です。"
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "「I owe you one」は、お礼を言って後で借りを返すと約束するくだけた言い方です。",
+    "hint": "これは慣用表現です。文字どおりに読まないようにしましょう。"
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Leoに鍵を取ってきてほしいと頼まれて、Mayaは「I'll pick it up」と答えています。"
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "B線は12月28日の午前8時から午後6時まで運行し、学生証のない乗客は2ドルを払います。",
+    "hint": "2つの情報を組み合わせましょう：路線の運行時間と運賃のルールです。"
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "休暇中に路線を運休するのは、需要が少ないことを示しています。公園が閉鎖されているとは書かれていません。"
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "彼女は「before I sign the form」に彼の履修負担について話したいと言い、その後で申請を支持するつもりです。",
+    "hint": "彼女がDanielに何をするよう求め、その後どうなるのかを探しましょう。"
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "「Drop by」は気軽に立ち寄るという意味で、ここではオフィスアワー中のことです。"
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "彼女は「especially since two of the courses have weekly labs」と、履修負担を強調しています。"
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "第2段落に「the longer the run, the farther away the food」とあります。方向は長さではなく角度で伝わります。",
+    "hint": "この段落には2つの情報があります。1つは角度から、もう1つは長さからわかります。"
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "本文はハチが「cannot see well in the dark」と説明しているので、ハチは動きを別の方法で感じ取ります。",
+    "hint": "第2段落で「because」という語を探しましょう。"
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "太陽の動きに合わせてダンスを調整するなら、ハチは時間の経過を把握しているはずです。",
+    "hint": "推論は本文にそのまま書かれてはいません。ハチが太陽の動きに合わせるなら、何が正しいはずでしょうか。"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "垂直な面はまっすぐ上に伸びているので、「upright」が最も近い意味です。"
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "3つの段落すべてが、ダンスでほかのハチに食べ物の場所をどう伝えるかを説明しています。"
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "第1段落はサンゴと藻類の共生関係を紹介しており、本文の残りはそれを土台にしています。",
+    "hint": "この段落が、第2段落で何を理解するための準備になっているかを考えましょう。"
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "白化したサンゴは「is not dead」ですが、「without its main food source」の状態です。選択肢Aは本文と矛盾します。",
+    "hint": "「not」という語に注意しましょう。本文と反対のことを言っている選択肢があります。"
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "ラグーンは「such as」で、水温が変動する地域の例として紹介されています。",
+    "hint": "「Such as」は直前の内容の例を示します。"
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "批判する人は、その方法が「treats the symptom rather than the cause」と言っています。"
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "サンゴは組織から藻類を追い出すため、白くなります。"
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "段落は「Whereas」で始まり、2種類の屋根の手法を比較しています。",
+    "hint": "冒頭の「Whereas」に注目しましょう。直接の比較を示しています。"
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "これらの素材は午後に放射を吸収し、日没後にゆっくりと放出します。"
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "葉が、屋根に届く前に日光をさえぎります。"
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "重さと水やりは挙げられており、第3段落は屋根だけでは不十分だとほのめかしています。費用については一度も触れられていません。",
+    "hint": "NOT問題では、各選択肢を本文と照らし合わせ、本文に見つかったものを消していきましょう。"
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "熱を地域全体（「entire neighborhoods」）の性質として扱うことは、建物1棟だけでは不十分だということを意味します。"
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "この段落は、ばらつきはよくあることで、標準化は長期的な目標だったと論じています。",
+    "hint": "「in this view」で始まる、段落の結論を述べた文を見つけましょう。"
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "「aspiration」は目指すもののことです。本文はそれを、すでに存在する性質と対比しています。"
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "誤りのある写本がかえって批判的な読み方を促したのは意外なことです。その対比こそが逆説です。"
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "正誤表は「became a public record of correction」です。"
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "第1段落は従来の見方を示し、第2・第3段落は最近の研究がそれをどう複雑にしているかを示しています。"
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "話し手は昼食がまだ出ているかを尋ねています。時間で答えているのはAだけです。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "問題を伝える発言は、解決策を求めています。Bが解決策を示しています。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "否定疑問文は事実を確認しています。Aは話し手が欠席した理由を説明しています。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "「Would you mind if…」は丁寧な依頼で、「Not at all」は許可するという意味です。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "「Pushed back」は延期されたという意味です。Aは時間が増えたことに反応しています。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "話し手は疑問を示しています。Aは書き直す範囲を限定することで、彼を安心させています。",
+    "hint": "話し手が本当に求めているものを考えましょう：情報、助け、許可、それとも安心。"
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "申請期間の前に、学生はルームメイト同士の取り決めを試すよう求められています。",
+    "hint": "学生が「before that」に何をするよう求められているかを聞き取りましょう。"
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "彼女は、1人部屋は高く、2人部屋のほうが「might suit you better」と言っています。",
+    "hint": "文末の「though」は、直前の内容に制限を加えています。"
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "彼女は「the chain came off on the hill」と言っています。男性はパンクだと思いましたが、彼女はもっと悪いと言っています。"
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "男性は無料の修理スタンドについて触れ、女性は「after we fix it」と言っています。",
+    "hint": "予測は、2人が最後に決めた計画に基づきます。"
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "募集は3・4年生向けですが、それでも応募する価値があるかを彼女は尋ねています。"
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "彼はプロジェクトを送るよう勧めていますが、「I can't promise anything」と言っています。",
+    "hint": "誘いの言葉と慎重な態度の対比に注目しましょう。"
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "時間はそのままで、より広い教室に会場が変わります。"
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "お知らせが理由を述べています：「Because so many of you signed up, it's moving to the large lecture hall.」"
+  },
+  "la-l3-award-q1": {
+    "explanation": "話し手は、全国規模の賞を受賞したPriyaを祝福しています。"
+  },
+  "la-l3-award-q2": {
+    "explanation": "彼はそれを「a great example of what you can accomplish with the department's facilities」と呼んでいます。"
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "教授は、深海で発光がなぜ一般的なのかを説明し、その使われ方の例を挙げています。"
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "チョウチンアンコウは、疑似餌の中の細菌が出す光を使って獲物をおびき寄せます。",
+    "hint": "教授は「Take…」で例を紹介しています。それはどの考えを裏づけていますか。"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "光る雲は墨のような働きをします。捕食者を混乱させる防御です。"
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "腹部の発光器官が上からの光に合わせるので、下にいる捕食者には輪郭が見えません。"
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "話し手は概念を定義し、その後、隠れた前提と公平性の問題について論じています。"
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "彼は、その概念が「presumes that jobs can be spread across neighborhoods」と言っています。",
+    "hint": "「presumes」という語に注意して聞きましょう。"
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "それらは「cluster together」する産業の例です。"
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "彼は利点を紹介しつつ、前提と不公平のリスクを強調しています。"
+  },
+  "bs-l1-weekend": {
+    "explanation": "過去の出来事には、「go」ではなく過去形の「went」が必要です。"
+  },
+  "bs-l1-library": {
+    "explanation": "「On the third floor」：建物の階には前置詞「on」を使います。"
+  },
+  "bs-l2-trip": {
+    "explanation": "主語は「the museum」（単数）なので、動詞は「was」です。「We visited on the last day」は博物館を説明しています。"
+  },
+  "bs-l2-class": {
+    "explanation": "「The morning class」は単数なので、動詞に -s が付きます：「conflicts」。"
+  },
+  "bs-l3-advisor": {
+    "explanation": "「Ask someone to do something」には不定詞「to drop」が必要です。"
+  },
+  "bs-l3-recommend": {
+    "explanation": "「That」はもの（カフェ）を指し、「who」は人に使います。"
+  },
+  "bs-l4-results": {
+    "explanation": "間接疑問は平叙文の語順のままです：疑問文の形ではなく「what we had expected」。"
+  },
+  "bs-l4-deadline": {
+    "explanation": "「I am not sure whether」の後は平叙文の語順にします：「the deadline has been extended」。"
+  },
+  "bs-l5-funding": {
+    "explanation": "倒置した仮定法過去完了（「Had the proposal arrived…」）は「would have been」と組み合わせます。"
+  },
+  "bs-l5-professor": {
+    "explanation": "文頭に「Not only」が来ると、助動詞が主語の前に出ます：「is she teaching」。"
+  }
+}

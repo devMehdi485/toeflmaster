@@ -2,11 +2,30 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fa.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_ne.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -78,7 +97,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,1700 +106,3006 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fa'),
     Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('ne'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('vi'),
+    Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
-  /// No description provided for @appTitle.
+  /// App name. Do not translate.
   ///
   /// In en, this message translates to:
   /// **'TOEFL MASTER'**
   String get appTitle;
 
-  /// No description provided for @navHome.
+  /// Bottom navigation tab: one short word if possible (about 10 characters).
   ///
   /// In en, this message translates to:
   /// **'Home'**
   String get navHome;
 
-  /// No description provided for @navPractice.
+  /// Bottom navigation tab: one short word if possible (about 10 characters).
   ///
   /// In en, this message translates to:
   /// **'Practice'**
   String get navPractice;
 
-  /// No description provided for @navCoach.
+  /// Bottom navigation tab: one short word if possible (about 10 characters).
   ///
   /// In en, this message translates to:
   /// **'AI Coach'**
   String get navCoach;
 
-  /// No description provided for @navStats.
+  /// Bottom navigation tab: one short word if possible (about 10 characters).
   ///
   /// In en, this message translates to:
   /// **'Stats'**
   String get navStats;
 
-  /// No description provided for @navSettings.
+  /// Bottom navigation tab: one short word if possible (about 10 characters).
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
 
-  /// No description provided for @actionContinue.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Continue'**
   String get actionContinue;
 
-  /// No description provided for @actionNext.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get actionNext;
 
-  /// No description provided for @actionPrevious.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Previous'**
   String get actionPrevious;
 
-  /// No description provided for @actionSubmit.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Submit'**
   String get actionSubmit;
 
-  /// No description provided for @actionFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish'**
-  String get actionFinish;
-
-  /// No description provided for @actionCancel.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get actionCancel;
 
-  /// No description provided for @actionRetry.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Try again'**
   String get actionRetry;
 
-  /// No description provided for @actionClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get actionClose;
-
-  /// No description provided for @actionStart.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Start'**
   String get actionStart;
 
-  /// No description provided for @actionSkip.
+  /// Button label: keep it short (about 20 characters).
   ///
   /// In en, this message translates to:
   /// **'Skip'**
   String get actionSkip;
 
-  /// No description provided for @backToDashboard.
+  /// Button label: keep it short (about 20 characters). Goes back to the home screen.
   ///
   /// In en, this message translates to:
   /// **'Back to Dashboard'**
   String get backToDashboard;
 
-  /// No description provided for @pedagogicalEstimate.
+  /// Badge next to the estimated score: the score is an estimate made for teaching, not an official result.
   ///
   /// In en, this message translates to:
   /// **'Pedagogical Estimate'**
   String get pedagogicalEstimate;
 
-  /// No description provided for @notOfficial.
+  /// Label under an estimated score. Must make clear the score is not an official TOEFL score.
   ///
   /// In en, this message translates to:
   /// **'Pedagogical Estimate • Not Official'**
   String get notOfficial;
 
-  /// No description provided for @bandScale.
+  /// Shown right after a band score, e.g. '4.5 / 6.0'. Keep it as written: scores are shown with a decimal point in every language.
   ///
   /// In en, this message translates to:
   /// **'/ 6.0'**
   String get bandScale;
 
-  /// No description provided for @approxTotal.
+  /// Estimated total on the 0-120 scale. {score} is a number such as 86+.
   ///
   /// In en, this message translates to:
   /// **'Approx. {score} / 120 (2026 scale)'**
   String approxTotal(String score);
 
-  /// No description provided for @cefrLevel.
+  /// CEFR level (A1 to C2) of the learner. {cefr} is the level code; translate 'CEFR' with the local acronym (e.g. CECRL in French) if there is one.
   ///
   /// In en, this message translates to:
   /// **'CEFR {cefr}'**
   String cefrLevel(String cefr);
 
-  /// No description provided for @levelN.
+  /// Difficulty level of an exercise, from 1 to 5.
   ///
   /// In en, this message translates to:
   /// **'Level {level}'**
   String levelN(int level);
 
-  /// No description provided for @levelOutOf5.
+  /// Very short: current level of a skill out of 5, in a small tile.
   ///
   /// In en, this message translates to:
   /// **'Lvl {level}/5'**
   String levelOutOf5(int level);
 
-  /// No description provided for @adaptive.
+  /// Small badge: the exercise adapts to the learner's level.
   ///
   /// In en, this message translates to:
   /// **'Adaptive'**
   String get adaptive;
 
-  /// No description provided for @minutesShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes} min'**
-  String minutesShort(int minutes);
-
-  /// No description provided for @quitTitle.
+  /// Dialog title when leaving an exercise before the end.
   ///
   /// In en, this message translates to:
   /// **'Leave this exercise?'**
   String get quitTitle;
 
-  /// No description provided for @quitBody.
+  /// Dialog text when leaving an exercise before the end.
   ///
   /// In en, this message translates to:
   /// **'Your answers will not be saved.'**
   String get quitBody;
 
-  /// No description provided for @quitLeave.
+  /// Button label: keep it short (about 20 characters). Leaves the exercise.
   ///
   /// In en, this message translates to:
   /// **'Leave'**
   String get quitLeave;
 
-  /// No description provided for @quitStay.
+  /// Button label: keep it short (about 20 characters). Stays in the exercise.
   ///
   /// In en, this message translates to:
   /// **'Stay'**
   String get quitStay;
 
-  /// No description provided for @loadError.
+  /// Error message when the exercises could not be loaded.
   ///
   /// In en, this message translates to:
   /// **'The content could not be loaded.'**
   String get loadError;
 
-  /// No description provided for @skillReading.
+  /// Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate.
   ///
   /// In en, this message translates to:
   /// **'Reading'**
   String get skillReading;
 
-  /// No description provided for @skillListening.
+  /// Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate.
   ///
   /// In en, this message translates to:
   /// **'Listening'**
   String get skillListening;
 
-  /// No description provided for @skillWriting.
+  /// Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate.
   ///
   /// In en, this message translates to:
   /// **'Writing'**
   String get skillWriting;
 
-  /// No description provided for @skillSpeaking.
+  /// Name of one of the four TOEFL skills. Keep the English name if that is what learners of your language use for the test sections; otherwise translate.
   ///
   /// In en, this message translates to:
   /// **'Speaking'**
   String get skillSpeaking;
 
-  /// No description provided for @taskDescCompleteTheWords.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Fill in the missing letters of words in a paragraph.'**
   String get taskDescCompleteTheWords;
 
-  /// No description provided for @taskDescReadDailyLife.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Short everyday texts: notices, messages, schedules.'**
   String get taskDescReadDailyLife;
 
-  /// No description provided for @taskDescReadAcademicPassage.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'An academic passage of about 200 words, 5 questions.'**
   String get taskDescReadAcademicPassage;
 
-  /// No description provided for @taskDescListenChooseResponse.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Hear one sentence and choose the best reply.'**
   String get taskDescListenChooseResponse;
 
-  /// No description provided for @taskDescListenConversation.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'A short conversation, 2 questions.'**
   String get taskDescListenConversation;
 
-  /// No description provided for @taskDescListenAnnouncement.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'A campus or class announcement, 2 questions.'**
   String get taskDescListenAnnouncement;
 
-  /// No description provided for @taskDescListenAcademicTalk.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'A short lecture, 4 questions.'**
   String get taskDescListenAcademicTalk;
 
-  /// No description provided for @taskDescBuildSentence.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Put the words in order to make a correct reply.'**
   String get taskDescBuildSentence;
 
-  /// No description provided for @taskDescWriteEmail.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Write an email in 7 minutes.'**
   String get taskDescWriteEmail;
 
-  /// No description provided for @taskDescAcademicDiscussion.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Join a class discussion in 10 minutes.'**
   String get taskDescAcademicDiscussion;
 
-  /// No description provided for @taskDescListenAndRepeat.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Repeat 7 sentences exactly as you hear them.'**
   String get taskDescListenAndRepeat;
 
-  /// No description provided for @taskDescTakeInterview.
+  /// One-line description of a TOEFL task type, under its official English name (the name itself is not translated).
   ///
   /// In en, this message translates to:
   /// **'Answer 4 interview questions, 45 seconds each.'**
   String get taskDescTakeInterview;
 
-  /// No description provided for @blockerTimeManagement.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Time management'**
   String get blockerTimeManagement;
 
-  /// No description provided for @blockerFluency.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Fluency'**
   String get blockerFluency;
 
-  /// No description provided for @blockerArgumentation.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Argumentation'**
   String get blockerArgumentation;
 
-  /// No description provided for @blockerOrganization.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Organization'**
   String get blockerOrganization;
 
-  /// No description provided for @blockerVocabulary.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Vocabulary'**
   String get blockerVocabulary;
 
-  /// No description provided for @blockerGrammar.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Grammar'**
   String get blockerGrammar;
 
-  /// No description provided for @blockerDetailComprehension.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Detail comprehension'**
   String get blockerDetailComprehension;
 
-  /// No description provided for @blockerInference.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Inference'**
   String get blockerInference;
 
-  /// No description provided for @blockerSocialConventions.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Tone and conventions'**
   String get blockerSocialConventions;
 
-  /// No description provided for @blockerIntelligibility.
+  /// Name of a recurring weakness ('blocker') detected in the learner's answers: 1 to 3 words.
   ///
   /// In en, this message translates to:
   /// **'Intelligibility'**
   String get blockerIntelligibility;
 
-  /// No description provided for @blockerTipTimeManagement.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'You run short of time or rush the end. Train with the timer and move on from items that block you.'**
   String get blockerTipTimeManagement;
 
-  /// No description provided for @blockerTipFluency.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Pauses and fillers cut your answers short. Practise speaking for the full time without stopping.'**
   String get blockerTipFluency;
 
-  /// No description provided for @blockerTipArgumentation.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'State a clear position, then support it with a reason and a concrete example.'**
   String get blockerTipArgumentation;
 
-  /// No description provided for @blockerTipOrganization.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Link your ideas with connectors and keep one main idea per sentence.'**
   String get blockerTipOrganization;
 
-  /// No description provided for @blockerTipVocabulary.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Unknown words block your understanding. Learn words in context and reuse synonyms.'**
   String get blockerTipVocabulary;
 
-  /// No description provided for @blockerTipGrammar.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Grammar slips lower your accuracy. Check verb forms, agreement and word order.'**
   String get blockerTipGrammar;
 
-  /// No description provided for @blockerTipDetailComprehension.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'You miss specific details. Find the exact sentence that answers before choosing.'**
   String get blockerTipDetailComprehension;
 
-  /// No description provided for @blockerTipInference.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Implied meaning trips you up. Ask what the speaker suggests, not only what is said.'**
   String get blockerTipInference;
 
-  /// No description provided for @blockerTipSocialConventions.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Match the tone to the reader: a greeting, polite requests and a closing.'**
   String get blockerTipSocialConventions;
 
-  /// No description provided for @blockerTipIntelligibility.
+  /// Advice shown for a recurring weakness ('blocker'): one or two short sentences, encouraging tone.
   ///
   /// In en, this message translates to:
   /// **'Some words were not recognised. Speak clearly and keep a steady pace.'**
   String get blockerTipIntelligibility;
 
-  /// No description provided for @focusTargetedDrill.
+  /// Kind of session in the 7-day study plan: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'Targeted drill'**
   String get focusTargetedDrill;
 
-  /// No description provided for @focusGuidedPractice.
+  /// Kind of session in the 7-day study plan: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'Guided practice'**
   String get focusGuidedPractice;
 
-  /// No description provided for @focusCoachTask.
+  /// Kind of session in the 7-day study plan: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'AI-coached task'**
   String get focusCoachTask;
 
-  /// No description provided for @focusTimedSection.
+  /// Kind of session in the 7-day study plan: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'Timed section'**
   String get focusTimedSection;
 
-  /// No description provided for @focusReview.
+  /// Kind of session in the 7-day study plan: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'Weekly review'**
   String get focusReview;
 
-  /// No description provided for @homeKicker.
+  /// Small line above the greeting on the home screen. Keep 'TOEFL MASTER'.
   ///
   /// In en, this message translates to:
   /// **'TOEFL MASTER • AI Coach'**
   String get homeKicker;
 
-  /// No description provided for @hello.
+  /// Greeting on the home screen. {name} is the learner's first name.
   ///
   /// In en, this message translates to:
   /// **'Hello, {name}'**
   String hello(String name);
 
-  /// No description provided for @helloNoName.
+  /// Greeting on the home screen when no first name is set.
   ///
   /// In en, this message translates to:
   /// **'Hello'**
   String get helloNoName;
 
-  /// No description provided for @streakDays.
+  /// Number of consecutive study days, in a small pill with a flame icon.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day} other{{count} days}}'**
   String streakDays(int count);
 
-  /// No description provided for @streakSemantics.
+  /// Screen reader text for the study streak pill.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1-day study streak} other{{count}-day study streak}}'**
   String streakSemantics(int count);
 
-  /// No description provided for @dualScore.
+  /// Title of the home card showing the band score (1-6) and the 0-120 estimate.
   ///
   /// In en, this message translates to:
   /// **'Dual Estimated Score'**
   String get dualScore;
 
-  /// No description provided for @noScoreYet.
+  /// Home card text before the first diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Take the diagnostic to get your first estimate.'**
   String get noScoreYet;
 
-  /// No description provided for @startFreeTest.
+  /// Button label: keep it short (about 20 characters). Starts the free diagnostic test.
   ///
   /// In en, this message translates to:
   /// **'Start Free Test'**
   String get startFreeTest;
 
-  /// No description provided for @planTitle.
+  /// Title of the 7-day study plan card. 'AI' may be translated with the local abbreviation.
   ///
   /// In en, this message translates to:
   /// **'7-Day AI Revision Plan'**
   String get planTitle;
 
-  /// No description provided for @planDayFocus.
+  /// Today's focus in the 7-day plan. {day} is 1 to 7; {skill} is a skill name (Reading, Listening, Writing or Speaking).
   ///
   /// In en, this message translates to:
   /// **'Day {day} • {skill} focus'**
   String planDayFocus(int day, String skill);
 
-  /// No description provided for @planDone.
+  /// Shown when every day of the 7-day plan is done.
   ///
   /// In en, this message translates to:
   /// **'Plan complete. Generate a new one from your latest results.'**
   String get planDone;
 
-  /// No description provided for @continueToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue Today\'s Session'**
-  String get continueToday;
-
-  /// No description provided for @newPlan.
+  /// Button label: keep it short (about 20 characters). Creates a new 7-day plan.
   ///
   /// In en, this message translates to:
   /// **'Generate a New Plan'**
   String get newPlan;
 
-  /// No description provided for @noPlan.
+  /// Shown in the plan card before the diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Your plan appears after the diagnostic.'**
   String get noPlan;
 
-  /// No description provided for @skillBreakdown.
+  /// Section title: scores per skill.
   ///
   /// In en, this message translates to:
   /// **'Skill Breakdown'**
   String get skillBreakdown;
 
-  /// No description provided for @viewStats.
+  /// Link to the statistics tab.
   ///
   /// In en, this message translates to:
   /// **'View stats'**
   String get viewStats;
 
-  /// No description provided for @notAssessed.
+  /// Shown instead of a score when a skill has not been tested yet: 2 or 3 words.
   ///
   /// In en, this message translates to:
   /// **'Not assessed'**
   String get notAssessed;
 
-  /// No description provided for @markDayDone.
+  /// Button label: keep it short (about 20 characters). Marks a day of the plan as done.
   ///
   /// In en, this message translates to:
   /// **'Mark as done'**
   String get markDayDone;
 
-  /// No description provided for @planProgress.
+  /// Screen reader label of the 7-day plan progress bar.
   ///
   /// In en, this message translates to:
   /// **'7-Day AI Revision Plan progress'**
   String get planProgress;
 
-  /// No description provided for @practiceTitle.
+  /// Title of the practice tab.
   ///
   /// In en, this message translates to:
   /// **'Skill Practice'**
   String get practiceTitle;
 
-  /// No description provided for @practiceSubtitle.
+  /// Subtitle of the practice tab.
   ///
   /// In en, this message translates to:
   /// **'Adaptive exercises based on your current level.'**
   String get practiceSubtitle;
 
-  /// No description provided for @modeGuided.
+  /// Practice mode with hints and explanations (segmented button).
   ///
   /// In en, this message translates to:
   /// **'Guided Practice'**
   String get modeGuided;
 
-  /// No description provided for @modeTimed.
+  /// Practice mode with official timing (segmented button).
   ///
   /// In en, this message translates to:
   /// **'Timed Section'**
   String get modeTimed;
 
-  /// No description provided for @guidedHelp.
+  /// Explains guided mode, under the mode selector.
   ///
   /// In en, this message translates to:
   /// **'Hints, transcripts and an explanation after each answer.'**
   String get guidedHelp;
 
-  /// No description provided for @timedHelp.
+  /// Explains timed mode, under the mode selector. 'Module 1' and 'Module 2' are the official section parts.
   ///
   /// In en, this message translates to:
   /// **'Official timing. Reading and Listening adapt between Module 1 and Module 2.'**
   String get timedHelp;
 
-  /// No description provided for @startSection.
+  /// Button label: keep it short (about 20 characters). Starts a full timed section. {skill} is a skill name.
   ///
   /// In en, this message translates to:
   /// **'Start {skill} Section'**
   String startSection(String skill);
 
-  /// No description provided for @sectionLength.
+  /// Length of a timed section. {minutes} and {items} are numbers.
   ///
   /// In en, this message translates to:
   /// **'About {minutes} min • {items} tasks'**
-  String sectionLength(int minutes, int items);
+  String sectionLength(int items, int minutes);
 
-  /// No description provided for @coachBadge.
+  /// Badge on tasks corrected by the AI coach.
   ///
   /// In en, this message translates to:
   /// **'AI Coach'**
   String get coachBadge;
 
-  /// No description provided for @questionOf.
+  /// Progress inside an exercise, e.g. 'Question 2 of 5'.
   ///
   /// In en, this message translates to:
   /// **'Question {current} of {total}'**
   String questionOf(int current, int total);
 
-  /// No description provided for @showHint.
+  /// Button label: keep it short (about 20 characters). Reveals a hint in guided mode.
   ///
   /// In en, this message translates to:
   /// **'Show Guided Hint'**
   String get showHint;
 
-  /// No description provided for @hint.
+  /// Title of the hint box.
   ///
   /// In en, this message translates to:
   /// **'Hint'**
   String get hint;
 
-  /// No description provided for @answerCorrect.
+  /// Feedback after checking a correct answer: 1 or 2 words.
   ///
   /// In en, this message translates to:
   /// **'Correct'**
   String get answerCorrect;
 
-  /// No description provided for @answerIncorrect.
+  /// Feedback after checking a wrong answer: 1 or 2 words, kind tone.
   ///
   /// In en, this message translates to:
   /// **'Not quite'**
   String get answerIncorrect;
 
-  /// No description provided for @explanation.
+  /// Title of the box explaining the right answer.
   ///
   /// In en, this message translates to:
   /// **'Explanation'**
   String get explanation;
 
-  /// No description provided for @blockerLabel.
+  /// Under an explanation: the weakness this question trains. {blocker} is a blocker name.
   ///
   /// In en, this message translates to:
   /// **'Blocker: {blocker}'**
   String blockerLabel(String blocker);
 
-  /// No description provided for @checkAnswer.
+  /// Button label: keep it short (about 20 characters). Checks the selected answer.
   ///
   /// In en, this message translates to:
   /// **'Check'**
   String get checkAnswer;
 
-  /// No description provided for @seeResults.
+  /// Button label: keep it short (about 20 characters). Opens the results at the end of an exercise.
   ///
   /// In en, this message translates to:
   /// **'See Results'**
   String get seeResults;
 
-  /// No description provided for @timeUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Time is up. Your answers were submitted.'**
-  String get timeUp;
-
-  /// No description provided for @timeLeft.
+  /// Screen reader label of the countdown timer.
   ///
   /// In en, this message translates to:
   /// **'Time left'**
   String get timeLeft;
 
-  /// No description provided for @completeWordsInstruction.
+  /// Instruction for the 'Complete the Words' task. The text itself stays in English.
   ///
   /// In en, this message translates to:
   /// **'Fill in the missing letters to complete the text.'**
   String get completeWordsInstruction;
 
-  /// No description provided for @gapSemantics.
+  /// Screen reader label of a gap in 'Complete the Words'. {start} is the beginning of the English word, e.g. 'bea'.
   ///
   /// In en, this message translates to:
   /// **'Missing letters after {start}'**
   String gapSemantics(String start);
 
-  /// No description provided for @playAudio.
+  /// Button label: keep it short (about 20 characters). Plays the recording.
   ///
   /// In en, this message translates to:
   /// **'Play'**
   String get playAudio;
 
-  /// No description provided for @pauseAudio.
+  /// Button label: keep it short (about 20 characters). Pauses the recording.
   ///
   /// In en, this message translates to:
   /// **'Pause'**
   String get pauseAudio;
 
-  /// No description provided for @replayAudio.
+  /// Button label: keep it short (about 20 characters). Plays the recording again.
   ///
   /// In en, this message translates to:
   /// **'Replay'**
   String get replayAudio;
 
-  /// No description provided for @listenOnce.
+  /// Note under the audio player in timed mode.
   ///
   /// In en, this message translates to:
   /// **'Timed mode: you can listen only once.'**
   String get listenOnce;
 
-  /// No description provided for @speedLabel.
+  /// Playback speed, e.g. 'Speed 0.75x'. {value} is a decimal number.
   ///
   /// In en, this message translates to:
   /// **'Speed {value}x'**
   String speedLabel(String value);
 
-  /// No description provided for @viewTranscript.
+  /// Button label: keep it short (about 20 characters). Shows the written script of the recording (guided mode only).
   ///
   /// In en, this message translates to:
   /// **'View Transcript (Guided Mode)'**
   String get viewTranscript;
 
-  /// No description provided for @hideTranscript.
+  /// Button label: keep it short (about 20 characters). Hides the written script.
   ///
   /// In en, this message translates to:
   /// **'Hide transcript'**
   String get hideTranscript;
 
-  /// No description provided for @listenFirst.
+  /// Shown before the questions of a listening task.
   ///
   /// In en, this message translates to:
   /// **'Listen to the audio, then answer the questions.'**
   String get listenFirst;
 
-  /// No description provided for @nowPlaying.
+  /// State of the audio player while it plays.
   ///
   /// In en, this message translates to:
   /// **'Playing…'**
   String get nowPlaying;
 
-  /// No description provided for @audioDone.
+  /// State of the audio player at the end.
   ///
   /// In en, this message translates to:
   /// **'Audio finished'**
   String get audioDone;
 
-  /// No description provided for @ttsUnavailable.
+  /// Error when the phone cannot read the script aloud. 'Text-to-speech' is the phone setting of that name.
   ///
   /// In en, this message translates to:
   /// **'Audio playback failed. Check the text-to-speech engine in the phone settings.'**
   String get ttsUnavailable;
 
-  /// No description provided for @buildSentenceInstruction.
+  /// Instruction for 'Build a Sentence'. The words themselves stay in English.
   ///
   /// In en, this message translates to:
   /// **'Tap the words in order to complete the reply. One word does not belong.'**
   String get buildSentenceInstruction;
 
-  /// No description provided for @clearAnswer.
+  /// Button label: keep it short (about 20 characters). Removes the words placed so far.
   ///
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearAnswer;
 
-  /// No description provided for @itemOf.
+  /// Progress inside an exercise, e.g. 'Item 2 of 5'.
   ///
   /// In en, this message translates to:
   /// **'Item {current} of {total}'**
   String itemOf(int current, int total);
 
-  /// No description provided for @yourAnswer.
+  /// Label above the learner's answer in the review.
   ///
   /// In en, this message translates to:
   /// **'Your answer'**
   String get yourAnswer;
 
-  /// No description provided for @correctAnswer.
+  /// Label above the right answer in the review.
   ///
   /// In en, this message translates to:
   /// **'Correct answer'**
   String get correctAnswer;
 
-  /// No description provided for @noAnswer.
+  /// Shown when the learner gave no answer.
   ///
   /// In en, this message translates to:
   /// **'No answer'**
   String get noAnswer;
 
-  /// No description provided for @wordCount.
+  /// Live word count under the writing area.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 word} other{{count} words}}'**
   String wordCount(int count);
 
-  /// No description provided for @wordTarget.
+  /// Word count against the target, e.g. '85 / 100 words'. {count} is written so far, {words} the target.
   ///
   /// In en, this message translates to:
   /// **'{count} / {words} words'**
   String wordTarget(int count, int words);
 
-  /// No description provided for @draftSaved.
+  /// Small note: the draft is saved on the phone.
   ///
   /// In en, this message translates to:
   /// **'Draft saved locally'**
   String get draftSaved;
 
-  /// No description provided for @submitToCoach.
+  /// Button label: keep it short (about 20 characters). Sends a written or spoken answer for correction.
   ///
   /// In en, this message translates to:
   /// **'Submit for AI Coach Analysis'**
   String get submitToCoach;
 
-  /// No description provided for @emailTo.
+  /// Label of the 'To' line of an email (task 'Write an Email').
   ///
   /// In en, this message translates to:
   /// **'To'**
   String get emailTo;
 
-  /// No description provided for @emailSubject.
+  /// Label of the 'Subject' line of an email.
   ///
   /// In en, this message translates to:
   /// **'Subject'**
   String get emailSubject;
 
-  /// No description provided for @inYourEmail.
+  /// Before the list of things the email must do.
   ///
   /// In en, this message translates to:
   /// **'In your email:'**
   String get inYourEmail;
 
-  /// No description provided for @writeHere.
+  /// Placeholder in the empty writing area. The learner writes in English.
   ///
   /// In en, this message translates to:
   /// **'Start writing…'**
   String get writeHere;
 
-  /// No description provided for @professorQuestion.
+  /// Label under the professor's name in 'Academic Discussion'.
   ///
   /// In en, this message translates to:
   /// **'Professor\'s question'**
   String get professorQuestion;
 
-  /// No description provided for @classmates.
+  /// Title above the classmates' posts in 'Academic Discussion'.
   ///
   /// In en, this message translates to:
   /// **'Classmates'**
   String get classmates;
 
-  /// No description provided for @analysing.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI Coach is analysing your answer…'**
-  String get analysing;
-
-  /// No description provided for @analysingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On-device analysis can take up to a minute.'**
-  String get analysingHint;
-
-  /// No description provided for @submitEmptyTitle.
+  /// Dialog title before sending a short answer.
   ///
   /// In en, this message translates to:
   /// **'Submit a short answer?'**
   String get submitEmptyTitle;
 
-  /// No description provided for @submitEmptyBody.
+  /// Dialog text before sending a short answer.
   ///
   /// In en, this message translates to:
   /// **'Your answer is under the suggested length. Short answers score lower.'**
   String get submitEmptyBody;
 
-  /// No description provided for @repeatInstruction.
+  /// Instruction for 'Listen and Repeat'.
   ///
   /// In en, this message translates to:
   /// **'Listen to each sentence, then repeat it exactly as you heard it.'**
   String get repeatInstruction;
 
-  /// No description provided for @sentenceOf.
+  /// Progress in 'Listen and Repeat', e.g. 'Sentence 3 of 7'.
   ///
   /// In en, this message translates to:
   /// **'Sentence {current} of {total}'**
   String sentenceOf(int current, int total);
 
-  /// No description provided for @listenNow.
+  /// Shown while a sentence is being played.
   ///
   /// In en, this message translates to:
   /// **'Listen…'**
   String get listenNow;
 
-  /// No description provided for @recordingTapToFinish.
+  /// Shown while recording; tapping stops it.
   ///
   /// In en, this message translates to:
   /// **'Recording… Tap to finish'**
   String get recordingTapToFinish;
 
-  /// No description provided for @speakNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak now'**
-  String get speakNow;
-
-  /// No description provided for @sttReady.
+  /// Status: the phone's speech recognition works offline.
   ///
   /// In en, this message translates to:
   /// **'Local Speech-to-Text Ready'**
   String get sttReady;
 
-  /// No description provided for @sttUnavailable.
+  /// Error when speech recognition cannot run. The learner speaks English, so the English offline pack is needed.
   ///
   /// In en, this message translates to:
   /// **'Speech recognition is unavailable. Allow the microphone and install the English offline speech pack.'**
   String get sttUnavailable;
 
-  /// No description provided for @weHeard.
+  /// Label above what speech recognition understood.
   ///
   /// In en, this message translates to:
   /// **'We heard'**
   String get weHeard;
 
-  /// No description provided for @missingWords.
+  /// Label above the words the learner did not say.
   ///
   /// In en, this message translates to:
   /// **'Missing words'**
   String get missingWords;
 
-  /// No description provided for @nothingHeard.
+  /// Shown when speech recognition understood nothing.
   ///
   /// In en, this message translates to:
   /// **'Nothing was recognised.'**
   String get nothingHeard;
 
-  /// No description provided for @interviewInstruction.
+  /// Instruction for 'Take an Interview'.
   ///
   /// In en, this message translates to:
   /// **'Answer each question as fully as you can. You have 45 seconds per question.'**
   String get interviewInstruction;
 
-  /// No description provided for @getReady.
+  /// Shown just before recording starts.
   ///
   /// In en, this message translates to:
   /// **'Get ready…'**
   String get getReady;
 
-  /// No description provided for @secondsLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds} s'**
-  String secondsLeft(int seconds);
-
-  /// No description provided for @repeatScore.
+  /// Score of one repeated sentence, out of 5.
   ///
   /// In en, this message translates to:
   /// **'Score {score} / 5'**
   String repeatScore(String score);
 
-  /// No description provided for @modelAnswer.
+  /// Title of the example answer (in English).
   ///
   /// In en, this message translates to:
   /// **'Model answer'**
   String get modelAnswer;
 
-  /// No description provided for @resultsTitle.
+  /// Title of the results screen.
   ///
   /// In en, this message translates to:
   /// **'Results'**
   String get resultsTitle;
 
-  /// No description provided for @pointsOutOf.
+  /// Points scored, e.g. '4 / 5'.
   ///
   /// In en, this message translates to:
   /// **'{points} / {max}'**
-  String pointsOutOf(String points, String max);
+  String pointsOutOf(String max, String points);
 
-  /// No description provided for @estimatedBand.
+  /// Label of the estimated band score (1-6) on the results screen.
   ///
   /// In en, this message translates to:
   /// **'Estimated Band'**
   String get estimatedBand;
 
-  /// No description provided for @levelUp.
+  /// After an exercise: the level goes up. {level} is 1 to 5.
   ///
   /// In en, this message translates to:
   /// **'Level up: next exercises at level {level}.'**
   String levelUp(int level);
 
-  /// No description provided for @levelDown.
+  /// After an exercise: the level goes down, said kindly.
   ///
   /// In en, this message translates to:
   /// **'Level adjusted to {level} to consolidate.'**
   String levelDown(int level);
 
-  /// No description provided for @levelSame.
+  /// After an exercise: the level stays the same.
   ///
   /// In en, this message translates to:
   /// **'Level {level} kept.'**
   String levelSame(int level);
 
-  /// No description provided for @reviewAnswers.
+  /// Section title on the results screen.
   ///
   /// In en, this message translates to:
   /// **'Review your answers'**
   String get reviewAnswers;
 
-  /// No description provided for @practiseAgain.
+  /// Button label: keep it short (about 20 characters). Starts the same kind of exercise again.
   ///
   /// In en, this message translates to:
   /// **'Practise Again'**
   String get practiseAgain;
 
-  /// No description provided for @allCorrect.
+  /// Shown when every answer is right.
   ///
   /// In en, this message translates to:
   /// **'Every answer is correct.'**
   String get allCorrect;
 
-  /// No description provided for @feedbackTitle.
+  /// Title of the coach feedback screen.
   ///
   /// In en, this message translates to:
   /// **'AI Coaching Feedback'**
   String get feedbackTitle;
 
-  /// No description provided for @onDeviceBadge.
+  /// Badge: this feedback was made by the offline analysis pack. Never name the AI model.
   ///
   /// In en, this message translates to:
-  /// **'{model} On-Device'**
-  String onDeviceBadge(String model);
+  /// **'Offline Analysis Pack'**
+  String get onDeviceBadge;
 
-  /// No description provided for @rulesBadge.
+  /// Badge: this feedback was made by the rule-based rubric (no AI).
   ///
   /// In en, this message translates to:
   /// **'Rule-based rubric'**
   String get rulesBadge;
 
-  /// No description provided for @taskScore.
+  /// Score of a writing or speaking task on the official 0-5 task scale.
   ///
   /// In en, this message translates to:
   /// **'Task score {score} / 5'**
   String taskScore(String score);
 
-  /// No description provided for @criteria.
-  ///
-  /// In en, this message translates to:
-  /// **'Criteria'**
-  String get criteria;
-
-  /// No description provided for @whatWentWell.
+  /// Feedback section title: strengths.
   ///
   /// In en, this message translates to:
   /// **'What You Did Well'**
   String get whatWentWell;
 
-  /// No description provided for @priorityImprovements.
+  /// Feedback section title: the 2 or 3 most important things to improve.
   ///
   /// In en, this message translates to:
   /// **'Priority Improvements'**
   String get priorityImprovements;
 
-  /// No description provided for @modelReformulation.
+  /// Feedback section title: the learner's answer rewritten in better English.
   ///
   /// In en, this message translates to:
   /// **'Model Reformulation'**
   String get modelReformulation;
 
-  /// No description provided for @copy.
+  /// Button label: keep it short (about 20 characters). Copies the text.
   ///
   /// In en, this message translates to:
   /// **'Copy'**
   String get copy;
 
-  /// No description provided for @copied.
+  /// Confirmation after copying.
   ///
   /// In en, this message translates to:
   /// **'Copied'**
   String get copied;
 
-  /// No description provided for @addToPlan.
+  /// Button label: keep it short (about 20 characters). Adds the feedback's priorities to the study plan.
   ///
   /// In en, this message translates to:
   /// **'Add to 7-Day Revision Plan'**
   String get addToPlan;
 
-  /// No description provided for @addedToPlan.
+  /// Confirmation after adding priorities to the plan.
   ///
   /// In en, this message translates to:
   /// **'Your 7-day plan now targets these priorities.'**
   String get addedToPlan;
 
-  /// No description provided for @coachUnavailable.
+  /// Note under the model answer, which stays in English.
   ///
   /// In en, this message translates to:
-  /// **'The AI Coach model is not installed and the rule-based fallback is off. Download the model or turn the fallback on in Settings.'**
-  String get coachUnavailable;
-
-  /// No description provided for @openSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Settings'**
-  String get openSettings;
-
-  /// No description provided for @feedbackLanguageNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Feedback is written in English, the language of the test.'**
+  /// **'The model answer stays in English, the language of the test.'**
   String get feedbackLanguageNote;
 
-  /// No description provided for @coachTitle.
+  /// Title of the coach tab.
   ///
   /// In en, this message translates to:
   /// **'AI Coach'**
   String get coachTitle;
 
-  /// No description provided for @coachIntro.
+  /// Introduction on the coach tab.
   ///
   /// In en, this message translates to:
   /// **'Corrects your Writing and Speaking with the TOEFL criteria: strengths, 2–3 priorities and a model answer.'**
   String get coachIntro;
 
-  /// No description provided for @modelReady.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Downloaded & Ready'**
   String get modelReady;
 
-  /// No description provided for @modelNotInstalled.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Not downloaded'**
   String get modelNotInstalled;
 
-  /// No description provided for @modelDownloading.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Downloading… {percent}%'**
   String modelDownloading(int percent);
 
-  /// No description provided for @modelErrorWifi.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Connect to Wi-Fi to download, or turn off \"Wi-Fi only\".'**
   String get modelErrorWifi;
 
-  /// No description provided for @modelErrorFailed.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Download failed. Check your connection and try again.'**
   String get modelErrorFailed;
 
-  /// No description provided for @modelErrorDevice.
+  /// Offline analysis pack (downloadable on-device engine) status, in Settings and on the coach screen. Never name the underlying AI model.
   ///
   /// In en, this message translates to:
-  /// **'This phone cannot run the on-device model. The rule-based rubric will correct your answers.'**
+  /// **'This phone cannot run the offline analysis pack. The rule-based rubric will correct your answers.'**
   String get modelErrorDevice;
 
-  /// No description provided for @usingRules.
+  /// Note while the offline pack is not ready.
   ///
   /// In en, this message translates to:
-  /// **'Until the model is ready, the rule-based rubric corrects your answers.'**
+  /// **'Until the pack is ready, the rule-based rubric corrects your answers.'**
   String get usingRules;
 
-  /// No description provided for @coachedTasks.
+  /// Section title: tasks corrected by the coach.
   ///
   /// In en, this message translates to:
   /// **'Coached tasks'**
   String get coachedTasks;
 
-  /// No description provided for @recurringBlockers.
+  /// Section title: the learner's recurring weaknesses.
   ///
   /// In en, this message translates to:
   /// **'Your recurring blockers'**
   String get recurringBlockers;
 
-  /// No description provided for @noBlockers.
+  /// Shown when no recurring weakness has been found.
   ///
   /// In en, this message translates to:
   /// **'No blocker identified yet.'**
   String get noBlockers;
 
-  /// No description provided for @recentFeedback.
+  /// Section title: latest feedback.
   ///
   /// In en, this message translates to:
   /// **'Recent feedback'**
   String get recentFeedback;
 
-  /// No description provided for @noFeedback.
+  /// Shown before the first corrected task.
   ///
   /// In en, this message translates to:
   /// **'Submit a Writing or Speaking task to get your first feedback.'**
   String get noFeedback;
 
-  /// No description provided for @downloadModel.
+  /// Button label: keep it short (about 20 characters). Downloads the offline analysis pack.
   ///
   /// In en, this message translates to:
-  /// **'Download Model'**
+  /// **'Download the Pack'**
   String get downloadModel;
 
-  /// No description provided for @welcomeTitle.
+  /// Title of the first screen after signing in.
   ///
   /// In en, this message translates to:
   /// **'Find your TOEFL level'**
   String get welcomeTitle;
 
-  /// No description provided for @welcomeBody.
+  /// Text of the first screen after signing in.
   ///
   /// In en, this message translates to:
   /// **'A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.'**
   String get welcomeBody;
 
-  /// No description provided for @yourName.
+  /// Label of the first-name field.
   ///
   /// In en, this message translates to:
   /// **'Your first name'**
   String get yourName;
 
-  /// No description provided for @diagnosticKicker.
+  /// Small uppercase badge, e.g. '30 MIN CONDENSED'. {minutes} is a number. Uppercase if your script has it.
   ///
   /// In en, this message translates to:
   /// **'{minutes} MIN CONDENSED'**
   String diagnosticKicker(int minutes);
 
-  /// No description provided for @diagnosticCardTitle.
+  /// Title of the free diagnostic card.
   ///
   /// In en, this message translates to:
   /// **'Free Diagnostic Test'**
   String get diagnosticCardTitle;
 
-  /// No description provided for @diagnosticCardBody.
+  /// Text of the free diagnostic card. Keep the skill names as in your 'skill' translations.
   ///
   /// In en, this message translates to:
   /// **'Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.'**
   String get diagnosticCardBody;
 
-  /// No description provided for @skipForNow.
+  /// Button label: keep it short (about 20 characters). Skips the diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Skip for now'**
   String get skipForNow;
 
-  /// No description provided for @plansTitle.
+  /// Section title: subscription plans.
   ///
   /// In en, this message translates to:
   /// **'Plans'**
   String get plansTitle;
 
-  /// No description provided for @planFreeName.
+  /// Plans screen, free plan card.
   ///
   /// In en, this message translates to:
   /// **'Free Starter'**
   String get planFreeName;
 
-  /// No description provided for @planFreePrice.
+  /// Plans screen, free plan card.
   ///
   /// In en, this message translates to:
   /// **'\$0'**
   String get planFreePrice;
 
-  /// No description provided for @planFreeFeature1.
+  /// Plans screen, free plan card.
   ///
   /// In en, this message translates to:
   /// **'Condensed diagnostic'**
   String get planFreeFeature1;
 
-  /// No description provided for @planFreeFeature2.
+  /// Plans screen, free plan card.
   ///
   /// In en, this message translates to:
   /// **'Guided and timed practice in all four skills'**
   String get planFreeFeature2;
 
-  /// No description provided for @planFreeFeature3.
+  /// Plans screen, free plan card.
   ///
   /// In en, this message translates to:
   /// **'Offline AI Coach on your phone'**
   String get planFreeFeature3;
 
-  /// No description provided for @planPassName.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'Exam Pass'**
   String get planPassName;
 
-  /// No description provided for @planPassPrice.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'\$29 / month'**
   String get planPassPrice;
 
-  /// No description provided for @planPassDuration.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'1 to 3 Months'**
   String get planPassDuration;
 
-  /// No description provided for @planPassFeature1.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'Full-length timed mock tests'**
   String get planPassFeature1;
 
-  /// No description provided for @planPassFeature2.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'Larger question banks'**
   String get planPassFeature2;
 
-  /// No description provided for @planPassFeature3.
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
   ///
   /// In en, this message translates to:
   /// **'Detailed progress reports'**
   String get planPassFeature3;
 
-  /// No description provided for @mostPopular.
+  /// Badge on the recommended plan.
   ///
   /// In en, this message translates to:
   /// **'Most Popular'**
   String get mostPopular;
 
-  /// No description provided for @comingSoon.
+  /// Badge: not available yet.
   ///
   /// In en, this message translates to:
   /// **'Coming Soon'**
   String get comingSoon;
 
-  /// No description provided for @currentPlan.
+  /// Badge on the learner's current plan.
   ///
   /// In en, this message translates to:
   /// **'Current Plan'**
   String get currentPlan;
 
-  /// No description provided for @diagnosticTitle.
+  /// Title of the diagnostic test screen.
   ///
   /// In en, this message translates to:
   /// **'Diagnostic'**
   String get diagnosticTitle;
 
-  /// No description provided for @partOf.
+  /// Progress in the diagnostic, e.g. 'Part 2 of 4'.
   ///
   /// In en, this message translates to:
   /// **'Part {current} of {total}'**
   String partOf(int current, int total);
 
-  /// No description provided for @diagnosticSaving.
+  /// Shown while the diagnostic results are computed.
   ///
   /// In en, this message translates to:
   /// **'Calculating your baseline…'**
   String get diagnosticSaving;
 
-  /// No description provided for @baselineTitle.
+  /// Title of the diagnostic results: the learner's starting level.
   ///
   /// In en, this message translates to:
   /// **'Your Baseline'**
   String get baselineTitle;
 
-  /// No description provided for @diagnosticComplete.
+  /// Badge at the top of the diagnostic results.
   ///
   /// In en, this message translates to:
   /// **'Diagnostic Complete'**
   String get diagnosticComplete;
 
-  /// No description provided for @priorityBlocker.
+  /// Label of the main weakness found by the diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Priority Blocker'**
   String get priorityBlocker;
 
-  /// No description provided for @generatePlan.
+  /// Button label: keep it short (about 20 characters). Creates the 7-day plan from the diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Generate My 7-Day AI Plan'**
   String get generatePlan;
 
-  /// No description provided for @planGenerated.
+  /// Confirmation that the 7-day plan was created.
   ///
   /// In en, this message translates to:
   /// **'Your 7-day plan is ready.'**
   String get planGenerated;
 
-  /// No description provided for @startingLevels.
+  /// Note: starting levels were set from the diagnostic.
   ///
   /// In en, this message translates to:
   /// **'Starting levels are set for adaptive practice.'**
   String get startingLevels;
 
-  /// No description provided for @statsTitle.
+  /// Title of the statistics tab.
   ///
   /// In en, this message translates to:
   /// **'Progress'**
   String get statsTitle;
 
-  /// No description provided for @scoreEvolution.
+  /// Chart title: score over time.
   ///
   /// In en, this message translates to:
   /// **'Score Evolution'**
   String get scoreEvolution;
 
-  /// No description provided for @last30Days.
+  /// Chart period.
   ///
   /// In en, this message translates to:
   /// **'Last 30 days'**
   String get last30Days;
 
-  /// No description provided for @notEnoughData.
+  /// Shown when there is not enough data for the chart.
   ///
   /// In en, this message translates to:
   /// **'Complete a few sessions to see your curve.'**
   String get notEnoughData;
 
-  /// No description provided for @skillMastery.
+  /// Section title: level in each skill.
   ///
   /// In en, this message translates to:
   /// **'Skill Mastery'**
   String get skillMastery;
 
-  /// No description provided for @recentSessions.
+  /// Section title: latest sessions.
   ///
   /// In en, this message translates to:
   /// **'Recent Sessions'**
   String get recentSessions;
 
-  /// No description provided for @noSessions.
+  /// Shown before the first session.
   ///
   /// In en, this message translates to:
   /// **'No sessions yet.'**
   String get noSessions;
 
-  /// No description provided for @diagnosticTag.
-  ///
-  /// In en, this message translates to:
-  /// **'Diagnostic'**
-  String get diagnosticTag;
-
-  /// No description provided for @today.
+  /// Relative date in a list.
   ///
   /// In en, this message translates to:
   /// **'Today'**
   String get today;
 
-  /// No description provided for @yesterday.
+  /// Relative date in a list.
   ///
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get yesterday;
 
-  /// No description provided for @targetBand.
+  /// Target band score line on the chart, e.g. 'Target 5.0'.
   ///
   /// In en, this message translates to:
   /// **'Target {band}'**
   String targetBand(String band);
 
-  /// No description provided for @chartSemantics.
+  /// Screen reader description of the score chart. {band} is the latest score.
   ///
   /// In en, this message translates to:
   /// **'Overall band over the last 30 days, latest {band}'**
   String chartSemantics(String band);
 
-  /// No description provided for @settingsTitle.
+  /// Title of the settings tab.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
 
-  /// No description provided for @offlineCoach.
+  /// Settings section title for the offline analysis pack. Never name the AI model.
   ///
   /// In en, this message translates to:
-  /// **'Offline AI Coach'**
+  /// **'Offline Analysis Pack'**
   String get offlineCoach;
 
-  /// No description provided for @modelE4bHint.
+  /// Offline analysis pack (downloadable on-device engine). Never name the underlying AI model.
   ///
   /// In en, this message translates to:
   /// **'Best feedback. Suits phones with 8 GB of RAM or more.'**
-  String get modelE4bHint;
+  String get packStandardHint;
 
-  /// No description provided for @modelE2bHint.
+  /// Offline analysis pack (downloadable on-device engine). Never name the underlying AI model.
   ///
   /// In en, this message translates to:
-  /// **'Lighter model for phones with less memory.'**
-  String get modelE2bHint;
+  /// **'Lighter pack for phones with less memory.'**
+  String get packCompactHint;
 
-  /// No description provided for @modelSize.
+  /// Download size, e.g. '3.7 GB'. Use the local abbreviation for gigabytes.
   ///
   /// In en, this message translates to:
   /// **'{size} GB'**
   String modelSize(String size);
 
-  /// No description provided for @wifiOnly.
+  /// Settings switch: download only on Wi-Fi.
   ///
   /// In en, this message translates to:
   /// **'Download on Wi-Fi only'**
   String get wifiOnly;
 
-  /// No description provided for @verifyModel.
+  /// Button label: keep it short (about 20 characters). Checks the downloaded pack.
   ///
   /// In en, this message translates to:
   /// **'Verify'**
   String get verifyModel;
 
-  /// No description provided for @removeModel.
+  /// Button label: keep it short (about 20 characters). Deletes the downloaded pack.
   ///
   /// In en, this message translates to:
   /// **'Remove'**
   String get removeModel;
 
-  /// No description provided for @removeModelConfirm.
+  /// Dialog text before deleting the pack.
   ///
   /// In en, this message translates to:
-  /// **'Remove the model from this phone? You can download it again later.'**
+  /// **'Remove the pack from this phone? You can download it again later.'**
   String get removeModelConfirm;
 
-  /// No description provided for @preferences.
+  /// Settings section title.
   ///
   /// In en, this message translates to:
   /// **'Preferences'**
   String get preferences;
 
-  /// No description provided for @language.
+  /// Settings row and picker title: interface language.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
 
-  /// No description provided for @languageSystem.
+  /// First choice of the language picker: follow the phone's language.
   ///
   /// In en, this message translates to:
   /// **'System'**
   String get languageSystem;
 
-  /// No description provided for @displayName.
+  /// Settings row: the learner's first name.
   ///
   /// In en, this message translates to:
   /// **'First name'**
   String get displayName;
 
-  /// No description provided for @reminderTime.
+  /// Settings row: time of the daily study reminder.
   ///
   /// In en, this message translates to:
   /// **'Daily study reminder'**
   String get reminderTime;
 
-  /// No description provided for @reminderNote.
+  /// Settings switch (title).
   ///
   /// In en, this message translates to:
-  /// **'Saved for a later version: reminders are not sent yet.'**
-  String get reminderNote;
+  /// **'Explanations in English'**
+  String get explanationsInEnglish;
 
-  /// No description provided for @ruleFallback.
+  /// Settings switch (explanation under the title).
+  ///
+  /// In en, this message translates to:
+  /// **'Show hints, explanations and coach feedback in English instead of the interface language. The tests are always in English.'**
+  String get explanationsInEnglishHint;
+
+  /// Settings switch: correct answers with the rule-based rubric when the offline pack cannot.
   ///
   /// In en, this message translates to:
   /// **'Rule-based fallback'**
   String get ruleFallback;
 
-  /// No description provided for @ruleFallbackHint.
+  /// Explanation under the rule-based fallback switch.
   ///
   /// In en, this message translates to:
   /// **'Correct answers with the rubric when the model is unavailable.'**
   String get ruleFallbackHint;
 
-  /// No description provided for @targetScore.
+  /// Settings row: target band score.
   ///
   /// In en, this message translates to:
   /// **'Target band'**
   String get targetScore;
 
-  /// No description provided for @about.
+  /// Settings section title.
   ///
   /// In en, this message translates to:
   /// **'About'**
   String get about;
 
-  /// No description provided for @versionLabel.
+  /// App version, e.g. 'Version 1.0.0'.
   ///
   /// In en, this message translates to:
   /// **'Version {version}'**
   String versionLabel(String version);
 
-  /// No description provided for @trademark.
+  /// Legal notice required on the login and settings screens. Keep the meaning exact: the app is independent and not endorsed by ETS; TOEFL and TOEFL iBT stay as written.
   ///
   /// In en, this message translates to:
   /// **'TOEFL and TOEFL iBT are registered trademarks of ETS. TOEFL MASTER is an independent educational app, not endorsed or approved by ETS.'**
   String get trademark;
 
-  /// No description provided for @estimateDisclaimer.
+  /// Legal note: the scores are estimates, not official TOEFL scores. Keep the meaning exact.
   ///
   /// In en, this message translates to:
   /// **'Scores are pedagogical estimates, not official TOEFL scores.'**
   String get estimateDisclaimer;
 
-  /// No description provided for @retakeDiagnostic.
+  /// Button label: keep it short (about 20 characters). Starts the diagnostic again.
   ///
   /// In en, this message translates to:
   /// **'Retake the diagnostic'**
   String get retakeDiagnostic;
 
-  /// No description provided for @resetProgress.
+  /// Button label: keep it short (about 20 characters). Deletes all progress.
   ///
   /// In en, this message translates to:
   /// **'Reset progress'**
   String get resetProgress;
 
-  /// No description provided for @resetConfirm.
+  /// Dialog text before deleting all progress.
   ///
   /// In en, this message translates to:
   /// **'Delete every session, level and the revision plan?'**
   String get resetConfirm;
 
-  /// No description provided for @resetAction.
+  /// Button label: keep it short (about 20 characters). Confirms deleting all progress.
   ///
   /// In en, this message translates to:
   /// **'Reset'**
   String get resetAction;
 
-  /// No description provided for @moduleLabel.
+  /// Part of a timed section, e.g. 'Module 1'.
   ///
   /// In en, this message translates to:
   /// **'Module {module}'**
   String moduleLabel(int module);
 
-  /// No description provided for @adaptiveEasier.
+  /// Badge: Module 2 is easier, based on Module 1.
   ///
   /// In en, this message translates to:
   /// **'Adaptive: Easier'**
   String get adaptiveEasier;
 
-  /// No description provided for @adaptiveHarder.
+  /// Badge: Module 2 is harder, based on Module 1.
   ///
   /// In en, this message translates to:
   /// **'Adaptive: Harder'**
   String get adaptiveHarder;
 
-  /// No description provided for @adaptiveSame.
+  /// Badge: Module 2 stays at the same level.
   ///
   /// In en, this message translates to:
   /// **'Adaptive: Same level'**
   String get adaptiveSame;
 
-  /// No description provided for @moduleComplete.
+  /// Shown at the end of a module, e.g. 'Module 1 complete'.
   ///
   /// In en, this message translates to:
   /// **'Module {module} complete'**
   String moduleComplete(int module);
 
-  /// No description provided for @module2Intro.
+  /// Shown before Module 2.
   ///
   /// In en, this message translates to:
   /// **'Module 2 adapts to how you did in Module 1.'**
   String get module2Intro;
 
-  /// No description provided for @sectionComplete.
+  /// Title at the end of a timed section.
   ///
   /// In en, this message translates to:
   /// **'Section complete'**
   String get sectionComplete;
 
-  /// No description provided for @sectionBand.
+  /// Score label for a section. {skill} is a skill name.
   ///
   /// In en, this message translates to:
   /// **'{skill} section'**
   String sectionBand(String skill);
 
-  /// No description provided for @showTable.
+  /// Button label: keep it short (about 20 characters). Shows the chart data as a table (accessibility).
   ///
   /// In en, this message translates to:
   /// **'Show data table'**
   String get showTable;
 
-  /// No description provided for @showChart.
+  /// Button label: keep it short (about 20 characters). Shows the chart again.
   ///
   /// In en, this message translates to:
   /// **'Show chart'**
   String get showChart;
 
-  /// No description provided for @progressHeader.
+  /// Settings section title.
   ///
   /// In en, this message translates to:
   /// **'Progress'**
   String get progressHeader;
 
-  /// No description provided for @modelChoiceLabel.
+  /// Settings: choice between the Standard and Compact packs.
   ///
   /// In en, this message translates to:
-  /// **'Model'**
+  /// **'Pack version'**
   String get modelChoiceLabel;
 
-  /// No description provided for @nameNotSet.
+  /// Shown when no first name is set.
   ///
   /// In en, this message translates to:
   /// **'Not set'**
   String get nameNotSet;
 
-  /// No description provided for @actionSave.
+  /// Button label: keep it short (about 20 characters). Saves.
   ///
   /// In en, this message translates to:
   /// **'Save'**
   String get actionSave;
+
+  /// Name of the larger offline analysis pack (best feedback). A coach's name: write "Coach Mehdi" exactly like this in every language. Never name the underlying AI model.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach Mehdi'**
+  String get packStandard;
+
+  /// Name of the lighter offline analysis pack. A coach's name: write "Coach Aaron" exactly like this in every language. Never name the underlying AI model.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach Aaron'**
+  String get packCompact;
+
+  /// Login screen, under the logo. Keep 'TOEFL iBT'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal coach for the TOEFL iBT'**
+  String get loginTagline;
+
+  /// Login screen card title: one word if possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get loginTitle;
+
+  /// Login screen card text: why signing in with Google is required.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Google account to start. Your progress and your plan stay safe and follow you on every phone.'**
+  String get loginBody;
+
+  /// Login screen, benefit 1 (with a cloud icon).
+  ///
+  /// In en, this message translates to:
+  /// **'Progress saved and synced across your phones'**
+  String get loginBenefitSync;
+
+  /// Login screen, benefit 2 (with a calendar icon).
+  ///
+  /// In en, this message translates to:
+  /// **'A 7-day plan that adapts to your results'**
+  String get loginBenefitPlan;
+
+  /// Login screen, benefit 3 (with a bell icon).
+  ///
+  /// In en, this message translates to:
+  /// **'Notified as soon as new exercises and lessons arrive'**
+  String get loginBenefitAlerts;
+
+  /// Login screen error when there is no internet connection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Signing in needs the internet; afterwards the app also works offline.'**
+  String get loginOffline;
+
+  /// Login screen message when the server ended the session.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again: your progress on this phone is kept.'**
+  String get sessionExpired;
+
+  /// Settings section title: the learner's account and synchronisation.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Sync'**
+  String get accountHeader;
+
+  /// Google sign-in button. Use the wording Google uses in your language for 'Continue with Google' (it appears in Google's own sign-in screens).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get signInGoogle;
+
+  /// Developers only (debug builds). May stay in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer sign-in'**
+  String get signInDev;
+
+  /// Sign-in error. {reason} is a technical reason, often in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed: {reason}'**
+  String signInFailed(String reason);
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {time}'**
+  String syncLast(String time);
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your work is saved on this phone and will sync later.'**
+  String get syncOffline;
+
+  /// Settings, account card: state of the synchronisation with the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. It will be retried automatically.'**
+  String get syncFailed;
+
+  /// Button label: keep it short (about 20 characters). Signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// Dialog before signing out when some results have not been uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result has not reached the server yet. Signing out now deletes it from this phone.} other{{count} results have not reached the server yet. Signing out now deletes them from this phone.}}'**
+  String signOutPending(int count);
+
+  /// Button label: keep it short (about 20 characters). Signs out despite unsent results.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get signOutAnyway;
+
+  /// Button label: keep it short (about 20 characters). Deletes the account (red).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// Dialog text before deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account and all your progress on our server? This cannot be undone.'**
+  String get deleteAccountConfirm;
+
+  /// Error when the account could not be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The account could not be deleted. Check your connection and try again.'**
+  String get deleteAccountFailed;
+
+  /// Error: resetting progress needs the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to reset your account\'s progress.'**
+  String get resetNeedsNetwork;
+
+  /// Title of the notifications screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// Shown when there are no notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet. New lessons and exercises will show up here.'**
+  String get notificationsEmpty;
+
+  /// Screen reader label of the bell button with the unread count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Notifications} =1{Notifications, 1 unread} other{Notifications, {count} unread}}'**
+  String notificationsSemantics(int count);
+
+  /// Button label: keep it short (about 20 characters). In the banner at the top of the screen: opens the new content.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get bannerOpen;
+
+  /// Banner title when new exercises or lessons arrive.
+  ///
+  /// In en, this message translates to:
+  /// **'New content available'**
+  String get newContentTitle;
+
+  /// Banner text when new exercises or lessons arrive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new item is ready.} other{{count} new items are ready.}}'**
+  String newContentBody(int count);
+
+  /// Title of the lessons screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get coursesTitle;
+
+  /// Shown when no lesson has been downloaded yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet. They download automatically when you are online.'**
+  String get coursesEmpty;
+
+  /// Card title on the practice tab, opens the lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons & Methods'**
+  String get coursesEntry;
+
+  /// Card text under 'Lessons & Methods'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Downloaded when you are online} =1{1 lesson, readable offline} other{{count} lessons, readable offline}}'**
+  String coursesEntryCount(int count);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear position'**
+  String get fbClearPositionTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'You state where you stand early, so your contribution is easy to follow.'**
+  String get fbClearPositionBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'You join the discussion'**
+  String get fbJoinDiscussionTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Referring to a classmate\'s post shows you are contributing to a real conversation.'**
+  String get fbJoinDiscussionBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete support'**
+  String get fbConcreteSupportTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your example or detail makes the argument convincing.'**
+  String get fbConcreteSupportBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Every point covered'**
+  String get fbEveryPointCoveredTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email addresses each thing the task asks you to do.'**
+  String get fbEveryPointCoveredBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Polite requests'**
+  String get fbPoliteRequestsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Phrases such as \"Could you…\" keep the tone appropriate for the reader.'**
+  String get fbPoliteRequestsBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked ideas'**
+  String get fbLinkedIdeasTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'You use several different transitions to connect your sentences.'**
+  String get fbLinkedIdeasBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Well developed'**
+  String get fbWellDevelopedTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'At {words, plural, =1{1 word} other{{words} words}} you go beyond the minimum for this task.'**
+  String fbWellDevelopedBody(int words);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed the task'**
+  String get fbCompletedTaskTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing a full answer under time pressure is the first step; now let us make it stronger.'**
+  String get fbCompletedTaskBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover every bullet point'**
+  String get fbCoverBulletsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Raters check that the email does all three things asked. Give each one at least a sentence.'**
+  String get fbCoverBulletsBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Open with a greeting'**
+  String get fbOpenGreetingTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with \"Dear…\" or \"Hi…\" followed by the reader\'s name or role.'**
+  String get fbOpenGreetingBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the email properly'**
+  String get fbCloseEmailTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'End with a line such as \"Thank you for your help. Best regards,\" and your name.'**
+  String get fbCloseEmailBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'State your opinion first'**
+  String get fbOpinionFirstTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open with one sentence that answers the professor\'s question, for example \"I believe…\".'**
+  String get fbOpinionFirstBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a specific example'**
+  String get fbAddExampleTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Support your main reason with one concrete case introduced by \"For example\".'**
+  String get fbAddExampleBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Respond to a classmate'**
+  String get fbRespondClassmateTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention {name}\'s idea, then agree or explain why you see it differently.'**
+  String fbRespondClassmateBody(String name);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Develop your answer'**
+  String get fbDevelopAnswerTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim for at least {words, plural, =1{1 word} other{{words} words}}: add a reason and explain why it matters.'**
+  String fbDevelopAnswerBody(int words);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Vary your transitions'**
+  String get fbVaryTransitionsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'You repeat \"{word}\". Alternate with \"In addition\", \"Consequently\" or \"As a result\".'**
+  String fbVaryTransitionsBody(String word);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Check capitalization'**
+  String get fbCapitalizationTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Start every sentence with a capital letter and always write \"I\" in capitals.'**
+  String get fbCapitalizationBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Broaden your vocabulary'**
+  String get fbBroadenVocabularyTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Several words come back often. Use synonyms to show range.'**
+  String get fbBroadenVocabularyBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversational pace'**
+  String get fbConversationalPaceTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'About {wpm, plural, =1{1 word} other{{wpm} words}} per minute: natural and easy to follow.'**
+  String fbConversationalPaceBody(int wpm);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal examples'**
+  String get fbPersonalExamplesTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'You support your answers with your own experience, as the interview invites.'**
+  String get fbPersonalExamplesBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear opinions'**
+  String get fbClearOpinionsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'When asked for your view, you state it directly before explaining.'**
+  String get fbClearOpinionsBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Few hesitations'**
+  String get fbFewHesitationsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Fillers such as \"um\" are rare and do not get in the way of meaning.'**
+  String get fbFewHesitationsBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered every question'**
+  String get fbAnsweredEveryTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping the conversation going under time pressure is the core skill. Keep practising aloud daily.'**
+  String get fbAnsweredEveryBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the full 45 seconds'**
+  String get fbUseFullTimeTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'You spoke for about {seconds, plural, =1{1 second} other{{seconds} seconds}} per question. Add a reason and an example to each answer.'**
+  String fbUseFullTimeBody(int seconds);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Build fluency'**
+  String get fbBuildFluencyTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pace was slow. Rehearse openers such as \"The main reason is…\" until they come automatically.'**
+  String get fbBuildFluencyBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce fillers'**
+  String get fbReduceFillersTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'We counted {count, plural, =1{1 filler} other{{count} fillers}}. A short silent pause sounds more confident than \"um\".'**
+  String fbReduceFillersBody(int count);
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Give examples'**
+  String get fbGiveExamplesTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'The first questions ask about your experience: describe one specific moment for each.'**
+  String get fbGiveExamplesBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your ideas'**
+  String get fbLinkIdeasTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Use connectors such as \"because\", \"for example\" and \"on the other hand\" between sentences.'**
+  String get fbLinkIdeasBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'A first attempt'**
+  String get fbFirstAttemptTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'There was almost nothing to assess this time. Try again and write or speak as much as you can.'**
+  String get fbFirstAttemptBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Produce a full answer'**
+  String get fbFullAnswerTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'A blank or very short answer scores 0. Start with one sentence that answers the question.'**
+  String get fbFullAnswerBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the model answer'**
+  String get fbUseModelTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the reformulation below aloud, then try the task again in your own words.'**
+  String get fbUseModelBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Vary sentence structure'**
+  String get fbVaryStructureTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix short sentences with longer ones that use \"although\", \"which\" or \"because\".'**
+  String get fbVaryStructureBody;
+
+  /// Coach feedback point (title), rubric coach. Quoted English phrases are examples for the test: keep them in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Use more precise words'**
+  String get fbPreciseWordsTitle;
+
+  /// Coach feedback point (explanation), rubric coach. Quoted English words and phrases are examples to use in the test: keep them in English, with the local quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace general words such as \"good\" or \"things\" with precise vocabulary.'**
+  String get fbPreciseWordsBody;
+
+  /// Name of a scoring criterion shown with its score out of 5 on the feedback screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Elaboration'**
+  String get criterionElaboration;
+
+  /// Name of a scoring criterion shown with its score out of 5 on the feedback screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Language range'**
+  String get criterionLanguageRange;
+
+  /// Name of a scoring criterion shown with its score out of 5 on the feedback screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get criterionAccuracy;
+
+  /// Name of a scoring criterion shown with its score out of 5 on the feedback screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Social conventions'**
+  String get criterionSocialConventions;
+
+  /// Name of a scoring criterion shown with its score out of 5 on the feedback screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace & fluency'**
+  String get criterionPaceFluency;
+
+  /// Title of the screen that follows the analysis of one Writing or Speaking answer, with a 0-100% bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer analysis'**
+  String get analysisTitle;
+
+  /// Step 1 of 4 of the analysis of an answer, in a checklist: the answer is saved and compressed on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your answer'**
+  String get analysisStepPrepare;
+
+  /// Step 2 of 4 of the analysis: the answer is sent to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your answer'**
+  String get analysisStepSend;
+
+  /// Step 3 of 4 of the analysis: the pedagogical analysis engine on the server checks the grammar and structure of the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking grammar and structure'**
+  String get analysisStepAnalyse;
+
+  /// Step 3 of 4 when there is no connection: the Offline Analysis Pack checks the answer on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking grammar and structure on this phone'**
+  String get analysisStepAnalyseDevice;
+
+  /// Last step of the analysis of a practice task: the 7-day revision plan is updated from the new score.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your 7-day plan'**
+  String get analysisStepPlan;
+
+  /// Last step of the analysis during the diagnostic or a timed section: the score is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your result'**
+  String get analysisStepSave;
+
+  /// The answer waits its turn on the server. {ahead} is how many answers will be analysed before it (0: it is next).
+  ///
+  /// In en, this message translates to:
+  /// **'{ahead, plural, =0{Your answer is next in line.} =1{1 answer ahead of yours.} other{{ahead} answers ahead of yours.}}'**
+  String analysisQueued(int ahead);
+
+  /// The phone is offline and the Offline Analysis Pack is not downloaded, so the analysis waits for the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. The analysis starts as soon as you are back online.'**
+  String get analysisWaitingNetwork;
+
+  /// The analysis failed. The instant estimate is the rule-based score, available at once.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis could not be finished. Try again, or use the instant estimate.'**
+  String get analysisFailedBody;
+
+  /// Status after the learner cancelled an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis cancelled. This answer was not saved.'**
+  String get analysisCancelled;
+
+  /// Banner title and status: the analysis is finished and the coach's feedback can be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback is ready'**
+  String get analysisReadyTitle;
+
+  /// Banner text under 'Your feedback is ready'. {task} is the official English task name, such as Write an Email; it is not translated.
+  ///
+  /// In en, this message translates to:
+  /// **'{task}: see your score and corrections.'**
+  String analysisReadyBody(String task);
+
+  /// Title of the dialog that confirms cancelling an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this analysis?'**
+  String get analysisCancelTitle;
+
+  /// Text of the dialog that confirms cancelling an analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer will not be scored or saved in your history.'**
+  String get analysisCancelBody;
+
+  /// Button label: keep it short (about 20 characters). In the cancel dialog: do not cancel, the analysis goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep analysing'**
+  String get analysisKeep;
+
+  /// Button label: keep it short (about 20 characters). Stops the analysis of the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel analysis'**
+  String get analysisCancel;
+
+  /// Button label: keep it short (about 20 characters). Skips the detailed analysis: the answer is scored at once by the rule-based rubric.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the instant estimate'**
+  String get analysisUseEstimate;
+
+  /// Button label: keep it short (about 20 characters). Opens the coach's feedback once the analysis is done.
+  ///
+  /// In en, this message translates to:
+  /// **'See my feedback'**
+  String get analysisOpenFeedback;
+
+  /// Button label: keep it short (about 20 characters). Leaves the waiting screen; the analysis carries on while the learner uses the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue in the background'**
+  String get analysisBackground;
+
+  /// The free plan's daily number of server analyses is used up, so the answer is scored on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s analyses on the server. This answer is scored on this phone instead.'**
+  String get analysisLimitReached;
+
+  /// Note on the waiting screen: the learner may leave it and will be told when the feedback is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this screen and keep practising. We will tell you as soon as your feedback is ready.'**
+  String get analysisBackgroundHint;
+
+  /// Shown when opening an analysis that was deleted, for example after signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'This analysis is no longer available.'**
+  String get analysisNotFound;
+
+  /// Strip above the bottom tabs: the analyses in progress wait for the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis waiting for a connection'**
+  String get analysisStripWaiting;
+
+  /// Very short, in a results table: this skill's score is still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing…'**
+  String get analysingShort;
+
+  /// Strip above the bottom tabs, and results screens: how many answers are being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Analysing your answer} other{Analysing {count} answers}}'**
+  String analysingCount(int count);
+
+  /// A percentage, such as 62%. Write it the way your language does (space, sign before or after the number).
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String percentValue(int percent);
+
+  /// Diagnostic results screen while the Writing and Speaking answers are still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your overall estimate appears once your Writing and Speaking answers are analysed. You can leave this screen: we will tell you when it is ready.'**
+  String get diagnosticPendingBody;
+
+  /// End of a timed section while Writing or Speaking answers are still being analysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your section score appears once your answers are analysed. You can leave this screen: we will tell you when it is ready.'**
+  String get sectionPendingBody;
+
+  /// Name of the analysis engine on the server: a badge on feedback, and a Settings heading. Never name the AI model. Keep it parallel to 'Offline Analysis Pack'.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedagogical Analysis Engine'**
+  String get engineBadge;
+
+  /// Settings: what is sent to the server to be analysed (privacy), and what happens with no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Writing answers and the transcripts of your Speaking answers are sent to our server, where the pedagogical analysis engine scores them. Your voice is never sent. With no connection, the Offline Analysis Pack takes over if it is downloaded; otherwise the analysis waits until you are back online.'**
+  String get engineNote;
+
+  /// Shown in the Google button while the sign-in is in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get signingIn;
+
+  /// Speaking tasks: shown while speech recognition starts, before the learner can speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the microphone…'**
+  String get micStarting;
+
+  /// Title of the home card and of the screen of the daily session, which adapts to the time the learner has.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Session'**
+  String get sessionTitle;
+
+  /// Button label: keep it short (about 20 characters). Opens the daily session. {duration} is a length such as '30 min' or '1 h'.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a {duration} Session'**
+  String sessionStart(String duration);
+
+  /// Button label: keep it short (about 20 characters). Starts one more daily session after one was already done today.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Session'**
+  String get sessionAgain;
+
+  /// Title of the sheet that asks how long the daily session should be (10 min, 30 min or 1 h).
+  ///
+  /// In en, this message translates to:
+  /// **'How much time do you have?'**
+  String get sessionSheetTitle;
+
+  /// Under the question about the time available.
+  ///
+  /// In en, this message translates to:
+  /// **'The session adapts to your time. Your choice is kept for next time.'**
+  String get sessionSheetHint;
+
+  /// Name of the 10-minute session format: short and intensive. One word if possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get sessionFlash;
+
+  /// Name of the 30-minute session format. One word if possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get sessionStandard;
+
+  /// Name of the 1-hour session format: full modules, like the real test. One word if possible (agrees with 'session' if your language needs it).
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get sessionFull;
+
+  /// Description of the 10-minute 'Flash' session, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'2 or 3 short exercises on your weak point'**
+  String get sessionFlashHint;
+
+  /// Description of the 30-minute 'Standard' session, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'A full module on today\'s skill, then quick review'**
+  String get sessionStandardHint;
+
+  /// Description of the 1-hour 'Complete' session. Writing and Speaking are skill names: write them as in the rest of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed modules as on test day, with a Writing or Speaking task'**
+  String get sessionFullHint;
+
+  /// Size of the daily session before it starts. {count} is the number of exercises, {minutes} a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exercise} other{{count} exercises}} • about {minutes} min'**
+  String sessionLength(int count, int minutes);
+
+  /// The daily session follows the 7-day plan. {day} is 1 to 7; {skill} is a skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from day {day} of your plan: {skill}'**
+  String sessionFromPlan(int day, String skill);
+
+  /// Title of the screen at the end of the daily session.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get sessionDoneTitle;
+
+  /// End of the daily session: Writing and Speaking answers are still being analysed, so their experience points (XP) come later.
+  ///
+  /// In en, this message translates to:
+  /// **'The XP for your Writing and Speaking answers is added when their feedback is ready.'**
+  String get sessionXpPending;
+
+  /// A short length in minutes, such as '10 min'. Use your language's abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// A length in hours, such as '1 h'. Use your language's abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursShort(int hours);
+
+  /// Button label: keep it short (about 20 characters). In the 7-day plan card: does only the plan's exercise for the day, instead of the full daily session.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Today\'s Exercise'**
+  String get planTaskOnly;
+
+  /// Countdown to the learner's TOEFL exam date, in a small pill.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Exam today} =1{Exam tomorrow} other{Exam in {days} days}}'**
+  String examIn(int days);
+
+  /// Short label: within two weeks of the exam, every exercise is timed.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensive mode'**
+  String get intensiveMode;
+
+  /// Shown within two weeks of the exam date.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensive mode: every exercise is timed, as on test day.'**
+  String get intensiveNote;
+
+  /// Experience points just earned, such as '+45 XP'. 'XP' (experience points) may be kept or replaced by your language's usual abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpEarned(int xp);
+
+  /// An amount of experience points, such as '320 XP'. Use the same abbreviation as in '+{xp} XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String xpValue(int xp);
+
+  /// The learner's overall level, earned with experience points (XP). Not the difficulty of an exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String xpLevel(int level);
+
+  /// Experience points still needed to reach the next overall level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String xpToNext(int xp, int level);
+
+  /// Experience points still needed in a skill to reach its next mastery tier. {tier} is a tier name, such as Advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to {tier}'**
+  String xpToTier(int xp, String tier);
+
+  /// The day's experience-point goal, which follows the session length chosen (10, 30 or 60 minutes).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get goalTitle;
+
+  /// The day's experience-point goal is reached. Also the title of the small celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached'**
+  String get goalReached;
+
+  /// Experience points earned today against the daily goal.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} / {goal} XP today'**
+  String goalProgress(int xp, int goal);
+
+  /// Mastery tier 1 of 5 in a skill, earned with practice. Sober, academic tone; 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundations'**
+  String get tierFoundations;
+
+  /// Mastery tier 2 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get tierIntermediate;
+
+  /// Mastery tier 3 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get tierAdvanced;
+
+  /// Mastery tier 4 of 5 in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get tierExpert;
+
+  /// Mastery tier 5 of 5, the highest, in a skill. 1 or 2 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery'**
+  String get tierMastery;
+
+  /// Screen reader text for the tier pips. {tier} is a tier name; {index} is 1 to 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier}, mastery tier {index} of 5'**
+  String tierSemantics(String tier, int index);
+
+  /// Badge name. Sober, academic tone, 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'First Steps'**
+  String get badgeFirstSteps;
+
+  /// How to earn the 'First Steps' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first exercise.'**
+  String get badgeFirstStepsHint;
+
+  /// Badge name: the diagnostic test was done. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting Point'**
+  String get badgeDiagnostic;
+
+  /// How to earn the 'Starting Point' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the diagnostic test.'**
+  String get badgeDiagnosticHint;
+
+  /// Badge name: all four skills were practised. 1 to 3 words, gender-neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'All-Rounder'**
+  String get badgeAllSkills;
+
+  /// How to earn the 'All-Rounder' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise each of the four skills at least once.'**
+  String get badgeAllSkillsHint;
+
+  /// Badge name: studied {count} days in a row (3, 7 or 30).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1-Day Streak} other{{count}-Day Streak}}'**
+  String badgeStreak(int count);
+
+  /// How to earn a streak badge. {count} is 3, 7 or 30.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Study 1 day in a row. One rest day a week does not break a streak.} other{Study {count} days in a row. One rest day a week does not break a streak.}}'**
+  String badgeStreakHint(int count);
+
+  /// Badge name: every point on one exercise. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Flawless'**
+  String get badgeFlawless;
+
+  /// How to earn the 'Flawless' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Get every point on an exercise worth at least 5 points.'**
+  String get badgeFlawlessHint;
+
+  /// Badge name: 10 Writing or Speaking answers were sent for feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'10 Coach Reviews'**
+  String get badgeCoached;
+
+  /// How to earn the '10 Coach Reviews' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Send 10 Writing or Speaking answers for feedback.'**
+  String get badgeCoachedHint;
+
+  /// Badge name: total experience points, such as '1000 XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String badgeXp(int xp);
+
+  /// How to earn an experience-point badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn {xp} XP in total.'**
+  String badgeXpHint(int xp);
+
+  /// Badge name: the Advanced mastery tier in one skill. Use the same word as the tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Tier'**
+  String get badgeAdvanced;
+
+  /// How to earn the 'Advanced Tier' badge. Use the tier name as written for the tiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the Advanced tier in one skill.'**
+  String get badgeAdvancedHint;
+
+  /// Badge name: the Mastery tier, the highest, in one skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Mastery'**
+  String get badgeMastery;
+
+  /// How to earn the 'Full Mastery' badge. Use the tier name as written for the tiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the Mastery tier in one skill.'**
+  String get badgeMasteryHint;
+
+  /// Badge name: an overall band estimate, such as 'Band 4.0'. Use the word for 'band' used elsewhere in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Band {band}'**
+  String badgeBand(String band);
+
+  /// How to earn a band badge. {band} is a score such as 4.0 (pedagogical estimate).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach an overall estimate of {band}.'**
+  String badgeBandHint(String band);
+
+  /// Badge name: the daily goal was reached on 7 days. 1 to 3 words.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady Week'**
+  String get badgeGoal;
+
+  /// How to earn the 'Steady Week' badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach your daily goal on 7 different days.'**
+  String get badgeGoalHint;
+
+  /// State of a badge: the learner has it.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get badgeEarned;
+
+  /// State of a badge: the learner does not have it yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not earned yet'**
+  String get badgeLocked;
+
+  /// Heading of the badge grid on the progress screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get badgesTitle;
+
+  /// How many badges are earned out of all of them, such as '4 of 15'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String badgesCount(int count, int total);
+
+  /// Title of the small celebration for a new overall level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} reached'**
+  String rewardLevelTitle(int level);
+
+  /// Text under 'Level {level} reached'. Warm, adult tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady work pays off. Harder exercises earn more XP.'**
+  String get rewardLevelBody;
+
+  /// Title of the celebration for a new mastery tier in a skill. {tier} is a tier name, such as Advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} tier reached'**
+  String rewardTierTitle(String tier);
+
+  /// Text under the new-tier title. {skill} is a skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill}: you have moved up a mastery tier.'**
+  String rewardTierBody(String skill);
+
+  /// Text of the daily-goal celebration. Encouraging, never guilt-tripping.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP today. Come back tomorrow to keep your streak going.'**
+  String rewardGoalBody(int xp);
+
+  /// Heading above the other rewards earned at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Also earned'**
+  String get rewardAlso;
+
+  /// Settings heading: exam date, session length and the daily reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get studyHeader;
+
+  /// Settings: the date of the learner's TOEFL exam. Also the title of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get examDate;
+
+  /// Settings, under 'Exam date' when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set. Within two weeks of the exam, sessions switch to intensive mode.'**
+  String get examDateHint;
+
+  /// Tooltip of the button that clears the exam date.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the exam date'**
+  String get examDateClear;
+
+  /// Settings: the length preselected for the daily session (10 min, 30 min or 1 h).
+  ///
+  /// In en, this message translates to:
+  /// **'Usual session length'**
+  String get sessionLengthSetting;
+
+  /// Settings, under the daily reminder switch. {time} is a time of day, such as 19:00.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification at {time} on days you have not studied yet.'**
+  String reminderHint(String time);
+
+  /// Settings: the time of day of the daily reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderAt;
+
+  /// Settings heading: sound effects and study music.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get soundHeader;
+
+  /// Settings switch: short interface sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffects;
+
+  /// Settings, under the sound effects switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle sounds for right answers, finished modules and new levels.'**
+  String get soundEffectsHint;
+
+  /// Settings switch: calm background music while studying.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus music'**
+  String get studyMusic;
+
+  /// Settings, under the focus music switch. 'Lo-fi' is a music style; keep the usual word.
+  ///
+  /// In en, this message translates to:
+  /// **'Light lo-fi music during exercises. It pauses for listening audio and while you speak.'**
+  String get studyMusicHint;
+
+  /// Name of the Android notification category, shown in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Study reminders'**
+  String get reminderChannel;
+
+  /// Description of the Android notification category.
+  ///
+  /// In en, this message translates to:
+  /// **'One reminder a day, at the time you chose.'**
+  String get reminderChannelHint;
+
+  /// Title of the daily study reminder notification. Keep 'TOEFL'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your TOEFL session is ready'**
+  String get reminderTitle;
+
+  /// Text of the daily reminder. {duration} is a length such as '30 min'. Encouraging, never guilt-tripping.
+  ///
+  /// In en, this message translates to:
+  /// **'A {duration} session today keeps you moving forward.'**
+  String reminderBody(String duration);
+
+  /// Text of the daily reminder when the learner has a study streak of {count} days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Keep your 1-day streak going: a short session is enough.} other{Keep your {count}-day streak going: a short session is enough.}}'**
+  String reminderBodyStreak(int count);
+
+  /// Text of the daily reminder in the two weeks before the exam.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Exam day: a light review is enough. Good luck!} =1{Exam tomorrow: today\'s session is ready.} other{Exam in {days} days: today\'s session is ready.}}'**
+  String reminderBodyExam(int days);
 }
 
 class _AppLocalizationsDelegate
@@ -1792,20 +3118,91 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'ne',
+    'pt',
+    'ru',
+    'th',
+    'tr',
+    'uk',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
     case 'fr':
       return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'ne':
+      return AppLocalizationsNe();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

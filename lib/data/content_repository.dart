@@ -176,6 +176,122 @@ class ContentBank {
     );
   }
 
+  /// This bank with hints and explanations in another language. [t] maps
+  /// the id of a question or a Build a Sentence item to its translated
+  /// fields (`explanation`, `hint`). The tests themselves stay in English.
+  ContentBank localized(Map<String, Map<String, String>> t) => t.isEmpty
+      ? this
+      : ContentBank(
+          completeWords: completeWords,
+          comprehension: [
+            for (final s in comprehension)
+              s.withQuestions([
+                for (final q in s.questions) q.translated(t[q.id]),
+              ]),
+          ],
+          buildSentences: [
+            for (final b in buildSentences) b.translated(t[b.id]),
+          ],
+          writing: writing,
+          repeats: repeats,
+          interviews: interviews,
+        );
+
+  /// Translations of the bundled bank's hints and explanations
+  /// (`assets/content/i18n/<language>.json`); empty if there are none.
+  static Future<Map<String, Map<String, String>>> loadTranslations(
+    String language, [
+    AssetBundle? bundle,
+  ]) async {
+    try {
+      final data = await (bundle ?? rootBundle).load(
+        'assets/content/i18n/$language.json',
+      );
+      final json = jsonDecode(
+        utf8.decode(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        ),
+      ) as Map<String, dynamic>;
+      return parseTranslations(json);
+    } on Object {
+      return {};
+    }
+  }
+
+  static Map<String, Map<String, String>> parseTranslations(
+    Map<String, dynamic>? json,
+  ) => {
+    for (final e in (json ?? const {}).entries)
+      if (e.value is Map)
+        e.key: {
+          for (final f in (e.value as Map).entries)
+            if (f.value is String) '${f.key}': f.value as String,
+        },
+  };
+
+  /// This bank with [remote] items laid over it: a remote item replaces the
+  /// bundled item with the same id, and [retired] ids disappear.
+  ContentBank overlay(ContentBank remote, Set<String> retired) {
+    List<T> merge<T>(List<T> base, List<T> extra, String Function(T) id) {
+      final hidden = {...retired, ...extra.map(id)};
+      return [
+        ...base.where((x) => !hidden.contains(id(x))),
+        ...extra.where((x) => !retired.contains(id(x))),
+      ];
+    }
+
+    return ContentBank(
+      completeWords: merge(completeWords, remote.completeWords, (x) => x.id),
+      comprehension: merge(comprehension, remote.comprehension, (x) => x.id),
+      buildSentences: merge(buildSentences, remote.buildSentences, (x) => x.id),
+      writing: merge(writing, remote.writing, (x) => x.id),
+      repeats: merge(repeats, remote.repeats, (x) => x.id),
+      interviews: merge(interviews, remote.interviews, (x) => x.id),
+    );
+  }
+
+  /// Builds a bank from downloaded items ([kind] and JSON payload, as the
+  /// server sends them). An item the app cannot read is skipped, so one bad
+  /// item never breaks the bank.
+  static ContentBank fromRemote(
+    Iterable<(String kind, Map<String, dynamic>)> items,
+  ) {
+    final completeWords = <CompleteWordsItem>[];
+    final comprehension = <ComprehensionSet>[];
+    final buildSentences = <BuildSentenceItem>[];
+    final writing = <WritingTask>[];
+    final repeats = <RepeatSet>[];
+    final interviews = <InterviewSet>[];
+    for (final (kind, j) in items) {
+      try {
+        switch (kind) {
+          case 'completeTheWords':
+            completeWords.add(CompleteWordsItem.fromJson(j));
+          case 'set':
+            comprehension.add(ComprehensionSet.fromJson(j));
+          case 'buildSentence':
+            buildSentences.add(BuildSentenceItem.fromJson(j));
+          case 'writingTask':
+            writing.add(WritingTask.fromJson(j));
+          case 'listenAndRepeat':
+            repeats.add(RepeatSet.fromJson(j));
+          case 'interview':
+            interviews.add(InterviewSet.fromJson(j));
+        }
+      } on Object {
+        // Unknown format: probably made for a newer app version.
+      }
+    }
+    return ContentBank(
+      completeWords: completeWords,
+      comprehension: comprehension,
+      buildSentences: buildSentences,
+      writing: writing,
+      repeats: repeats,
+      interviews: interviews,
+    );
+  }
+
   /// This bank followed by the items of [other].
   ContentBank merge(ContentBank other) => ContentBank(
     completeWords: [...completeWords, ...other.completeWords],

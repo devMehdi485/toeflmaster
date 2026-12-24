@@ -5,11 +5,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/rule_based_coach.dart';
+import '../../services/analysis/analysis_requests.dart';
+import '../../services/analysis/analysis_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
-import 'coach_runner.dart';
 import 'task_kit.dart';
 
 /// Write an Email and Write for an Academic Discussion.
@@ -95,34 +96,29 @@ class _WritingViewState extends ConsumerState<WritingView> {
     _countdown?.stop();
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _analysing = true);
-    final text = _controller.text;
-    final coach = ref.read(coachServiceProvider);
-    final feedback = await runCoach(
-      context,
-      () => coach.evaluateWriting(_task, text),
+    // The analysis runs in the background: the answer is saved with the
+    // job, so the draft can go.
+    final request = AnalysisRequests.writing(
+      _task,
+      _controller.text,
+      language: ref.read(coachServiceProvider).feedbackLanguage(),
     );
-    if (!mounted) return;
-    if (feedback == null) {
-      setState(() => _analysing = false);
-      return;
-    }
+    final job = await ref
+        .read(analysisServiceProvider.notifier)
+        .submit(
+          request,
+          purpose: widget.args.purpose,
+          groupId: widget.args.groupId,
+        );
     _saveTimer?.cancel();
     await ref.read(sharedPreferencesProvider).remove(_draftKey);
-    widget.args.onDone(
-      TaskOutcome(record: coachedRecord(widget.content, feedback)),
-    );
+    if (!mounted) return;
+    widget.args.onDone(TaskOutcome.analysing(job.id));
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (_analysing) {
-      return Scaffold(
-        body: SafeArea(
-          child: CenteredLoader(message: l.analysing, hint: l.analysingHint),
-        ),
-      );
-    }
     final email = _task.type == TaskType.writeEmail;
     return TaskFrame(
       badge: widget.args.badge,
@@ -131,7 +127,9 @@ class _WritingViewState extends ConsumerState<WritingView> {
       bottom: BottomActions(
         children: [
           FilledButton.icon(
-            onPressed: _controller.text.trim().isEmpty ? null : _submit,
+            onPressed: _controller.text.trim().isEmpty || _analysing
+                ? null
+                : _submit,
             icon: const Icon(Icons.auto_awesome, size: 20),
             label: Text(l.submitToCoach),
           ),
@@ -152,6 +150,8 @@ class _WritingViewState extends ConsumerState<WritingView> {
           ],
           TextField(
             controller: _controller,
+            // The answer is written in English, whatever the interface.
+            textDirection: TextDirection.ltr,
             minLines: 10,
             maxLines: null,
             keyboardType: TextInputType.multiline,
@@ -217,7 +217,13 @@ class _WritingViewState extends ConsumerState<WritingView> {
                 ),
               ),
             ),
-            Expanded(child: Text(value, style: context.text.bodyMedium)),
+            Expanded(
+              child: Text(
+                value,
+                textDirection: TextDirection.ltr,
+                style: context.text.bodyMedium,
+              ),
+            ),
           ],
         ),
       );
@@ -228,7 +234,11 @@ class _WritingViewState extends ConsumerState<WritingView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_task.scenario, style: context.text.bodyMedium),
+          Text(
+            _task.scenario,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyMedium,
+          ),
           const SizedBox(height: Space.md),
           Text(l.inYourEmail, style: context.text.labelLarge),
           const SizedBox(height: Space.xs),
@@ -239,14 +249,23 @@ class _WritingViewState extends ConsumerState<WritingView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 6, right: Space.sm),
+                    padding: const EdgeInsetsDirectional.only(
+                      top: 6,
+                      end: Space.sm,
+                    ),
                     child: Icon(
                       Icons.circle,
                       size: 6,
                       color: context.brand.royal,
                     ),
                   ),
-                  Expanded(child: Text(b, style: context.text.bodyMedium)),
+                  Expanded(
+                    child: Text(
+                      b,
+                      textDirection: TextDirection.ltr,
+                      style: context.text.bodyMedium,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -261,10 +280,19 @@ class _WritingViewState extends ConsumerState<WritingView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(_task.scenario, style: context.text.bodyMedium),
+        Text(
+          _task.scenario,
+          textDirection: TextDirection.ltr,
+          style: context.text.bodyMedium,
+        ),
         if (_task.bullets.isNotEmpty) ...[
           const SizedBox(height: Space.xs),
-          for (final b in _task.bullets) Text(b, style: context.text.bodySmall),
+          for (final b in _task.bullets)
+            Text(
+              b,
+              textDirection: TextDirection.ltr,
+              style: context.text.bodySmall,
+            ),
         ],
         const SizedBox(height: Space.md),
         if (prof != null)
@@ -299,6 +327,7 @@ class _WritingViewState extends ConsumerState<WritingView> {
                           ),
                           child: Text(
                             prof.text,
+                            textDirection: TextDirection.ltr,
                             style: context.text.bodyMedium,
                           ),
                         )
@@ -325,7 +354,11 @@ class _WritingViewState extends ConsumerState<WritingView> {
                   children: [
                     Text(p.author, style: context.text.labelLarge),
                     const SizedBox(height: Space.xs),
-                    Text(p.text, style: context.text.bodyMedium),
+                    Text(
+                      p.text,
+                      textDirection: TextDirection.ltr,
+                      style: context.text.bodyMedium,
+                    ),
                   ],
                 ),
               ),

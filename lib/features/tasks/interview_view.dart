@@ -2,11 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
+import '../../services/analysis/analysis_requests.dart';
+import '../../services/analysis/analysis_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
-import 'coach_runner.dart';
 import 'speaking_kit.dart';
 import 'task_kit.dart';
 
@@ -60,32 +61,29 @@ class _InterviewViewState extends ConsumerState<InterviewView>
   }
 
   Future<void> _evaluate() async {
+    if (_analysing) return;
     setState(() => _analysing = true);
-    final coach = ref.read(coachServiceProvider);
-    final feedback = await runCoach(
-      context,
-      () => coach.evaluateInterview(_set, _answers, _seconds),
+    // Only the transcript is sent, never the voice.
+    final request = AnalysisRequests.interview(
+      _set,
+      _answers,
+      _seconds,
+      language: ref.read(coachServiceProvider).feedbackLanguage(),
     );
+    final job = await ref
+        .read(analysisServiceProvider.notifier)
+        .submit(
+          request,
+          purpose: widget.args.purpose,
+          groupId: widget.args.groupId,
+        );
     if (!mounted) return;
-    if (feedback == null) {
-      setState(() => _analysing = false);
-      return;
-    }
-    widget.args.onDone(
-      TaskOutcome(record: coachedRecord(widget.content, feedback)),
-    );
+    widget.args.onDone(TaskOutcome.analysing(job.id));
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (_analysing) {
-      return Scaffold(
-        body: SafeArea(
-          child: CenteredLoader(message: l.analysing, hint: l.analysingHint),
-        ),
-      );
-    }
     final showQuestion = widget.args.guided || !_started;
     return TaskFrame(
       badge: widget.args.badge,
@@ -109,7 +107,11 @@ class _InterviewViewState extends ConsumerState<InterviewView>
             instruction: l.interviewInstruction,
           ),
           const SizedBox(height: Space.md),
-          Text(_set.scenario, style: context.text.bodyMedium),
+          Text(
+            _set.scenario,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyMedium,
+          ),
           const SizedBox(height: Space.md),
           AppCard(
             child: Row(
@@ -136,6 +138,7 @@ class _InterviewViewState extends ConsumerState<InterviewView>
                       const SizedBox(height: Space.xs),
                       Text(
                         showQuestion && _started ? _set.questions[_index] : '…',
+                        textDirection: TextDirection.ltr,
                         style: context.text.titleMedium,
                       ),
                     ],
@@ -151,9 +154,13 @@ class _InterviewViewState extends ConsumerState<InterviewView>
               onSkip: widget.args.skip,
             )
           else if (recognizerReady == null)
-            const Padding(
-              padding: EdgeInsets.all(Space.xl),
-              child: Center(child: CircularProgressIndicator()),
+            Padding(
+              padding: const EdgeInsets.all(Space.xl),
+              child: Text(
+                context.l10n.micStarting,
+                textAlign: TextAlign.center,
+                style: context.text.bodyLarge,
+              ),
             )
           else
             RecorderPanel(

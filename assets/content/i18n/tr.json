@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "Başlık ve ilk cümle yeni çalışma saatlerini duyuruyor. Öğrenci asistanlar yalnızca bir ayrıntı.",
+    "hint": "Başlık genellikle bir duyurunun amacını belirtir."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "Duyuruda kütüphanenin “will now close at 5 p.m. instead of 6 p.m.” yazıyor: 18.00 eski saat.",
+    "hint": "“Instead of” ifadesine dikkat edin: yeni saati eskisinden ayırır."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo “my lab ran over” diyor: laboratuvar dersi beklenenden uzun sürmüş."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "“I owe you one”, birine teşekkür edip ileride karşılığını vermeyi vaat etmenin samimi bir yoludur.",
+    "hint": "Bu bir deyim: kelimesi kelimesine okumayın."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Leo anahtarı almasını isteyince Maya “I'll pick it up” diye cevap veriyor."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "B hattı 28 Aralık'ta 08.00–18.00 arasında çalışıyor ve öğrenci kimliği olmayan yolcular 2 $ ödüyor.",
+    "hint": "İki bilgiyi birleştirin: hattın saatleri ve ücret kuralı."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "Tatilde bir hattın durdurulması talebin düşük olduğunu düşündürür. Sayfa parkın kapalı olduğunu söylemiyor."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "Danışman, iş yükünü “before I sign the form” konuşmak istiyor ve ardından talebi destekleyecek.",
+    "hint": "Daniel'dan ne yapmasını istediğine ve sonra ne olacağına bakın."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "“Drop by”, resmî olmadan uğramak demektir; burada görüşme saatlerinde."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "Danışman iş yükünü vurguluyor: “especially since two of the courses have weekly labs”."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "2. paragrafta “the longer the run, the farther away the food” yazıyor. Yön, uzunluktan değil açıdan anlaşılır.",
+    "hint": "Paragraf iki bilgi veriyor: biri açıdan, diğeri uzunluktan çıkıyor."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "Metin arıların “cannot see well in the dark” olduğunu açıklıyor; bu yüzden hareketleri başka yolla algılıyorlar.",
+    "hint": "2. paragrafta “because” kelimesini bulun."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "Arılar dansını güneşin hareketine göre ayarlıyorsa, zamanı takip ediyor olmalılar.",
+    "hint": "Çıkarım metinde kelimesi kelimesine yazmaz. Arılar güneşin hareketine uyum sağlıyorsa ne doğru olmalı?"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "Dikey bir yüzey dümdüz yukarı uzanır; bu yüzden en yakın anlam “upright”."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "Üç paragrafın üçü de dansın diğer arılara yiyeceğin yerini nasıl gösterdiğini anlatıyor."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "1. paragraf, metnin geri kalanının dayandığı mercan–alg ortaklığını tanıtıyor.",
+    "hint": "Paragrafın okuru 2. paragrafta neyi anlamaya hazırladığını düşünün."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "Ağarmış mercan “is not dead”, ama “without its main food source”. A seçeneği metinle çelişiyor.",
+    "hint": "“Not” kelimesine dikkat edin: seçeneklerden biri metnin tersini söylüyor."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "Lagünler, sıcaklığı değişken bölgelere örnek olarak “such as” ile tanıtılıyor.",
+    "hint": "“Such as”, hemen önceki fikre bir örnek getirir."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "Eleştirmenler bu yöntemin “treats the symptom rather than the cause” olduğunu söylüyor."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "Mercan alglerini dokularından dışarı atar; bu yüzden beyazlar."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "Paragraf, iki çatı yaklaşımını karşılaştıran “Whereas” ile başlıyor.",
+    "hint": "İlk kelime olan “Whereas”a dikkat edin: doğrudan bir karşılaştırma haber verir."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "Bu malzemeler öğleden sonra ışınımı emer ve gün batımından sonra yavaş yavaş geri verir."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "Yapraklar güneş ışığını çatıya ulaşmadan önce yakalar."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "Ağırlık ve sulama anılıyor, 3. paragraf da çatıların tek başına yetmediğini ima ediyor. Maliyetten hiç bahsedilmiyor.",
+    "hint": "NOT sorularında her seçeneği metinde kontrol edin ve bulduklarınızı eleyin."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "Sıcaklığı bütün mahallelerin (“entire neighborhoods”) bir özelliği olarak görmek, tek bir binanın yetmeyeceğini ima eder."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "Paragraf, farklılıkların yaygın olduğunu ve standartlaşmanın uzun vadeli bir hedef olduğunu savunuyor.",
+    "hint": "Paragrafın sonucunu veren, “in this view” ile başlayan cümleyi bulun."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "“Aspiration”, ulaşılmak istenen bir hedeftir; metin bunu zaten var olan bir özellikle karşılaştırıyor."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "Hatalı kopyaların eleştirel okumayı teşvik etmesi beklenmedik bir durum: paradoks bu karşıtlıktır."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "Hata listeleri “became a public record of correction”."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "1. paragraf eski görüşü veriyor; 2. ve 3. paragraflar yeni araştırmaların bu görüşü nasıl karmaşıklaştırdığını gösteriyor."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "Konuşan kişi öğle yemeğinin hâlâ verilip verilmediğini soruyor; yalnızca A bir saatle cevap veriyor.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "Bir sorundan söz etmek çözüm bekler: B bir çözüm sunuyor.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "Olumsuz soru bir bilgiyi doğruluyor; A, konuşanın neden gelmediğini açıklıyor.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "“Would you mind if…” kibar bir ricadır; “Not at all” iznin verildiği anlamına gelir.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "“Pushed back” ertelendi demektir; A daha fazla zaman olmasına tepki veriyor.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "Konuşan kişi şüphesini dile getiriyor; A, neyin yeniden yazılacağını sınırlayarak onu rahatlatıyor.",
+    "hint": "Konuşanın gerçekten ne istediğini düşünün: bilgi, yardım, izin ya da güvence."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "Başvuru döneminden önce öğrencilerden bir oda arkadaşı anlaşması denemeleri isteniyor.",
+    "hint": "Öğrencilerden “before that” ne yapmalarının istendiğini dinleyin."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "Kadın tek kişilik odaların daha pahalı olduğunu ve çift kişilik bir odanın “might suit you better” olduğunu söylüyor.",
+    "hint": "Cümle sonundaki “though”, önceki fikri sınırlar."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "Kadın “the chain came off on the hill” diyor. Adam lastiğin patladığını sanmıştı, ama kadın daha kötü olduğunu söylüyor."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "Adam ücretsiz tamir standından söz ediyor, kadın da “after we fix it” diyor.",
+    "hint": "Tahminler, konuşanların sonunda üzerinde anlaştığı plana dayanır."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "İlan üçüncü ve dördüncü sınıf öğrencilerine yönelik olsa da başvurmaya değip değmeyeceğini soruyor."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "Adam ona bir proje göndermesini öneriyor ama “I can't promise anything” diyor.",
+    "hint": "Davetiyle temkinli tavrı arasındaki karşıtlığa dikkat edin."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "Oturumun saati aynı kalıyor ama daha büyük bir salona taşınıyor."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "Duyuru nedenini veriyor: “Because so many of you signed up, it's moving to the large lecture hall.”"
+  },
+  "la-l3-award-q1": {
+    "explanation": "Konuşmacı, ulusal bir ödül kazandığı için Priya'yı tebrik ediyor."
+  },
+  "la-l3-award-q2": {
+    "explanation": "Bunu “a great example of what you can accomplish with the department's facilities” olarak niteliyor."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "Öğretim üyesi, derin denizde ışık üretiminin neden yaygın olduğunu açıklıyor ve kullanım örnekleri veriyor."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "Fener balığı, yemindeki bakterilerin ürettiği ışığı av çekmek için kullanır.",
+    "hint": "Öğretim üyesi örneğe “Take…” diye başlıyor: hangi fikri destekliyor?"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "Parlayan bulut mürekkep gibi işler: avcıların kafasını karıştıran bir savunma."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "Karındaki ışık organları yukarıdan gelen ışığa uyar; böylece aşağıdaki avcılar hayvanın siluetini göremez."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "Konuşmacı kavramı tanımlıyor, ardından örtük bir varsayımı ve bir adalet sorununu tartışıyor."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "Kavramın “presumes that jobs can be spread across neighborhoods” olduğunu söylüyor.",
+    "hint": "“Presumes” kelimesine kulak verin."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "Bunlar “cluster together” olan sektörlere örnektir."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "Faydalarını anlatıyor, ama bir varsayımı ve bir eşitsizlik riskini vurguluyor."
+  },
+  "bs-l1-weekend": {
+    "explanation": "Geçmişteki olaylar “go” değil, geçmiş zaman “went” ister."
+  },
+  "bs-l1-library": {
+    "explanation": "“On the third floor”: bir binanın katları için “on” edatı kullanılır."
+  },
+  "bs-l2-trip": {
+    "explanation": "Özne “the museum” (tekil), bu yüzden fiil “was”. “We visited on the last day” müzeyi niteliyor."
+  },
+  "bs-l2-class": {
+    "explanation": "“The morning class” tekil olduğu için fiil -s alır: “conflicts”."
+  },
+  "bs-l3-advisor": {
+    "explanation": "“Ask someone to do something” kalıbı mastar “to drop” ister."
+  },
+  "bs-l3-recommend": {
+    "explanation": "“That” bir şeyi (kafeyi) gösterir; “who” insanlar için kullanılır."
+  },
+  "bs-l4-results": {
+    "explanation": "Dolaylı bir yan cümle düz cümle sırasını korur: soru biçimi değil, “what we had expected”."
+  },
+  "bs-l4-deadline": {
+    "explanation": "“I am not sure whether” ifadesinden sonra düz cümle sırası kullanılır: “the deadline has been extended”."
+  },
+  "bs-l5-funding": {
+    "explanation": "Devrik üçüncü tip koşul cümlesi (“Had the proposal arrived…”) “would have been” ile kurulur."
+  },
+  "bs-l5-professor": {
+    "explanation": "Cümle “Not only” ile başladığında yardımcı fiil öznenin önüne geçer: “is she teaching”."
+  }
+}

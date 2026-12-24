@@ -117,6 +117,7 @@ class Pill extends StatelessWidget {
     super.key,
     required this.label,
     this.icon,
+    this.leading,
     this.background,
     this.foreground,
     this.outlined = false,
@@ -125,6 +126,9 @@ class Pill extends StatelessWidget {
 
   final String label;
   final IconData? icon;
+
+  /// Drawn in place of [icon], 16 dp wide (the timer ring).
+  final Widget? leading;
   final Color? background;
   final Color? foreground;
   final bool outlined;
@@ -165,7 +169,10 @@ class Pill extends StatelessWidget {
     final style = mono
         ? monoStyle(context, color: fg)
         : context.text.labelSmall?.copyWith(color: fg);
-    return Container(
+    // Colours change smoothly (the timer turning red in the last minute).
+    return AnimatedContainer(
+      duration: Motion.of(context, Motion.surfaceEnter),
+      curve: Motion.enterCurve,
       padding: const EdgeInsets.symmetric(
         horizontal: Space.md,
         vertical: Space.xs,
@@ -180,7 +187,10 @@ class Pill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
+          if (leading != null) ...[
+            leading!,
+            const SizedBox(width: Space.xs),
+          ] else if (icon != null) ...[
             Icon(icon, size: 16, color: fg),
             const SizedBox(width: Space.xs),
           ],
@@ -214,7 +224,8 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-/// "4.5 / 6.0" in the display style.
+/// "4.5 / 6.0" in the display style. The score counts up from 1.0 when it
+/// first shows, and from the previous score when it changes.
 class BandFigure extends StatelessWidget {
   const BandFigure({super.key, required this.band, this.large = true});
   final double band;
@@ -222,12 +233,26 @@ class BandFigure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Semantics(
+      label: '${bandText(context, band)} ${context.l10n.bandScale}',
+      child: ExcludeSemantics(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 1, end: band),
+          duration: Motion.of(context, Motion.gauge),
+          curve: Motion.gaugeCurve,
+          builder: (context, shown, _) => _figure(context, shown),
+        ),
+      ),
+    );
+  }
+
+  Widget _figure(BuildContext context, double shown) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          bandText(context, band),
+          bandText(context, shown),
           style:
               (large ? context.text.displayMedium : context.text.headlineLarge)
                   ?.copyWith(
@@ -266,11 +291,17 @@ class RingProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox.square(
       dimension: size,
-      child: CustomPaint(
-        painter: _RingPainter(
-          value: value.clamp(0, 1),
-          color: color ?? context.brand.royal,
-          track: context.colors.surfaceContainer,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0, 1)),
+        duration: Motion.of(context, Motion.gauge),
+        curve: Motion.gaugeCurve,
+        builder: (context, shown, child) => CustomPaint(
+          painter: _RingPainter(
+            value: shown,
+            color: color ?? context.brand.royal,
+            track: context.colors.surfaceContainer,
+          ),
+          child: child,
         ),
         child: Center(child: center),
       ),
@@ -278,15 +309,98 @@ class RingProgress extends StatelessWidget {
   }
 }
 
-class _RingPainter extends CustomPainter {
-  _RingPainter({required this.value, required this.color, required this.track});
+/// The time left on a [Countdown], shrinking continuously rather than
+/// second by second: a ring, or with [pie] a disc that empties like a
+/// kitchen timer (legible at icon size).
+class CountdownRing extends StatelessWidget {
+  const CountdownRing({
+    super.key,
+    required this.countdown,
+    required this.color,
+    this.size = 16,
+    this.stroke = 2.5,
+    this.pie = false,
+  });
+
+  final Countdown countdown;
+  final Color color;
+  final double size;
+  final double stroke;
+  final bool pie;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: countdown,
+      builder: (context, _) => TweenAnimationBuilder<double>(
+        tween: Tween(end: countdown.fraction),
+        duration: Motion.of(context, Motion.tick),
+        builder: (context, shown, _) => SizedBox.square(
+          dimension: size,
+          child: CustomPaint(
+            painter: pie
+                ? _PiePainter(value: shown, color: color)
+                : _RingPainter(
+                    value: shown,
+                    color: color,
+                    track: color.withValues(alpha: 0.25),
+                    stroke: stroke,
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A thin outline and, inside it, the share of time left as a sector
+/// starting at 12 o'clock.
+class _PiePainter extends CustomPainter {
+  _PiePainter({required this.value, required this.color});
   final double value;
   final Color color;
-  final Color track;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const stroke = 6.0;
+    const outline = 1.5;
+    final rect = (Offset.zero & size).deflate(outline / 2);
+    canvas.drawOval(
+      rect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = outline,
+    );
+    if (value > 0) {
+      canvas.drawArc(
+        rect.deflate(outline + 1),
+        -math.pi / 2,
+        math.pi * 2 * value,
+        true,
+        Paint()..color = color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PiePainter old) =>
+      old.value != value || old.color != color;
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({
+    required this.value,
+    required this.color,
+    required this.track,
+    this.stroke = 6,
+  });
+  final double value;
+  final Color color;
+  final Color track;
+  final double stroke;
+
+  @override
+  void paint(Canvas canvas, Size size) {
     final rect = (Offset.zero & size).deflate(stroke / 2);
     final base = Paint()
       ..color = track
@@ -308,7 +422,10 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.value != value || old.color != color || old.track != track;
+      old.value != value ||
+      old.color != color ||
+      old.track != track ||
+      old.stroke != stroke;
 }
 
 class ThinProgress extends StatelessWidget {
@@ -324,15 +441,22 @@ class ThinProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Fills up from empty when it first shows, then glides to each new
+    // value. Screen readers get the final value straight away.
     return ClipRRect(
       borderRadius: BorderRadius.circular(999),
-      child: LinearProgressIndicator(
-        value: value.clamp(0, 1),
-        minHeight: 10,
-        color: color ?? context.brand.success,
-        backgroundColor: context.colors.surfaceContainer,
-        semanticsLabel: semanticsLabel,
-        semanticsValue: '${(value * 100).round()}%',
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0, 1)),
+        duration: Motion.of(context, Motion.gauge),
+        curve: Motion.gaugeCurve,
+        builder: (context, shown, _) => LinearProgressIndicator(
+          value: shown,
+          minHeight: 10,
+          color: color ?? context.brand.success,
+          backgroundColor: context.colors.surfaceContainer,
+          semanticsLabel: semanticsLabel,
+          semanticsValue: '${(value * 100).round()}%',
+        ),
       ),
     );
   }
@@ -368,6 +492,9 @@ class Countdown extends ChangeNotifier {
 
   int get elapsed => total - remaining;
 
+  /// Share of the time left, from 1 (start) to 0 (time up).
+  double get fraction => total <= 0 ? 0 : (remaining / total).clamp(0, 1);
+
   @override
   void dispose() {
     stop();
@@ -375,35 +502,90 @@ class Countdown extends ChangeNotifier {
   }
 }
 
-/// Amber timer pill showing mm:ss, as in the exam bar mockup.
-class TimerPill extends StatelessWidget {
+/// Amber timer pill showing mm:ss, as in the exam bar mockup. A ring
+/// empties as time runs out; the pill turns red for the last minute and
+/// pulses at each of the last 10 seconds.
+class TimerPill extends StatefulWidget {
   const TimerPill({super.key, required this.countdown});
   final Countdown countdown;
 
   @override
+  State<TimerPill> createState() => _TimerPillState();
+}
+
+class _TimerPillState extends State<TimerPill>
+    with SingleTickerProviderStateMixin {
+  static const _finalSeconds = 10;
+
+  late final _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 350),
+    value: 1,
+  );
+  late final _scale = _pulse.drive(
+    Tween<double>(begin: 1.12, end: 1).chain(CurveTween(curve: Curves.easeOut)),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.countdown.addListener(_tick);
+  }
+
+  @override
+  void didUpdateWidget(TimerPill old) {
+    super.didUpdateWidget(old);
+    if (old.countdown != widget.countdown) {
+      old.countdown.removeListener(_tick);
+      widget.countdown.addListener(_tick);
+    }
+  }
+
+  void _tick() {
+    final left = widget.countdown.remaining;
+    if (left > 0 &&
+        left <= _finalSeconds &&
+        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+      _pulse.forward(from: 0);
+    }
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.countdown.removeListener(_tick);
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: countdown,
-      builder: (context, _) {
-        final low = countdown.remaining <= 60;
-        return Semantics(
-          label: context.l10n.timeLeft,
-          value: clock(countdown.remaining),
-          child: ExcludeSemantics(
-            child: Pill(
-              label: clock(countdown.remaining),
-              icon: Icons.timer_outlined,
-              mono: true,
-              background: low
-                  ? context.colors.errorContainer
-                  : context.brand.amberTint,
-              foreground: low
-                  ? context.colors.onErrorContainer
-                  : context.brand.amber,
+    final countdown = widget.countdown;
+    final low = countdown.remaining <= 60;
+    final foreground = low
+        ? context.colors.onErrorContainer
+        : context.brand.amber;
+    return Semantics(
+      label: context.l10n.timeLeft,
+      value: clock(countdown.remaining),
+      child: ExcludeSemantics(
+        child: ScaleTransition(
+          scale: _scale,
+          child: Pill(
+            label: clock(countdown.remaining),
+            leading: CountdownRing(
+              countdown: countdown,
+              color: foreground,
+              pie: true,
             ),
+            mono: true,
+            background: low
+                ? context.colors.errorContainer
+                : context.brand.amberTint,
+            foreground: foreground,
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
@@ -738,36 +920,73 @@ class BottomActions extends StatelessWidget {
   }
 }
 
-class CenteredLoader extends StatelessWidget {
-  const CenteredLoader({super.key, this.message, this.hint});
+/// What a screen shows for the instant it takes to read from the phone, or
+/// while a short step is saved: a sentence when there is something to say,
+/// otherwise nothing. Never an endless spinner (real waits show a 0-100 %
+/// bar, see AnalysisScreen).
+class WaitingNote extends StatelessWidget {
+  const WaitingNote({super.key, this.message, this.hint});
   final String? message;
   final String? hint;
 
   @override
   Widget build(BuildContext context) {
+    if (message == null && hint == null) return const SizedBox.expand();
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(Space.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (message != null)
+                Text(
+                  message!,
+                  textAlign: TextAlign.center,
+                  style: context.text.titleMedium,
+                ),
+              if (hint != null) ...[
+                const SizedBox(height: Space.xs),
+                Text(
+                  hint!,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A short explanatory note: an icon and a sentence on a quiet background.
+class InfoNote extends StatelessWidget {
+  const InfoNote({super.key, required this.text, this.icon});
+  final String text;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const CircularProgressIndicator(),
-            if (message != null) ...[
-              const SizedBox(height: Space.lg),
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: context.text.titleMedium,
-              ),
-            ],
-            if (hint != null) ...[
-              const SizedBox(height: Space.xs),
-              Text(
-                hint!,
-                textAlign: TextAlign.center,
-                style: context.text.bodySmall,
-              ),
-            ],
+            Icon(
+              icon ?? Icons.info_outline,
+              size: 20,
+              color: context.colors.onSurfaceVariant,
+            ),
+            const SizedBox(width: Space.md),
+            Expanded(child: Text(text, style: context.text.bodyMedium)),
           ],
         ),
       ),

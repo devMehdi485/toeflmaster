@@ -5,6 +5,7 @@ import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'task_kit.dart';
+import '../../ui/english.dart';
 
 /// Build a Sentence: tap the chunks in order to complete the reply.
 class BuildSentenceView extends StatefulWidget {
@@ -53,6 +54,7 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
 
   void _primary() {
     if (widget.args.guided && !_checked[_index]) {
+      TaskSounds.checked(context, right: _isRight(_index));
       setState(() => _checked[_index] = true);
       return;
     }
@@ -162,23 +164,25 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
             ),
           ),
           const SizedBox(height: Space.sm),
-          _bubble(context, item.prompt, mine: false),
+          EnglishContent(child: _bubble(context, item.prompt, mine: false)),
           const SizedBox(height: Space.md),
-          _answerArea(context, item, checked),
+          EnglishContent(child: _answerArea(context, item, checked)),
           const SizedBox(height: Space.xl),
-          Wrap(
-            spacing: Space.sm,
-            runSpacing: Space.sm,
-            children: [
-              for (var p = 0; p < _pools[_index].length; p++)
-                if (!placed.contains(p))
-                  ActionChip(
-                    label: Text(_pools[_index][p]),
-                    onPressed: checked
-                        ? null
-                        : () => setState(() => placed.add(p)),
-                  ),
-            ],
+          EnglishContent(
+            child: Wrap(
+              spacing: Space.sm,
+              runSpacing: Space.sm,
+              children: [
+                for (var p = 0; p < _pools[_index].length; p++)
+                  if (!placed.contains(p))
+                    ActionChip(
+                      label: Text(_pools[_index][p]),
+                      onPressed: checked
+                          ? null
+                          : () => setState(() => placed.add(p)),
+                    ),
+              ],
+            ),
           ),
           if (checked) ...[
             const SizedBox(height: Space.lg),
@@ -206,7 +210,11 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
               : context.colors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(Radii.lg),
         ),
-        child: Text(text, style: context.text.bodyLarge),
+        child: Text(
+          text,
+          textDirection: TextDirection.ltr,
+          style: context.text.bodyLarge,
+        ),
       ),
     );
   }
@@ -237,7 +245,11 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (item.prefix.isNotEmpty)
-            Text(item.prefix, style: context.text.bodyLarge),
+            Text(
+              item.prefix,
+              textDirection: TextDirection.ltr,
+              style: context.text.bodyLarge,
+            ),
           for (var s = 0; s < slots; s++)
             if (s < placed.length)
               InputChip(
@@ -259,7 +271,11 @@ class _BuildSentenceViewState extends State<BuildSentenceView> {
                 ),
               ),
           if (item.suffix.isNotEmpty)
-            Text(item.suffix, style: context.text.bodyLarge),
+            Text(
+              item.suffix,
+              textDirection: TextDirection.ltr,
+              style: context.text.bodyLarge,
+            ),
         ],
       ),
     );

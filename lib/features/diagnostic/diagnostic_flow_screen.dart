@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/adaptive_engine.dart';
 import '../../domain/models.dart';
-import '../../domain/score_mapper.dart';
+import '../../services/analysis/analysis_models.dart';
+import '../../services/analysis/analysis_service.dart';
+import '../../services/sound_service.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
@@ -27,12 +30,27 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
   final List<SessionRecord> _records = [];
   bool _saving = false;
 
+  /// Writing and Speaking answers join this group while they are analysed;
+  /// the starting levels are set once they all have a score.
+  late final String _group;
+
+  AnalysisService get _analyses => ref.read(analysisServiceProvider.notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    _group = _analyses.openGroup(AnalysisGroupKind.diagnostic);
+  }
+
   Future<void> _quit() async {
-    if (await confirmQuit(context) && mounted) context.pop();
+    if (!await confirmQuit(context) || !mounted) return;
+    await _analyses.abandonGroup(_group);
+    if (mounted) context.pop();
   }
 
   Future<void> _stepDone(TaskOutcome? outcome) async {
-    if (outcome != null) _records.add(outcome.record);
+    final record = outcome?.record;
+    if (record != null) _records.add(record);
     if (_index < _steps!.length - 1) {
       setState(() => _index++);
       return;
@@ -42,27 +60,13 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
     for (final r in _records) {
       await recorder.record(r, isDiagnostic: true);
     }
-    final bands = <Skill, double>{};
-    for (final skill in Skill.values) {
-      final b = _records
-          .where((r) => r.skill == skill)
-          .map((r) => r.band)
-          .toList();
-      if (b.isNotEmpty) {
-        bands[skill] = ScoreMapper.roundBand(
-          b.reduce((x, y) => x + y) / b.length,
-        );
-      }
-    }
-    final blockers = AdaptiveEngine.dominantBlockers(
-      _records.expand((r) => r.blockers).toList(),
-      limit: 3,
-    );
-    await recorder.setStartingLevels(bands);
+    // Sets the starting levels now, or when the last analysis finishes.
+    await _analyses.closeGroup(_group, _records);
     if (!mounted) return;
+    unawaited(ref.read(soundServiceProvider).play(Sfx.moduleDone));
     context.pushReplacement(
       '/diagnostic/results',
-      extra: DiagnosticResult(bands: bands, blockers: blockers),
+      extra: DiagnosticResult(groupId: _group),
     );
   }
 
@@ -83,7 +87,7 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
     if (steps == null || _saving) {
       return Scaffold(
         body: SafeArea(
-          child: CenteredLoader(message: _saving ? l.diagnosticSaving : null),
+          child: WaitingNote(message: _saving ? l.diagnosticSaving : null),
         ),
       );
     }
@@ -96,6 +100,8 @@ class _DiagnosticFlowScreenState extends ConsumerState<DiagnosticFlowScreen> {
         onDone: _stepDone,
         onQuit: _quit,
         onSkip: () => _stepDone(null),
+        purpose: AnalysisPurpose.diagnostic,
+        groupId: _group,
       ),
       key: ValueKey(_index),
     );

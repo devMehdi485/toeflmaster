@@ -1,0 +1,90 @@
+{
+  "*": [
+    "appTitle",
+    "planFreeName",
+    "planPassName",
+    "signInDev",
+    "cefrLevel",
+    "packStandard",
+    "packCompact"
+  ],
+  "fr": [
+    "navStats",
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "blockerArgumentation",
+    "answerCorrect",
+    "pauseAudio",
+    "diagnosticTitle",
+    "versionLabel",
+    "moduleLabel",
+    "notificationsTitle",
+    "sessionFlash",
+    "sessionStandard",
+    "minutesShort",
+    "tierExpert",
+    "badgesTitle"
+  ],
+  "es": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "minutesShort"
+  ],
+  "pt": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "minutesShort"
+  ],
+  "de": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "blockerArgumentation",
+    "pauseAudio",
+    "versionLabel",
+    "languageSystem",
+    "sessionStandard",
+    "xpLevel"
+  ],
+  "it": [
+    "navHome",
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "sessionStandard",
+    "minutesShort"
+  ],
+  "tr": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking"
+  ],
+  "id": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "levelN",
+    "targetBand",
+    "itemOf",
+    "xpLevel",
+    "badgeBand"
+  ],
+  "vi": [
+    "skillReading",
+    "skillListening",
+    "skillWriting",
+    "skillSpeaking",
+    "moduleLabel",
+    "badgeBand"
+  ]
+}

@@ -3,12 +3,16 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/gamification.dart';
 import '../../domain/models.dart';
 import '../../domain/progress_stats.dart';
+import '../../state/progress_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/labels.dart';
+import '../../ui/rewards_widgets.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../session/session_summary_screen.dart';
 import 'band_chart.dart';
 
 class StatsScreen extends ConsumerStatefulWidget {
@@ -27,7 +31,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final sessions =
         ref.watch(sessionsProvider).value ?? const <SessionRecord>[];
     final bands = ref.watch(bandsProvider);
-    final levels = ref.watch(levelsProvider).value ?? const <Skill, int>{};
+    final progress = ref.watch(progressProvider);
     final target = ref.watch(settingsProvider.select((s) => s.targetBand));
     final now = DateTime.now();
     final points = ProgressStats.overallByDay(sessions, now);
@@ -130,36 +134,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           const SizedBox(height: Space.sm),
           AppCard(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (progress != null) ...[
+                  LevelBar(progress: progress),
+                  const Divider(height: Space.xl),
+                ],
                 for (final skill in Skill.values) ...[
-                  Row(
-                    children: [
-                      Icon(skill.icon, size: 20, color: context.brand.royal),
-                      const SizedBox(width: Space.sm),
-                      Expanded(
-                        child: Text(
-                          skill.label(l),
-                          style: context.text.labelLarge,
-                        ),
-                      ),
-                      Text(
-                        bands[skill] == null
-                            ? l.notAssessed
-                            : bandText(context, bands[skill]!),
-                        style: monoStyle(context),
-                      ),
-                      const SizedBox(width: Space.md),
-                      Pill(
-                        label: l.levelOutOf5(levels[skill] ?? 1),
-                        outlined: true,
-                        mono: true,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.sm),
-                  ThinProgress(
-                    value: (levels[skill] ?? 1) / 5,
-                    color: context.brand.royal,
+                  _SkillTier(
+                    skill: skill,
+                    progress: progress,
+                    band: bands[skill],
                   ),
                   if (skill != Skill.values.last)
                     const SizedBox(height: Space.lg),
@@ -167,6 +152,24 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: Space.xl),
+          SectionTitle(
+            l.badgesTitle,
+            trailing: progress == null
+                ? null
+                : Text(
+                    l.badgesCount(
+                      progress.badges.length,
+                      BadgeId.values.length,
+                    ),
+                    style: figures(
+                      context.text.labelLarge,
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+          ),
+          const SizedBox(height: Space.sm),
+          _BadgeGrid(earned: progress?.badges ?? const {}),
           const SizedBox(height: Space.xl),
           SectionTitle(l.recentSessions),
           const SizedBox(height: Space.sm),
@@ -178,6 +181,178 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               const SizedBox(height: Space.sm),
             ],
         ],
+      ),
+    );
+  }
+}
+
+/// A skill's mastery tier, its XP and the way to the next tier.
+class _SkillTier extends StatelessWidget {
+  const _SkillTier({required this.skill, required this.progress, this.band});
+  final Skill skill;
+  final ProgressSnapshot? progress;
+  final double? band;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final xp = progress?.skillXp[skill] ?? 0;
+    final tier = Gamification.tierFor(xp);
+    final next = tier == MasteryTier.mastery
+        ? null
+        : MasteryTier.values[tier.index + 1];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(skill.icon, size: 20, color: context.brand.royal),
+            const SizedBox(width: Space.sm),
+            Expanded(
+              child: Text(skill.label(l), style: context.text.labelLarge),
+            ),
+            Text(
+              band == null ? l.notAssessed : bandText(context, band!),
+              style: monoStyle(context),
+            ),
+          ],
+        ),
+        const SizedBox(height: Space.sm),
+        Row(
+          children: [
+            Expanded(
+              child: TierPips(
+                tier: tier,
+                progress: Gamification.tierProgress(xp),
+              ),
+            ),
+            const SizedBox(width: Space.sm),
+            Flexible(
+              child: Text(
+                next == null
+                    ? l.xpValue(xp)
+                    : l.xpToTier(
+                        Gamification.tierXp[next]! - xp,
+                        next.label(l),
+                      ),
+                textAlign: TextAlign.end,
+                style: context.text.bodySmall?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Every badge: the earned ones in colour, the others locked. A tap
+/// tells how to earn it.
+class _BadgeGrid extends StatelessWidget {
+  const _BadgeGrid({required this.earned});
+  final Set<BadgeId> earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AppCard(
+      padding: const EdgeInsets.all(Space.md),
+      child: LayoutBuilder(
+        builder: (context, box) => Wrap(
+          runSpacing: Space.sm,
+          children: [
+            for (final b in [
+              ...BadgeId.values.where(earned.contains),
+              ...BadgeId.values.where((b) => !earned.contains(b)),
+            ])
+              SizedBox(
+                width: (box.maxWidth / 3).floorToDouble(),
+                child: Semantics(
+                  button: true,
+                  label:
+                      '${b.title(l)}, ${earned.contains(b) ? l.badgeEarned : l.badgeLocked}',
+                  child: ExcludeSemantics(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(Radii.md),
+                      onTap: () => _explain(context, b),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.xs),
+                        child: Column(
+                          children: [
+                            BadgeMedal(
+                              badge: b,
+                              earned: earned.contains(b),
+                              size: 56,
+                            ),
+                            const SizedBox(height: Space.xs),
+                            Text(
+                              b.title(l),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.text.labelSmall?.copyWith(
+                                color: earned.contains(b)
+                                    ? context.colors.onSurface
+                                    : context.colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _explain(BuildContext context, BadgeId b) {
+    final l = context.l10n;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.page,
+            0,
+            Space.page,
+            Space.page,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BadgeMedal(badge: b, earned: earned.contains(b), size: 88),
+              const SizedBox(height: Space.md),
+              Text(
+                b.title(l),
+                style: context.text.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: Space.xs),
+              Text(
+                b.description(l),
+                style: context.text.bodyMedium?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: Space.sm),
+              Pill(
+                label: earned.contains(b) ? l.badgeEarned : l.badgeLocked,
+                icon: earned.contains(b)
+                    ? Icons.check_rounded
+                    : Icons.lock_outline,
+                outlined: !earned.contains(b),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -8,6 +8,7 @@ import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'task_kit.dart';
+import '../../ui/english.dart';
 
 /// Multiple-choice sets: Read in Daily Life, Read an Academic Passage and
 /// every Listening task. Listening scripts are read aloud on the device.
@@ -106,11 +107,16 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
 
   void _select(int option) {
     if (_guided && _checked[_index]) return;
+    TaskSounds.select(context);
     setState(() => _selected[_index] = option);
   }
 
   void _next() {
     if (_guided && !_checked[_index]) {
+      TaskSounds.checked(
+        context,
+        right: _selected[_index] == _items[_index].question.answerIndex,
+      );
       setState(() => _checked[_index] = true);
       return;
     }
@@ -259,6 +265,7 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
                 Expanded(
                   child: Text(
                     _set.title,
+                    textDirection: TextDirection.ltr,
                     style: context.text.titleMedium?.copyWith(
                       fontFamily: 'Jost',
                     ),
@@ -276,31 +283,33 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
           ConstrainedBox(
             constraints: BoxConstraints(maxHeight: maxHeight),
             child: Scrollbar(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final line in _set.lines)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Space.md),
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              if (line.speaker != null)
-                                TextSpan(
-                                  text: '${line.speaker}: ',
-                                  style: context.text.labelLarge?.copyWith(
-                                    color: context.brand.royal,
+              child: EnglishContent(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(Space.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final line in _set.lines)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.md),
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                if (line.speaker != null)
+                                  TextSpan(
+                                    text: '${line.speaker}: ',
+                                    style: context.text.labelLarge?.copyWith(
+                                      color: context.brand.royal,
+                                    ),
                                   ),
-                                ),
-                              TextSpan(text: line.text),
-                            ],
+                                TextSpan(text: line.text),
+                              ],
+                            ),
+                            style: context.text.bodyMedium,
                           ),
-                          style: context.text.bodyMedium,
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -332,7 +341,11 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_set.title, style: context.text.titleLarge),
+                    Text(
+                      _set.title,
+                      textDirection: TextDirection.ltr,
+                      style: context.text.titleLarge,
+                    ),
                     if (widget.content.sets.length > 1)
                       Text(
                         l.itemOf(_item.part + 1, widget.content.sets.length),
@@ -423,7 +436,7 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
           if (_guided) ...[
             const SizedBox(height: Space.sm),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => setState(() => _transcript = !_transcript),
                 icon: Icon(
@@ -438,35 +451,37 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
               duration: Motion.surfaceEnter,
               curve: Motion.enterCurve,
               child: _transcript
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (var i = 0; i < lines.length; i++)
-                          Container(
-                            width: double.infinity,
-                            margin: const EdgeInsets.only(bottom: Space.xs),
-                            padding: const EdgeInsets.all(Space.sm),
-                            decoration: BoxDecoration(
-                              color: i == _line
-                                  ? context.brand.royalTint
-                                  : null,
-                              borderRadius: BorderRadius.circular(Radii.sm),
-                            ),
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  if (lines[i].speaker != null)
-                                    TextSpan(
-                                      text: '${lines[i].speaker}: ',
-                                      style: context.text.labelLarge,
-                                    ),
-                                  TextSpan(text: lines[i].text),
-                                ],
+                  ? EnglishContent(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (var i = 0; i < lines.length; i++)
+                            Container(
+                              width: double.infinity,
+                              margin: const EdgeInsets.only(bottom: Space.xs),
+                              padding: const EdgeInsets.all(Space.sm),
+                              decoration: BoxDecoration(
+                                color: i == _line
+                                    ? context.brand.royalTint
+                                    : null,
+                                borderRadius: BorderRadius.circular(Radii.sm),
                               ),
-                              style: context.text.bodyMedium,
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    if (lines[i].speaker != null)
+                                      TextSpan(
+                                        text: '${lines[i].speaker}: ',
+                                        style: context.text.labelLarge,
+                                      ),
+                                    TextSpan(text: lines[i].text),
+                                  ],
+                                ),
+                                style: context.text.bodyMedium,
+                              ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     )
                   : const SizedBox(width: double.infinity),
             ),
@@ -495,23 +510,26 @@ class _ChoiceSetViewState extends ConsumerState<ChoiceSetView> {
           const SizedBox(height: Space.xs),
           Text(
             q.prompt,
+            textDirection: TextDirection.ltr,
             style: context.text.titleMedium?.copyWith(fontFamily: 'Jost'),
           ),
           const SizedBox(height: Space.md),
           for (var o = 0; o < q.options.length; o++) ...[
-            OptionCard(
-              letter: optionLetters[o],
-              text: q.options[o],
-              state: !checked
-                  ? (_selected[_index] == o
-                        ? OptionState.selected
-                        : OptionState.idle)
-                  : o == q.answerIndex
-                  ? OptionState.correct
-                  : _selected[_index] == o
-                  ? OptionState.wrong
-                  : OptionState.dimmed,
-              onTap: checked ? null : () => _select(o),
+            EnglishContent(
+              child: OptionCard(
+                letter: optionLetters[o],
+                text: q.options[o],
+                state: !checked
+                    ? (_selected[_index] == o
+                          ? OptionState.selected
+                          : OptionState.idle)
+                    : o == q.answerIndex
+                    ? OptionState.correct
+                    : _selected[_index] == o
+                    ? OptionState.wrong
+                    : OptionState.dimmed,
+                onTap: checked ? null : () => _select(o),
+              ),
             ),
             const SizedBox(height: Space.sm),
           ],

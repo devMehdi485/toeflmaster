@@ -34,16 +34,13 @@ class ModelError extends CoachModelState {
 
 enum ModelErrorReason { wifiRequired, downloadFailed, unsupportedDevice }
 
-/// The two Gemma 4 builds offered, from the LiteRT-LM catalog (Apache 2.0).
+/// The engine behind each offline pack, from the LiteRT-LM catalog. Users
+/// only ever see the pack names ("Standard", "Compact"): keep engine names
+/// out of the interface.
 extension CoachModelVariant on CoachModel {
   LiteRtLmVariant get variant => switch (this) {
-    CoachModel.gemma4E4b => LiteRtLmModels.gemma4E4bIt.generic,
-    CoachModel.gemma4E2b => LiteRtLmModels.gemma4E2bIt.generic,
-  };
-
-  String get displayName => switch (this) {
-    CoachModel.gemma4E4b => 'Gemma 4 E4B',
-    CoachModel.gemma4E2b => 'Gemma 4 E2B',
+    CoachModel.standard => LiteRtLmModels.gemma4E4bIt.generic,
+    CoachModel.compact => LiteRtLmModels.gemma4E2bIt.generic,
   };
 
   int get sizeBytes => variant.file.sizeBytes;
@@ -138,12 +135,18 @@ class CoachService {
   CoachService({
     required this.modelManager,
     required this.settings,
+    this.feedbackLanguage = _english,
     this.rules = const RuleBasedCoach(),
     this.timeout = const Duration(seconds: 90),
   });
 
   final CoachModelManager modelManager;
   final AppSettings Function() settings;
+
+  /// English name of the language strengths and improvements are written
+  /// in (the reformulation stays English).
+  final String Function() feedbackLanguage;
+  static String _english() => 'English';
   final RuleBasedCoach rules;
   final Duration timeout;
 
@@ -152,7 +155,7 @@ class CoachService {
     if (fallback.taskScore == 0) return fallback; // Blank: nothing to send.
     return _withModel(
       fallback,
-      () => GemmaPrompts.writing(task, text),
+      () => GemmaPrompts.writing(task, text, language: feedbackLanguage()),
       task.type,
       task.modelAnswer,
     );
@@ -167,7 +170,12 @@ class CoachService {
     if (fallback.taskScore == 0) return fallback;
     return _withModel(
       fallback,
-      () => GemmaPrompts.interview(set, answers, seconds),
+      () => GemmaPrompts.interview(
+        set,
+        answers,
+        seconds,
+        language: feedbackLanguage(),
+      ),
       TaskType.takeInterview,
       set.modelAnswers.join('\n\n'),
     );
@@ -194,7 +202,33 @@ class CoachService {
     }
   }
 
-  Future<String> _generate(String prompt) async {
+  /// True when the offline pack is installed and ready on this phone.
+  Future<bool> deviceReady() async =>
+      await modelManager.status(settings().coachModel) is ModelReady;
+
+  /// Runs a stored prompt on the offline pack (background analyses).
+  /// [onProgress] gets the share of the expected reply written so far.
+  Future<CoachFeedback> evaluatePrompt(
+    String prompt,
+    TaskType type,
+    String defaultReformulation, {
+    void Function(double share)? onProgress,
+  }) async {
+    if (!await deviceReady()) throw const CoachUnavailableException();
+    final expected = 1100 + defaultReformulation.length;
+    final raw = await _generate(
+      prompt,
+      onChars: onProgress == null
+          ? null
+          : (n) => onProgress((n / expected).clamp(0, 1).toDouble()),
+    ).timeout(timeout * 3);
+    return GemmaPrompts.parse(raw, type, defaultReformulation);
+  }
+
+  Future<String> _generate(
+    String prompt, {
+    void Function(int chars)? onChars,
+  }) async {
     final model = await edge.FlutterEdgeAi.getActiveModel(maxTokens: 4096);
     final format = edge.ResponseFormat.jsonSchema(GemmaPrompts.schema);
     final chat = model.refusalFor(format) == null
@@ -213,7 +247,10 @@ class CoachService {
       await chat.addQueryChunk(edge.Message.text(text: prompt, isUser: true));
       final buffer = StringBuffer();
       await for (final r in chat.generateChatResponseAsync()) {
-        if (r is edge.TextResponse) buffer.write(r.token);
+        if (r is edge.TextResponse) {
+          buffer.write(r.token);
+          onChars?.call(buffer.length);
+        }
       }
       return buffer.toString();
     } finally {
@@ -234,8 +271,17 @@ abstract final class GemmaPrompts {
   static const system =
       'You are an experienced TOEFL iBT writing and speaking rater and a kind, '
       'precise coach. You score one answer on the 0-5 task scale and explain '
-      'the score to the learner in plain English. Be honest: do not inflate '
-      'scores. Never invent facts about the learner. Reply with JSON only.';
+      'the score to the learner in plain, simple words, in the language the '
+      'request names. Be honest: do not inflate scores. Never invent facts '
+      'about the learner. Reply with JSON only.';
+
+  /// Strengths and improvements in the learner's language; the model answer
+  /// and quoted English stay in English, since the test is in English.
+  static String _language(String language) =>
+      'Language: write every strength and improvement (titles and details) '
+      'in $language. Keep in English the reformulation, the rubric criterion '
+      'names, the blocker values, and any English word or phrase you quote '
+      'or recommend.';
 
   static const _writingCriteria =
       'Scale: 5 fully successful (well elaborated, varied structures, precise '
@@ -323,7 +369,11 @@ abstract final class GemmaPrompts {
       "learner's answer that keeps their ideas but fixes and improves the "
       'language, at the same length or slightly longer).';
 
-  static String writing(WritingTask task, String text) {
+  static String writing(
+    WritingTask task,
+    String text, {
+    String language = 'English',
+  }) {
     final isEmail = task.type == TaskType.writeEmail;
     return [
       'Task: ${isEmail ? 'Write an Email (7 minutes)' : 'Write for an Academic Discussion (10 minutes)'}.',
@@ -333,14 +383,16 @@ abstract final class GemmaPrompts {
       _writingCriteria + (isEmail ? _emailCriteria : ''),
       "Learner's answer:\n\"\"\"\n$text\n\"\"\"",
       _outputRules,
+      _language(language),
     ].join('\n\n');
   }
 
   static String interview(
     InterviewSet set,
     List<String> answers,
-    List<int> seconds,
-  ) {
+    List<int> seconds, {
+    String language = 'English',
+  }) {
     final qa = [
       for (var i = 0; i < set.questions.length; i++)
         'Q${i + 1}: ${set.questions[i]}\n'
@@ -354,6 +406,7 @@ abstract final class GemmaPrompts {
       'Criteria: Elaboration, Pace & fluency, Language range.',
       _interviewCriteria,
       _outputRules,
+      _language(language),
     ].join('\n\n');
   }
 

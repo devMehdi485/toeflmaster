@@ -1,0 +1,220 @@
+{
+  "rd-l1-library-notice-q1": {
+    "explanation": "Il titolo e la prima frase annunciano i nuovi orari. Gli studenti assistenti sono solo un dettaglio.",
+    "hint": "Il titolo spesso indica lo scopo di un avviso."
+  },
+  "rd-l1-library-notice-q2": {
+    "explanation": "L'avviso dice che la biblioteca “will now close at 5 p.m. instead of 6 p.m.”: le 18 sono il vecchio orario.",
+    "hint": "Fai attenzione a “instead of”: separa il nuovo orario da quello vecchio."
+  },
+  "rd-l2-text-messages-q1": {
+    "explanation": "Leo spiega “my lab ran over”: il suo laboratorio è durato più del previsto."
+  },
+  "rd-l2-text-messages-q2": {
+    "explanation": "“I owe you one” è un modo informale per ringraziare qualcuno e promettergli di ricambiare più avanti.",
+    "hint": "È un'espressione idiomatica: non leggerla alla lettera."
+  },
+  "rd-l2-text-messages-q3": {
+    "explanation": "Maya risponde “I'll pick it up” quando Leo le chiede di andare a prendere la chiave."
+  },
+  "rd-l3-shuttle-schedule-q1": {
+    "explanation": "La linea B è attiva il 28 dicembre dalle 8 alle 18, e chi non ha la tessera studentesca paga 2 $.",
+    "hint": "Combina due informazioni: gli orari della linea e la regola sulla tariffa."
+  },
+  "rd-l3-shuttle-schedule-q2": {
+    "explanation": "Sospendere una linea durante le vacanze fa pensare a una domanda bassa. La pagina non dice che il parco è chiuso."
+  },
+  "rd-l4-email-advisor-q1": {
+    "explanation": "Vuole parlare del suo carico di lavoro “before I sign the form” e poi sosterrà la richiesta.",
+    "hint": "Cerca cosa chiede a Daniel di fare e cosa succede dopo."
+  },
+  "rd-l4-email-advisor-q2": {
+    "explanation": "“Drop by” significa passare in modo informale, qui durante l'orario di ricevimento."
+  },
+  "rd-l4-email-advisor-q3": {
+    "explanation": "Insiste sul carico di lavoro, “especially since two of the courses have weekly labs”."
+  },
+  "ra-l2-bees-q1": {
+    "explanation": "Il paragrafo 2 dice “the longer the run, the farther away the food”. La direzione dipende dall'angolo, non dalla lunghezza.",
+    "hint": "Il paragrafo dà due informazioni: una viene dall'angolo, l'altra dalla lunghezza."
+  },
+  "ra-l2-bees-q2": {
+    "explanation": "Il testo spiega che “cannot see well in the dark”, quindi percepiscono i movimenti in altro modo.",
+    "hint": "Cerca la parola “because” nel paragrafo 2."
+  },
+  "ra-l2-bees-q3": {
+    "explanation": "Se le api adattano la danza allo spostamento del sole, devono tenere conto del tempo che passa.",
+    "hint": "Un'inferenza non è scritta parola per parola. Cosa deve essere vero se le api si adattano al movimento del sole?"
+  },
+  "ra-l2-bees-q4": {
+    "explanation": "Una superficie verticale sale dritta verso l'alto, quindi “upright” è l'opzione più vicina."
+  },
+  "ra-l2-bees-q5": {
+    "explanation": "Tutti e tre i paragrafi spiegano come la danza indica alle altre api dove si trova il cibo."
+  },
+  "ra-l3-coral-q1": {
+    "explanation": "Il paragrafo 1 presenta la collaborazione tra corallo e alghe su cui si basa il resto del testo.",
+    "hint": "Chiediti cosa il paragrafo prepara il lettore a capire nel paragrafo 2."
+  },
+  "ra-l3-coral-q2": {
+    "explanation": "Il corallo sbiancato “is not dead”, ma è “without its main food source”. L'opzione A contraddice il testo.",
+    "hint": "Attenzione alla parola “not”: un'opzione dice il contrario del testo."
+  },
+  "ra-l3-coral-q3": {
+    "explanation": "Le lagune sono introdotte da “such as” come esempio di regioni con temperature variabili.",
+    "hint": "“Such as” introduce un esempio dell'idea precedente."
+  },
+  "ra-l3-coral-q4": {
+    "explanation": "I critici dicono che il metodo “treats the symptom rather than the cause”."
+  },
+  "ra-l3-coral-q5": {
+    "explanation": "Il corallo espelle le alghe dai propri tessuti, ed è per questo che diventa bianco."
+  },
+  "ra-l4-heat-islands-q1": {
+    "explanation": "Il paragrafo si apre con “Whereas”, che imposta un confronto tra due tipi di tetto.",
+    "hint": "Nota la prima parola, “Whereas”: annuncia un confronto diretto."
+  },
+  "ra-l4-heat-islands-q2": {
+    "explanation": "Questi materiali assorbono la radiazione nel pomeriggio e la rilasciano lentamente dopo il tramonto."
+  },
+  "ra-l4-heat-islands-q3": {
+    "explanation": "Le foglie intercettano la luce del sole prima che raggiunga il tetto."
+  },
+  "ra-l4-heat-islands-q4": {
+    "explanation": "Peso e irrigazione sono citati, e il paragrafo 3 lascia intendere che i tetti da soli non bastano. Il costo non è mai menzionato.",
+    "hint": "Nelle domande con NOT, verifica ogni opzione nel testo ed elimina quelle che trovi."
+  },
+  "ra-l4-heat-islands-q5": {
+    "explanation": "Trattare il calore come una proprietà di interi quartieri (“entire neighborhoods”) implica che un solo edificio non basta."
+  },
+  "ra-l5-printing-q1": {
+    "explanation": "Il paragrafo sostiene che le variazioni erano comuni e che la standardizzazione era un'aspirazione a lungo termine.",
+    "hint": "Trova la frase con la conclusione del paragrafo, introdotta da “in this view”."
+  },
+  "ra-l5-printing-q2": {
+    "explanation": "Un'aspirazione è qualcosa a cui si punta; il testo la contrappone a una proprietà che esiste già."
+  },
+  "ra-l5-printing-q3": {
+    "explanation": "È inaspettato che copie imperfette favoriscano la lettura critica: questo contrasto è il paradosso."
+  },
+  "ra-l5-printing-q4": {
+    "explanation": "Gli elenchi di errata “became a public record of correction”."
+  },
+  "ra-l5-printing-q5": {
+    "explanation": "Il paragrafo 1 presenta la visione tradizionale; i paragrafi 2 e 3 mostrano come la ricerca recente la sfumi."
+  },
+  "cr-l1-cafeteria-q1": {
+    "explanation": "Chi parla chiede se il pranzo è ancora servito; solo la A risponde con un orario.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "cr-l1-printer-q1": {
+    "explanation": "Segnalare un problema invita a proporre una soluzione: la B ne offre una.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "cr-l2-missed-class-q1": {
+    "explanation": "La domanda negativa verifica un fatto; la A spiega l'assenza di chi parla.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "cr-l2-group-project-q1": {
+    "explanation": "“Would you mind if…” è una richiesta cortese; “Not at all” significa che il permesso è concesso.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "cr-l3-scholarship-q1": {
+    "explanation": "“Pushed back” significa rimandato; la A reagisce al fatto di avere più tempo.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "cr-l4-presentation-q1": {
+    "explanation": "Chi parla esprime un dubbio; la A lo rassicura limitando ciò che verrà riscritto.",
+    "hint": "Pensa a cosa vuole davvero chi parla: un'informazione, un aiuto, un permesso o una rassicurazione."
+  },
+  "lc-l2-housing-q1": {
+    "explanation": "Prima del periodo delle richieste, agli studenti si chiede di provare un accordo tra coinquilini.",
+    "hint": "Ascolta cosa viene chiesto agli studenti “before that”."
+  },
+  "lc-l2-housing-q2": {
+    "explanation": "Dice che le singole costano di più e che una doppia “might suit you better”.",
+    "hint": "“Though” alla fine della frase limita l'idea precedente."
+  },
+  "lc-l3-bike-q1": {
+    "explanation": "Lei dice “the chain came off on the hill”. Lui pensava a una gomma bucata, ma lei dice che è andata peggio."
+  },
+  "lc-l3-bike-q2": {
+    "explanation": "L'uomo cita la postazione di riparazione gratuita e la donna dice “after we fix it”.",
+    "hint": "Le previsioni si basano sul piano che i due concordano alla fine."
+  },
+  "lc-l4-research-assistant-q1": {
+    "explanation": "Chiede se valga la pena candidarsi anche se l'annuncio è rivolto agli studenti del terzo e del quarto anno."
+  },
+  "lc-l4-research-assistant-q2": {
+    "explanation": "Lui la invita a inviare un progetto, ma dice “I can't promise anything”.",
+    "hint": "Nota il contrasto tra il suo invito e la sua prudenza."
+  },
+  "la-l2-guest-speaker-q1": {
+    "explanation": "L'incontro mantiene l'orario, ma si sposta in un'aula più grande."
+  },
+  "la-l2-guest-speaker-q2": {
+    "explanation": "L'annuncio dà il motivo: “Because so many of you signed up, it's moving to the large lecture hall.”"
+  },
+  "la-l3-award-q1": {
+    "explanation": "Chi parla si congratula con Priya per aver vinto un premio nazionale."
+  },
+  "la-l3-award-q2": {
+    "explanation": "Lo definisce “a great example of what you can accomplish with the department's facilities”."
+  },
+  "lt-l3-bioluminescence-q1": {
+    "explanation": "La professoressa spiega perché la produzione di luce è comune negli abissi e fa esempi dei suoi usi."
+  },
+  "lt-l3-bioluminescence-q2": {
+    "explanation": "La rana pescatrice usa la luce prodotta dai batteri nella sua esca per attirare le prede.",
+    "hint": "La professoressa introduce l'esempio con “Take…”: quale idea sostiene?"
+  },
+  "lt-l3-bioluminescence-q3": {
+    "explanation": "La nuvola luminosa funziona come l'inchiostro: una difesa che confonde i predatori."
+  },
+  "lt-l3-bioluminescence-q4": {
+    "explanation": "Gli organi luminosi sul ventre imitano la luce che arriva dall'alto, così i predatori sottostanti non vedono la sagoma."
+  },
+  "lt-l4-fifteen-minute-city-q1": {
+    "explanation": "Chi parla definisce il concetto, poi discute un presupposto implicito e un problema di equità."
+  },
+  "lt-l4-fifteen-minute-city-q2": {
+    "explanation": "Dice che il concetto “presumes that jobs can be spread across neighborhoods”.",
+    "hint": "Fai attenzione alla parola “presumes”."
+  },
+  "lt-l4-fifteen-minute-city-q3": {
+    "explanation": "Sono esempi di settori che “cluster together”."
+  },
+  "lt-l4-fifteen-minute-city-q4": {
+    "explanation": "Presenta i vantaggi, ma sottolinea un presupposto e un rischio di disuguaglianza."
+  },
+  "bs-l1-weekend": {
+    "explanation": "Un evento passato richiede il passato “went”, non “go”."
+  },
+  "bs-l1-library": {
+    "explanation": "“On the third floor”: per i piani di un edificio si usa la preposizione “on”."
+  },
+  "bs-l2-trip": {
+    "explanation": "Il soggetto è “the museum” (singolare), quindi il verbo è “was”. “We visited on the last day” descrive il museo."
+  },
+  "bs-l2-class": {
+    "explanation": "“The morning class” è singolare, quindi il verbo prende la -s: “conflicts”."
+  },
+  "bs-l3-advisor": {
+    "explanation": "“Ask someone to do something” richiede l'infinito “to drop”."
+  },
+  "bs-l3-recommend": {
+    "explanation": "“That” si riferisce a una cosa (il bar); “who” si usa per le persone."
+  },
+  "bs-l4-results": {
+    "explanation": "Una proposizione indiretta mantiene l'ordine della frase affermativa: “what we had expected”, non una forma interrogativa."
+  },
+  "bs-l4-deadline": {
+    "explanation": "Dopo “I am not sure whether”, si usa l'ordine della frase affermativa: “the deadline has been extended”."
+  },
+  "bs-l5-funding": {
+    "explanation": "Un periodo ipotetico del terzo tipo con inversione (“Had the proposal arrived…”) va con “would have been”."
+  },
+  "bs-l5-professor": {
+    "explanation": "Quando “Not only” apre la frase, l'ausiliare va prima del soggetto: “is she teaching”."
+  }
+}

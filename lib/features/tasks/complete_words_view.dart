@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
@@ -6,6 +8,7 @@ import '../../ui/labels.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'task_kit.dart';
+import '../../ui/english.dart';
 
 /// Complete the Words: type the missing letters inside the paragraph.
 class CompleteWordsView extends StatefulWidget {
@@ -61,6 +64,10 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
   void _primary() {
     if (widget.args.guided && !_checked) {
       FocusScope.of(context).unfocus();
+      TaskSounds.checked(
+        context,
+        right: List.generate(_gaps.length, _isRight).every((r) => r),
+      );
       setState(() => _checked = true);
       return;
     }
@@ -129,16 +136,23 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
           ),
           const SizedBox(height: Space.md),
           AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(_item.title, style: context.text.titleLarge),
-                const SizedBox(height: Space.md),
-                Text.rich(
-                  TextSpan(children: _spans(context)),
-                  style: context.text.bodyLarge?.copyWith(height: 2.1),
-                ),
-              ],
+            child: EnglishContent(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _item.title,
+                    textDirection: TextDirection.ltr,
+                    style: context.text.titleLarge,
+                  ),
+                  const SizedBox(height: Space.md),
+                  // Lines with a blank grow to its 48 dp tap area.
+                  Text.rich(
+                    TextSpan(children: _spans(context)),
+                    style: context.text.bodyLarge?.copyWith(height: 2.1),
+                  ),
+                ],
+              ),
             ),
           ),
           if (_checked) ...[
@@ -177,7 +191,11 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
         : right
         ? context.brand.success
         : context.colors.error;
-    final width = 14.0 + gap.missing.length * 11.0;
+    // At least one touch target wide; the hint shows the letter count.
+    final width = math.max(
+      kMinInteractiveDimension,
+      14.0 + gap.missing.length * 11.0,
+    );
     return WidgetSpan(
       alignment: PlaceholderAlignment.baseline,
       baseline: TextBaseline.alphabetic,
@@ -186,58 +204,90 @@ class _CompleteWordsViewState extends State<CompleteWordsView> {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Text(gap.shown, style: context.text.bodyLarge),
-          SizedBox(
-            width: width,
-            child: TextField(
-              controller: _fields[i],
-              focusNode: _focus[i],
-              readOnly: checked,
-              maxLength: gap.missing.length,
-              autocorrect: false,
-              enableSuggestions: false,
-              textCapitalization: TextCapitalization.none,
-              keyboardType: TextInputType.visiblePassword,
-              textInputAction: i == _gaps.length - 1
-                  ? TextInputAction.done
-                  : TextInputAction.next,
-              onChanged: (v) {
-                if (v.length == gap.missing.length && i < _gaps.length - 1) {
-                  _focus[i + 1].requestFocus();
-                }
-              },
-              onSubmitted: (_) {
-                if (i < _gaps.length - 1) _focus[i + 1].requestFocus();
-              },
-              style: monoStyle(context, size: 15, color: context.brand.royal),
-              decoration: InputDecoration(
-                isDense: true,
-                counterText: '',
-                filled: true,
-                fillColor: checked
-                    ? (right
-                          ? context.brand.successTint
-                          : context.colors.errorContainer)
-                    : context.brand.royalTint,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 4,
-                  vertical: 4,
+          Text(
+            gap.shown,
+            textDirection: TextDirection.ltr,
+            style: context.text.bodyLarge,
+          ),
+          // The box keeps the height of the text; above and below it, the
+          // 48 dp tap area also focuses the field, and is what screen
+          // readers report as the field.
+          MergeSemantics(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
+              onTap: checked ? null : _focus[i].requestFocus,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minWidth: kMinInteractiveDimension,
+                  minHeight: kMinInteractiveDimension,
                 ),
-                hintText: '_' * gap.missing.length,
-                hintStyle: monoStyle(
-                  context,
-                  size: 15,
-                  color: context.colors.outline,
-                ),
-                semanticCounterText: l.gapSemantics(gap.shown),
-                border: UnderlineInputBorder(
-                  borderSide: BorderSide(color: border),
-                ),
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: border),
-                ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: context.brand.royal, width: 2),
+                child: Align(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: SizedBox(
+                    width: width,
+                    child: TextField(
+                      controller: _fields[i],
+                      focusNode: _focus[i],
+                      readOnly: checked,
+                      maxLength: gap.missing.length,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textCapitalization: TextCapitalization.none,
+                      keyboardType: TextInputType.visiblePassword,
+                      textInputAction: i == _gaps.length - 1
+                          ? TextInputAction.done
+                          : TextInputAction.next,
+                      onChanged: (v) {
+                        if (v.length == gap.missing.length &&
+                            i < _gaps.length - 1) {
+                          _focus[i + 1].requestFocus();
+                        }
+                      },
+                      onSubmitted: (_) {
+                        if (i < _gaps.length - 1) _focus[i + 1].requestFocus();
+                      },
+                      style: monoStyle(
+                        context,
+                        size: 15,
+                        color: context.brand.royal,
+                      ),
+                      decoration: InputDecoration(
+                        isDense: true,
+                        counterText: '',
+                        filled: true,
+                        fillColor: checked
+                            ? (right
+                                  ? context.brand.successTint
+                                  : context.colors.errorContainer)
+                            : context.brand.royalTint,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 4,
+                        ),
+                        hintText: '_' * gap.missing.length,
+                        hintStyle: monoStyle(
+                          context,
+                          size: 15,
+                          color: context.colors.outline,
+                        ),
+                        semanticCounterText: l.gapSemantics(gap.shown),
+                        border: UnderlineInputBorder(
+                          borderSide: BorderSide(color: border),
+                        ),
+                        enabledBorder: UnderlineInputBorder(
+                          borderSide: BorderSide(color: border),
+                        ),
+                        focusedBorder: UnderlineInputBorder(
+                          borderSide: BorderSide(
+                            color: context.brand.royal,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
