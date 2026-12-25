@@ -42,15 +42,26 @@ class AuthRepository {
     try {
       user = await google.authenticate();
     } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled ||
-          e.code == GoogleSignInExceptionCode.interrupted) {
-        throw SignInCancelled();
-      }
+      if (isCancellation(e)) throw SignInCancelled();
       throw SignInFailed(e.description ?? e.code.name);
     }
     final idToken = user.authentication.idToken;
     if (idToken == null) throw SignInFailed('no ID token');
     return _exchange('/auth/google', {'idToken': idToken, 'locale': locale});
+  }
+
+  /// Whether the learner left the Google sheet, so nothing is shown.
+  ///
+  /// Android's Credential Manager also reports "[16] Account reauth failed"
+  /// as a cancellation, after an account was picked. That is a Google Cloud
+  /// set-up error (no Android OAuth client for this package and signing
+  /// key), so it is shown like any other failure.
+  static bool isCancellation(GoogleSignInException e) {
+    if (e.code != GoogleSignInExceptionCode.canceled &&
+        e.code != GoogleSignInExceptionCode.interrupted) {
+      return false;
+    }
+    return !(e.description?.contains('[16]') ?? false);
   }
 
   /// Development only: needs DEV_LOGIN on both the app and the server.
