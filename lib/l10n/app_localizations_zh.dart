@@ -225,9 +225,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusReview => '每周复习';
 
   @override
-  String get homeKicker => 'TOEFL MASTER • AI 教练';
-
-  @override
   String hello(String name) {
     return '你好，$name';
   }
@@ -259,33 +256,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dualScore => '双重估分';
 
   @override
-  String get noScoreYet => '完成诊断测试，获得你的第一个估分。';
-
-  @override
-  String get startFreeTest => '开始免费测试';
-
-  @override
-  String get planTitle => '7 天 AI 复习计划';
-
-  @override
-  String planDayFocus(int day, String skill) {
-    return '第 $day 天 • 重点：$skill';
-  }
-
-  @override
-  String get planDone => '计划已完成。根据最新成绩生成新计划吧。';
-
-  @override
-  String get newPlan => '生成新计划';
-
-  @override
-  String get noPlan => '完成诊断测试后会显示你的计划。';
-
-  @override
-  String get skillBreakdown => '各项技能';
-
-  @override
-  String get viewStats => '查看进度';
+  String get noScoreYet => '完成水平测试，获得你的第一个估分。';
 
   @override
   String get notAssessed => '未评估';
@@ -294,13 +265,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get markDayDone => '标记为完成';
 
   @override
-  String get planProgress => '7 天 AI 复习计划进度';
-
-  @override
   String get practiceTitle => '技能练习';
 
   @override
-  String get practiceSubtitle => '根据你当前水平调整的自适应练习。';
+  String get practiceForYou => '为你推荐';
 
   @override
   String get modeGuided => '引导练习';
@@ -577,10 +545,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get copied => '已复制';
 
   @override
-  String get addToPlan => '加入 7 天复习计划';
+  String get addToPlan => '加入我的备考计划';
 
   @override
-  String get addedToPlan => '你的 7 天计划现在会针对这些重点。';
+  String get addedToPlan => '你的备考计划现在会针对这些重点。';
 
   @override
   String get feedbackLanguageNote => '参考答案保留英文，即考试使用的语言。';
@@ -636,72 +604,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get welcomeTitle => '了解你的 TOEFL 水平';
 
   @override
-  String get welcomeBody => '一次涵盖四项技能的精简诊断测试，帮你确定起始分数，并生成专属的 7 天计划。';
+  String get welcomeBody => '只需做一次水平测试：它会评估四项技能，并为你量身打造一直用到考试当天的备考计划。';
 
   @override
   String get yourName => '你的名字';
 
   @override
-  String diagnosticKicker(int minutes) {
-    return '精简版 $minutes 分钟';
-  }
-
-  @override
-  String get diagnosticCardTitle => '免费诊断测试';
-
-  @override
   String get diagnosticCardBody => '采用 2026 年 TOEFL iBT 题型的阅读、听力、写作和口语。';
-
-  @override
-  String get skipForNow => '暂时跳过';
-
-  @override
-  String get plansTitle => '套餐';
-
-  @override
-  String get planFreeName => 'Free Starter';
-
-  @override
-  String get planFreePrice => '\$0';
-
-  @override
-  String get planFreeFeature1 => '精简诊断测试';
-
-  @override
-  String get planFreeFeature2 => '四项技能的引导练习和计时练习';
-
-  @override
-  String get planFreeFeature3 => '手机上的离线 AI 教练';
-
-  @override
-  String get planPassName => 'Exam Pass';
-
-  @override
-  String get planPassPrice => '\$29 / 月';
-
-  @override
-  String get planPassDuration => '1 至 3 个月';
-
-  @override
-  String get planPassFeature1 => '完整计时模考';
-
-  @override
-  String get planPassFeature2 => '更大的题库';
-
-  @override
-  String get planPassFeature3 => '详细的进度报告';
-
-  @override
-  String get mostPopular => '最受欢迎';
-
-  @override
-  String get comingSoon => '即将推出';
-
-  @override
-  String get currentPlan => '当前套餐';
-
-  @override
-  String get diagnosticTitle => '诊断测试';
 
   @override
   String partOf(int current, int total) {
@@ -715,16 +624,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get baselineTitle => '你的起点';
 
   @override
-  String get diagnosticComplete => '诊断测试已完成';
+  String get diagnosticComplete => '水平测试已完成';
 
   @override
   String get priorityBlocker => '首要薄弱点';
-
-  @override
-  String get generatePlan => '生成我的 7 天 AI 计划';
-
-  @override
-  String get planGenerated => '你的 7 天计划已准备好。';
 
   @override
   String get startingLevels => '自适应练习的起始等级已设定。';
@@ -746,6 +649,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recentSessions => '最近的练习';
+
+  @override
+  String get showMore => '显示更多';
 
   @override
   String get noSessions => '还没有练习记录。';
@@ -823,9 +729,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ruleFallbackHint => '当模型不可用时，用评分规则批改答案。';
 
   @override
-  String get targetScore => '目标分数';
-
-  @override
   String get about => '关于';
 
   @override
@@ -841,13 +744,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get estimateDisclaimer => '分数为学习参考估分，并非 TOEFL 官方成绩。';
 
   @override
-  String get retakeDiagnostic => '重新进行诊断测试';
+  String get retakeDiagnostic => '重新进行水平测试';
 
   @override
   String get resetProgress => '重置进度';
 
   @override
-  String get resetConfirm => '要删除所有练习记录、等级和复习计划吗？';
+  String get resetConfirm => '要删除所有练习记录、等级和备考计划吗？';
 
   @override
   String get resetAction => '重置';
@@ -919,7 +822,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginBenefitSync => '进度自动保存，并在你的手机之间同步';
 
   @override
-  String get loginBenefitPlan => '根据你的成绩调整的 7 天计划';
+  String get loginBenefitPlan => '量身定制的备考计划，陪你到考试当天';
 
   @override
   String get loginBenefitAlerts => '新练习和新课程上线时第一时间通知你';
@@ -1317,7 +1220,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get analysisStepAnalyseDevice => '正在这部手机上检查语法和结构';
 
   @override
-  String get analysisStepPlan => '正在更新你的 7 天计划';
+  String get analysisStepPlan => '正在更新你的备考计划';
 
   @override
   String get analysisStepSave => '正在保存你的结果';
@@ -1489,9 +1392,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get planTaskOnly => '只做今日计划练习';
-
-  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1575,7 +1475,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get badgeDiagnostic => '起点';
 
   @override
-  String get badgeDiagnosticHint => '完成诊断测试。';
+  String get badgeDiagnosticHint => '完成水平测试。';
 
   @override
   String get badgeAllSkills => '全面发展';
@@ -1700,12 +1600,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get examDate => '考试日期';
 
   @override
-  String get examDateHint => '未设置。考前两周内，学习会自动切换到冲刺模式。';
-
-  @override
-  String get examDateClear => '删除考试日期';
-
-  @override
   String get sessionLengthSetting => '常用学习时长';
 
   @override
@@ -1766,6 +1660,203 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcomeBackTitle => '欢迎回来';
+
+  @override
+  String get diagnosticResumeBody => '你的水平测试已暂停。答案都已保存，可以从上次停下的地方继续。';
+
+  @override
+  String diagnosticProgress(int done, int total) {
+    return '已完成练习：$done / $total';
+  }
+
+  @override
+  String get diagnosticResume => '继续测试';
+
+  @override
+  String get levelTestTitle => '水平测试';
+
+  @override
+  String get levelTestStart => '开始测试';
+
+  @override
+  String minutesAbout(int minutes) {
+    return '约 $minutes 分钟';
+  }
+
+  @override
+  String get welcomeWhyLevel => '四项技能各自的水平';
+
+  @override
+  String get welcomeWhyProgram => '围绕考试日期量身制定的备考计划';
+
+  @override
+  String get welcomeWhyUnique => '专门为你抽取的测试：每个人的题目都不一样';
+
+  @override
+  String get diagnosticPauseTitle => '暂停测试？';
+
+  @override
+  String get diagnosticPauseBody => '你的答案已保存。下次会从这项练习继续，题目不变。';
+
+  @override
+  String get diagnosticPauseStay => '继续答题';
+
+  @override
+  String get diagnosticPauseLeave => '暂停';
+
+  @override
+  String get buildMyProgram => '制定我的备考计划';
+
+  @override
+  String get programFollowsAnalyses => '你的写作和口语答案仍在分析中。结果一出来，备考计划就会把它们考虑进去。';
+
+  @override
+  String get goalDateTitle => '你什么时候考试？';
+
+  @override
+  String get goalDateBody => '备考计划会倒数到那一天：先掌握方法，最后几周做完整的模拟考试。';
+
+  @override
+  String get goalDatePick => '选择日期';
+
+  @override
+  String goalInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months 个月后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalNoDate => '还没定日期';
+
+  @override
+  String get goalNoDateHint => '备考计划会一周一周推进。报名后再添加日期即可。';
+
+  @override
+  String get goalTargetTitle => '你的目标分数是多少？';
+
+  @override
+  String get goalTargetBody => '先查一下你的大学或雇主要求的分数，再选择对应的分数。';
+
+  @override
+  String goalTargetEquivalent(String total, String cefr) {
+    return '约 $total / 120 • CEFR $cefr';
+  }
+
+  @override
+  String goalTargetToday(String band) {
+    return '你现在的水平：$band';
+  }
+
+  @override
+  String get goalTimeTitle => '每天能学多久？';
+
+  @override
+  String get goalTimeBody => '选择你每天都能坚持的时长。每次学习前仍可更改。';
+
+  @override
+  String get programCreate => '生成我的备考计划';
+
+  @override
+  String get programUpdate => '更新我的备考计划';
+
+  @override
+  String get programBuildingResults => '正在读取你的成绩…';
+
+  @override
+  String get programBuildingWeeks => '正在安排每一周…';
+
+  @override
+  String get programBuildingReady => '你的备考计划已就绪';
+
+  @override
+  String get programTitle => '我的备考计划';
+
+  @override
+  String get programEdit => '修改我的目标';
+
+  @override
+  String get programThisWeek => '本周';
+
+  @override
+  String programWeekOf(int week, int total) {
+    return '第 $week 周，共 $total 周';
+  }
+
+  @override
+  String programFocus(String skill) {
+    return '本周重点：$skill';
+  }
+
+  @override
+  String get programUpcoming => '接下来';
+
+  @override
+  String get programCountdown => '距考试天数';
+
+  @override
+  String programExamOn(String date) {
+    return '考试日期：$date';
+  }
+
+  @override
+  String get programOpenTitle => '你的备考计划，一周一周来';
+
+  @override
+  String get programOpenBody => '添加考试日期后，计划会倒数到那一天。';
+
+  @override
+  String get programTodayBand => '现在';
+
+  @override
+  String get programGoalBand => '目标';
+
+  @override
+  String programPace(String time) {
+    return '每天 $time。每次学习都按当天的计划进行。';
+  }
+
+  @override
+  String get programAmbitious => '按剩余时间来看，你的目标很有挑战。请保持稳定的节奏；如果可以，也可以推迟考试日期。';
+
+  @override
+  String get programReached => '你已经达到目标水平。计划会帮你保持住，并留出安全余量。';
+
+  @override
+  String get phaseFoundations => '打基础';
+
+  @override
+  String get phaseStrengthening => '强化';
+
+  @override
+  String get phaseSimulation => '模拟考试';
+
+  @override
+  String get phaseFinalStretch => '最后冲刺';
+
+  @override
+  String get phaseFoundationsHint => '针对最弱技能的简短引导练习，帮你掌握方法。';
+
+  @override
+  String get phaseStrengtheningHint => '更长的练习和计时部分，并复盘你的错误。';
+
+  @override
+  String get phaseSimulationHint => '真实考试条件：计时部分，每周一次完整模拟考。';
+
+  @override
+  String get phaseFinalStretchHint => '轻量而规律的练习，让你休息充分、信心满满地上考场。';
+
+  @override
+  String get homeWeekDone => '本周计划已完成';
+
+  @override
+  String get myGoal => '我的目标';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1988,9 +2079,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get focusReview => '每週複習';
 
   @override
-  String get homeKicker => 'TOEFL MASTER • AI 教練';
-
-  @override
   String hello(String name) {
     return '你好，$name';
   }
@@ -2022,33 +2110,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dualScore => '雙重估分';
 
   @override
-  String get noScoreYet => '完成診斷測驗，取得你的第一個估分。';
-
-  @override
-  String get startFreeTest => '開始免費測驗';
-
-  @override
-  String get planTitle => '7 天 AI 複習計畫';
-
-  @override
-  String planDayFocus(int day, String skill) {
-    return '第 $day 天 • 重點：$skill';
-  }
-
-  @override
-  String get planDone => '計畫已完成。根據最新成績產生新計畫吧。';
-
-  @override
-  String get newPlan => '產生新計畫';
-
-  @override
-  String get noPlan => '完成診斷測驗後會顯示你的計畫。';
-
-  @override
-  String get skillBreakdown => '各項技能';
-
-  @override
-  String get viewStats => '查看進度';
+  String get noScoreYet => '完成程度測驗，取得你的第一個估分。';
 
   @override
   String get notAssessed => '尚未評估';
@@ -2057,13 +2119,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get markDayDone => '標示為完成';
 
   @override
-  String get planProgress => '7 天 AI 複習計畫進度';
-
-  @override
   String get practiceTitle => '技能練習';
 
   @override
-  String get practiceSubtitle => '依你目前程度調整的自適應練習。';
+  String get practiceForYou => '為你推薦';
 
   @override
   String get modeGuided => '引導練習';
@@ -2340,10 +2399,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get copied => '已複製';
 
   @override
-  String get addToPlan => '加入 7 天複習計畫';
+  String get addToPlan => '加入我的備考計畫';
 
   @override
-  String get addedToPlan => '你的 7 天計畫現在會針對這些重點。';
+  String get addedToPlan => '你的備考計畫現在會針對這些重點。';
 
   @override
   String get feedbackLanguageNote => '參考答案保留英文，也就是考試使用的語言。';
@@ -2399,72 +2458,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get welcomeTitle => '了解你的 TOEFL 程度';
 
   @override
-  String get welcomeBody => '一次涵蓋四項技能的精簡診斷測驗，幫你確定起始分數，並產生專屬的 7 天計畫。';
+  String get welcomeBody => '只要做一次程度測驗：它會評估四項技能，並為你量身打造一路用到考試當天的備考計畫。';
 
   @override
   String get yourName => '你的名字';
 
   @override
-  String diagnosticKicker(int minutes) {
-    return '精簡版 $minutes 分鐘';
-  }
-
-  @override
-  String get diagnosticCardTitle => '免費診斷測驗';
-
-  @override
   String get diagnosticCardBody => '採用 2026 年 TOEFL iBT 題型的閱讀、聽力、寫作和口說。';
-
-  @override
-  String get skipForNow => '先略過';
-
-  @override
-  String get plansTitle => '方案';
-
-  @override
-  String get planFreeName => 'Free Starter';
-
-  @override
-  String get planFreePrice => 'US\$0';
-
-  @override
-  String get planFreeFeature1 => '精簡診斷測驗';
-
-  @override
-  String get planFreeFeature2 => '四項技能的引導練習和計時練習';
-
-  @override
-  String get planFreeFeature3 => '手機上的離線 AI 教練';
-
-  @override
-  String get planPassName => 'Exam Pass';
-
-  @override
-  String get planPassPrice => 'US\$29 / 月';
-
-  @override
-  String get planPassDuration => '1 至 3 個月';
-
-  @override
-  String get planPassFeature1 => '完整計時模擬考';
-
-  @override
-  String get planPassFeature2 => '更大的題庫';
-
-  @override
-  String get planPassFeature3 => '詳細的進度報告';
-
-  @override
-  String get mostPopular => '最受歡迎';
-
-  @override
-  String get comingSoon => '即將推出';
-
-  @override
-  String get currentPlan => '目前方案';
-
-  @override
-  String get diagnosticTitle => '診斷測驗';
 
   @override
   String partOf(int current, int total) {
@@ -2478,16 +2478,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get baselineTitle => '你的起點';
 
   @override
-  String get diagnosticComplete => '診斷測驗已完成';
+  String get diagnosticComplete => '程度測驗已完成';
 
   @override
   String get priorityBlocker => '首要弱點';
-
-  @override
-  String get generatePlan => '產生我的 7 天 AI 計畫';
-
-  @override
-  String get planGenerated => '你的 7 天計畫已準備好。';
 
   @override
   String get startingLevels => '自適應練習的起始等級已設定。';
@@ -2509,6 +2503,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recentSessions => '最近的練習';
+
+  @override
+  String get showMore => '顯示更多';
 
   @override
   String get noSessions => '還沒有練習紀錄。';
@@ -2586,9 +2583,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ruleFallbackHint => '模型無法使用時，以評分規則批改答案。';
 
   @override
-  String get targetScore => '目標分數';
-
-  @override
   String get about => '關於';
 
   @override
@@ -2604,13 +2598,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get estimateDisclaimer => '分數為學習參考估分，並非 TOEFL 官方成績。';
 
   @override
-  String get retakeDiagnostic => '重新進行診斷測驗';
+  String get retakeDiagnostic => '重新進行程度測驗';
 
   @override
   String get resetProgress => '重設進度';
 
   @override
-  String get resetConfirm => '要刪除所有練習紀錄、等級和複習計畫嗎？';
+  String get resetConfirm => '要刪除所有練習紀錄、等級和備考計畫嗎？';
 
   @override
   String get resetAction => '重設';
@@ -2682,7 +2676,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get loginBenefitSync => '進度自動儲存，並在你的手機之間同步';
 
   @override
-  String get loginBenefitPlan => '依你的成績調整的 7 天計畫';
+  String get loginBenefitPlan => '量身打造的備考計畫，陪你到考試當天';
 
   @override
   String get loginBenefitAlerts => '新練習和新課程上線時立即通知你';
@@ -3080,7 +3074,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get analysisStepAnalyseDevice => '正在這支手機上檢查文法和結構';
 
   @override
-  String get analysisStepPlan => '正在更新你的 7 天計畫';
+  String get analysisStepPlan => '正在更新你的備考計畫';
 
   @override
   String get analysisStepSave => '正在儲存你的結果';
@@ -3252,9 +3246,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get planTaskOnly => '只做今日計畫練習';
-
-  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -3338,7 +3329,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get badgeDiagnostic => '起點';
 
   @override
-  String get badgeDiagnosticHint => '完成診斷測驗。';
+  String get badgeDiagnosticHint => '完成程度測驗。';
 
   @override
   String get badgeAllSkills => '全面發展';
@@ -3463,12 +3454,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get examDate => '考試日期';
 
   @override
-  String get examDateHint => '尚未設定。考前兩週內，學習會自動切換到衝刺模式。';
-
-  @override
-  String get examDateClear => '刪除考試日期';
-
-  @override
   String get sessionLengthSetting => '常用學習時長';
 
   @override
@@ -3529,4 +3514,201 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcomeBackTitle => '歡迎回來';
+
+  @override
+  String get diagnosticResumeBody => '你的程度測驗已暫停。答案都已儲存，可以從上次停下的地方繼續。';
+
+  @override
+  String diagnosticProgress(int done, int total) {
+    return '已完成練習：$done / $total';
+  }
+
+  @override
+  String get diagnosticResume => '繼續測驗';
+
+  @override
+  String get levelTestTitle => '程度測驗';
+
+  @override
+  String get levelTestStart => '開始測驗';
+
+  @override
+  String minutesAbout(int minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String get welcomeWhyLevel => '四項技能各自的程度';
+
+  @override
+  String get welcomeWhyProgram => '依你的考試日期量身規劃的備考計畫';
+
+  @override
+  String get welcomeWhyUnique => '專為你抽選的測驗：每個人的題目都不一樣';
+
+  @override
+  String get diagnosticPauseTitle => '暫停測驗？';
+
+  @override
+  String get diagnosticPauseBody => '你的答案已儲存。下次會從這項練習繼續，題目不變。';
+
+  @override
+  String get diagnosticPauseStay => '繼續作答';
+
+  @override
+  String get diagnosticPauseLeave => '暫停';
+
+  @override
+  String get buildMyProgram => '規劃我的備考計畫';
+
+  @override
+  String get programFollowsAnalyses => '你的寫作和口說答案仍在分析中。結果出來後，備考計畫就會納入考量。';
+
+  @override
+  String get goalDateTitle => '你什麼時候考試？';
+
+  @override
+  String get goalDateBody => '備考計畫會倒數到那一天：先掌握方法，最後幾週做完整的模擬考。';
+
+  @override
+  String get goalDatePick => '選擇日期';
+
+  @override
+  String goalInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months 個月後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalNoDate => '還沒決定日期';
+
+  @override
+  String get goalNoDateHint => '備考計畫會一週一週推進。報名後再加入日期即可。';
+
+  @override
+  String get goalTargetTitle => '你的目標分數是多少？';
+
+  @override
+  String get goalTargetBody => '先查一下你的大學或雇主要求的分數，再選擇對應的分數。';
+
+  @override
+  String goalTargetEquivalent(String total, String cefr) {
+    return '約 $total / 120 • CEFR $cefr';
+  }
+
+  @override
+  String goalTargetToday(String band) {
+    return '你目前的程度：$band';
+  }
+
+  @override
+  String get goalTimeTitle => '每天能學多久？';
+
+  @override
+  String get goalTimeBody => '選擇你每天都能持續的時間。每次學習前仍可更改。';
+
+  @override
+  String get programCreate => '建立我的備考計畫';
+
+  @override
+  String get programUpdate => '更新我的備考計畫';
+
+  @override
+  String get programBuildingResults => '正在讀取你的成績…';
+
+  @override
+  String get programBuildingWeeks => '正在安排每一週…';
+
+  @override
+  String get programBuildingReady => '你的備考計畫已準備好';
+
+  @override
+  String get programTitle => '我的備考計畫';
+
+  @override
+  String get programEdit => '修改我的目標';
+
+  @override
+  String get programThisWeek => '本週';
+
+  @override
+  String programWeekOf(int week, int total) {
+    return '第 $week 週，共 $total 週';
+  }
+
+  @override
+  String programFocus(String skill) {
+    return '本週重點：$skill';
+  }
+
+  @override
+  String get programUpcoming => '接下來';
+
+  @override
+  String get programCountdown => '距離考試天數';
+
+  @override
+  String programExamOn(String date) {
+    return '考試日期：$date';
+  }
+
+  @override
+  String get programOpenTitle => '你的備考計畫，一週一週來';
+
+  @override
+  String get programOpenBody => '加入考試日期後，計畫會倒數到那一天。';
+
+  @override
+  String get programTodayBand => '目前';
+
+  @override
+  String get programGoalBand => '目標';
+
+  @override
+  String programPace(String time) {
+    return '每天 $time。每次學習都依當天的計畫進行。';
+  }
+
+  @override
+  String get programAmbitious => '以剩餘時間來看，你的目標很有挑戰性。請保持穩定的步調；可以的話，也能延後考試日期。';
+
+  @override
+  String get programReached => '你已經達到目標程度。計畫會幫你維持，並留出安全空間。';
+
+  @override
+  String get phaseFoundations => '打基礎';
+
+  @override
+  String get phaseStrengthening => '強化';
+
+  @override
+  String get phaseSimulation => '模擬考';
+
+  @override
+  String get phaseFinalStretch => '最後衝刺';
+
+  @override
+  String get phaseFoundationsHint => '針對最弱技能的簡短引導練習，幫你掌握方法。';
+
+  @override
+  String get phaseStrengtheningHint => '更長的練習和計時單元，並檢討你的錯誤。';
+
+  @override
+  String get phaseSimulationHint => '真實考試條件：計時單元，每週一次完整模擬考。';
+
+  @override
+  String get phaseFinalStretchHint => '輕量而規律的練習，讓你養足精神、帶著信心上考場。';
+
+  @override
+  String get homeWeekDone => '本週計畫已完成';
+
+  @override
+  String get myGoal => '我的目標';
 }

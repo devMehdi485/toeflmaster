@@ -16,6 +16,7 @@ import '../../domain/progress_stats.dart';
 import '../../domain/revision_plan.dart';
 import '../../domain/score_mapper.dart';
 import '../../state/account_providers.dart' show apiClientProvider;
+import '../../state/program_providers.dart';
 import '../../state/providers.dart';
 import '../coach_service.dart';
 import 'analysis_models.dart';
@@ -461,6 +462,10 @@ class AnalysisService extends Notifier<AnalysisState> {
         case AnalysisGroupKind.diagnostic:
           await recorder.setStartingLevels(group.bands);
           await recorder.recordDiagnostic(group.bands, group.blockers);
+          // The week's plan follows the complete result.
+          if (ref.read(settingsProvider).onboardingDone) {
+            await ref.read(weekPlanBuilderProvider)();
+          }
         case AnalysisGroupKind.section:
           if (group.skill != null && group.records.isNotEmpty) {
             await recorder.adaptLevel(group.skill!, group.accuracy);
@@ -833,6 +838,8 @@ class AnalysisService extends Notifier<AnalysisState> {
         const RevisionPlanner().build(
           bands: ProgressStats.currentBands(sessions),
           blockers: blockers,
+          phase: ref.read(programPhaseProvider),
+          focus: ref.read(programFocusProvider),
         ),
       );
       recorder.onChanged?.call();

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
@@ -48,97 +49,151 @@ class ContentBank {
   };
 
   /// The item closest to [level], preferring ones not in [seenIds].
+  ///
+  /// With [random], items that are equally good are drawn at random, so two
+  /// learners rarely get the same one; without it the pick is stable.
   static T pickForLevel<T>(
     List<T> items,
     int level, {
     required int Function(T) levelOf,
     required String Function(T) idOf,
     Set<String> seenIds = const {},
+    Random? random,
+  }) => _ranked(
+    items,
+    level,
+    levelOf: levelOf,
+    idOf: idOf,
+    seenIds: seenIds,
+    random: random,
+  ).first;
+
+  /// [items] from the best pick to the worst: unseen first, then closest to
+  /// [level], then at random (with [random]) or easiest first.
+  static List<T> _ranked<T>(
+    List<T> items,
+    int level, {
+    required int Function(T) levelOf,
+    required String Function(T) idOf,
+    Set<String> seenIds = const {},
+    Random? random,
   }) {
     if (items.isEmpty) {
       throw StateError('The content bank has no item of this type.');
     }
     int distance(T item) => (levelOf(item) - level).abs();
-    final sorted = [...items]
-      ..sort((a, b) {
-        final seenA = seenIds.contains(idOf(a)) ? 1 : 0;
-        final seenB = seenIds.contains(idOf(b)) ? 1 : 0;
-        final bySeen = seenA.compareTo(seenB);
-        if (bySeen != 0) return bySeen;
-        final byDistance = distance(a).compareTo(distance(b));
-        return byDistance != 0 ? byDistance : levelOf(a).compareTo(levelOf(b));
-      });
-    return sorted.first;
+    final draw = random == null
+        ? null
+        : {for (final i in items) idOf(i): random.nextDouble()};
+    return [...items]..sort((a, b) {
+      final seenA = seenIds.contains(idOf(a)) ? 1 : 0;
+      final seenB = seenIds.contains(idOf(b)) ? 1 : 0;
+      final bySeen = seenA.compareTo(seenB);
+      if (bySeen != 0) return bySeen;
+      final byDistance = distance(a).compareTo(distance(b));
+      if (byDistance != 0) return byDistance;
+      if (draw != null) return draw[idOf(a)]!.compareTo(draw[idOf(b)]!);
+      return levelOf(a).compareTo(levelOf(b));
+    });
   }
 
   ComprehensionSet setFor(
     TaskType type,
     int level, {
     Set<String> seen = const {},
+    Random? random,
   }) => pickForLevel(
     setsOf(type),
     level,
     levelOf: (s) => s.level,
     idOf: (s) => s.id,
     seenIds: seen,
+    random: random,
   );
+
+  /// Up to [count] sets of [type] near [level], unseen ones first.
+  List<ComprehensionSet> setsFor(
+    TaskType type,
+    int level, {
+    required int count,
+    Set<String> seen = const {},
+    Random? random,
+  }) => _ranked(
+    setsOf(type),
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+    random: random,
+  ).take(count).toList();
 
   CompleteWordsItem completeWordsFor(
     int level, {
     Set<String> seen = const {},
+    Random? random,
   }) => pickForLevel(
     completeWords,
     level,
     levelOf: (s) => s.level,
     idOf: (s) => s.id,
     seenIds: seen,
+    random: random,
   );
 
   WritingTask writingFor(
     TaskType type,
     int level, {
     Set<String> seen = const {},
+    Random? random,
   }) => pickForLevel(
     writingOf(type),
     level,
     levelOf: (s) => s.level,
     idOf: (s) => s.id,
     seenIds: seen,
+    random: random,
   );
 
-  RepeatSet repeatFor(int level, {Set<String> seen = const {}}) => pickForLevel(
+  RepeatSet repeatFor(
+    int level, {
+    Set<String> seen = const {},
+    Random? random,
+  }) => pickForLevel(
     repeats,
     level,
     levelOf: (s) => s.level,
     idOf: (s) => s.id,
     seenIds: seen,
+    random: random,
   );
 
-  InterviewSet interviewFor(int level, {Set<String> seen = const {}}) =>
-      pickForLevel(
-        interviews,
-        level,
-        levelOf: (s) => s.level,
-        idOf: (s) => s.id,
-        seenIds: seen,
-      );
+  InterviewSet interviewFor(
+    int level, {
+    Set<String> seen = const {},
+    Random? random,
+  }) => pickForLevel(
+    interviews,
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+    random: random,
+  );
 
   /// Up to [count] Build a Sentence items near [level], unseen ones first.
   List<BuildSentenceItem> buildSentencesFor(
     int level, {
     int count = 5,
     Set<String> seen = const {},
-  }) {
-    final sorted = [...buildSentences]
-      ..sort((a, b) {
-        final bySeen = (seen.contains(a.id) ? 1 : 0).compareTo(
-          seen.contains(b.id) ? 1 : 0,
-        );
-        if (bySeen != 0) return bySeen;
-        return (a.level - level).abs().compareTo((b.level - level).abs());
-      });
-    return sorted.take(count).toList();
-  }
+    Random? random,
+  }) => _ranked(
+    buildSentences,
+    level,
+    levelOf: (s) => s.level,
+    idOf: (s) => s.id,
+    seenIds: seen,
+    random: random,
+  ).take(count).toList();
 
   /// Asset folders that hold a bank, merged in this order: the original
   /// items, then the imported practice tests (see

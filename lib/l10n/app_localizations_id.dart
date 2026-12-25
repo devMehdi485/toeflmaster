@@ -244,9 +244,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get focusReview => 'Ulasan mingguan';
 
   @override
-  String get homeKicker => 'TOEFL MASTER • Pelatih AI';
-
-  @override
   String hello(String name) {
     return 'Halo, $name';
   }
@@ -279,34 +276,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noScoreYet =>
-      'Ikuti tes diagnostik untuk mendapatkan perkiraan pertama Anda.';
-
-  @override
-  String get startFreeTest => 'Mulai Tes Gratis';
-
-  @override
-  String get planTitle => 'Rencana Belajar AI 7 Hari';
-
-  @override
-  String planDayFocus(int day, String skill) {
-    return 'Hari $day • Fokus $skill';
-  }
-
-  @override
-  String get planDone =>
-      'Rencana selesai. Buat rencana baru dari hasil terbaru Anda.';
-
-  @override
-  String get newPlan => 'Buat Rencana Baru';
-
-  @override
-  String get noPlan => 'Rencana Anda muncul setelah tes diagnostik.';
-
-  @override
-  String get skillBreakdown => 'Rincian Keterampilan';
-
-  @override
-  String get viewStats => 'Lihat kemajuan';
+      'Ikuti tes level untuk mendapatkan perkiraan pertama Anda.';
 
   @override
   String get notAssessed => 'Belum dinilai';
@@ -315,13 +285,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get markDayDone => 'Tandai selesai';
 
   @override
-  String get planProgress => 'Kemajuan Rencana Belajar AI 7 Hari';
-
-  @override
   String get practiceTitle => 'Latihan Keterampilan';
 
   @override
-  String get practiceSubtitle => 'Latihan adaptif sesuai level Anda saat ini.';
+  String get practiceForYou => 'Rekomendasi untuk Anda';
 
   @override
   String get modeGuided => 'Latihan Terpandu';
@@ -608,11 +575,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get copied => 'Disalin';
 
   @override
-  String get addToPlan => 'Tambahkan ke Rencana 7 Hari';
+  String get addToPlan => 'Tambahkan ke Program Saya';
 
   @override
-  String get addedToPlan =>
-      'Rencana 7 hari Anda kini berfokus pada prioritas ini.';
+  String get addedToPlan => 'Program Anda kini berfokus pada prioritas ini.';
 
   @override
   String get feedbackLanguageNote =>
@@ -676,74 +642,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Tes diagnostik singkat untuk keempat keterampilan memberi Anda band awal dan rencana 7 hari yang dipersonalisasi.';
+      'Ikuti tes level sekali saja: tes ini mengukur keempat keterampilan dan membentuk program khusus untuk Anda, hingga hari ujian.';
 
   @override
   String get yourName => 'Nama depan Anda';
 
   @override
-  String diagnosticKicker(int minutes) {
-    return '$minutes MENIT RINGKAS';
-  }
-
-  @override
-  String get diagnosticCardTitle => 'Tes Diagnostik Gratis';
-
-  @override
   String get diagnosticCardBody =>
       'Reading, Listening, Writing, dan Speaking dalam format TOEFL iBT 2026.';
-
-  @override
-  String get skipForNow => 'Lewati dulu';
-
-  @override
-  String get plansTitle => 'Paket';
-
-  @override
-  String get planFreeName => 'Free Starter';
-
-  @override
-  String get planFreePrice => '\$0';
-
-  @override
-  String get planFreeFeature1 => 'Tes diagnostik ringkas';
-
-  @override
-  String get planFreeFeature2 =>
-      'Latihan terpandu dan berwaktu untuk keempat keterampilan';
-
-  @override
-  String get planFreeFeature3 => 'Pelatih AI offline di ponsel Anda';
-
-  @override
-  String get planPassName => 'Exam Pass';
-
-  @override
-  String get planPassPrice => '\$29 / bulan';
-
-  @override
-  String get planPassDuration => '1 hingga 3 Bulan';
-
-  @override
-  String get planPassFeature1 => 'Simulasi tes lengkap berwaktu';
-
-  @override
-  String get planPassFeature2 => 'Bank soal yang lebih besar';
-
-  @override
-  String get planPassFeature3 => 'Laporan kemajuan terperinci';
-
-  @override
-  String get mostPopular => 'Paling Populer';
-
-  @override
-  String get comingSoon => 'Segera Hadir';
-
-  @override
-  String get currentPlan => 'Paket Saat Ini';
-
-  @override
-  String get diagnosticTitle => 'Tes Diagnostik';
 
   @override
   String partOf(int current, int total) {
@@ -757,16 +663,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get baselineTitle => 'Titik Awal Anda';
 
   @override
-  String get diagnosticComplete => 'Tes Diagnostik Selesai';
+  String get diagnosticComplete => 'Tes Level Selesai';
 
   @override
   String get priorityBlocker => 'Titik Lemah Utama';
-
-  @override
-  String get generatePlan => 'Buat Rencana AI 7 Hari Saya';
-
-  @override
-  String get planGenerated => 'Rencana 7 hari Anda sudah siap.';
 
   @override
   String get startingLevels =>
@@ -790,6 +690,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get recentSessions => 'Sesi Terbaru';
+
+  @override
+  String get showMore => 'Tampilkan lebih banyak';
 
   @override
   String get noSessions => 'Belum ada sesi.';
@@ -872,9 +775,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Koreksi jawaban dengan rubrik saat model tidak tersedia.';
 
   @override
-  String get targetScore => 'Band sasaran';
-
-  @override
   String get about => 'Tentang';
 
   @override
@@ -891,13 +791,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Skor adalah estimasi pedagogis, bukan skor TOEFL resmi.';
 
   @override
-  String get retakeDiagnostic => 'Ulangi tes diagnostik';
+  String get retakeDiagnostic => 'Ulangi tes level';
 
   @override
   String get resetProgress => 'Atur ulang kemajuan';
 
   @override
-  String get resetConfirm => 'Hapus semua sesi, level, dan rencana belajar?';
+  String get resetConfirm => 'Hapus semua sesi, level, dan program Anda?';
 
   @override
   String get resetAction => 'Atur ulang';
@@ -972,8 +872,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Kemajuan tersimpan dan disinkronkan di semua ponsel Anda';
 
   @override
-  String get loginBenefitPlan =>
-      'Rencana 7 hari yang menyesuaikan dengan hasil Anda';
+  String get loginBenefitPlan => 'Program khusus untuk Anda, hingga hari ujian';
 
   @override
   String get loginBenefitAlerts =>
@@ -1405,7 +1304,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Memeriksa tata bahasa dan struktur di ponsel ini';
 
   @override
-  String get analysisStepPlan => 'Memperbarui rencana 7 hari Anda';
+  String get analysisStepPlan => 'Memperbarui program Anda';
 
   @override
   String get analysisStepSave => 'Menyimpan hasil Anda';
@@ -1589,9 +1488,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get planTaskOnly => 'Hanya latihan hari ini';
-
-  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1676,7 +1572,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get badgeDiagnostic => 'Titik Awal';
 
   @override
-  String get badgeDiagnosticHint => 'Selesaikan tes diagnostik.';
+  String get badgeDiagnosticHint => 'Selesaikan tes level.';
 
   @override
   String get badgeAllSkills => 'Serba Bisa';
@@ -1807,13 +1703,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get examDate => 'Tanggal ujian';
 
   @override
-  String get examDateHint =>
-      'Belum diatur. Dua minggu sebelum ujian, sesi beralih ke mode intensif.';
-
-  @override
-  String get examDateClear => 'Hapus tanggal ujian';
-
-  @override
   String get sessionLengthSetting => 'Durasi sesi biasanya';
 
   @override
@@ -1877,4 +1766,218 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcomeBackTitle => 'Selamat datang kembali';
+
+  @override
+  String get diagnosticResumeBody =>
+      'Tes level Anda dijeda. Jawaban Anda sudah tersimpan: lanjutkan dari bagian terakhir.';
+
+  @override
+  String diagnosticProgress(int done, int total) {
+    return 'Latihan selesai: $done / $total';
+  }
+
+  @override
+  String get diagnosticResume => 'Lanjutkan Tes';
+
+  @override
+  String get levelTestTitle => 'Tes Level';
+
+  @override
+  String get levelTestStart => 'Mulai Tes';
+
+  @override
+  String minutesAbout(int minutes) {
+    return 'Sekitar $minutes mnt';
+  }
+
+  @override
+  String get welcomeWhyLevel =>
+      'Level Anda di masing-masing dari empat keterampilan';
+
+  @override
+  String get welcomeWhyProgram =>
+      'Program yang disusun sesuai tanggal ujian Anda';
+
+  @override
+  String get welcomeWhyUnique =>
+      'Tes yang dipilih khusus untuk Anda: tidak ada dua tes yang sama';
+
+  @override
+  String get diagnosticPauseTitle => 'Jeda tes?';
+
+  @override
+  String get diagnosticPauseBody =>
+      'Jawaban Anda sudah tersimpan. Anda akan melanjutkan dari latihan ini, dengan pertanyaan yang sama.';
+
+  @override
+  String get diagnosticPauseStay => 'Lanjutkan';
+
+  @override
+  String get diagnosticPauseLeave => 'Jeda';
+
+  @override
+  String get buildMyProgram => 'Susun Program Saya';
+
+  @override
+  String get programFollowsAnalyses =>
+      'Jawaban Writing dan Speaking Anda masih dianalisis. Program Anda akan memperhitungkannya begitu hasilnya siap.';
+
+  @override
+  String get goalDateTitle => 'Kapan ujian Anda?';
+
+  @override
+  String get goalDateBody =>
+      'Program Anda menghitung mundur hingga hari itu: metode lebih dulu, lalu simulasi lengkap di minggu-minggu terakhir.';
+
+  @override
+  String get goalDatePick => 'Pilih tanggal';
+
+  @override
+  String goalInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months bulan lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalNoDate => 'Belum ada tanggal';
+
+  @override
+  String get goalNoDateHint =>
+      'Program Anda berjalan minggu demi minggu. Tambahkan tanggal setelah Anda mendaftar.';
+
+  @override
+  String get goalTargetTitle => 'Berapa skor target Anda?';
+
+  @override
+  String get goalTargetBody =>
+      'Cek skor yang diminta universitas atau tempat kerja Anda, lalu pilih band tersebut.';
+
+  @override
+  String goalTargetEquivalent(String total, String cefr) {
+    return 'Sekitar $total / 120 • CEFR $cefr';
+  }
+
+  @override
+  String goalTargetToday(String band) {
+    return 'Level Anda saat ini: $band';
+  }
+
+  @override
+  String get goalTimeTitle => 'Berapa lama per hari?';
+
+  @override
+  String get goalTimeBody =>
+      'Pilih durasi yang bisa Anda jalani setiap hari. Anda tetap bisa mengubahnya sebelum setiap sesi.';
+
+  @override
+  String get programCreate => 'Buat Program Saya';
+
+  @override
+  String get programUpdate => 'Perbarui Program Saya';
+
+  @override
+  String get programBuildingResults => 'Membaca hasil Anda…';
+
+  @override
+  String get programBuildingWeeks => 'Menyusun minggu-minggu Anda…';
+
+  @override
+  String get programBuildingReady => 'Program Anda sudah siap';
+
+  @override
+  String get programTitle => 'Program Saya';
+
+  @override
+  String get programEdit => 'Ubah target saya';
+
+  @override
+  String get programThisWeek => 'Minggu ini';
+
+  @override
+  String programWeekOf(int week, int total) {
+    return 'Minggu $week dari $total';
+  }
+
+  @override
+  String programFocus(String skill) {
+    return 'Fokus minggu ini: $skill';
+  }
+
+  @override
+  String get programUpcoming => 'Berikutnya';
+
+  @override
+  String get programCountdown => 'Hari menuju ujian Anda';
+
+  @override
+  String programExamOn(String date) {
+    return 'Ujian pada $date';
+  }
+
+  @override
+  String get programOpenTitle => 'Program Anda, minggu demi minggu';
+
+  @override
+  String get programOpenBody =>
+      'Tambahkan tanggal ujian dan program akan menghitung mundur hingga hari itu.';
+
+  @override
+  String get programTodayBand => 'Saat ini';
+
+  @override
+  String get programGoalBand => 'Target';
+
+  @override
+  String programPace(String time) {
+    return '$time per hari. Setiap sesi mengikuti rencana hari itu.';
+  }
+
+  @override
+  String get programAmbitious =>
+      'Target Anda cukup ambisius untuk sisa waktu yang ada. Jaga ritme yang stabil, atau undur tanggal ujian jika memungkinkan.';
+
+  @override
+  String get programReached =>
+      'Anda sudah mencapai level target. Program akan menjaganya tetap stabil dan membangun margin aman.';
+
+  @override
+  String get phaseFoundations => 'Dasar';
+
+  @override
+  String get phaseStrengthening => 'Penguatan';
+
+  @override
+  String get phaseSimulation => 'Simulasi';
+
+  @override
+  String get phaseFinalStretch => 'Tahap akhir';
+
+  @override
+  String get phaseFoundationsHint =>
+      'Latihan terpandu singkat pada keterampilan terlemah Anda, untuk mempelajari metodenya.';
+
+  @override
+  String get phaseStrengtheningHint =>
+      'Latihan lebih panjang dan bagian berwaktu, disertai ulasan kesalahan Anda.';
+
+  @override
+  String get phaseSimulationHint =>
+      'Kondisi ujian: bagian berwaktu dan satu tes simulasi lengkap setiap minggu.';
+
+  @override
+  String get phaseFinalStretchHint =>
+      'Latihan ringan dan rutin agar Anda datang dalam kondisi segar dan percaya diri.';
+
+  @override
+  String get homeWeekDone => 'Rencana minggu ini selesai';
+
+  @override
+  String get myGoal => 'Target saya';
 }

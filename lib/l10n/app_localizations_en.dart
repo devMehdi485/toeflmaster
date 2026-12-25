@@ -244,9 +244,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusReview => 'Weekly review';
 
   @override
-  String get homeKicker => 'TOEFL MASTER • AI Coach';
-
-  @override
   String hello(String name) {
     return 'Hello, $name';
   }
@@ -280,34 +277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dualScore => 'Dual Estimated Score';
 
   @override
-  String get noScoreYet => 'Take the diagnostic to get your first estimate.';
-
-  @override
-  String get startFreeTest => 'Start Free Test';
-
-  @override
-  String get planTitle => '7-Day AI Revision Plan';
-
-  @override
-  String planDayFocus(int day, String skill) {
-    return 'Day $day • $skill focus';
-  }
-
-  @override
-  String get planDone =>
-      'Plan complete. Generate a new one from your latest results.';
-
-  @override
-  String get newPlan => 'Generate a New Plan';
-
-  @override
-  String get noPlan => 'Your plan appears after the diagnostic.';
-
-  @override
-  String get skillBreakdown => 'Skill Breakdown';
-
-  @override
-  String get viewStats => 'View stats';
+  String get noScoreYet => 'Take the level test to get your first estimate.';
 
   @override
   String get notAssessed => 'Not assessed';
@@ -316,14 +286,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markDayDone => 'Mark as done';
 
   @override
-  String get planProgress => '7-Day AI Revision Plan progress';
-
-  @override
   String get practiceTitle => 'Skill Practice';
 
   @override
-  String get practiceSubtitle =>
-      'Adaptive exercises based on your current level.';
+  String get practiceForYou => 'Recommended for You';
 
   @override
   String get modeGuided => 'Guided Practice';
@@ -610,10 +576,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copied => 'Copied';
 
   @override
-  String get addToPlan => 'Add to 7-Day Revision Plan';
+  String get addToPlan => 'Add to My Program';
 
   @override
-  String get addedToPlan => 'Your 7-day plan now targets these priorities.';
+  String get addedToPlan => 'Your program now targets these priorities.';
 
   @override
   String get feedbackLanguageNote =>
@@ -677,73 +643,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.';
+      'Take the level test once: it measures the four skills and shapes a program made for you, up to exam day.';
 
   @override
   String get yourName => 'Your first name';
 
   @override
-  String diagnosticKicker(int minutes) {
-    return '$minutes MIN CONDENSED';
-  }
-
-  @override
-  String get diagnosticCardTitle => 'Free Diagnostic Test';
-
-  @override
   String get diagnosticCardBody =>
       'Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.';
-
-  @override
-  String get skipForNow => 'Skip for now';
-
-  @override
-  String get plansTitle => 'Plans';
-
-  @override
-  String get planFreeName => 'Free Starter';
-
-  @override
-  String get planFreePrice => '\$0';
-
-  @override
-  String get planFreeFeature1 => 'Condensed diagnostic';
-
-  @override
-  String get planFreeFeature2 => 'Guided and timed practice in all four skills';
-
-  @override
-  String get planFreeFeature3 => 'Offline AI Coach on your phone';
-
-  @override
-  String get planPassName => 'Exam Pass';
-
-  @override
-  String get planPassPrice => '\$29 / month';
-
-  @override
-  String get planPassDuration => '1 to 3 Months';
-
-  @override
-  String get planPassFeature1 => 'Full-length timed mock tests';
-
-  @override
-  String get planPassFeature2 => 'Larger question banks';
-
-  @override
-  String get planPassFeature3 => 'Detailed progress reports';
-
-  @override
-  String get mostPopular => 'Most Popular';
-
-  @override
-  String get comingSoon => 'Coming Soon';
-
-  @override
-  String get currentPlan => 'Current Plan';
-
-  @override
-  String get diagnosticTitle => 'Diagnostic';
 
   @override
   String partOf(int current, int total) {
@@ -757,16 +664,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get baselineTitle => 'Your Baseline';
 
   @override
-  String get diagnosticComplete => 'Diagnostic Complete';
+  String get diagnosticComplete => 'Level Test Complete';
 
   @override
   String get priorityBlocker => 'Priority Blocker';
-
-  @override
-  String get generatePlan => 'Generate My 7-Day AI Plan';
-
-  @override
-  String get planGenerated => 'Your 7-day plan is ready.';
 
   @override
   String get startingLevels => 'Starting levels are set for adaptive practice.';
@@ -788,6 +689,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recentSessions => 'Recent Sessions';
+
+  @override
+  String get showMore => 'Show More';
 
   @override
   String get noSessions => 'No sessions yet.';
@@ -869,9 +773,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Correct answers with the rubric when the model is unavailable.';
 
   @override
-  String get targetScore => 'Target band';
-
-  @override
   String get about => 'About';
 
   @override
@@ -888,14 +789,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scores are pedagogical estimates, not official TOEFL scores.';
 
   @override
-  String get retakeDiagnostic => 'Retake the diagnostic';
+  String get retakeDiagnostic => 'Retake the Level Test';
 
   @override
   String get resetProgress => 'Reset progress';
 
   @override
-  String get resetConfirm =>
-      'Delete every session, level and the revision plan?';
+  String get resetConfirm => 'Delete every session, level and your program?';
 
   @override
   String get resetAction => 'Reset';
@@ -968,7 +868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginBenefitSync => 'Progress saved and synced across your phones';
 
   @override
-  String get loginBenefitPlan => 'A 7-day plan that adapts to your results';
+  String get loginBenefitPlan => 'A program made for you, up to exam day';
 
   @override
   String get loginBenefitAlerts =>
@@ -1408,7 +1308,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Checking grammar and structure on this phone';
 
   @override
-  String get analysisStepPlan => 'Updating your 7-day plan';
+  String get analysisStepPlan => 'Updating your program';
 
   @override
   String get analysisStepSave => 'Saving your result';
@@ -1593,9 +1493,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planTaskOnly => 'Only Today\'s Exercise';
-
-  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1680,7 +1577,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeDiagnostic => 'Starting Point';
 
   @override
-  String get badgeDiagnosticHint => 'Complete the diagnostic test.';
+  String get badgeDiagnosticHint => 'Complete the level test.';
 
   @override
   String get badgeAllSkills => 'All-Rounder';
@@ -1812,13 +1709,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get examDate => 'Exam date';
 
   @override
-  String get examDateHint =>
-      'Not set. Within two weeks of the exam, sessions switch to intensive mode.';
-
-  @override
-  String get examDateClear => 'Remove the exam date';
-
-  @override
   String get sessionLengthSetting => 'Usual session length';
 
   @override
@@ -1883,4 +1773,216 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get welcomeBackTitle => 'Welcome back';
+
+  @override
+  String get diagnosticResumeBody =>
+      'Your level test is paused. Your answers are saved: pick up where you left off.';
+
+  @override
+  String diagnosticProgress(int done, int total) {
+    return 'Exercises done: $done / $total';
+  }
+
+  @override
+  String get diagnosticResume => 'Resume the Test';
+
+  @override
+  String get levelTestTitle => 'Level Test';
+
+  @override
+  String get levelTestStart => 'Start the Test';
+
+  @override
+  String minutesAbout(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String get welcomeWhyLevel => 'Your level in each of the four skills';
+
+  @override
+  String get welcomeWhyProgram => 'A program built around your exam date';
+
+  @override
+  String get welcomeWhyUnique => 'A test drawn just for you: no two are alike';
+
+  @override
+  String get diagnosticPauseTitle => 'Pause the test?';
+
+  @override
+  String get diagnosticPauseBody =>
+      'Your answers are saved. You will pick up at this exercise, with the same questions.';
+
+  @override
+  String get diagnosticPauseStay => 'Keep Going';
+
+  @override
+  String get diagnosticPauseLeave => 'Pause';
+
+  @override
+  String get buildMyProgram => 'Build My Program';
+
+  @override
+  String get programFollowsAnalyses =>
+      'Your Writing and Speaking answers are still being analysed. Your program will take them into account as soon as they are ready.';
+
+  @override
+  String get goalDateTitle => 'When is your exam?';
+
+  @override
+  String get goalDateBody =>
+      'Your program counts down to that day: method first, then full simulations in the last weeks.';
+
+  @override
+  String get goalDatePick => 'Choose the date';
+
+  @override
+  String goalInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'In $months months',
+      one: 'In 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalNoDate => 'No date yet';
+
+  @override
+  String get goalNoDateHint =>
+      'Your program runs week by week. Add the date once you book.';
+
+  @override
+  String get goalTargetTitle => 'What score are you aiming for?';
+
+  @override
+  String get goalTargetBody =>
+      'Check what your university or employer asks for, then choose that band.';
+
+  @override
+  String goalTargetEquivalent(String total, String cefr) {
+    return 'About $total / 120 • CEFR $cefr';
+  }
+
+  @override
+  String goalTargetToday(String band) {
+    return 'Your level today: $band';
+  }
+
+  @override
+  String get goalTimeTitle => 'How much time per day?';
+
+  @override
+  String get goalTimeBody =>
+      'Choose what you can keep up every day. You can still change it before each session.';
+
+  @override
+  String get programCreate => 'Create My Program';
+
+  @override
+  String get programUpdate => 'Update My Program';
+
+  @override
+  String get programBuildingResults => 'Reading your results…';
+
+  @override
+  String get programBuildingWeeks => 'Planning your weeks…';
+
+  @override
+  String get programBuildingReady => 'Your program is ready';
+
+  @override
+  String get programTitle => 'My Program';
+
+  @override
+  String get programEdit => 'Change my goal';
+
+  @override
+  String get programThisWeek => 'This week';
+
+  @override
+  String programWeekOf(int week, int total) {
+    return 'Week $week of $total';
+  }
+
+  @override
+  String programFocus(String skill) {
+    return 'Focus of the week: $skill';
+  }
+
+  @override
+  String get programUpcoming => 'Coming up';
+
+  @override
+  String get programCountdown => 'Days until your exam';
+
+  @override
+  String programExamOn(String date) {
+    return 'Exam on $date';
+  }
+
+  @override
+  String get programOpenTitle => 'Your program, week by week';
+
+  @override
+  String get programOpenBody =>
+      'Add your exam date and the program will count down to it.';
+
+  @override
+  String get programTodayBand => 'Today';
+
+  @override
+  String get programGoalBand => 'Goal';
+
+  @override
+  String programPace(String time) {
+    return '$time a day. Each session follows the plan of the day.';
+  }
+
+  @override
+  String get programAmbitious =>
+      'Your goal is ambitious for the time left. Keep a steady pace, or move your exam date if you can.';
+
+  @override
+  String get programReached =>
+      'You are already at your target level. The program keeps it steady and builds a safety margin.';
+
+  @override
+  String get phaseFoundations => 'Foundations';
+
+  @override
+  String get phaseStrengthening => 'Strengthening';
+
+  @override
+  String get phaseSimulation => 'Simulations';
+
+  @override
+  String get phaseFinalStretch => 'Final stretch';
+
+  @override
+  String get phaseFoundationsHint =>
+      'Short guided exercises on your weakest skills, to learn the method.';
+
+  @override
+  String get phaseStrengtheningHint =>
+      'Longer exercises and timed sections, with a review of your mistakes.';
+
+  @override
+  String get phaseSimulationHint =>
+      'Test conditions: timed sections and a full mock test each week.';
+
+  @override
+  String get phaseFinalStretchHint =>
+      'Light, regular practice so you arrive rested and confident.';
+
+  @override
+  String get homeWeekDone => 'This week\'s plan is done';
+
+  @override
+  String get myGoal => 'My goal';
 }

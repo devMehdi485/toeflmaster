@@ -17,6 +17,8 @@ import 'features/diagnostic/welcome_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/notifications/notifications_screen.dart';
 import 'features/practice/practice_hub_screen.dart';
+import 'features/program/goal_screen.dart';
+import 'features/program/program_screen.dart';
 import 'features/section/section_flow_screen.dart';
 import 'features/session/session_flow_screen.dart';
 import 'features/session/session_summary_screen.dart';
@@ -25,8 +27,8 @@ import 'features/stats/stats_screen.dart';
 import 'features/tasks/task_screens.dart';
 import 'state/account_providers.dart';
 import 'state/app_gate.dart';
+import 'state/program_providers.dart';
 import 'l10n/app_localizations.dart';
-import 'state/providers.dart';
 import 'ui/labels.dart';
 
 bool _inApp(Ref ref) {
@@ -35,7 +37,7 @@ bool _inApp(Ref ref) {
       auth.restored &&
       auth.signedIn &&
       !auth.busy &&
-      ref.read(settingsProvider).onboardingDone;
+      ref.read(onboardingStageProvider) == OnboardingStage.done;
 }
 
 /// Opens [route] now, or once the learner is signed in and past the
@@ -61,9 +63,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
     }
   }
 
-  ref.listen(settingsProvider.select((s) => s.onboardingDone), (_, _) {
-    changed();
-  });
+  ref.listen(onboardingStageProvider, (_, _) => changed());
   ref.listen(
     authProvider.select((a) => (a.restored, a.signedIn, a.busy)),
     (_, _) => changed(),
@@ -78,13 +78,18 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) {
       final auth = ref.read(authProvider);
+      final stage = ref.read(onboardingStageProvider);
       return appRedirect(
         location: state.matchedLocation,
-        ready: ref.read(appGateProvider).splashDone && auth.restored,
+        // The history must be loaded to know whether the diagnostic is done.
+        ready:
+            ref.read(appGateProvider).splashDone &&
+            auth.restored &&
+            stage != null,
         // While signing in, stay on the login screen until the account's
         // data is in, so a returning learner never sees the welcome screen.
         signedIn: auth.signedIn && !auth.busy,
-        onboarded: ref.read(settingsProvider).onboardingDone,
+        stage: stage ?? OnboardingStage.diagnostic,
       );
     },
     routes: [
@@ -119,12 +124,20 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/settings',
                 builder: (_, _) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'coach',
+                    builder: (_, _) => const CoachPackScreen(),
+                  ),
+                ],
               ),
             ],
           ),
         ],
       ),
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+      GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
+      GoRoute(path: '/program', builder: (_, _) => const ProgramScreen()),
       GoRoute(
         path: '/diagnostic',
         builder: (_, _) => const DiagnosticFlowScreen(),

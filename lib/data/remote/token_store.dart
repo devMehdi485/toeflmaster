@@ -10,6 +10,7 @@ class Account {
     required this.displayName,
     this.avatarUrl,
     this.targetBand,
+    this.examDate,
   });
 
   final String id;
@@ -18,12 +19,16 @@ class Account {
   final String? avatarUrl;
   final double? targetBand;
 
+  /// The learner's exam day (a date), if they gave one.
+  final DateTime? examDate;
+
   factory Account.fromJson(Map<String, dynamic> j) => Account(
     id: j['id'] as String,
     email: j['email'] as String,
     displayName: j['displayName'] as String? ?? '',
     avatarUrl: j['avatarUrl'] as String?,
     targetBand: (j['targetBand'] as num?)?.toDouble(),
+    examDate: DateTime.tryParse(j['examDate'] as String? ?? ''),
   );
 
   Map<String, dynamic> toJson() => {
@@ -32,8 +37,14 @@ class Account {
     'displayName': displayName,
     'avatarUrl': avatarUrl,
     'targetBand': targetBand,
+    'examDate': examDate == null ? null : dateOnly(examDate!),
   };
 }
+
+/// A date as the server takes it: 2027-03-14.
+String dateOnly(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}'
+    '-${d.day.toString().padLeft(2, '0')}';
 
 /// Keeps the tokens in the Android Keystore-backed secure storage.
 class TokenStore {

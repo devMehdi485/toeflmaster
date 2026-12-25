@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -164,50 +166,86 @@ class InterviewContent extends TaskContent {
   int get seconds => set.questions.length * (set.answerSeconds + 10);
 }
 
+/// The bank item(s) for [type] closest to [level], new ones first. With
+/// [random], equally good items are drawn at random.
 TaskContent pickContent(
   ContentBank bank,
   TaskType type,
   int level, {
   Set<String> seen = const {},
   int buildSentenceCount = 5,
+  Random? random,
 }) => switch (type) {
   TaskType.completeTheWords => CompleteWordsContent(
-    bank.completeWordsFor(level, seen: seen),
+    bank.completeWordsFor(level, seen: seen, random: random),
   ),
   TaskType.buildSentence => BuildSentenceContent(
-    bank.buildSentencesFor(level, count: buildSentenceCount, seen: seen),
+    bank.buildSentencesFor(
+      level,
+      count: buildSentenceCount,
+      seen: seen,
+      random: random,
+    ),
     level,
   ),
   TaskType.writeEmail || TaskType.academicDiscussion => WritingContent(
-    bank.writingFor(type, level, seen: seen),
+    bank.writingFor(type, level, seen: seen, random: random),
   ),
-  TaskType.listenAndRepeat => RepeatContent(bank.repeatFor(level, seen: seen)),
+  TaskType.listenAndRepeat => RepeatContent(
+    bank.repeatFor(level, seen: seen, random: random),
+  ),
   TaskType.takeInterview => InterviewContent(
-    bank.interviewFor(level, seen: seen),
+    bank.interviewFor(level, seen: seen, random: random),
   ),
   TaskType.listenChooseResponse => ChoiceContent(
-    _nearest(bank.setsOf(type), level, seen, count: 4),
+    bank.setsFor(type, level, count: 4, seen: seen, random: random)
+      ..sort((a, b) => a.level.compareTo(b.level)),
   ),
-  _ => ChoiceContent([bank.setFor(type, level, seen: seen)]),
+  _ => ChoiceContent([bank.setFor(type, level, seen: seen, random: random)]),
 };
 
-List<ComprehensionSet> _nearest(
-  List<ComprehensionSet> sets,
-  int level,
-  Set<String> seen, {
-  required int count,
+/// The content made of the bank items [ids] (as in [TaskContent.ids]), or
+/// null if one of them is no longer in the bank.
+TaskContent? contentFromIds(
+  ContentBank bank,
+  TaskType type,
+  List<String> ids, {
+  required int level,
 }) {
-  final sorted = [...sets]
-    ..sort((a, b) {
-      final bySeen = (seen.contains(a.id) ? 1 : 0).compareTo(
-        seen.contains(b.id) ? 1 : 0,
-      );
-      if (bySeen != 0) return bySeen;
-      return (a.level - level).abs().compareTo((b.level - level).abs());
-    });
-  final picked = sorted.take(count).toList()
-    ..sort((a, b) => a.level.compareTo(b.level));
-  return picked;
+  if (ids.isEmpty) return null;
+  T? find<T>(List<T> items, String Function(T) idOf, String id) {
+    for (final i in items) {
+      if (idOf(i) == id) return i;
+    }
+    return null;
+  }
+
+  switch (type) {
+    case TaskType.completeTheWords:
+      final item = find(bank.completeWords, (i) => i.id, ids.first);
+      return item == null ? null : CompleteWordsContent(item);
+    case TaskType.buildSentence:
+      final items = [
+        for (final id in ids) find(bank.buildSentences, (i) => i.id, id),
+      ];
+      if (items.contains(null)) return null;
+      return BuildSentenceContent(items.cast<BuildSentenceItem>(), level);
+    case TaskType.writeEmail || TaskType.academicDiscussion:
+      final task = find(bank.writingOf(type), (t) => t.id, ids.first);
+      return task == null ? null : WritingContent(task);
+    case TaskType.listenAndRepeat:
+      final set = find(bank.repeats, (r) => r.id, ids.first);
+      return set == null ? null : RepeatContent(set);
+    case TaskType.takeInterview:
+      final set = find(bank.interviews, (r) => r.id, ids.first);
+      return set == null ? null : InterviewContent(set);
+    default:
+      final sets = [
+        for (final id in ids) find(bank.setsOf(type), (s) => s.id, id),
+      ];
+      if (sets.contains(null)) return null;
+      return ChoiceContent(sets.cast<ComprehensionSet>());
+  }
 }
 
 /// Builds the record for a task scored by right answers.

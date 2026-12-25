@@ -1,8 +1,6 @@
 {
   "*": [
     "appTitle",
-    "planFreeName",
-    "planPassName",
     "signInDev",
     "cefrLevel",
     "packStandard",
@@ -17,7 +15,6 @@
     "blockerArgumentation",
     "answerCorrect",
     "pauseAudio",
-    "diagnosticTitle",
     "versionLabel",
     "moduleLabel",
     "notificationsTitle",

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../data/content_repository.dart';
 import '../../domain/models.dart';
 import '../tasks/task_kit.dart';
@@ -16,13 +18,32 @@ abstract final class DiagnosticPlan {
     (TaskType.takeInterview, 3),
   ];
 
-  static List<TaskContent> contents(ContentBank bank) => [
-    for (final (type, level) in steps)
-      pickContent(bank, type, level, buildSentenceCount: 3),
-  ];
+  /// The steps with items drawn at random among those at the right level,
+  /// so no two learners take the same diagnostic; items in [seen] (a
+  /// previous diagnostic, practice) come last.
+  static List<TaskContent> draw(
+    ContentBank bank, {
+    Set<String> seen = const {},
+    Random? random,
+  }) {
+    final rng = random ?? Random();
+    return [
+      for (final (type, level) in steps)
+        pickContent(
+          bank,
+          type,
+          level,
+          seen: seen,
+          buildSentenceCount: 3,
+          random: rng,
+        ),
+    ];
+  }
 
+  /// About how long the diagnostic takes.
   static int minutes(ContentBank bank) =>
-      (contents(bank).fold<int>(0, (n, c) => n + c.seconds) / 60).ceil();
+      (draw(bank, random: Random(0)).fold<int>(0, (n, c) => n + c.seconds) / 60)
+          .ceil();
 }
 
 /// What the results screen shows.

@@ -116,13 +116,9 @@ String focusLabel(AppLocalizations l, String focus) => switch (focus) {
   _ => l.focusReview,
 };
 
-/// "4.5" in English, "4,5" in French.
-String bandText(BuildContext context, double band) {
-  final s = band.toStringAsFixed(1);
-  return Localizations.localeOf(context).languageCode == 'fr'
-      ? s.replaceAll('.', ',')
-      : s;
-}
+/// A band score such as "4.5". Scores use a decimal point in every
+/// language, as on the official scale (docs/i18n/GLOSSARY.md).
+String bandText(BuildContext context, double band) => band.toStringAsFixed(1);
 
 String clock(int seconds) {
   final s = seconds < 0 ? 0 : seconds;

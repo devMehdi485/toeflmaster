@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/revision_plan.dart';
+import '../../state/program_providers.dart';
 import '../../state/providers.dart';
 import '../../ui/feedback_text.dart';
 import '../../ui/labels.dart';
@@ -264,7 +265,11 @@ class FeedbackScreen extends ConsumerWidget {
     await ref
         .read(databaseProvider)
         .replacePlan(
-          const RevisionPlanner().build(bands: bands, blockers: blockers),
+          const RevisionPlanner().build(
+            bands: bands,
+            blockers: blockers,
+            phase: ref.read(programPhaseProvider),
+          ),
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context)

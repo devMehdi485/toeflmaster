@@ -65,6 +65,7 @@ Future<ProviderContainer> _pump(
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'onboardingDone': onboarded,
+    'diagnosticCompleted': onboarded,
     'userName': 'Sam',
     'languageCode': ?language,
   });
@@ -238,6 +239,7 @@ void main() {
           ('/coach', 'coach'),
           ('/stats', 'stats'),
           ('/settings', 'settings'),
+          ('/settings/coach', 'offline pack'),
           ('/notifications', 'notifications'),
           ('/courses', 'lessons'),
           ('/feedback/1', 'coach feedback'),
