@@ -15,9 +15,7 @@ palette, so they sound like a family:
     whoosh       an airy sweep for a reveal (results, feedback)
     notify       two soft mallet notes: an analysis is ready
     logo         the splash: a whoosh while the logo is traced, then a
-                 bloom of bells when the gold dot lands (at 0.85 s). With
-                 --logo-hit FILE, the landing is the loudest sound of FILE
-                 (a recording or a video) instead of the bells.
+                 bloom of bells when the gold dot lands (at 0.85 s)
 
 Design rules, from UI sound guidelines: short (taps under 100 ms, feedback
 under 0.6 s, celebrations under 1.6 s), energy in the 0.5-8 kHz band that
@@ -28,10 +26,6 @@ Run (needs numpy, scipy, soundfile and an ffmpeg with libopus):
 
     python3 -m venv /tmp/sfx && /tmp/sfx/bin/pip install numpy scipy soundfile imageio-ffmpeg
     /tmp/sfx/bin/python tool/audio/generate_sfx.py
-
-Only some sounds: name them (`... generate_sfx.py logo`). The shipped logo
-sound was made with `--logo-hit PATH` (a recording kept out of the
-repository); without it, the logo ends with the synthesised bells.
 
 The random generator is seeded, so the same code gives the same files.
 """
@@ -332,76 +326,13 @@ def notify() -> np.ndarray:
     return finish(reverb(out, 0.5, 0.16), -21)
 
 
-def load_hit(path: Path) -> tuple[np.ndarray, float]:
-    """The landing sound from a recording (any file ffmpeg reads, video
-    included): the loudest event, from its onset to the end of its tail.
-    Returns the sound and its fundamental frequency."""
-    with tempfile.TemporaryDirectory() as tmp:
-        wav = Path(tmp) / "hit.wav"
-        subprocess.run(
-            [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-i", str(path),
-             "-vn", "-ac", "1", "-ar", str(SR), str(wav)],
-            check=True,
-        )
-        x, _ = sf.read(wav)
-    x = signal.sosfilt(signal.butter(2, 40, "highpass", fs=SR, output="sos"), x)
-    win = int(0.005 * SR)
-    env = np.convolve(np.abs(x), np.ones(win) / win, "same")
-    peak = int(np.argmax(env))
-    # Onset: walk back from the peak to where the level is near the floor.
-    onset = peak
-    while onset > 0 and env[onset] > 0.02 * env[peak]:
-        onset -= 1
-    onset = max(0, onset - int(0.004 * SR))
-    # End: the tail is over once a 50 ms window stays 50 dB under the peak.
-    step = int(0.05 * SR)
-    end = peak
-    while end + step < len(x) and np.sqrt(np.mean(x[end:end + step] ** 2)) > (
-        10 ** (-50 / 20) * env[peak]
-    ):
-        end += step
-    hit = x[onset:end + step].copy()
-    fade_in, fade_out = int(0.002 * SR), int(0.12 * SR)
-    hit[:fade_in] *= np.linspace(0, 1, fade_in)
-    hit[-fade_out:] *= np.cos(np.linspace(0, np.pi / 2, fade_out)) ** 2
-    # Fundamental: the strongest partial in the first 150 ms.
-    body = hit[: int(0.15 * SR)] * np.hanning(min(len(hit), int(0.15 * SR)))
-    spectrum = np.abs(np.fft.rfft(body, 1 << 16))
-    freqs = np.fft.rfftfreq(1 << 16, 1 / SR)
-    band = (freqs > 80) & (freqs < 2000)
-    f0 = float(freqs[band][np.argmax(spectrum[band])])
-    return hit, f0
-
-
-# A recording for the end of the logo sound (--logo-hit), in place of the
-# synthesised bells.
-LOGO_HIT: Path | None = None
-
-
 def logo() -> np.ndarray:
     """Matches the splash: the M is traced over 0-0.85 s, then the gold dot
-    lands with a burst of light (or with the --logo-hit recording)."""
+    lands with a burst of light."""
+    out = np.zeros(int(2.4 * SR))
     trace = 0.85
     t = t_axis(trace)
     swell = (t / trace) ** 1.7
-    if LOGO_HIT is not None:
-        hit_sound, f0 = load_hit(LOGO_HIT)
-        out = np.zeros(int((trace + len(hit_sound) / SR + 0.6) * SR))
-        # The trace glides up an octave to the recording's own pitch, so the
-        # two parts sound like one gesture.
-        place(out, sweep_noise(trace, 600, 4500, q=1.5) * swell, 0.0, 0.34)
-        place(out, osc(glide(f0, 2 * f0, trace, trace), trace) * swell ** 1.4,
-              0.0, 0.09)
-        out = reverb(out, 0.6, 0.2)[: len(out)]
-        # The recording swells for a moment before its loudest point: start
-        # it early enough that this point lands 50 ms after the dot does.
-        win = int(0.005 * SR)
-        env = np.convolve(np.abs(hit_sound), np.ones(win) / win, "same")
-        loudest = int(np.argmax(env)) / SR
-        at = max(trace - 0.15, trace + 0.05 - loudest)
-        place(out, hit_sound / np.max(np.abs(hit_sound)), at, 1.0)
-        return finish(out, -19)
-    out = np.zeros(int(2.4 * SR))
     place(out, sweep_noise(trace, 600, 4500, q=1.5) * swell, 0.0, 0.34)
     place(out, osc(glide(A4, A5, trace, trace), trace) * swell ** 1.4, 0.0, 0.09)
     hit = trace
@@ -441,15 +372,9 @@ def ffmpeg() -> str:
 
 
 def main() -> None:
-    global LOGO_HIT
     OUT.mkdir(parents=True, exist_ok=True)
     exe = ffmpeg()
-    args = sys.argv[1:]
-    if "--logo-hit" in args:
-        i = args.index("--logo-hit")
-        LOGO_HIT = Path(args[i + 1])
-        del args[i:i + 2]
-    only = set(args)
+    only = set(sys.argv[1:])
     with tempfile.TemporaryDirectory() as tmp:
         for name, make in SOUNDS.items():
             if only and name not in only:

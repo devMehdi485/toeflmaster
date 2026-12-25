@@ -240,7 +240,7 @@ class AnimatedLogo extends StatefulWidget {
   static const duration = Duration(milliseconds: 1600);
 
   /// When the dot lands, as a share of [duration] (0.85 s): the logo sound
-  /// (assets/sounds/logo.ogg) hits its loudest point 50 ms later.
+  /// (assets/sounds/logo.ogg) blooms at the same moment.
   static const landing = 0.85 / 1.6;
 
   @override

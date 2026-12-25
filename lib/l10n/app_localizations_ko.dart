@@ -233,6 +233,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get focusReview => '주간 복습';
 
   @override
+  String get homeKicker => 'TOEFL MASTER • AI 코치';
+
+  @override
   String hello(String name) {
     return '안녕하세요, $name님';
   }
@@ -264,7 +267,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dualScore => '이중 예상 점수';
 
   @override
-  String get noScoreYet => '레벨 테스트를 보고 첫 예상 점수를 확인하세요.';
+  String get noScoreYet => '진단 테스트를 보고 첫 예상 점수를 확인하세요.';
+
+  @override
+  String get startFreeTest => '무료 테스트 시작';
+
+  @override
+  String get planTitle => '7일 AI 복습 플랜';
+
+  @override
+  String planDayFocus(int day, String skill) {
+    return '$day일차 • 집중: $skill';
+  }
+
+  @override
+  String get planDone => '플랜을 완료했어요. 최근 결과로 새 플랜을 만들어 보세요.';
+
+  @override
+  String get newPlan => '새 플랜 만들기';
+
+  @override
+  String get noPlan => '진단 테스트를 마치면 플랜이 나타나요.';
+
+  @override
+  String get skillBreakdown => '영역별 결과';
+
+  @override
+  String get viewStats => '진도 보기';
 
   @override
   String get notAssessed => '평가 전';
@@ -273,10 +302,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get markDayDone => '완료로 표시';
 
   @override
+  String get planProgress => '7일 AI 복습 플랜 진행률';
+
+  @override
   String get practiceTitle => '영역별 연습';
 
   @override
-  String get practiceForYou => '추천 연습';
+  String get practiceSubtitle => '현재 레벨에 맞춘 적응형 연습이에요.';
 
   @override
   String get modeGuided => '가이드 연습';
@@ -555,10 +587,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get copied => '복사했어요';
 
   @override
-  String get addToPlan => '내 프로그램에 추가';
+  String get addToPlan => '7일 복습 플랜에 추가';
 
   @override
-  String get addedToPlan => '이제 프로그램이 이 우선순위에 집중해요.';
+  String get addedToPlan => '이제 7일 플랜이 이 우선순위에 집중해요.';
 
   @override
   String get feedbackLanguageNote => '모범 답안은 시험 언어인 영어로 유지돼요.';
@@ -617,13 +649,72 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      '레벨 테스트는 한 번만 보면 돼요. 네 영역을 측정하고, 시험 날까지 이어지는 나만의 프로그램을 만들어 줘요.';
+      '네 영역을 모두 다루는 짧은 진단 테스트로 시작 밴드 점수와 나만의 7일 플랜을 받아 보세요.';
 
   @override
   String get yourName => '이름';
 
   @override
+  String diagnosticKicker(int minutes) {
+    return '$minutes분 단축형';
+  }
+
+  @override
+  String get diagnosticCardTitle => '무료 진단 테스트';
+
+  @override
   String get diagnosticCardBody => '2026년 TOEFL iBT 형식의 리딩, 리스닝, 라이팅, 스피킹.';
+
+  @override
+  String get skipForNow => '나중에 하기';
+
+  @override
+  String get plansTitle => '요금제';
+
+  @override
+  String get planFreeName => 'Free Starter';
+
+  @override
+  String get planFreePrice => '\$0';
+
+  @override
+  String get planFreeFeature1 => '단축형 진단 테스트';
+
+  @override
+  String get planFreeFeature2 => '네 영역 모두 가이드 연습과 실전 시간 연습';
+
+  @override
+  String get planFreeFeature3 => '휴대폰에서 쓰는 오프라인 AI 코치';
+
+  @override
+  String get planPassName => 'Exam Pass';
+
+  @override
+  String get planPassPrice => '\$29 / 월';
+
+  @override
+  String get planPassDuration => '1~3개월';
+
+  @override
+  String get planPassFeature1 => '실전과 같은 시간의 모의고사';
+
+  @override
+  String get planPassFeature2 => '더 많은 문제';
+
+  @override
+  String get planPassFeature3 => '자세한 진도 리포트';
+
+  @override
+  String get mostPopular => '가장 인기';
+
+  @override
+  String get comingSoon => '출시 예정';
+
+  @override
+  String get currentPlan => '현재 요금제';
+
+  @override
+  String get diagnosticTitle => '진단 테스트';
 
   @override
   String partOf(int current, int total) {
@@ -637,10 +728,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get baselineTitle => '나의 시작점';
 
   @override
-  String get diagnosticComplete => '레벨 테스트 완료';
+  String get diagnosticComplete => '진단 테스트 완료';
 
   @override
   String get priorityBlocker => '가장 큰 약점';
+
+  @override
+  String get generatePlan => '7일 AI 플랜 만들기';
+
+  @override
+  String get planGenerated => '7일 플랜이 준비됐어요.';
 
   @override
   String get startingLevels => '적응형 연습의 시작 레벨이 설정됐어요.';
@@ -662,9 +759,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recentSessions => '최근 학습';
-
-  @override
-  String get showMore => '더 보기';
 
   @override
   String get noSessions => '아직 학습 기록이 없어요.';
@@ -743,6 +837,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ruleFallbackHint => '모델을 쓸 수 없을 때 채점 기준으로 답변을 첨삭해요.';
 
   @override
+  String get targetScore => '목표 밴드 점수';
+
+  @override
   String get about => '앱 정보';
 
   @override
@@ -758,13 +855,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get estimateDisclaimer => '점수는 학습용 예상치이며 TOEFL 공식 점수가 아니에요.';
 
   @override
-  String get retakeDiagnostic => '레벨 테스트 다시 보기';
+  String get retakeDiagnostic => '진단 테스트 다시 보기';
 
   @override
   String get resetProgress => '진도 초기화';
 
   @override
-  String get resetConfirm => '모든 학습 기록, 레벨, 프로그램을 삭제할까요?';
+  String get resetConfirm => '모든 학습 기록, 레벨, 복습 플랜을 삭제할까요?';
 
   @override
   String get resetAction => '초기화';
@@ -837,7 +934,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginBenefitSync => '진도가 저장되고 휴대폰끼리 동기화돼요';
 
   @override
-  String get loginBenefitPlan => '시험 날까지 함께하는 나만의 프로그램';
+  String get loginBenefitPlan => '결과에 맞춰 바뀌는 7일 플랜';
 
   @override
   String get loginBenefitAlerts => '새 연습 문제와 강의가 나오면 바로 알려 드려요';
@@ -1243,7 +1340,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get analysisStepAnalyseDevice => '이 휴대폰에서 문법과 구성을 확인하고 있어요';
 
   @override
-  String get analysisStepPlan => '프로그램을 업데이트하고 있어요';
+  String get analysisStepPlan => '7일 플랜을 업데이트하고 있어요';
 
   @override
   String get analysisStepSave => '결과를 저장하고 있어요';
@@ -1419,6 +1516,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get planTaskOnly => '오늘의 연습만';
+
+  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1502,7 +1602,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get badgeDiagnostic => '출발점';
 
   @override
-  String get badgeDiagnosticHint => '레벨 테스트를 완료해 보세요.';
+  String get badgeDiagnosticHint => '진단 테스트를 완료해 보세요.';
 
   @override
   String get badgeAllSkills => '올라운더';
@@ -1627,6 +1727,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get examDate => '시험 날짜';
 
   @override
+  String get examDateHint => '설정 안 됨. 시험 2주 전부터 세션이 집중 모드로 바뀌어요.';
+
+  @override
+  String get examDateClear => '시험 날짜 삭제';
+
+  @override
   String get sessionLengthSetting => '평소 세션 길이';
 
   @override
@@ -1688,206 +1794,4 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get welcomeBackTitle => '다시 오신 걸 환영해요';
-
-  @override
-  String get diagnosticResumeBody =>
-      '레벨 테스트가 일시 정지되었어요. 답안은 저장되어 있으니 멈춘 곳부터 이어서 하세요.';
-
-  @override
-  String diagnosticProgress(int done, int total) {
-    return '완료한 연습: $done / $total';
-  }
-
-  @override
-  String get diagnosticResume => '테스트 이어서 하기';
-
-  @override
-  String get levelTestTitle => '레벨 테스트';
-
-  @override
-  String get levelTestStart => '테스트 시작';
-
-  @override
-  String minutesAbout(int minutes) {
-    return '약 $minutes분';
-  }
-
-  @override
-  String get welcomeWhyLevel => '네 가지 영역별 내 실력';
-
-  @override
-  String get welcomeWhyProgram => '시험 날짜에 맞춘 학습 프로그램';
-
-  @override
-  String get welcomeWhyUnique => '나만을 위해 출제되는 테스트: 똑같은 테스트는 없어요';
-
-  @override
-  String get diagnosticPauseTitle => '테스트를 일시 정지할까요?';
-
-  @override
-  String get diagnosticPauseBody => '답안은 저장되어 있어요. 이 연습부터 같은 문제로 다시 시작해요.';
-
-  @override
-  String get diagnosticPauseStay => '계속하기';
-
-  @override
-  String get diagnosticPauseLeave => '일시 정지';
-
-  @override
-  String get buildMyProgram => '내 프로그램 만들기';
-
-  @override
-  String get programFollowsAnalyses =>
-      '라이팅과 스피킹 답안은 아직 분석 중이에요. 결과가 나오는 대로 프로그램에 반영돼요.';
-
-  @override
-  String get goalDateTitle => '시험은 언제인가요?';
-
-  @override
-  String get goalDateBody =>
-      '프로그램이 그날까지 카운트다운해요. 먼저 푸는 방법을 익히고, 마지막 몇 주에는 실전 모의고사를 봐요.';
-
-  @override
-  String get goalDatePick => '날짜 선택';
-
-  @override
-  String goalInMonths(int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: '$months개월 후',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalNoDate => '아직 날짜 없음';
-
-  @override
-  String get goalNoDateHint => '프로그램은 한 주씩 진행돼요. 접수하고 나면 날짜를 추가하세요.';
-
-  @override
-  String get goalTargetTitle => '목표 점수는 얼마인가요?';
-
-  @override
-  String get goalTargetBody => '대학이나 회사에서 요구하는 점수를 확인한 뒤 그 밴드를 고르세요.';
-
-  @override
-  String goalTargetEquivalent(String total, String cefr) {
-    return '약 $total / 120 • CEFR $cefr';
-  }
-
-  @override
-  String goalTargetToday(String band) {
-    return '현재 레벨: $band';
-  }
-
-  @override
-  String get goalTimeTitle => '하루에 얼마나 공부할까요?';
-
-  @override
-  String get goalTimeBody => '매일 꾸준히 할 수 있는 시간을 고르세요. 세션 전에 언제든 바꿀 수 있어요.';
-
-  @override
-  String get programCreate => '프로그램 만들기';
-
-  @override
-  String get programUpdate => '프로그램 업데이트';
-
-  @override
-  String get programBuildingResults => '결과를 살펴보는 중…';
-
-  @override
-  String get programBuildingWeeks => '주차별 계획을 세우는 중…';
-
-  @override
-  String get programBuildingReady => '프로그램이 준비됐어요';
-
-  @override
-  String get programTitle => '내 프로그램';
-
-  @override
-  String get programEdit => '목표 바꾸기';
-
-  @override
-  String get programThisWeek => '이번 주';
-
-  @override
-  String programWeekOf(int week, int total) {
-    return '$week주차 / 총 $total주';
-  }
-
-  @override
-  String programFocus(String skill) {
-    return '이번 주 집중 영역: $skill';
-  }
-
-  @override
-  String get programUpcoming => '다음 일정';
-
-  @override
-  String get programCountdown => '시험까지 남은 날';
-
-  @override
-  String programExamOn(String date) {
-    return '시험일: $date';
-  }
-
-  @override
-  String get programOpenTitle => '한 주씩 진행하는 내 프로그램';
-
-  @override
-  String get programOpenBody => '시험 날짜를 추가하면 그날까지 카운트다운해요.';
-
-  @override
-  String get programTodayBand => '현재';
-
-  @override
-  String get programGoalBand => '목표';
-
-  @override
-  String programPace(String time) {
-    return '하루 $time. 세션마다 그날의 계획을 따라가요.';
-  }
-
-  @override
-  String get programAmbitious =>
-      '남은 시간에 비해 목표가 높아요. 꾸준한 속도를 유지하거나, 가능하다면 시험 날짜를 미뤄 보세요.';
-
-  @override
-  String get programReached =>
-      '이미 목표 레벨에 도달했어요. 프로그램이 이 실력을 유지하고 여유를 더 만들어 줘요.';
-
-  @override
-  String get phaseFoundations => '기초 다지기';
-
-  @override
-  String get phaseStrengthening => '실력 강화';
-
-  @override
-  String get phaseSimulation => '모의고사';
-
-  @override
-  String get phaseFinalStretch => '막판 스퍼트';
-
-  @override
-  String get phaseFoundationsHint => '가장 약한 영역 위주로 짧은 가이드 연습을 하며 푸는 방법을 익혀요.';
-
-  @override
-  String get phaseStrengtheningHint => '더 긴 연습과 시간 제한 섹션을 풀고, 틀린 부분을 복습해요.';
-
-  @override
-  String get phaseSimulationHint => '실전과 같은 조건: 시간 제한 섹션과 매주 한 번의 전체 모의고사.';
-
-  @override
-  String get phaseFinalStretchHint => '가볍고 규칙적인 연습으로 컨디션과 자신감을 지켜요.';
-
-  @override
-  String get homeWeekDone => '이번 주 계획을 다 끝냈어요';
-
-  @override
-  String get myGoal => '내 목표';
 }

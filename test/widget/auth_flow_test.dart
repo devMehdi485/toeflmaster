@@ -102,12 +102,12 @@ void main() {
       String at, {
       bool ready = true,
       bool signedIn = true,
-      OnboardingStage stage = OnboardingStage.done,
+      bool onboarded = true,
     }) => appRedirect(
       location: at,
       ready: ready,
       signedIn: signedIn,
-      stage: stage,
+      onboarded: onboarded,
     );
 
     test('waits on the splash until ready', () {
@@ -122,25 +122,8 @@ void main() {
     });
 
     test('first sign-in goes through the welcome screen', () {
-      const stage = OnboardingStage.diagnostic;
-      expect(go('/login', stage: stage), '/welcome');
-      expect(go('/welcome', stage: stage), isNull);
-      expect(go('/diagnostic', stage: stage), isNull);
-    });
-
-    test('the level test must be finished before anything else', () {
-      const stage = OnboardingStage.diagnostic;
-      for (final at in ['/', '/practice', '/stats', '/goal', '/program']) {
-        expect(go(at, stage: stage), '/welcome', reason: at);
-      }
-    });
-
-    test('after the level test, the goal comes before the app', () {
-      const stage = OnboardingStage.goal;
-      expect(go('/', stage: stage), '/goal');
-      expect(go('/welcome', stage: stage), '/goal');
-      expect(go('/goal', stage: stage), isNull);
-      expect(go('/diagnostic/results', stage: stage), isNull);
+      expect(go('/login', onboarded: false), '/welcome');
+      expect(go('/welcome', onboarded: false), isNull);
     });
 
     test('a signed-in learner never sees the gates again', () {
@@ -148,8 +131,6 @@ void main() {
       expect(go('/splash'), '/');
       expect(go('/welcome'), '/');
       expect(go('/practice'), isNull);
-      expect(go('/program'), isNull);
-      expect(go('/goal'), isNull);
     });
   });
 }

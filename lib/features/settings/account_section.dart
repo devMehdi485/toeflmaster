@@ -5,20 +5,36 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/sync/sync_service.dart';
 import '../../state/account_providers.dart';
 import '../../ui/labels.dart';
-import '../../ui/tab_kit.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 
-/// The signed-in account at the top of Settings: who, and the sync state
-/// with a button to sync now. Signing in is required to reach the app.
-class ProfileCard extends ConsumerWidget {
-  const ProfileCard({super.key});
+/// "Account & sync" in Settings. Signing in is required to reach the app,
+/// so this always shows the signed-in account.
+class AccountSection extends ConsumerWidget {
+  const AccountSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final account = ref.watch(authProvider).account;
-    if (account == null) return const SizedBox.shrink();
+    final auth = ref.watch(authProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(l.accountHeader),
+        const SizedBox(height: Space.sm),
+        if (auth.signedIn) const AppCard(child: _SignedIn()),
+      ],
+    );
+  }
+}
+
+class _SignedIn extends ConsumerWidget {
+  const _SignedIn();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final account = ref.watch(authProvider).account!;
     final sync = ref.watch(syncStatusProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final status = switch (sync.phase) {
@@ -32,107 +48,75 @@ class ProfileCard extends ConsumerWidget {
                 DateFormat.yMMMd(locale).add_Hm().format(sync.lastSyncAt!),
               ),
     };
-    final name = account.displayName.isEmpty
-        ? account.email
-        : account.displayName;
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: context.brand.royalTint,
-                foregroundImage: account.avatarUrl == null
-                    ? null
-                    : NetworkImage(account.avatarUrl!),
-                child: Text(
-                  name.characters.first.toUpperCase(),
-                  style: context.text.titleLarge?.copyWith(
-                    color: context.brand.onRoyalTint,
-                  ),
-                ),
-              ),
-              const SizedBox(width: Space.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(account.displayName, style: context.text.titleLarge),
-                    Text(
-                      account.email,
-                      style: context.text.bodySmall?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: Space.md),
-          Container(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              Space.md,
-              Space.xs,
-              Space.xs,
-              Space.xs,
-            ),
-            decoration: BoxDecoration(
-              color: context.colors.surfaceContainer,
-              borderRadius: BorderRadius.circular(Radii.md),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  switch (sync.phase) {
-                    SyncPhase.offline => Icons.cloud_off_outlined,
-                    SyncPhase.failed => Icons.sync_problem_outlined,
-                    _ => Icons.cloud_done_outlined,
-                  },
-                  size: 20,
-                  color: context.colors.onSurfaceVariant,
-                ),
-                const SizedBox(width: Space.sm),
-                Expanded(child: Text(status, style: context.text.bodySmall)),
-                IconButton(
-                  tooltip: l.syncNow,
-                  onPressed: sync.phase == SyncPhase.syncing
-                      ? null
-                      : ref.read(syncServiceProvider).syncNow,
-                  icon: const Icon(Icons.sync),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Signing out and deleting the account, at the bottom of Settings.
-class AccountGroup extends ConsumerWidget {
-  const AccountGroup({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    if (!ref.watch(authProvider).signedIn) return const SizedBox.shrink();
-    return SettingsGroup(
-      title: l.accountHeader,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SettingsTile(
-          icon: Icons.logout,
-          title: l.signOut,
-          onTap: () => _signOut(context, ref),
+        Row(
+          children: [
+            CircleAvatar(
+              radius: 24,
+              backgroundColor: context.brand.royalTint,
+              foregroundImage: account.avatarUrl == null
+                  ? null
+                  : NetworkImage(account.avatarUrl!),
+              child: Text(
+                (account.displayName.isEmpty
+                        ? account.email
+                        : account.displayName)
+                    .characters
+                    .first
+                    .toUpperCase(),
+                style: TextStyle(color: context.brand.onRoyalTint),
+              ),
+            ),
+            const SizedBox(width: Space.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(account.displayName, style: context.text.titleMedium),
+                  Text(account.email, style: context.text.bodySmall),
+                ],
+              ),
+            ),
+          ],
         ),
-        SettingsTile(
-          icon: Icons.person_remove_outlined,
-          title: l.deleteAccount,
-          danger: true,
-          onTap: () => _delete(context, ref),
+        const Divider(height: Space.xl),
+        Row(
+          children: [
+            Icon(switch (sync.phase) {
+              SyncPhase.offline => Icons.cloud_off_outlined,
+              SyncPhase.failed => Icons.sync_problem_outlined,
+              _ => Icons.cloud_done_outlined,
+            }, color: context.colors.onSurfaceVariant),
+            const SizedBox(width: Space.sm),
+            Expanded(child: Text(status, style: context.text.bodyMedium)),
+          ],
+        ),
+        const SizedBox(height: Space.md),
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+          ),
+          onPressed: sync.phase == SyncPhase.syncing
+              ? null
+              : ref.read(syncServiceProvider).syncNow,
+          icon: const Icon(Icons.sync),
+          label: Text(l.syncNow),
+        ),
+        const SizedBox(height: Space.sm),
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          onPressed: () => _signOut(context, ref),
+          child: Text(l.signOut),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+            foregroundColor: context.colors.error,
+          ),
+          onPressed: () => _delete(context, ref),
+          child: Text(l.deleteAccount),
         ),
       ],
     );

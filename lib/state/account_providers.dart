@@ -9,12 +9,10 @@ import '../data/database.dart';
 import '../data/remote/api_client.dart';
 import '../data/remote/auth_repository.dart';
 import '../data/remote/token_store.dart';
-import '../data/settings_repository.dart';
 import '../data/sync/sync_service.dart';
 import '../router.dart';
 import '../services/analysis/analysis_service.dart';
 import '../services/push_service.dart';
-import 'program_providers.dart';
 import 'progress_providers.dart';
 import 'providers.dart';
 import 'reminder_providers.dart';
@@ -108,9 +106,8 @@ class AuthNotifier extends Notifier<AuthState> {
 
   /// Progress on this phone belongs to one account. When another account
   /// signs in, the previous one's data is cleared first so it never mixes;
-  /// then, unless this phone already went through the first steps, the
-  /// server copy is fetched before entering, so a returning learner skips
-  /// the diagnostic and keeps their goal.
+  /// then, for a new owner, the server copy is fetched before entering, so
+  /// a returning learner skips the welcome screen.
   Future<void> _claimPhone(Account account) async {
     final owner = await _db.getMeta(MetaKeys.accountOwner);
     if (owner == account.id) return;
@@ -118,25 +115,15 @@ class AuthNotifier extends Notifier<AuthState> {
     if (owner != null) {
       await _db.clearAccountData();
       ref.read(analysisServiceProvider.notifier).forget();
-      await ref.read(firstStepsResetProvider)();
+      await settings.update((s) => s.copyWith(onboardingDone: false));
     }
     // Work done before the first sign-in (V1) is uploaded to this account.
     await _db.setMeta(MetaKeys.accountOwner, account.id);
-    final s = ref.read(settingsProvider);
-    final ready =
-        s.onboardingDone &&
-        (s.diagnosticCompleted || await _db.hasDiagnostic());
-    if (!ready) {
+    if (!ref.read(settingsProvider).onboardingDone) {
       state = AuthState(account: account, busy: true, restored: true);
       await ref.read(syncServiceProvider).syncNow();
-      if (await _db.hasDiagnostic()) {
-        await settings.update(
-          (x) => x.copyWith(
-            onboardingDone: true,
-            targetBand: account.targetBand,
-            examDate: account.examDate == null ? null : () => account.examDate,
-          ),
-        );
+      if (await _db.hasProgress()) {
+        await settings.update((s) => s.copyWith(onboardingDone: true));
       }
     }
   }
@@ -151,9 +138,8 @@ class AuthNotifier extends Notifier<AuthState> {
     unawaited(
       _repo
           .updateProfile({
+            'targetBand': settings.targetBand,
             'locale': currentLocale(ref),
-            // The goal is the learner's once they confirmed it.
-            if (settings.onboardingDone) ...goalProfile(settings),
           })
           .catchError((Object _) {}),
     );
@@ -175,7 +161,6 @@ class AuthNotifier extends Notifier<AuthState> {
     await _db.clearAccountData();
     ref.read(analysisServiceProvider.notifier).forget();
     ref.read(rewardsProvider.notifier).reset();
-    await ref.read(firstStepsResetProvider)();
     state = const AuthState(restored: true);
   }
 
@@ -185,7 +170,6 @@ class AuthNotifier extends Notifier<AuthState> {
     await _db.clearAccountData();
     ref.read(analysisServiceProvider.notifier).forget();
     ref.read(rewardsProvider.notifier).reset();
-    await ref.read(firstStepsResetProvider)();
     state = const AuthState(restored: true);
   }
 
@@ -284,8 +268,6 @@ Future<bool> resetProgress(WidgetRef ref) async {
   await db.resetAll();
   await db.deleteMeta(MetaKeys.syncCursor);
   ref.read(analysisServiceProvider.notifier).forget();
-  // A fresh start begins with a new diagnostic.
-  await ref.read(firstStepsResetProvider)();
   return true;
 }
 
@@ -328,10 +310,3 @@ Future<void> startServices(ProviderContainer c) async {
     (_, _) => c.read(pushServiceProvider).registerToken(),
   );
 }
-
-/// The goal as the profile on the server keeps it, so it follows the
-/// learner to another phone.
-Map<String, Object?> goalProfile(AppSettings s) => {
-  'targetBand': s.targetBand,
-  'examDate': s.examDate == null ? null : dateOnly(s.examDate!),
-};

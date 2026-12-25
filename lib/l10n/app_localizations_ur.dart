@@ -243,6 +243,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get focusReview => 'ہفتہ وار دہرائی';
 
   @override
+  String get homeKicker => 'TOEFL MASTER • AI کوچ';
+
+  @override
   String hello(String name) {
     return 'ہیلو، $name';
   }
@@ -277,7 +280,33 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noScoreYet =>
-      'اپنا پہلا اندازاً اسکور حاصل کرنے کے لیے لیول ٹیسٹ دیں۔';
+      'اپنا پہلا اندازاً اسکور حاصل کرنے کے لیے تشخیصی ٹیسٹ دیں۔';
+
+  @override
+  String get startFreeTest => 'مفت ٹیسٹ شروع کریں';
+
+  @override
+  String get planTitle => '7 دن کا AI ریویژن پلان';
+
+  @override
+  String planDayFocus(int day, String skill) {
+    return 'دن $day • توجہ: $skill';
+  }
+
+  @override
+  String get planDone => 'پلان مکمل ہو گیا۔ اپنے نئے نتائج سے نیا پلان بنائیں۔';
+
+  @override
+  String get newPlan => 'نیا پلان بنائیں';
+
+  @override
+  String get noPlan => 'تشخیصی ٹیسٹ کے بعد آپ کا پلان یہاں نظر آئے گا۔';
+
+  @override
+  String get skillBreakdown => 'مہارت کے لحاظ سے';
+
+  @override
+  String get viewStats => 'پیش رفت دیکھیں';
 
   @override
   String get notAssessed => 'ابھی جانچ نہیں ہوئی';
@@ -286,10 +315,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get markDayDone => 'مکمل کے طور پر نشان لگائیں';
 
   @override
+  String get planProgress => '7 دن کے AI ریویژن پلان کی پیش رفت';
+
+  @override
   String get practiceTitle => 'مہارت کی مشق';
 
   @override
-  String get practiceForYou => 'آپ کے لیے تجویز';
+  String get practiceSubtitle => 'آپ کے موجودہ لیول کے مطابق بدلنے والی مشق۔';
 
   @override
   String get modeGuided => 'رہنمائی والی مشق';
@@ -576,10 +608,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get copied => 'کاپی ہو گیا';
 
   @override
-  String get addToPlan => 'میرے پروگرام میں شامل کریں';
+  String get addToPlan => '7 دن کے ریویژن پلان میں شامل کریں';
 
   @override
-  String get addedToPlan => 'اب آپ کا پروگرام انہی ترجیحات پر توجہ دے گا۔';
+  String get addedToPlan => 'اب آپ کا 7 دن کا پلان انہی نکات پر توجہ دے گا۔';
 
   @override
   String get feedbackLanguageNote =>
@@ -643,14 +675,74 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'ایک بار لیول ٹیسٹ دیں: یہ چاروں مہارتوں کو جانچتا ہے اور امتحان کے دن تک آپ کے لیے خاص پروگرام بناتا ہے۔';
+      'چاروں مہارتوں کا ایک مختصر تشخیصی ٹیسٹ آپ کو ابتدائی بینڈ اور آپ کا اپنا 7 دن کا پلان دیتا ہے۔';
 
   @override
   String get yourName => 'آپ کا نام';
 
   @override
+  String diagnosticKicker(int minutes) {
+    return '$minutes منٹ کا مختصر ورژن';
+  }
+
+  @override
+  String get diagnosticCardTitle => 'مفت تشخیصی ٹیسٹ';
+
+  @override
   String get diagnosticCardBody =>
       '2026 کے TOEFL iBT فارمیٹ میں ریڈنگ، لسننگ، رائٹنگ اور اسپیکنگ۔';
+
+  @override
+  String get skipForNow => 'ابھی نہیں';
+
+  @override
+  String get plansTitle => 'سبسکرپشن پلان';
+
+  @override
+  String get planFreeName => 'Free Starter';
+
+  @override
+  String get planFreePrice => '\$0';
+
+  @override
+  String get planFreeFeature1 => 'مختصر تشخیصی ٹیسٹ';
+
+  @override
+  String get planFreeFeature2 =>
+      'چاروں مہارتوں میں رہنمائی والی اور وقت کی پابندی والی مشق';
+
+  @override
+  String get planFreeFeature3 => 'فون پر آف لائن AI کوچ';
+
+  @override
+  String get planPassName => 'Exam Pass';
+
+  @override
+  String get planPassPrice => '\$29 / ماہ';
+
+  @override
+  String get planPassDuration => '1 سے 3 ماہ';
+
+  @override
+  String get planPassFeature1 => 'پوری طوالت کے وقت کی پابندی والے ماک ٹیسٹ';
+
+  @override
+  String get planPassFeature2 => 'زیادہ بڑا سوالیہ بینک';
+
+  @override
+  String get planPassFeature3 => 'تفصیلی پیش رفت رپورٹ';
+
+  @override
+  String get mostPopular => 'سب سے مقبول';
+
+  @override
+  String get comingSoon => 'جلد آ رہا ہے';
+
+  @override
+  String get currentPlan => 'موجودہ پلان';
+
+  @override
+  String get diagnosticTitle => 'تشخیصی ٹیسٹ';
 
   @override
   String partOf(int current, int total) {
@@ -664,10 +756,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get baselineTitle => 'آپ کی ابتدائی سطح';
 
   @override
-  String get diagnosticComplete => 'لیول ٹیسٹ مکمل';
+  String get diagnosticComplete => 'تشخیص مکمل';
 
   @override
   String get priorityBlocker => 'سب سے بڑی کمزوری';
+
+  @override
+  String get generatePlan => 'میرا 7 دن کا AI پلان بنائیں';
+
+  @override
+  String get planGenerated => 'آپ کا 7 دن کا پلان تیار ہے۔';
 
   @override
   String get startingLevels => 'انطباقی مشق کے ابتدائی لیول طے ہو گئے۔';
@@ -689,9 +787,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get recentSessions => 'حالیہ مشقیں';
-
-  @override
-  String get showMore => 'مزید دکھائیں';
 
   @override
   String get noSessions => 'ابھی کوئی مشق نہیں ہوئی۔';
@@ -773,6 +868,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'ماڈل دستیاب نہ ہونے پر جوابات کو معیار کے مطابق جانچتا ہے۔';
 
   @override
+  String get targetScore => 'ہدف بینڈ';
+
+  @override
   String get about => 'ایپ کے بارے میں';
 
   @override
@@ -789,13 +887,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'اسکور مشق کے لیے اندازے ہیں، یہ TOEFL کے سرکاری اسکور نہیں ہیں۔';
 
   @override
-  String get retakeDiagnostic => 'لیول ٹیسٹ دوبارہ دیں';
+  String get retakeDiagnostic => 'تشخیصی ٹیسٹ دوبارہ دیں';
 
   @override
   String get resetProgress => 'پیش رفت ری سیٹ کریں';
 
   @override
-  String get resetConfirm => 'تمام سیشن، لیول اور آپ کا پروگرام حذف کر دیں؟';
+  String get resetConfirm => 'تمام مشقیں، لیول اور ریویژن پلان حذف کر دیں؟';
 
   @override
   String get resetAction => 'ری سیٹ کریں';
@@ -870,7 +968,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'پیش رفت محفوظ ہوتی ہے اور آپ کے فونز کے درمیان سنک ہوتی ہے';
 
   @override
-  String get loginBenefitPlan => 'آپ کے لیے خاص پروگرام، امتحان کے دن تک';
+  String get loginBenefitPlan => 'آپ کے نتائج کے مطابق بدلنے والا 7 دن کا پلان';
 
   @override
   String get loginBenefitAlerts => 'نئی مشقیں اور اسباق آتے ہی اطلاع';
@@ -1310,7 +1408,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'اس فون پر گرامر اور ساخت کی جانچ ہو رہی ہے';
 
   @override
-  String get analysisStepPlan => 'آپ کا پروگرام اپ ڈیٹ ہو رہا ہے';
+  String get analysisStepPlan => 'آپ کا 7 دن کا پلان اپ ڈیٹ ہو رہا ہے';
 
   @override
   String get analysisStepSave => 'آپ کا نتیجہ محفوظ ہو رہا ہے';
@@ -1494,6 +1592,9 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get planTaskOnly => 'صرف آج کی مشق';
+
+  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1578,7 +1679,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get badgeDiagnostic => 'نقطۂ آغاز';
 
   @override
-  String get badgeDiagnosticHint => 'لیول ٹیسٹ مکمل کریں۔';
+  String get badgeDiagnosticHint => 'تشخیصی ٹیسٹ مکمل کریں۔';
 
   @override
   String get badgeAllSkills => 'ہمہ جہت';
@@ -1712,6 +1813,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get examDate => 'امتحان کی تاریخ';
 
   @override
+  String get examDateHint =>
+      'طے نہیں۔ امتحان سے دو ہفتے پہلے سیشن تیز رفتار موڈ میں چلے جاتے ہیں۔';
+
+  @override
+  String get examDateClear => 'امتحان کی تاریخ ہٹائیں';
+
+  @override
   String get sessionLengthSetting => 'سیشن کا معمول کا دورانیہ';
 
   @override
@@ -1776,217 +1884,4 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get welcomeBackTitle => 'دوبارہ خوش آمدید';
-
-  @override
-  String get diagnosticResumeBody =>
-      'آپ کا لیول ٹیسٹ رکا ہوا ہے۔ آپ کے جوابات محفوظ ہیں: وہیں سے جاری رکھیں جہاں چھوڑا تھا۔';
-
-  @override
-  String diagnosticProgress(int done, int total) {
-    return 'مکمل مشقیں: $done / $total';
-  }
-
-  @override
-  String get diagnosticResume => 'ٹیسٹ جاری رکھیں';
-
-  @override
-  String get levelTestTitle => 'لیول ٹیسٹ';
-
-  @override
-  String get levelTestStart => 'ٹیسٹ شروع کریں';
-
-  @override
-  String minutesAbout(int minutes) {
-    return 'تقریباً $minutes منٹ';
-  }
-
-  @override
-  String get welcomeWhyLevel => 'چاروں مہارتوں میں سے ہر ایک میں آپ کا لیول';
-
-  @override
-  String get welcomeWhyProgram => 'آپ کے امتحان کی تاریخ کے گرد بنا پروگرام';
-
-  @override
-  String get welcomeWhyUnique =>
-      'صرف آپ کے لیے چنا گیا ٹیسٹ: کوئی دو ٹیسٹ ایک جیسے نہیں';
-
-  @override
-  String get diagnosticPauseTitle => 'ٹیسٹ روک دیں؟';
-
-  @override
-  String get diagnosticPauseBody =>
-      'آپ کے جوابات محفوظ ہیں۔ ٹیسٹ اسی مشق سے، انہی سوالوں کے ساتھ دوبارہ شروع ہو گا۔';
-
-  @override
-  String get diagnosticPauseStay => 'جاری رکھیں';
-
-  @override
-  String get diagnosticPauseLeave => 'روکیں';
-
-  @override
-  String get buildMyProgram => 'اپنا پروگرام تیار کریں';
-
-  @override
-  String get programFollowsAnalyses =>
-      'آپ کے رائٹنگ اور اسپیکنگ کے جوابات کا ابھی تجزیہ ہو رہا ہے۔ تیار ہوتے ہی آپ کا پروگرام انہیں شامل کر لے گا۔';
-
-  @override
-  String get goalDateTitle => 'آپ کا امتحان کب ہے؟';
-
-  @override
-  String get goalDateBody =>
-      'آپ کا پروگرام اس دن تک الٹی گنتی کرتا ہے: پہلے طریقہ، پھر آخری ہفتوں میں مکمل ماک ٹیسٹ۔';
-
-  @override
-  String get goalDatePick => 'تاریخ منتخب کریں';
-
-  @override
-  String goalInMonths(int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: '$months مہینوں میں',
-      one: '1 مہینے میں',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalNoDate => 'ابھی کوئی تاریخ نہیں';
-
-  @override
-  String get goalNoDateHint =>
-      'آپ کا پروگرام ہفتہ بہ ہفتہ چلتا ہے۔ رجسٹریشن کے بعد تاریخ شامل کریں۔';
-
-  @override
-  String get goalTargetTitle => 'آپ کا ہدف کون سا اسکور ہے؟';
-
-  @override
-  String get goalTargetBody =>
-      'دیکھیں کہ آپ کی یونیورسٹی یا ادارہ کتنا اسکور مانگتا ہے، پھر وہی بینڈ منتخب کریں۔';
-
-  @override
-  String goalTargetEquivalent(String total, String cefr) {
-    return 'تقریباً $total / 120 • CEFR $cefr';
-  }
-
-  @override
-  String goalTargetToday(String band) {
-    return 'آج آپ کا لیول: $band';
-  }
-
-  @override
-  String get goalTimeTitle => 'روزانہ کتنا وقت؟';
-
-  @override
-  String get goalTimeBody =>
-      'اتنا وقت منتخب کریں جو ہر روز نبھایا جا سکے۔ ہر سیشن سے پہلے اسے بدلا بھی جا سکتا ہے۔';
-
-  @override
-  String get programCreate => 'میرا پروگرام بنائیں';
-
-  @override
-  String get programUpdate => 'میرا پروگرام اپ ڈیٹ کریں';
-
-  @override
-  String get programBuildingResults => 'آپ کے نتائج دیکھے جا رہے ہیں…';
-
-  @override
-  String get programBuildingWeeks => 'آپ کے ہفتوں کی منصوبہ بندی ہو رہی ہے…';
-
-  @override
-  String get programBuildingReady => 'آپ کا پروگرام تیار ہے';
-
-  @override
-  String get programTitle => 'میرا پروگرام';
-
-  @override
-  String get programEdit => 'اپنا ہدف بدلیں';
-
-  @override
-  String get programThisWeek => 'اس ہفتے';
-
-  @override
-  String programWeekOf(int week, int total) {
-    return 'ہفتہ $week / $total';
-  }
-
-  @override
-  String programFocus(String skill) {
-    return 'اس ہفتے کی توجہ: $skill';
-  }
-
-  @override
-  String get programUpcoming => 'اگلے ہفتے';
-
-  @override
-  String get programCountdown => 'امتحان میں باقی دن';
-
-  @override
-  String programExamOn(String date) {
-    return 'امتحان کی تاریخ: $date';
-  }
-
-  @override
-  String get programOpenTitle => 'آپ کا پروگرام، ہفتہ بہ ہفتہ';
-
-  @override
-  String get programOpenBody =>
-      'امتحان کی تاریخ شامل کریں، پروگرام اس دن تک الٹی گنتی کرے گا۔';
-
-  @override
-  String get programTodayBand => 'آج';
-
-  @override
-  String get programGoalBand => 'ہدف';
-
-  @override
-  String programPace(String time) {
-    return 'روزانہ $time۔ ہر سیشن اس دن کے پلان کے مطابق ہوتا ہے۔';
-  }
-
-  @override
-  String get programAmbitious =>
-      'باقی وقت کے لحاظ سے آپ کا ہدف بلند ہے۔ باقاعدہ رفتار رکھیں، یا ممکن ہو تو امتحان کی تاریخ آگے کر لیں۔';
-
-  @override
-  String get programReached =>
-      'آپ کا لیول پہلے ہی ہدف تک پہنچ چکا ہے۔ پروگرام اسے برقرار رکھتا ہے اور حفاظتی گنجائش بناتا ہے۔';
-
-  @override
-  String get phaseFoundations => 'بنیادیں';
-
-  @override
-  String get phaseStrengthening => 'مضبوطی';
-
-  @override
-  String get phaseSimulation => 'ماک ٹیسٹ';
-
-  @override
-  String get phaseFinalStretch => 'آخری مرحلہ';
-
-  @override
-  String get phaseFoundationsHint =>
-      'سب سے کمزور مہارتوں پر مختصر رہنمائی والی مشقیں، تاکہ طریقہ سیکھا جا سکے۔';
-
-  @override
-  String get phaseStrengtheningHint =>
-      'لمبی مشقیں اور وقت کی پابندی والے سیکشن، ساتھ میں غلطیوں کا جائزہ۔';
-
-  @override
-  String get phaseSimulationHint =>
-      'امتحان جیسے حالات: وقت کی پابندی والے سیکشن اور ہر ہفتے ایک مکمل ماک ٹیسٹ۔';
-
-  @override
-  String get phaseFinalStretchHint =>
-      'ہلکی اور باقاعدہ مشق، تاکہ امتحان کے دن سکون اور اعتماد ساتھ ہو۔';
-
-  @override
-  String get homeWeekDone => 'اس ہفتے کا پلان مکمل ہو گیا';
-
-  @override
-  String get myGoal => 'میرا ہدف';
 }

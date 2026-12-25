@@ -244,6 +244,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get focusReview => 'Ôn tập hằng tuần';
 
   @override
+  String get homeKicker => 'TOEFL MASTER • Gia sư AI';
+
+  @override
   String hello(String name) {
     return 'Xin chào, $name';
   }
@@ -275,7 +278,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dualScore => 'Điểm kép ước tính';
 
   @override
-  String get noScoreYet => 'Làm bài kiểm tra trình độ để có ước tính đầu tiên.';
+  String get noScoreYet => 'Làm bài kiểm tra đầu vào để có ước tính đầu tiên.';
+
+  @override
+  String get startFreeTest => 'Làm bài kiểm tra miễn phí';
+
+  @override
+  String get planTitle => 'Kế hoạch ôn tập AI 7 ngày';
+
+  @override
+  String planDayFocus(int day, String skill) {
+    return 'Ngày $day • Trọng tâm $skill';
+  }
+
+  @override
+  String get planDone =>
+      'Đã hoàn thành kế hoạch. Hãy tạo kế hoạch mới từ kết quả gần nhất.';
+
+  @override
+  String get newPlan => 'Tạo kế hoạch mới';
+
+  @override
+  String get noPlan =>
+      'Kế hoạch của bạn sẽ xuất hiện sau bài kiểm tra đầu vào.';
+
+  @override
+  String get skillBreakdown => 'Chi tiết theo kỹ năng';
+
+  @override
+  String get viewStats => 'Xem tiến độ';
 
   @override
   String get notAssessed => 'Chưa đánh giá';
@@ -284,10 +315,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get markDayDone => 'Đánh dấu đã xong';
 
   @override
+  String get planProgress => 'Tiến độ kế hoạch ôn tập AI 7 ngày';
+
+  @override
   String get practiceTitle => 'Luyện kỹ năng';
 
   @override
-  String get practiceForYou => 'Gợi ý cho bạn';
+  String get practiceSubtitle =>
+      'Bài tập thích ứng theo trình độ hiện tại của bạn.';
 
   @override
   String get modeGuided => 'Luyện có hướng dẫn';
@@ -573,11 +608,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get copied => 'Đã sao chép';
 
   @override
-  String get addToPlan => 'Thêm vào lộ trình của tôi';
+  String get addToPlan => 'Thêm vào kế hoạch 7 ngày';
 
   @override
   String get addedToPlan =>
-      'Lộ trình của bạn giờ tập trung vào các ưu tiên này.';
+      'Kế hoạch 7 ngày của bạn giờ tập trung vào các ưu tiên này.';
 
   @override
   String get feedbackLanguageNote =>
@@ -641,14 +676,74 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Chỉ cần làm bài kiểm tra trình độ một lần: bài này đo cả bốn kỹ năng và tạo lộ trình dành riêng cho bạn, đến tận ngày thi.';
+      'Bài kiểm tra đầu vào rút gọn với cả bốn kỹ năng cho biết band khởi điểm và tạo kế hoạch 7 ngày dành riêng cho bạn.';
 
   @override
   String get yourName => 'Tên của bạn';
 
   @override
+  String diagnosticKicker(int minutes) {
+    return '$minutes PHÚT RÚT GỌN';
+  }
+
+  @override
+  String get diagnosticCardTitle => 'Bài kiểm tra đầu vào miễn phí';
+
+  @override
   String get diagnosticCardBody =>
       'Reading, Listening, Writing và Speaking theo định dạng TOEFL iBT 2026.';
+
+  @override
+  String get skipForNow => 'Để sau';
+
+  @override
+  String get plansTitle => 'Gói';
+
+  @override
+  String get planFreeName => 'Free Starter';
+
+  @override
+  String get planFreePrice => '0 \$';
+
+  @override
+  String get planFreeFeature1 => 'Bài kiểm tra đầu vào rút gọn';
+
+  @override
+  String get planFreeFeature2 =>
+      'Luyện có hướng dẫn và tính giờ cho cả bốn kỹ năng';
+
+  @override
+  String get planFreeFeature3 => 'Gia sư AI ngoại tuyến trên điện thoại';
+
+  @override
+  String get planPassName => 'Exam Pass';
+
+  @override
+  String get planPassPrice => '29 \$ / tháng';
+
+  @override
+  String get planPassDuration => '1 đến 3 tháng';
+
+  @override
+  String get planPassFeature1 => 'Đề thi thử đầy đủ có tính giờ';
+
+  @override
+  String get planPassFeature2 => 'Ngân hàng câu hỏi lớn hơn';
+
+  @override
+  String get planPassFeature3 => 'Báo cáo tiến độ chi tiết';
+
+  @override
+  String get mostPopular => 'Phổ biến nhất';
+
+  @override
+  String get comingSoon => 'Sắp ra mắt';
+
+  @override
+  String get currentPlan => 'Gói hiện tại';
+
+  @override
+  String get diagnosticTitle => 'Kiểm tra đầu vào';
 
   @override
   String partOf(int current, int total) {
@@ -662,10 +757,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get baselineTitle => 'Điểm khởi đầu của bạn';
 
   @override
-  String get diagnosticComplete => 'Đã hoàn thành bài kiểm tra trình độ';
+  String get diagnosticComplete => 'Đã hoàn thành bài kiểm tra';
 
   @override
   String get priorityBlocker => 'Điểm yếu cần ưu tiên';
+
+  @override
+  String get generatePlan => 'Tạo kế hoạch AI 7 ngày của tôi';
+
+  @override
+  String get planGenerated => 'Kế hoạch 7 ngày của bạn đã sẵn sàng.';
 
   @override
   String get startingLevels =>
@@ -688,9 +789,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get recentSessions => 'Buổi học gần đây';
-
-  @override
-  String get showMore => 'Xem thêm';
 
   @override
   String get noSessions => 'Chưa có buổi học nào.';
@@ -772,6 +870,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chấm câu trả lời bằng thang chấm khi mô hình không khả dụng.';
 
   @override
+  String get targetScore => 'Band mục tiêu';
+
+  @override
   String get about => 'Giới thiệu';
 
   @override
@@ -788,13 +889,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Điểm số là ước tính để tham khảo trong học tập, không phải điểm TOEFL chính thức.';
 
   @override
-  String get retakeDiagnostic => 'Làm lại bài kiểm tra trình độ';
+  String get retakeDiagnostic => 'Làm lại bài kiểm tra đầu vào';
 
   @override
   String get resetProgress => 'Đặt lại tiến độ';
 
   @override
-  String get resetConfirm => 'Xóa tất cả buổi học, cấp độ và lộ trình của bạn?';
+  String get resetConfirm => 'Xóa tất cả buổi học, cấp độ và kế hoạch ôn tập?';
 
   @override
   String get resetAction => 'Đặt lại';
@@ -870,7 +971,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get loginBenefitPlan =>
-      'Lộ trình dành riêng cho bạn, đến tận ngày thi';
+      'Kế hoạch 7 ngày điều chỉnh theo kết quả của bạn';
 
   @override
   String get loginBenefitAlerts =>
@@ -1301,7 +1402,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đang kiểm tra ngữ pháp và cấu trúc trên điện thoại này';
 
   @override
-  String get analysisStepPlan => 'Đang cập nhật lộ trình của bạn';
+  String get analysisStepPlan => 'Đang cập nhật kế hoạch 7 ngày của bạn';
 
   @override
   String get analysisStepSave => 'Đang lưu kết quả của bạn';
@@ -1484,6 +1585,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get planTaskOnly => 'Chỉ bài của hôm nay';
+
+  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1568,7 +1672,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get badgeDiagnostic => 'Điểm xuất phát';
 
   @override
-  String get badgeDiagnosticHint => 'Hoàn thành bài kiểm tra trình độ.';
+  String get badgeDiagnosticHint => 'Hoàn thành bài kiểm tra đầu vào.';
 
   @override
   String get badgeAllSkills => 'Toàn diện';
@@ -1697,6 +1801,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get examDate => 'Ngày thi';
 
   @override
+  String get examDateHint =>
+      'Chưa đặt. Trong hai tuần trước kỳ thi, các buổi học chuyển sang chế độ tăng tốc.';
+
+  @override
+  String get examDateClear => 'Xóa ngày thi';
+
+  @override
   String get sessionLengthSetting => 'Thời lượng buổi học thường dùng';
 
   @override
@@ -1760,218 +1871,4 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get welcomeBackTitle => 'Chào mừng bạn trở lại';
-
-  @override
-  String get diagnosticResumeBody =>
-      'Bài kiểm tra trình độ của bạn đang tạm dừng. Câu trả lời đã được lưu: hãy tiếp tục từ chỗ bạn dừng lại.';
-
-  @override
-  String diagnosticProgress(int done, int total) {
-    return 'Bài đã làm: $done / $total';
-  }
-
-  @override
-  String get diagnosticResume => 'Tiếp tục bài kiểm tra';
-
-  @override
-  String get levelTestTitle => 'Kiểm tra trình độ';
-
-  @override
-  String get levelTestStart => 'Bắt đầu kiểm tra';
-
-  @override
-  String minutesAbout(int minutes) {
-    return 'Khoảng $minutes phút';
-  }
-
-  @override
-  String get welcomeWhyLevel =>
-      'Trình độ của bạn ở từng kỹ năng trong bốn kỹ năng';
-
-  @override
-  String get welcomeWhyProgram =>
-      'Lộ trình được xây dựng quanh ngày thi của bạn';
-
-  @override
-  String get welcomeWhyUnique =>
-      'Bài kiểm tra được chọn riêng cho bạn: không bài nào giống bài nào';
-
-  @override
-  String get diagnosticPauseTitle => 'Tạm dừng bài kiểm tra?';
-
-  @override
-  String get diagnosticPauseBody =>
-      'Câu trả lời của bạn đã được lưu. Bạn sẽ tiếp tục từ bài này, với đúng những câu hỏi này.';
-
-  @override
-  String get diagnosticPauseStay => 'Làm tiếp';
-
-  @override
-  String get diagnosticPauseLeave => 'Tạm dừng';
-
-  @override
-  String get buildMyProgram => 'Xây dựng lộ trình của tôi';
-
-  @override
-  String get programFollowsAnalyses =>
-      'Câu trả lời Writing và Speaking của bạn vẫn đang được phân tích. Lộ trình sẽ tính đến chúng ngay khi có kết quả.';
-
-  @override
-  String get goalDateTitle => 'Khi nào bạn thi?';
-
-  @override
-  String get goalDateBody =>
-      'Lộ trình đếm ngược đến ngày đó: trước tiên là phương pháp, những tuần cuối là các bài thi thử đầy đủ.';
-
-  @override
-  String get goalDatePick => 'Chọn ngày';
-
-  @override
-  String goalInMonths(int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: 'Sau $months tháng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalNoDate => 'Chưa có ngày thi';
-
-  @override
-  String get goalNoDateHint =>
-      'Lộ trình của bạn đi từng tuần một. Hãy thêm ngày thi khi bạn đã đăng ký.';
-
-  @override
-  String get goalTargetTitle => 'Bạn nhắm đến điểm bao nhiêu?';
-
-  @override
-  String get goalTargetBody =>
-      'Hãy xem trường đại học hoặc nơi làm việc yêu cầu bao nhiêu điểm, rồi chọn band đó.';
-
-  @override
-  String goalTargetEquivalent(String total, String cefr) {
-    return 'Khoảng $total / 120 • CEFR $cefr';
-  }
-
-  @override
-  String goalTargetToday(String band) {
-    return 'Trình độ hiện tại: $band';
-  }
-
-  @override
-  String get goalTimeTitle => 'Mỗi ngày bao nhiêu thời gian?';
-
-  @override
-  String get goalTimeBody =>
-      'Hãy chọn mức bạn duy trì được mỗi ngày. Bạn vẫn có thể đổi trước mỗi buổi học.';
-
-  @override
-  String get programCreate => 'Tạo lộ trình của tôi';
-
-  @override
-  String get programUpdate => 'Cập nhật lộ trình';
-
-  @override
-  String get programBuildingResults => 'Đang đọc kết quả của bạn…';
-
-  @override
-  String get programBuildingWeeks => 'Đang sắp xếp các tuần học…';
-
-  @override
-  String get programBuildingReady => 'Lộ trình của bạn đã sẵn sàng';
-
-  @override
-  String get programTitle => 'Lộ trình của tôi';
-
-  @override
-  String get programEdit => 'Đổi mục tiêu';
-
-  @override
-  String get programThisWeek => 'Tuần này';
-
-  @override
-  String programWeekOf(int week, int total) {
-    return 'Tuần $week/$total';
-  }
-
-  @override
-  String programFocus(String skill) {
-    return 'Trọng tâm tuần này: $skill';
-  }
-
-  @override
-  String get programUpcoming => 'Sắp tới';
-
-  @override
-  String get programCountdown => 'Số ngày đến kỳ thi';
-
-  @override
-  String programExamOn(String date) {
-    return 'Ngày thi: $date';
-  }
-
-  @override
-  String get programOpenTitle => 'Lộ trình của bạn, từng tuần một';
-
-  @override
-  String get programOpenBody =>
-      'Thêm ngày thi để lộ trình đếm ngược đến ngày đó.';
-
-  @override
-  String get programTodayBand => 'Hiện tại';
-
-  @override
-  String get programGoalBand => 'Mục tiêu';
-
-  @override
-  String programPace(String time) {
-    return '$time mỗi ngày. Mỗi buổi học theo kế hoạch của ngày hôm đó.';
-  }
-
-  @override
-  String get programAmbitious =>
-      'Mục tiêu của bạn khá cao so với thời gian còn lại. Hãy giữ nhịp học đều đặn, hoặc dời ngày thi nếu có thể.';
-
-  @override
-  String get programReached =>
-      'Bạn đã đạt trình độ mục tiêu. Lộ trình giúp bạn giữ vững và tạo thêm khoảng an toàn.';
-
-  @override
-  String get phaseFoundations => 'Nền tảng';
-
-  @override
-  String get phaseStrengthening => 'Củng cố';
-
-  @override
-  String get phaseSimulation => 'Thi thử';
-
-  @override
-  String get phaseFinalStretch => 'Nước rút';
-
-  @override
-  String get phaseFoundationsHint =>
-      'Bài tập ngắn có hướng dẫn cho các kỹ năng yếu nhất, để nắm phương pháp.';
-
-  @override
-  String get phaseStrengtheningHint =>
-      'Bài tập dài hơn và các phần thi tính giờ, kèm ôn lại lỗi sai.';
-
-  @override
-  String get phaseSimulationHint =>
-      'Điều kiện như thi thật: các phần thi tính giờ và một bài thi thử đầy đủ mỗi tuần.';
-
-  @override
-  String get phaseFinalStretchHint =>
-      'Luyện tập nhẹ nhàng, đều đặn để bước vào phòng thi thoải mái và tự tin.';
-
-  @override
-  String get homeWeekDone => 'Đã hoàn thành kế hoạch tuần này';
-
-  @override
-  String get myGoal => 'Mục tiêu của tôi';
 }

@@ -70,19 +70,16 @@ const appLanguages = [
   AppLanguage('it', 'Italiano', 'Italian', brandFonts: true),
 ];
 
-/// Languages a native speaker has reviewed (docs/i18n/REVIEW.md). The
-/// others passed every automatic check and are offered too.
+/// Languages a native speaker has reviewed (docs/i18n/REVIEW.md). Only
+/// these are offered, unless the app is built for reviewers with
+/// `--dart-define=SHOW_UNREVIEWED_LANGUAGES=true`.
 const reviewedLanguages = {'en', 'fr'};
 
-/// Languages taken out of the picker, for instance while a faulty
-/// translation is fixed. A learner who had chosen one gets the phone's
-/// language instead.
-const hiddenLanguages = <String>{};
+const _showUnreviewed = bool.fromEnvironment('SHOW_UNREVIEWED_LANGUAGES');
 
-/// The languages the picker offers: all of them but [hidden].
-List<AppLanguage> visibleLanguages({Set<String> hidden = hiddenLanguages}) => [
+List<AppLanguage> visibleLanguages({bool showUnreviewed = _showUnreviewed}) => [
   for (final l in appLanguages)
-    if (!hidden.contains(l.code)) l,
+    if (showUnreviewed || reviewedLanguages.contains(l.code)) l,
 ];
 
 AppLanguage? languageByCode(String? code) {

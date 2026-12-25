@@ -71,14 +71,11 @@ Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
   final l = context.l10n;
   final saved = ref.read(settingsProvider).languageCode;
   final languages = visibleLanguages();
-  // The sheet opens above the tab bar; it closes itself once a language
-  // is chosen.
-  late BuildContext sheetContext;
   void choose(String? code) {
     ref
         .read(settingsProvider.notifier)
         .update((s) => s.copyWith(languageCode: () => code));
-    Navigator.pop(sheetContext);
+    Navigator.pop(context);
   }
 
   Widget tile({
@@ -100,55 +97,51 @@ Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
 
   return showModalBottomSheet<void>(
     context: context,
-    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (sheet) {
-      sheetContext = sheet;
-      return SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(sheet).height * 0.8,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Space.xl,
-                  0,
-                  Space.xl,
-                  Space.sm,
-                ),
-                child: Text(l.language, style: sheet.text.titleLarge),
-              ),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    tile(
-                      title: l.languageSystem,
-                      selected: saved == null,
-                      onTap: () => choose(null),
-                    ),
-                    const Divider(height: 1),
-                    for (final lang in languages)
-                      tile(
-                        title: lang.nativeName,
-                        selected: saved == lang.code,
-                        direction: lang.rtl
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
-                        onTap: () => choose(lang.code),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+    builder: (sheet) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(sheet).height * 0.8,
         ),
-      );
-    },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.xl,
+                0,
+                Space.xl,
+                Space.sm,
+              ),
+              child: Text(l.language, style: sheet.text.titleLarge),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  tile(
+                    title: l.languageSystem,
+                    selected: saved == null,
+                    onTap: () => choose(null),
+                  ),
+                  const Divider(height: 1),
+                  for (final lang in languages)
+                    tile(
+                      title: lang.nativeName,
+                      selected: saved == lang.code,
+                      direction: lang.rtl
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      onTap: () => choose(lang.code),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }

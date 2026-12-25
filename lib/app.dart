@@ -5,7 +5,6 @@ import 'features/rewards/rewards_host.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/languages.dart';
 import 'router.dart';
-import 'state/program_providers.dart';
 import 'state/providers.dart';
 import 'ui/analysis_banner.dart';
 import 'ui/in_app_banner.dart';
@@ -18,8 +17,6 @@ class ToeflMasterApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final code = ref.watch(settingsProvider.select((s) => s.languageCode));
-    // Starts each new program week with a fresh plan.
-    ref.watch(programWeekKeeperProvider);
     final visible = visibleLanguages();
     final chosen = languageByCode(code);
     return MaterialApp.router(

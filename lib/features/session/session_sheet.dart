@@ -33,7 +33,6 @@ String durationLabel(AppLocalizations l, int minutes) =>
 Future<void> showSessionSheet(BuildContext context, WidgetRef ref) async {
   final minutes = await showModalBottomSheet<int>(
     context: context,
-    useRootNavigator: true,
     showDragHandle: true,
     isScrollControlled: true,
     builder: (_) => const _SessionSheet(),

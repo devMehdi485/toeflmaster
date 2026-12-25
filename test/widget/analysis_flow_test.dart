@@ -43,7 +43,6 @@ Future<ProviderContainer> _pump(WidgetTester tester) async {
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'onboardingDone': true,
-    'diagnosticCompleted': true,
     'userName': 'Sam',
   });
   final p = await SharedPreferences.getInstance();
@@ -132,7 +131,7 @@ void main() {
     expect(find.text('Preparing your answer'), findsOneWidget);
     expect(find.text('Sending your answer'), findsOneWidget);
     expect(find.text('Checking grammar and structure'), findsOneWidget);
-    expect(find.text('Updating your program'), findsOneWidget);
+    expect(find.text('Updating your 7-day plan'), findsOneWidget);
     expect(find.text('2 answers ahead of yours.'), findsOneWidget);
     expect(find.text('40%'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);

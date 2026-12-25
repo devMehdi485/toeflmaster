@@ -10,6 +10,7 @@ import '../data/settings_repository.dart';
 import '../domain/adaptive_engine.dart';
 import '../domain/models.dart';
 import '../domain/progress_stats.dart';
+import '../domain/revision_plan.dart';
 import '../domain/score_mapper.dart';
 import '../l10n/languages.dart';
 import '../services/coach_service.dart';
@@ -261,6 +262,16 @@ class SessionRecorder {
       overallBand: overall,
       score120: ScoreMapper.totalEquivalent(overall),
       blockers: blockers,
+    );
+    onChanged?.call();
+  }
+
+  Future<void> regeneratePlan(
+    Map<Skill, double> bands,
+    List<Blocker> blockers,
+  ) async {
+    await _db.replacePlan(
+      const RevisionPlanner().build(bands: bands, blockers: blockers),
     );
     onChanged?.call();
   }

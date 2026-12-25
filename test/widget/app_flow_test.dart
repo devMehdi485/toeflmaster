@@ -40,11 +40,7 @@ class SplashDone extends AppGateNotifier {
 
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
-  Map<String, Object> prefs = const {
-    'onboardingDone': true,
-    'diagnosticCompleted': true,
-    'userName': 'Sam',
-  },
+  Map<String, Object> prefs = const {'onboardingDone': true, 'userName': 'Sam'},
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
@@ -89,14 +85,6 @@ Future<void> settle(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-/// Like [settle], until [finder] shows: the content bank loads from the
-/// assets in real time, slower on a busy machine.
-Future<void> settleUntil(WidgetTester tester, Finder finder) async {
-  for (var i = 0; i < 20 && finder.evaluate().isEmpty; i++) {
-    await settle(tester);
-  }
-}
-
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
@@ -108,39 +96,21 @@ void main() {
   });
   tearDown(() async => db.close());
 
-  testWidgets('first launch: the level test must be taken; leaving pauses it', (
+  testWidgets('first launch shows the welcome screen, then the dashboard', (
     tester,
   ) async {
     await pumpApp(tester, prefs: const {});
     expect(find.text('Find your TOEFL level'), findsOneWidget);
-    expect(find.text('Level Test'), findsOneWidget);
-    expect(find.text('Skip for now'), findsNothing);
+    expect(find.text('Free Diagnostic Test'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Lina');
-    await tester.ensureVisible(find.text('Start the Test'));
-    await tester.tap(find.text('Start the Test'));
-    await settleUntil(tester, find.textContaining('Level Test • Part 1 of'));
-    expect(find.textContaining('Level Test • Part 1 of'), findsOneWidget);
-
-    // Leaving keeps the test: the welcome screen offers to pick it up.
-    await tester.tap(find.byTooltip('Close'));
+    await tester.ensureVisible(find.text('Skip for now'));
+    await tester.tap(find.text('Skip for now'));
     await settle(tester);
-    expect(find.text('Pause the test?'), findsOneWidget);
-    await tester.tap(find.text('Pause'));
-    await settle(tester);
-    expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Exercises done: 0 / 8'), findsOneWidget);
-
-    // Nothing else opens before the test is finished.
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(ToeflMasterApp)),
+    expect(find.text('Hello, Lina'), findsOneWidget);
+    expect(
+      find.text('Take the diagnostic to get your first estimate.'),
+      findsOneWidget,
     );
-    container.read(routerProvider).go('/practice');
-    await settle(tester);
-    expect(find.text('Welcome back'), findsOneWidget);
-
-    await tester.tap(find.text('Resume the Test'));
-    await settleUntil(tester, find.textContaining('Level Test • Part 1 of'));
-    expect(find.textContaining('Level Test • Part 1 of'), findsOneWidget);
   });
 
   testWidgets('the interface follows the chosen language', (tester) async {
@@ -148,7 +118,6 @@ void main() {
       tester,
       prefs: const {
         'onboardingDone': true,
-        'diagnosticCompleted': true,
         'userName': 'Sam',
         'languageCode': 'fr',
       },
@@ -179,9 +148,6 @@ void main() {
   ) async {
     await pumpApp(tester);
     await tester.tap(find.text('Practice'));
-    await settle(tester);
-    // A skill opens a sheet with its exercises.
-    await tester.tap(find.byKey(const ValueKey('skill-reading')));
     await settle(tester);
     await tester.tap(find.text('Read in Daily Life'));
     await settle(tester);
@@ -315,24 +281,21 @@ void main() {
 
     await tester.tap(find.text('Settings'));
     await settle(tester);
+    // What is sent to the server comes first, then the offline pack.
+    expect(find.text('Pedagogical Analysis Engine'), findsOneWidget);
+    expect(find.textContaining('Your voice is never sent'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Offline Analysis Pack'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Offline Analysis Pack'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.textContaining('registered trademarks of ETS'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('registered trademarks of ETS'), findsOneWidget);
-    // The offline pack has its own page, which says first what is sent to
-    // the server.
-    await tester.scrollUntilVisible(
-      find.text('Offline Analysis Pack'),
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Offline Analysis Pack'));
-    await settle(tester);
-    expect(find.text('Pedagogical Analysis Engine'), findsOneWidget);
-    expect(find.textContaining('Your voice is never sent'), findsOneWidget);
-    expect(find.text('Pack version'), findsOneWidget);
   });
 
   testWidgets('the daily session follows the time chosen', (tester) async {

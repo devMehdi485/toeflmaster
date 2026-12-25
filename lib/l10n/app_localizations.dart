@@ -551,6 +551,12 @@ abstract class AppLocalizations {
   /// **'Weekly review'**
   String get focusReview;
 
+  /// Small line above the greeting on the home screen. Keep 'TOEFL MASTER'.
+  ///
+  /// In en, this message translates to:
+  /// **'TOEFL MASTER • AI Coach'**
+  String get homeKicker;
+
   /// Greeting on the home screen. {name} is the learner's first name.
   ///
   /// In en, this message translates to:
@@ -581,11 +587,59 @@ abstract class AppLocalizations {
   /// **'Dual Estimated Score'**
   String get dualScore;
 
-  /// Home card text before the first level test.
+  /// Home card text before the first diagnostic.
   ///
   /// In en, this message translates to:
-  /// **'Take the level test to get your first estimate.'**
+  /// **'Take the diagnostic to get your first estimate.'**
   String get noScoreYet;
+
+  /// Button label: keep it short (about 20 characters). Starts the free diagnostic test.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Free Test'**
+  String get startFreeTest;
+
+  /// Title of the 7-day study plan card. 'AI' may be translated with the local abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day AI Revision Plan'**
+  String get planTitle;
+
+  /// Today's focus in the 7-day plan. {day} is 1 to 7; {skill} is a skill name (Reading, Listening, Writing or Speaking).
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} • {skill} focus'**
+  String planDayFocus(int day, String skill);
+
+  /// Shown when every day of the 7-day plan is done.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan complete. Generate a new one from your latest results.'**
+  String get planDone;
+
+  /// Button label: keep it short (about 20 characters). Creates a new 7-day plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a New Plan'**
+  String get newPlan;
+
+  /// Shown in the plan card before the diagnostic.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan appears after the diagnostic.'**
+  String get noPlan;
+
+  /// Section title: scores per skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Breakdown'**
+  String get skillBreakdown;
+
+  /// Link to the statistics tab.
+  ///
+  /// In en, this message translates to:
+  /// **'View stats'**
+  String get viewStats;
 
   /// Shown instead of a score when a skill has not been tested yet: 2 or 3 words.
   ///
@@ -599,17 +653,23 @@ abstract class AppLocalizations {
   /// **'Mark as done'**
   String get markDayDone;
 
+  /// Screen reader label of the 7-day plan progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day AI Revision Plan progress'**
+  String get planProgress;
+
   /// Title of the practice tab.
   ///
   /// In en, this message translates to:
   /// **'Skill Practice'**
   String get practiceTitle;
 
-  /// Label at the top of the Practice tab's main card, above the exercise suggested from today's program.
+  /// Subtitle of the practice tab.
   ///
   /// In en, this message translates to:
-  /// **'Recommended for You'**
-  String get practiceForYou;
+  /// **'Adaptive exercises based on your current level.'**
+  String get practiceSubtitle;
 
   /// Practice mode with hints and explanations (segmented button).
   ///
@@ -1088,13 +1148,13 @@ abstract class AppLocalizations {
   /// Button label: keep it short (about 20 characters). Adds the feedback's priorities to the study plan.
   ///
   /// In en, this message translates to:
-  /// **'Add to My Program'**
+  /// **'Add to 7-Day Revision Plan'**
   String get addToPlan;
 
   /// Confirmation after adding priorities to the plan.
   ///
   /// In en, this message translates to:
-  /// **'Your program now targets these priorities.'**
+  /// **'Your 7-day plan now targets these priorities.'**
   String get addedToPlan;
 
   /// Note under the model answer, which stays in English.
@@ -1202,7 +1262,7 @@ abstract class AppLocalizations {
   /// Text of the first screen after signing in.
   ///
   /// In en, this message translates to:
-  /// **'Take the level test once: it measures the four skills and shapes a program made for you, up to exam day.'**
+  /// **'A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.'**
   String get welcomeBody;
 
   /// Label of the first-name field.
@@ -1211,11 +1271,125 @@ abstract class AppLocalizations {
   /// **'Your first name'**
   String get yourName;
 
+  /// Small uppercase badge, e.g. '30 MIN CONDENSED'. {minutes} is a number. Uppercase if your script has it.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} MIN CONDENSED'**
+  String diagnosticKicker(int minutes);
+
+  /// Title of the free diagnostic card.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Diagnostic Test'**
+  String get diagnosticCardTitle;
+
   /// Text of the free diagnostic card. Keep the skill names as in your 'skill' translations.
   ///
   /// In en, this message translates to:
   /// **'Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.'**
   String get diagnosticCardBody;
+
+  /// Button label: keep it short (about 20 characters). Skips the diagnostic.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// Section title: subscription plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansTitle;
+
+  /// Plans screen, free plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Starter'**
+  String get planFreeName;
+
+  /// Plans screen, free plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'\$0'**
+  String get planFreePrice;
+
+  /// Plans screen, free plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Condensed diagnostic'**
+  String get planFreeFeature1;
+
+  /// Plans screen, free plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided and timed practice in all four skills'**
+  String get planFreeFeature2;
+
+  /// Plans screen, free plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline AI Coach on your phone'**
+  String get planFreeFeature3;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam Pass'**
+  String get planPassName;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'\$29 / month'**
+  String get planPassPrice;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 3 Months'**
+  String get planPassDuration;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-length timed mock tests'**
+  String get planPassFeature1;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger question banks'**
+  String get planPassFeature2;
+
+  /// Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed progress reports'**
+  String get planPassFeature3;
+
+  /// Badge on the recommended plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Popular'**
+  String get mostPopular;
+
+  /// Badge: not available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get comingSoon;
+
+  /// Badge on the learner's current plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Plan'**
+  String get currentPlan;
+
+  /// Title of the diagnostic test screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic'**
+  String get diagnosticTitle;
 
   /// Progress in the diagnostic, e.g. 'Part 2 of 4'.
   ///
@@ -1235,10 +1409,10 @@ abstract class AppLocalizations {
   /// **'Your Baseline'**
   String get baselineTitle;
 
-  /// Badge at the top of the level test results.
+  /// Badge at the top of the diagnostic results.
   ///
   /// In en, this message translates to:
-  /// **'Level Test Complete'**
+  /// **'Diagnostic Complete'**
   String get diagnosticComplete;
 
   /// Label of the main weakness found by the diagnostic.
@@ -1246,6 +1420,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Priority Blocker'**
   String get priorityBlocker;
+
+  /// Button label: keep it short (about 20 characters). Creates the 7-day plan from the diagnostic.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate My 7-Day AI Plan'**
+  String get generatePlan;
+
+  /// Confirmation that the 7-day plan was created.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 7-day plan is ready.'**
+  String get planGenerated;
 
   /// Note: starting levels were set from the diagnostic.
   ///
@@ -1288,12 +1474,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent Sessions'**
   String get recentSessions;
-
-  /// Button label under the recent sessions list in Stats: shows more sessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Show More'**
-  String get showMore;
 
   /// Shown before the first session.
   ///
@@ -1433,6 +1613,12 @@ abstract class AppLocalizations {
   /// **'Correct answers with the rubric when the model is unavailable.'**
   String get ruleFallbackHint;
 
+  /// Settings row: target band score.
+  ///
+  /// In en, this message translates to:
+  /// **'Target band'**
+  String get targetScore;
+
   /// Settings section title.
   ///
   /// In en, this message translates to:
@@ -1457,10 +1643,10 @@ abstract class AppLocalizations {
   /// **'Scores are pedagogical estimates, not official TOEFL scores.'**
   String get estimateDisclaimer;
 
-  /// Button label: keep it short (about 20 characters). A Settings row that starts the level test again.
+  /// Button label: keep it short (about 20 characters). Starts the diagnostic again.
   ///
   /// In en, this message translates to:
-  /// **'Retake the Level Test'**
+  /// **'Retake the diagnostic'**
   String get retakeDiagnostic;
 
   /// Button label: keep it short (about 20 characters). Deletes all progress.
@@ -1472,7 +1658,7 @@ abstract class AppLocalizations {
   /// Dialog text before deleting all progress.
   ///
   /// In en, this message translates to:
-  /// **'Delete every session, level and your program?'**
+  /// **'Delete every session, level and the revision plan?'**
   String get resetConfirm;
 
   /// Button label: keep it short (about 20 characters). Confirms deleting all progress.
@@ -1604,7 +1790,7 @@ abstract class AppLocalizations {
   /// Login screen, benefit 2 (with a calendar icon).
   ///
   /// In en, this message translates to:
-  /// **'A program made for you, up to exam day'**
+  /// **'A 7-day plan that adapts to your results'**
   String get loginBenefitPlan;
 
   /// Login screen, benefit 3 (with a bell icon).
@@ -2246,7 +2432,7 @@ abstract class AppLocalizations {
   /// Last step of the analysis of a practice task: the 7-day revision plan is updated from the new score.
   ///
   /// In en, this message translates to:
-  /// **'Updating your program'**
+  /// **'Updating your 7-day plan'**
   String get analysisStepPlan;
 
   /// Last step of the analysis during the diagnostic or a timed section: the score is saved.
@@ -2513,6 +2699,12 @@ abstract class AppLocalizations {
   /// **'{hours} h'**
   String hoursShort(int hours);
 
+  /// Button label: keep it short (about 20 characters). In the 7-day plan card: does only the plan's exercise for the day, instead of the full daily session.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Today\'s Exercise'**
+  String get planTaskOnly;
+
   /// Countdown to the learner's TOEFL exam date, in a small pill.
   ///
   /// In en, this message translates to:
@@ -2636,7 +2828,7 @@ abstract class AppLocalizations {
   /// How to earn the 'Starting Point' badge.
   ///
   /// In en, this message translates to:
-  /// **'Complete the level test.'**
+  /// **'Complete the diagnostic test.'**
   String get badgeDiagnosticHint;
 
   /// Badge name: all four skills were practised. 1 to 3 words, gender-neutral.
@@ -2819,6 +3011,18 @@ abstract class AppLocalizations {
   /// **'Exam date'**
   String get examDate;
 
+  /// Settings, under 'Exam date' when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set. Within two weeks of the exam, sessions switch to intensive mode.'**
+  String get examDateHint;
+
+  /// Tooltip of the button that clears the exam date.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the exam date'**
+  String get examDateClear;
+
   /// Settings: the length preselected for the daily session (10 min, 30 min or 1 h).
   ///
   /// In en, this message translates to:
@@ -2902,354 +3106,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, =0{Exam day: a light review is enough. Good luck!} =1{Exam tomorrow: today\'s session is ready.} other{Exam in {days} days: today\'s session is ready.}}'**
   String reminderBodyExam(int days);
-
-  /// Title of the first screen when a level test was started and paused.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back'**
-  String get welcomeBackTitle;
-
-  /// Text of the first screen when a level test was paused.
-  ///
-  /// In en, this message translates to:
-  /// **'Your level test is paused. Your answers are saved: pick up where you left off.'**
-  String get diagnosticResumeBody;
-
-  /// How far the paused level test went. {done} and {total} are numbers.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercises done: {done} / {total}'**
-  String diagnosticProgress(int done, int total);
-
-  /// Button label: continues the paused level test.
-  ///
-  /// In en, this message translates to:
-  /// **'Resume the Test'**
-  String get diagnosticResume;
-
-  /// Name of the test taken once at the start, which measures the four skills. Title case if your language uses it.
-  ///
-  /// In en, this message translates to:
-  /// **'Level Test'**
-  String get levelTestTitle;
-
-  /// Button label: starts the level test.
-  ///
-  /// In en, this message translates to:
-  /// **'Start the Test'**
-  String get levelTestStart;
-
-  /// Approximate length, e.g. 'About 30 min'. {minutes} is a number.
-  ///
-  /// In en, this message translates to:
-  /// **'About {minutes} min'**
-  String minutesAbout(int minutes);
-
-  /// One of three short benefits of the level test, next to an icon.
-  ///
-  /// In en, this message translates to:
-  /// **'Your level in each of the four skills'**
-  String get welcomeWhyLevel;
-
-  /// One of three short benefits of the level test, next to an icon.
-  ///
-  /// In en, this message translates to:
-  /// **'A program built around your exam date'**
-  String get welcomeWhyProgram;
-
-  /// One of three short benefits of the level test: the questions are picked at random for each learner.
-  ///
-  /// In en, this message translates to:
-  /// **'A test drawn just for you: no two are alike'**
-  String get welcomeWhyUnique;
-
-  /// Title of the dialog shown when the learner leaves the level test before the end.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause the test?'**
-  String get diagnosticPauseTitle;
-
-  /// Text of the dialog shown when the learner leaves the level test before the end.
-  ///
-  /// In en, this message translates to:
-  /// **'Your answers are saved. You will pick up at this exercise, with the same questions.'**
-  String get diagnosticPauseBody;
-
-  /// Button label: stays in the level test.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep Going'**
-  String get diagnosticPauseStay;
-
-  /// Button label: leaves the level test; it can be resumed later.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause'**
-  String get diagnosticPauseLeave;
-
-  /// Button label at the end of the level test: opens the questions (exam date, target, time) that shape the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Build My Program'**
-  String get buildMyProgram;
-
-  /// Note under the level test results while some scores are not ready yet. Keep the skill names as in your 'skill' translations.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Writing and Speaking answers are still being analysed. Your program will take them into account as soon as they are ready.'**
-  String get programFollowsAnalyses;
-
-  /// Question title, first step of setting the goal.
-  ///
-  /// In en, this message translates to:
-  /// **'When is your exam?'**
-  String get goalDateTitle;
-
-  /// Text under the exam date question.
-  ///
-  /// In en, this message translates to:
-  /// **'Your program counts down to that day: method first, then full simulations in the last weeks.'**
-  String get goalDateBody;
-
-  /// Shown on the exam date card before a date is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the date'**
-  String get goalDatePick;
-
-  /// Quick choice for the exam date, e.g. 'In 2 months'. {months} is a number.
-  ///
-  /// In en, this message translates to:
-  /// **'{months, plural, =1{In 1 month} other{In {months} months}}'**
-  String goalInMonths(int months);
-
-  /// Switch title: the learner has not booked the exam yet. Also shown in Settings when no exam date is set.
-  ///
-  /// In en, this message translates to:
-  /// **'No date yet'**
-  String get goalNoDate;
-
-  /// Text under the 'No date yet' switch.
-  ///
-  /// In en, this message translates to:
-  /// **'Your program runs week by week. Add the date once you book.'**
-  String get goalNoDateHint;
-
-  /// Question title, second step of setting the goal.
-  ///
-  /// In en, this message translates to:
-  /// **'What score are you aiming for?'**
-  String get goalTargetTitle;
-
-  /// Text under the target score question.
-  ///
-  /// In en, this message translates to:
-  /// **'Check what your university or employer asks for, then choose that band.'**
-  String get goalTargetBody;
-
-  /// What the chosen band means. {total} is a score such as '95', {cefr} a level such as 'B2'.
-  ///
-  /// In en, this message translates to:
-  /// **'About {total} / 120 • CEFR {cefr}'**
-  String goalTargetEquivalent(String total, String cefr);
-
-  /// Under the target slider. {band} is a band score such as '4.5'.
-  ///
-  /// In en, this message translates to:
-  /// **'Your level today: {band}'**
-  String goalTargetToday(String band);
-
-  /// Question title, third step of setting the goal.
-  ///
-  /// In en, this message translates to:
-  /// **'How much time per day?'**
-  String get goalTimeTitle;
-
-  /// Text under the daily time question.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what you can keep up every day. You can still change it before each session.'**
-  String get goalTimeBody;
-
-  /// Button label: last step of setting the goal; builds the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Create My Program'**
-  String get programCreate;
-
-  /// Button label: saves a changed goal and rebuilds the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Update My Program'**
-  String get programUpdate;
-
-  /// Shown while the program is built, first line.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading your results…'**
-  String get programBuildingResults;
-
-  /// Shown while the program is built, second line.
-  ///
-  /// In en, this message translates to:
-  /// **'Planning your weeks…'**
-  String get programBuildingWeeks;
-
-  /// Shown when the program is built.
-  ///
-  /// In en, this message translates to:
-  /// **'Your program is ready'**
-  String get programBuildingReady;
-
-  /// Title of the screen and card with the learner's training program up to the exam.
-  ///
-  /// In en, this message translates to:
-  /// **'My Program'**
-  String get programTitle;
-
-  /// Tooltip of the button that opens the goal questions again.
-  ///
-  /// In en, this message translates to:
-  /// **'Change my goal'**
-  String get programEdit;
-
-  /// Section title: the seven days of the current week.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get programThisWeek;
-
-  /// Position in the program. {week} and {total} are numbers.
-  ///
-  /// In en, this message translates to:
-  /// **'Week {week} of {total}'**
-  String programWeekOf(int week, int total);
-
-  /// {skill} is a skill name such as 'Reading'.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus of the week: {skill}'**
-  String programFocus(String skill);
-
-  /// Section title: the next weeks of the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming up'**
-  String get programUpcoming;
-
-  /// Label above a large number: the days left until the exam.
-  ///
-  /// In en, this message translates to:
-  /// **'Days until your exam'**
-  String get programCountdown;
-
-  /// {date} is a full date.
-  ///
-  /// In en, this message translates to:
-  /// **'Exam on {date}'**
-  String programExamOn(String date);
-
-  /// Shown instead of the countdown when no exam date is set.
-  ///
-  /// In en, this message translates to:
-  /// **'Your program, week by week'**
-  String get programOpenTitle;
-
-  /// Shown instead of the countdown when no exam date is set.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your exam date and the program will count down to it.'**
-  String get programOpenBody;
-
-  /// Label above the current band score.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get programTodayBand;
-
-  /// Label above the target band score.
-  ///
-  /// In en, this message translates to:
-  /// **'Goal'**
-  String get programGoalBand;
-
-  /// {time} is a length such as '30 min' or '1 h'.
-  ///
-  /// In en, this message translates to:
-  /// **'{time} a day. Each session follows the plan of the day.'**
-  String programPace(String time);
-
-  /// Note on the program when the target is far above the current level for the weeks left.
-  ///
-  /// In en, this message translates to:
-  /// **'Your goal is ambitious for the time left. Keep a steady pace, or move your exam date if you can.'**
-  String get programAmbitious;
-
-  /// Note on the program when the current level reaches the target.
-  ///
-  /// In en, this message translates to:
-  /// **'You are already at your target level. The program keeps it steady and builds a safety margin.'**
-  String get programReached;
-
-  /// Name of the first phase of the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Foundations'**
-  String get phaseFoundations;
-
-  /// Name of the second phase of the program.
-  ///
-  /// In en, this message translates to:
-  /// **'Strengthening'**
-  String get phaseStrengthening;
-
-  /// Name of the phase with full timed practice tests.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulations'**
-  String get phaseSimulation;
-
-  /// Name of the last week before the exam.
-  ///
-  /// In en, this message translates to:
-  /// **'Final stretch'**
-  String get phaseFinalStretch;
-
-  /// What the first phase is about.
-  ///
-  /// In en, this message translates to:
-  /// **'Short guided exercises on your weakest skills, to learn the method.'**
-  String get phaseFoundationsHint;
-
-  /// What the second phase is about.
-  ///
-  /// In en, this message translates to:
-  /// **'Longer exercises and timed sections, with a review of your mistakes.'**
-  String get phaseStrengtheningHint;
-
-  /// What the simulation phase is about.
-  ///
-  /// In en, this message translates to:
-  /// **'Test conditions: timed sections and a full mock test each week.'**
-  String get phaseSimulationHint;
-
-  /// What the last week is about.
-  ///
-  /// In en, this message translates to:
-  /// **'Light, regular practice so you arrive rested and confident.'**
-  String get phaseFinalStretchHint;
-
-  /// Shown on the home screen when every day of the week's plan is done.
-  ///
-  /// In en, this message translates to:
-  /// **'This week\'s plan is done'**
-  String get homeWeekDone;
-
-  /// Settings row that opens the goal (exam date, target, time per day).
-  ///
-  /// In en, this message translates to:
-  /// **'My goal'**
-  String get myGoal;
 }
 
 class _AppLocalizationsDelegate

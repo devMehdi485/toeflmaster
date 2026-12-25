@@ -296,6 +296,10 @@
   "@focusReview": {
     "description": "Kind of session in the 7-day study plan: 2 or 3 words."
   },
+  "homeKicker": "TOEFL MASTER • AI Coach",
+  "@homeKicker": {
+    "description": "Small line above the greeting on the home screen. Keep 'TOEFL MASTER'."
+  },
   "hello": "Hello, {name}",
   "@hello": {
     "description": "Greeting on the home screen. {name} is the learner's first name.",
@@ -331,9 +335,49 @@
   "@dualScore": {
     "description": "Title of the home card showing the band score (1-6) and the 0-120 estimate."
   },
-  "noScoreYet": "Take the level test to get your first estimate.",
+  "noScoreYet": "Take the diagnostic to get your first estimate.",
   "@noScoreYet": {
-    "description": "Home card text before the first level test."
+    "description": "Home card text before the first diagnostic."
+  },
+  "startFreeTest": "Start Free Test",
+  "@startFreeTest": {
+    "description": "Button label: keep it short (about 20 characters). Starts the free diagnostic test."
+  },
+  "planTitle": "7-Day AI Revision Plan",
+  "@planTitle": {
+    "description": "Title of the 7-day study plan card. 'AI' may be translated with the local abbreviation."
+  },
+  "planDayFocus": "Day {day} • {skill} focus",
+  "@planDayFocus": {
+    "description": "Today's focus in the 7-day plan. {day} is 1 to 7; {skill} is a skill name (Reading, Listening, Writing or Speaking).",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "planDone": "Plan complete. Generate a new one from your latest results.",
+  "@planDone": {
+    "description": "Shown when every day of the 7-day plan is done."
+  },
+  "newPlan": "Generate a New Plan",
+  "@newPlan": {
+    "description": "Button label: keep it short (about 20 characters). Creates a new 7-day plan."
+  },
+  "noPlan": "Your plan appears after the diagnostic.",
+  "@noPlan": {
+    "description": "Shown in the plan card before the diagnostic."
+  },
+  "skillBreakdown": "Skill Breakdown",
+  "@skillBreakdown": {
+    "description": "Section title: scores per skill."
+  },
+  "viewStats": "View stats",
+  "@viewStats": {
+    "description": "Link to the statistics tab."
   },
   "notAssessed": "Not assessed",
   "@notAssessed": {
@@ -343,13 +387,17 @@
   "@markDayDone": {
     "description": "Button label: keep it short (about 20 characters). Marks a day of the plan as done."
   },
+  "planProgress": "7-Day AI Revision Plan progress",
+  "@planProgress": {
+    "description": "Screen reader label of the 7-day plan progress bar."
+  },
   "practiceTitle": "Skill Practice",
   "@practiceTitle": {
     "description": "Title of the practice tab."
   },
-  "practiceForYou": "Recommended for You",
-  "@practiceForYou": {
-    "description": "Label at the top of the Practice tab's main card, above the exercise suggested from today's program."
+  "practiceSubtitle": "Adaptive exercises based on your current level.",
+  "@practiceSubtitle": {
+    "description": "Subtitle of the practice tab."
   },
   "modeGuided": "Guided Practice",
   "@modeGuided": {
@@ -765,11 +813,11 @@
   "@copied": {
     "description": "Confirmation after copying."
   },
-  "addToPlan": "Add to My Program",
+  "addToPlan": "Add to 7-Day Revision Plan",
   "@addToPlan": {
     "description": "Button label: keep it short (about 20 characters). Adds the feedback's priorities to the study plan."
   },
-  "addedToPlan": "Your program now targets these priorities.",
+  "addedToPlan": "Your 7-day plan now targets these priorities.",
   "@addedToPlan": {
     "description": "Confirmation after adding priorities to the plan."
   },
@@ -846,7 +894,7 @@
   "@welcomeTitle": {
     "description": "Title of the first screen after signing in."
   },
-  "welcomeBody": "Take the level test once: it measures the four skills and shapes a program made for you, up to exam day.",
+  "welcomeBody": "A condensed diagnostic across the four skills gives your starting band and a personalised 7-day plan.",
   "@welcomeBody": {
     "description": "Text of the first screen after signing in."
   },
@@ -854,9 +902,90 @@
   "@yourName": {
     "description": "Label of the first-name field."
   },
+  "diagnosticKicker": "{minutes} MIN CONDENSED",
+  "@diagnosticKicker": {
+    "description": "Small uppercase badge, e.g. '30 MIN CONDENSED'. {minutes} is a number. Uppercase if your script has it.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticCardTitle": "Free Diagnostic Test",
+  "@diagnosticCardTitle": {
+    "description": "Title of the free diagnostic card."
+  },
   "diagnosticCardBody": "Reading, Listening, Writing and Speaking in the 2026 TOEFL iBT format.",
   "@diagnosticCardBody": {
     "description": "Text of the free diagnostic card. Keep the skill names as in your 'skill' translations."
+  },
+  "skipForNow": "Skip for now",
+  "@skipForNow": {
+    "description": "Button label: keep it short (about 20 characters). Skips the diagnostic."
+  },
+  "plansTitle": "Plans",
+  "@plansTitle": {
+    "description": "Section title: subscription plans."
+  },
+  "planFreeName": "Free Starter",
+  "@planFreeName": {
+    "description": "Plans screen, free plan card."
+  },
+  "planFreePrice": "$0",
+  "@planFreePrice": {
+    "description": "Plans screen, free plan card."
+  },
+  "planFreeFeature1": "Condensed diagnostic",
+  "@planFreeFeature1": {
+    "description": "Plans screen, free plan card."
+  },
+  "planFreeFeature2": "Guided and timed practice in all four skills",
+  "@planFreeFeature2": {
+    "description": "Plans screen, free plan card."
+  },
+  "planFreeFeature3": "Offline AI Coach on your phone",
+  "@planFreeFeature3": {
+    "description": "Plans screen, free plan card."
+  },
+  "planPassName": "Exam Pass",
+  "@planPassName": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "planPassPrice": "$29 / month",
+  "@planPassPrice": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "planPassDuration": "1 to 3 Months",
+  "@planPassDuration": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "planPassFeature1": "Full-length timed mock tests",
+  "@planPassFeature1": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "planPassFeature2": "Larger question banks",
+  "@planPassFeature2": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "planPassFeature3": "Detailed progress reports",
+  "@planPassFeature3": {
+    "description": "Plans screen, paid 'Exam Pass' card. Prices are placeholders until payments open."
+  },
+  "mostPopular": "Most Popular",
+  "@mostPopular": {
+    "description": "Badge on the recommended plan."
+  },
+  "comingSoon": "Coming Soon",
+  "@comingSoon": {
+    "description": "Badge: not available yet."
+  },
+  "currentPlan": "Current Plan",
+  "@currentPlan": {
+    "description": "Badge on the learner's current plan."
+  },
+  "diagnosticTitle": "Diagnostic",
+  "@diagnosticTitle": {
+    "description": "Title of the diagnostic test screen."
   },
   "partOf": "Part {current} of {total}",
   "@partOf": {
@@ -878,13 +1007,21 @@
   "@baselineTitle": {
     "description": "Title of the diagnostic results: the learner's starting level."
   },
-  "diagnosticComplete": "Level Test Complete",
+  "diagnosticComplete": "Diagnostic Complete",
   "@diagnosticComplete": {
-    "description": "Badge at the top of the level test results."
+    "description": "Badge at the top of the diagnostic results."
   },
   "priorityBlocker": "Priority Blocker",
   "@priorityBlocker": {
     "description": "Label of the main weakness found by the diagnostic."
+  },
+  "generatePlan": "Generate My 7-Day AI Plan",
+  "@generatePlan": {
+    "description": "Button label: keep it short (about 20 characters). Creates the 7-day plan from the diagnostic."
+  },
+  "planGenerated": "Your 7-day plan is ready.",
+  "@planGenerated": {
+    "description": "Confirmation that the 7-day plan was created."
   },
   "startingLevels": "Starting levels are set for adaptive practice.",
   "@startingLevels": {
@@ -913,10 +1050,6 @@
   "recentSessions": "Recent Sessions",
   "@recentSessions": {
     "description": "Section title: latest sessions."
-  },
-  "showMore": "Show More",
-  "@showMore": {
-    "description": "Button label under the recent sessions list in Stats: shows more sessions."
   },
   "noSessions": "No sessions yet.",
   "@noSessions": {
@@ -1025,6 +1158,10 @@
   "@ruleFallbackHint": {
     "description": "Explanation under the rule-based fallback switch."
   },
+  "targetScore": "Target band",
+  "@targetScore": {
+    "description": "Settings row: target band score."
+  },
   "about": "About",
   "@about": {
     "description": "Settings section title."
@@ -1046,15 +1183,15 @@
   "@estimateDisclaimer": {
     "description": "Legal note: the scores are estimates, not official TOEFL scores. Keep the meaning exact."
   },
-  "retakeDiagnostic": "Retake the Level Test",
+  "retakeDiagnostic": "Retake the diagnostic",
   "@retakeDiagnostic": {
-    "description": "Button label: keep it short (about 20 characters). A Settings row that starts the level test again."
+    "description": "Button label: keep it short (about 20 characters). Starts the diagnostic again."
   },
   "resetProgress": "Reset progress",
   "@resetProgress": {
     "description": "Button label: keep it short (about 20 characters). Deletes all progress."
   },
-  "resetConfirm": "Delete every session, level and your program?",
+  "resetConfirm": "Delete every session, level and the revision plan?",
   "@resetConfirm": {
     "description": "Dialog text before deleting all progress."
   },
@@ -1157,7 +1294,7 @@
   "@loginBenefitSync": {
     "description": "Login screen, benefit 1 (with a cloud icon)."
   },
-  "loginBenefitPlan": "A program made for you, up to exam day",
+  "loginBenefitPlan": "A 7-day plan that adapts to your results",
   "@loginBenefitPlan": {
     "description": "Login screen, benefit 2 (with a calendar icon)."
   },
@@ -1650,7 +1787,7 @@
   "@analysisStepAnalyseDevice": {
     "description": "Step 3 of 4 when there is no connection: the Offline Analysis Pack checks the answer on the phone."
   },
-  "analysisStepPlan": "Updating your program",
+  "analysisStepPlan": "Updating your 7-day plan",
   "@analysisStepPlan": {
     "description": "Last step of the analysis of a practice task: the 7-day revision plan is updated from the new score."
   },
@@ -1881,6 +2018,10 @@
       }
     }
   },
+  "planTaskOnly": "Only Today's Exercise",
+  "@planTaskOnly": {
+    "description": "Button label: keep it short (about 20 characters). In the 7-day plan card: does only the plan's exercise for the day, instead of the full daily session."
+  },
   "examIn": "{days, plural, =0{Exam today} =1{Exam tomorrow} other{Exam in {days} days}}",
   "@examIn": {
     "description": "Countdown to the learner's TOEFL exam date, in a small pill.",
@@ -2013,7 +2154,7 @@
   "@badgeDiagnostic": {
     "description": "Badge name: the diagnostic test was done. 1 to 3 words."
   },
-  "badgeDiagnosticHint": "Complete the level test.",
+  "badgeDiagnosticHint": "Complete the diagnostic test.",
   "@badgeDiagnosticHint": {
     "description": "How to earn the 'Starting Point' badge."
   },
@@ -2195,6 +2336,14 @@
   "@examDate": {
     "description": "Settings: the date of the learner's TOEFL exam. Also the title of the date picker."
   },
+  "examDateHint": "Not set. Within two weeks of the exam, sessions switch to intensive mode.",
+  "@examDateHint": {
+    "description": "Settings, under 'Exam date' when no date is set."
+  },
+  "examDateClear": "Remove the exam date",
+  "@examDateClear": {
+    "description": "Tooltip of the button that clears the exam date."
+  },
   "sessionLengthSetting": "Usual session length",
   "@sessionLengthSetting": {
     "description": "Settings: the length preselected for the daily session (10 min, 30 min or 1 h)."
@@ -2270,291 +2419,5 @@
         "type": "int"
       }
     }
-  },
-  "welcomeBackTitle": "Welcome back",
-  "@welcomeBackTitle": {
-    "description": "Title of the first screen when a level test was started and paused."
-  },
-  "diagnosticResumeBody": "Your level test is paused. Your answers are saved: pick up where you left off.",
-  "@diagnosticResumeBody": {
-    "description": "Text of the first screen when a level test was paused."
-  },
-  "diagnosticProgress": "Exercises done: {done} / {total}",
-  "@diagnosticProgress": {
-    "description": "How far the paused level test went. {done} and {total} are numbers.",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "diagnosticResume": "Resume the Test",
-  "@diagnosticResume": {
-    "description": "Button label: continues the paused level test."
-  },
-  "levelTestTitle": "Level Test",
-  "@levelTestTitle": {
-    "description": "Name of the test taken once at the start, which measures the four skills. Title case if your language uses it."
-  },
-  "levelTestStart": "Start the Test",
-  "@levelTestStart": {
-    "description": "Button label: starts the level test."
-  },
-  "minutesAbout": "About {minutes} min",
-  "@minutesAbout": {
-    "description": "Approximate length, e.g. 'About 30 min'. {minutes} is a number.",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "welcomeWhyLevel": "Your level in each of the four skills",
-  "@welcomeWhyLevel": {
-    "description": "One of three short benefits of the level test, next to an icon."
-  },
-  "welcomeWhyProgram": "A program built around your exam date",
-  "@welcomeWhyProgram": {
-    "description": "One of three short benefits of the level test, next to an icon."
-  },
-  "welcomeWhyUnique": "A test drawn just for you: no two are alike",
-  "@welcomeWhyUnique": {
-    "description": "One of three short benefits of the level test: the questions are picked at random for each learner."
-  },
-  "diagnosticPauseTitle": "Pause the test?",
-  "@diagnosticPauseTitle": {
-    "description": "Title of the dialog shown when the learner leaves the level test before the end."
-  },
-  "diagnosticPauseBody": "Your answers are saved. You will pick up at this exercise, with the same questions.",
-  "@diagnosticPauseBody": {
-    "description": "Text of the dialog shown when the learner leaves the level test before the end."
-  },
-  "diagnosticPauseStay": "Keep Going",
-  "@diagnosticPauseStay": {
-    "description": "Button label: stays in the level test."
-  },
-  "diagnosticPauseLeave": "Pause",
-  "@diagnosticPauseLeave": {
-    "description": "Button label: leaves the level test; it can be resumed later."
-  },
-  "buildMyProgram": "Build My Program",
-  "@buildMyProgram": {
-    "description": "Button label at the end of the level test: opens the questions (exam date, target, time) that shape the program."
-  },
-  "programFollowsAnalyses": "Your Writing and Speaking answers are still being analysed. Your program will take them into account as soon as they are ready.",
-  "@programFollowsAnalyses": {
-    "description": "Note under the level test results while some scores are not ready yet. Keep the skill names as in your 'skill' translations."
-  },
-  "goalDateTitle": "When is your exam?",
-  "@goalDateTitle": {
-    "description": "Question title, first step of setting the goal."
-  },
-  "goalDateBody": "Your program counts down to that day: method first, then full simulations in the last weeks.",
-  "@goalDateBody": {
-    "description": "Text under the exam date question."
-  },
-  "goalDatePick": "Choose the date",
-  "@goalDatePick": {
-    "description": "Shown on the exam date card before a date is chosen."
-  },
-  "goalInMonths": "{months, plural, =1{In 1 month} other{In {months} months}}",
-  "@goalInMonths": {
-    "description": "Quick choice for the exam date, e.g. 'In 2 months'. {months} is a number.",
-    "placeholders": {
-      "months": {
-        "type": "int"
-      }
-    }
-  },
-  "goalNoDate": "No date yet",
-  "@goalNoDate": {
-    "description": "Switch title: the learner has not booked the exam yet. Also shown in Settings when no exam date is set."
-  },
-  "goalNoDateHint": "Your program runs week by week. Add the date once you book.",
-  "@goalNoDateHint": {
-    "description": "Text under the 'No date yet' switch."
-  },
-  "goalTargetTitle": "What score are you aiming for?",
-  "@goalTargetTitle": {
-    "description": "Question title, second step of setting the goal."
-  },
-  "goalTargetBody": "Check what your university or employer asks for, then choose that band.",
-  "@goalTargetBody": {
-    "description": "Text under the target score question."
-  },
-  "goalTargetEquivalent": "About {total} / 120 • CEFR {cefr}",
-  "@goalTargetEquivalent": {
-    "description": "What the chosen band means. {total} is a score such as '95', {cefr} a level such as 'B2'.",
-    "placeholders": {
-      "total": {
-        "type": "String"
-      },
-      "cefr": {
-        "type": "String"
-      }
-    }
-  },
-  "goalTargetToday": "Your level today: {band}",
-  "@goalTargetToday": {
-    "description": "Under the target slider. {band} is a band score such as '4.5'.",
-    "placeholders": {
-      "band": {
-        "type": "String"
-      }
-    }
-  },
-  "goalTimeTitle": "How much time per day?",
-  "@goalTimeTitle": {
-    "description": "Question title, third step of setting the goal."
-  },
-  "goalTimeBody": "Choose what you can keep up every day. You can still change it before each session.",
-  "@goalTimeBody": {
-    "description": "Text under the daily time question."
-  },
-  "programCreate": "Create My Program",
-  "@programCreate": {
-    "description": "Button label: last step of setting the goal; builds the program."
-  },
-  "programUpdate": "Update My Program",
-  "@programUpdate": {
-    "description": "Button label: saves a changed goal and rebuilds the program."
-  },
-  "programBuildingResults": "Reading your results…",
-  "@programBuildingResults": {
-    "description": "Shown while the program is built, first line."
-  },
-  "programBuildingWeeks": "Planning your weeks…",
-  "@programBuildingWeeks": {
-    "description": "Shown while the program is built, second line."
-  },
-  "programBuildingReady": "Your program is ready",
-  "@programBuildingReady": {
-    "description": "Shown when the program is built."
-  },
-  "programTitle": "My Program",
-  "@programTitle": {
-    "description": "Title of the screen and card with the learner's training program up to the exam."
-  },
-  "programEdit": "Change my goal",
-  "@programEdit": {
-    "description": "Tooltip of the button that opens the goal questions again."
-  },
-  "programThisWeek": "This week",
-  "@programThisWeek": {
-    "description": "Section title: the seven days of the current week."
-  },
-  "programWeekOf": "Week {week} of {total}",
-  "@programWeekOf": {
-    "description": "Position in the program. {week} and {total} are numbers.",
-    "placeholders": {
-      "week": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "programFocus": "Focus of the week: {skill}",
-  "@programFocus": {
-    "description": "{skill} is a skill name such as 'Reading'.",
-    "placeholders": {
-      "skill": {
-        "type": "String"
-      }
-    }
-  },
-  "programUpcoming": "Coming up",
-  "@programUpcoming": {
-    "description": "Section title: the next weeks of the program."
-  },
-  "programCountdown": "Days until your exam",
-  "@programCountdown": {
-    "description": "Label above a large number: the days left until the exam."
-  },
-  "programExamOn": "Exam on {date}",
-  "@programExamOn": {
-    "description": "{date} is a full date.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "programOpenTitle": "Your program, week by week",
-  "@programOpenTitle": {
-    "description": "Shown instead of the countdown when no exam date is set."
-  },
-  "programOpenBody": "Add your exam date and the program will count down to it.",
-  "@programOpenBody": {
-    "description": "Shown instead of the countdown when no exam date is set."
-  },
-  "programTodayBand": "Today",
-  "@programTodayBand": {
-    "description": "Label above the current band score."
-  },
-  "programGoalBand": "Goal",
-  "@programGoalBand": {
-    "description": "Label above the target band score."
-  },
-  "programPace": "{time} a day. Each session follows the plan of the day.",
-  "@programPace": {
-    "description": "{time} is a length such as '30 min' or '1 h'.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "programAmbitious": "Your goal is ambitious for the time left. Keep a steady pace, or move your exam date if you can.",
-  "@programAmbitious": {
-    "description": "Note on the program when the target is far above the current level for the weeks left."
-  },
-  "programReached": "You are already at your target level. The program keeps it steady and builds a safety margin.",
-  "@programReached": {
-    "description": "Note on the program when the current level reaches the target."
-  },
-  "phaseFoundations": "Foundations",
-  "@phaseFoundations": {
-    "description": "Name of the first phase of the program."
-  },
-  "phaseStrengthening": "Strengthening",
-  "@phaseStrengthening": {
-    "description": "Name of the second phase of the program."
-  },
-  "phaseSimulation": "Simulations",
-  "@phaseSimulation": {
-    "description": "Name of the phase with full timed practice tests."
-  },
-  "phaseFinalStretch": "Final stretch",
-  "@phaseFinalStretch": {
-    "description": "Name of the last week before the exam."
-  },
-  "phaseFoundationsHint": "Short guided exercises on your weakest skills, to learn the method.",
-  "@phaseFoundationsHint": {
-    "description": "What the first phase is about."
-  },
-  "phaseStrengtheningHint": "Longer exercises and timed sections, with a review of your mistakes.",
-  "@phaseStrengtheningHint": {
-    "description": "What the second phase is about."
-  },
-  "phaseSimulationHint": "Test conditions: timed sections and a full mock test each week.",
-  "@phaseSimulationHint": {
-    "description": "What the simulation phase is about."
-  },
-  "phaseFinalStretchHint": "Light, regular practice so you arrive rested and confident.",
-  "@phaseFinalStretchHint": {
-    "description": "What the last week is about."
-  },
-  "homeWeekDone": "This week's plan is done",
-  "@homeWeekDone": {
-    "description": "Shown on the home screen when every day of the week's plan is done."
-  },
-  "myGoal": "My goal",
-  "@myGoal": {
-    "description": "Settings row that opens the goal (exam date, target, time per day)."
   }
 }

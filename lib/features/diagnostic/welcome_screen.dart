@@ -2,19 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../state/diagnostic_draft.dart';
 import '../../state/providers.dart';
-import '../../ui/brand.dart';
-import '../../ui/hero_panel.dart';
 import '../../ui/labels.dart';
+import '../../ui/brand.dart';
 import '../../ui/language_picker.dart';
-import '../../ui/motion.dart';
 import '../../ui/theme.dart';
+import '../../ui/widgets.dart';
 import 'diagnostic_plan.dart';
 
-/// First launch: name, language and the level test, which must be finished
-/// before anything else opens. When a test was started, this screen offers
-/// to pick it up where the learner left it.
+/// First launch: name, language, the free diagnostic and the plans.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -23,15 +19,9 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 }
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
-  // Set in initState: in resume mode the field is never shown, and a lazy
-  // controller would first read the provider in dispose.
-  late final TextEditingController _name;
-
-  @override
-  void initState() {
-    super.initState();
-    _name = TextEditingController(text: ref.read(settingsProvider).userName);
-  }
+  late final _name = TextEditingController(
+    text: ref.read(settingsProvider).userName,
+  );
 
   @override
   void dispose() {
@@ -39,31 +29,22 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     super.dispose();
   }
 
-  Future<void> _start() async {
-    final name = _name.text.trim();
-    if (name.isNotEmpty) {
-      await ref
-          .read(settingsProvider.notifier)
-          .update((s) => s.copyWith(userName: name));
-    }
+  Future<void> _complete(String route) async {
+    await ref
+        .read(settingsProvider.notifier)
+        .update(
+          (s) => s.copyWith(userName: _name.text.trim(), onboardingDone: true),
+        );
     if (!mounted) return;
-    await Haptics.confirm();
-    if (mounted) context.go('/diagnostic');
+    context.go('/');
+    if (route != '/') context.push(route);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final bank = ref.watch(contentBankProvider).value;
-    final draft = ref.watch(diagnosticDraftProvider);
-    final total = draft?.steps.length ?? DiagnosticPlan.steps.length;
-    final done = draft?.index ?? 0;
-    final resuming = draft != null;
-    final fullMinutes = bank == null ? 30 : DiagnosticPlan.minutes(bank);
-    final minutes = resuming
-        ? (fullMinutes * (total - done) / total).ceil().clamp(1, fullMinutes)
-        : fullMinutes;
-    final muted = context.colors.onSurfaceVariant;
+    final minutes = bank == null ? 30 : DiagnosticPlan.minutes(bank);
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -79,133 +60,82 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          Space.page,
-          Space.lg,
-          Space.page,
-          Space.xl,
-        ),
+        padding: const EdgeInsets.all(Space.page),
         children: [
-          Reveal(
-            child: Text(
-              resuming ? l.welcomeBackTitle : l.welcomeTitle,
-              style: context.text.displayMedium,
-            ),
-          ),
+          Text(l.welcomeTitle, style: context.text.displayMedium),
           const SizedBox(height: Space.sm),
-          Reveal(
-            index: 1,
-            child: Text(
-              resuming ? l.diagnosticResumeBody : l.welcomeBody,
-              style: context.text.bodyLarge?.copyWith(color: muted),
+          Text(
+            l.welcomeBody,
+            style: context.text.bodyLarge?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: Space.lg),
+          TextField(
+            controller: _name,
+            textCapitalization: TextCapitalization.words,
+            autofillHints: const [AutofillHints.givenName],
+            decoration: InputDecoration(labelText: l.yourName),
+          ),
+          const SizedBox(height: Space.lg),
+          AppCard(
+            highlighted: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Pill.royal(
+                    context,
+                    l.diagnosticKicker(minutes),
+                    icon: Icons.timer_outlined,
+                  ),
+                ),
+                const SizedBox(height: Space.md),
+                Text(l.diagnosticCardTitle, style: context.text.headlineMedium),
+                const SizedBox(height: Space.xs),
+                Text(l.diagnosticCardBody, style: context.text.bodyMedium),
+                const SizedBox(height: Space.lg),
+                FilledButton.icon(
+                  onPressed: () => _complete('/diagnostic'),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(l.startFreeTest),
+                ),
+                const SizedBox(height: Space.xs),
+                TextButton(
+                  onPressed: () => _complete('/'),
+                  child: Text(l.skipForNow),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: Space.xl),
-          if (!resuming) ...[
-            Reveal(
-              index: 2,
-              child: TextField(
-                controller: _name,
-                textCapitalization: TextCapitalization.words,
-                autofillHints: const [AutofillHints.givenName],
-                textInputAction: TextInputAction.done,
-                decoration: InputDecoration(labelText: l.yourName),
-              ),
-            ),
-            const SizedBox(height: Space.xl),
-          ],
-          Reveal(
-            index: 3,
-            child: Pressable(
-              child: HeroPanel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.timer_outlined, size: 18),
-                        const SizedBox(width: Space.xs),
-                        Text(
-                          l.minutesAbout(minutes),
-                          style: figures(
-                            context.text.labelLarge,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: Space.md),
-                    Text(
-                      l.levelTestTitle,
-                      style: context.text.headlineMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: Space.xs),
-                    Text(
-                      l.diagnosticCardBody,
-                      style: context.text.bodyMedium?.copyWith(
-                        color: Colors.white.withValues(alpha: 0.85),
-                      ),
-                    ),
-                    const SizedBox(height: Space.lg),
-                    _StepDots(done: done, total: total),
-                    if (resuming) ...[
-                      const SizedBox(height: Space.sm),
-                      Text(
-                        l.diagnosticProgress(done, total),
-                        style: figures(
-                          context.text.labelLarge,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: Space.lg),
-                    FilledButton.icon(
-                      style: HeroPanel.button(context),
-                      onPressed: _start,
-                      icon: Icon(
-                        resuming
-                            ? Icons.play_circle_outline_rounded
-                            : Icons.play_arrow_rounded,
-                      ),
-                      label: Text(
-                        resuming ? l.diagnosticResume : l.levelTestStart,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          SectionTitle(l.plansTitle),
+          const SizedBox(height: Space.md),
+          _PlanCard(
+            name: l.planFreeName,
+            price: l.planFreePrice,
+            features: [
+              l.planFreeFeature1,
+              l.planFreeFeature2,
+              l.planFreeFeature3,
+            ],
+            badge: Pill.success(context, l.currentPlan),
           ),
-          const SizedBox(height: Space.xl),
-          for (final (i, (icon, text)) in [
-            (Icons.insights_outlined, l.welcomeWhyLevel),
-            (Icons.route_outlined, l.welcomeWhyProgram),
-            (Icons.shuffle_rounded, l.welcomeWhyUnique),
-          ].indexed)
-            Reveal(
-              index: 4 + i,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: Space.md),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: context.brand.royalTint,
-                        borderRadius: BorderRadius.circular(Radii.md),
-                      ),
-                      child: Icon(icon, size: 22, color: context.brand.royal),
-                    ),
-                    const SizedBox(width: Space.md),
-                    Expanded(child: Text(text, style: context.text.bodyLarge)),
-                  ],
-                ),
-              ),
-            ),
+          const SizedBox(height: Space.md),
+          _PlanCard(
+            name: l.planPassName,
+            price: l.planPassPrice,
+            subtitle: l.planPassDuration,
+            features: [
+              l.planPassFeature1,
+              l.planPassFeature2,
+              l.planPassFeature3,
+            ],
+            badge: Pill.royal(context, l.mostPopular),
+            highlighted: true,
+            action: OutlinedButton(onPressed: null, child: Text(l.comingSoon)),
+          ),
           const SizedBox(height: Space.lg),
           Text(l.trademark, style: context.text.bodySmall),
         ],
@@ -214,30 +144,63 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 }
 
-/// One dot per exercise of the test: done ones filled, the next one ringed.
-class _StepDots extends StatelessWidget {
-  const _StepDots({required this.done, required this.total});
-  final int done;
-  final int total;
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.name,
+    required this.price,
+    required this.features,
+    required this.badge,
+    this.subtitle,
+    this.highlighted = false,
+    this.action,
+  });
+
+  final String name;
+  final String price;
+  final String? subtitle;
+  final List<String> features;
+  final Widget badge;
+  final bool highlighted;
+  final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      for (var i = 0; i < total; i++) ...[
-        if (i > 0) const SizedBox(width: 6),
-        Expanded(
-          child: AnimatedContainer(
-            duration: Motion.of(context, Motion.surfaceEnter),
-            height: 6,
-            decoration: BoxDecoration(
-              color: i < done
-                  ? LogoGeometry.gold
-                  : Colors.white.withValues(alpha: i == done ? 0.7 : 0.25),
-              borderRadius: BorderRadius.circular(3),
-            ),
+  Widget build(BuildContext context) {
+    return AppCard(
+      highlighted: highlighted,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(name, style: context.text.titleLarge)),
+              badge,
+            ],
           ),
-        ),
-      ],
-    ],
-  );
+          const SizedBox(height: Space.xs),
+          Text(
+            price,
+            style: monoStyle(context, size: 18, color: context.brand.royal),
+          ),
+          if (subtitle != null) Text(subtitle!, style: context.text.bodySmall),
+          const SizedBox(height: Space.md),
+          for (final f in features)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.sm),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.check_circle,
+                    size: 18,
+                    color: context.brand.success,
+                  ),
+                  const SizedBox(width: Space.sm),
+                  Expanded(child: Text(f, style: context.text.bodyMedium)),
+                ],
+              ),
+            ),
+          if (action != null) ...[const SizedBox(height: Space.sm), action!],
+        ],
+      ),
+    );
+  }
 }

@@ -244,6 +244,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get focusReview => 'Повторення за тиждень';
 
   @override
+  String get homeKicker => 'TOEFL MASTER • ШІ-коуч';
+
+  @override
   String hello(String name) {
     return 'Вітаємо, $name';
   }
@@ -281,7 +284,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dualScore => 'Подвійна оцінка балу';
 
   @override
-  String get noScoreYet => 'Пройдіть тест рівня, щоб отримати першу оцінку.';
+  String get noScoreYet => 'Пройдіть діагностику, щоб отримати першу оцінку.';
+
+  @override
+  String get startFreeTest => 'Пройти безкоштовний тест';
+
+  @override
+  String get planTitle => '7-денний ШІ-план повторення';
+
+  @override
+  String planDayFocus(int day, String skill) {
+    return 'День $day • Фокус: $skill';
+  }
+
+  @override
+  String get planDone =>
+      'План виконано. Створіть новий за останніми результатами.';
+
+  @override
+  String get newPlan => 'Створити новий план';
+
+  @override
+  String get noPlan => 'План з’явиться після діагностики.';
+
+  @override
+  String get skillBreakdown => 'За навичками';
+
+  @override
+  String get viewStats => 'Переглянути прогрес';
 
   @override
   String get notAssessed => 'Не оцінено';
@@ -290,10 +320,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get markDayDone => 'Позначити виконаним';
 
   @override
+  String get planProgress => 'Виконання 7-денного ШІ-плану';
+
+  @override
   String get practiceTitle => 'Тренування навичок';
 
   @override
-  String get practiceForYou => 'Рекомендуємо вам';
+  String get practiceSubtitle =>
+      'Адаптивні вправи відповідно до вашого поточного рівня.';
 
   @override
   String get modeGuided => 'З підказками';
@@ -583,11 +617,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get copied => 'Скопійовано';
 
   @override
-  String get addToPlan => 'Додати до моєї програми';
+  String get addToPlan => 'Додати до 7-денного плану';
 
   @override
   String get addedToPlan =>
-      'Тепер ваша програма зосереджена на цих пріоритетах.';
+      'Тепер ваш 7-денний план зосереджено на цих пріоритетах.';
 
   @override
   String get feedbackLanguageNote =>
@@ -651,14 +685,74 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Пройдіть тест рівня один раз: він оцінить чотири навички й допоможе скласти програму для вас — аж до дня іспиту.';
+      'Коротка діагностика з чотирьох навичок покаже ваш стартовий бал і складе особистий план на 7 днів.';
 
   @override
   String get yourName => 'Ваше ім’я';
 
   @override
+  String diagnosticKicker(int minutes) {
+    return 'КОРОТКА ВЕРСІЯ, $minutes ХВ';
+  }
+
+  @override
+  String get diagnosticCardTitle => 'Безкоштовна діагностика';
+
+  @override
   String get diagnosticCardBody =>
       'Читання, аудіювання, письмо й говоріння у форматі TOEFL iBT 2026.';
+
+  @override
+  String get skipForNow => 'Пропустити поки що';
+
+  @override
+  String get plansTitle => 'Тарифи';
+
+  @override
+  String get planFreeName => 'Free Starter';
+
+  @override
+  String get planFreePrice => '0 \$';
+
+  @override
+  String get planFreeFeature1 => 'Коротка діагностика';
+
+  @override
+  String get planFreeFeature2 =>
+      'Практика з підказками й на час з усіх чотирьох навичок';
+
+  @override
+  String get planFreeFeature3 => 'Офлайн ШІ-коуч на вашому телефоні';
+
+  @override
+  String get planPassName => 'Exam Pass';
+
+  @override
+  String get planPassPrice => '29 \$ / міс.';
+
+  @override
+  String get planPassDuration => 'Від 1 до 3 місяців';
+
+  @override
+  String get planPassFeature1 => 'Повні пробні тести на час';
+
+  @override
+  String get planPassFeature2 => 'Розширені банки запитань';
+
+  @override
+  String get planPassFeature3 => 'Докладні звіти про прогрес';
+
+  @override
+  String get mostPopular => 'Найпопулярніший';
+
+  @override
+  String get comingSoon => 'Незабаром';
+
+  @override
+  String get currentPlan => 'Поточний тариф';
+
+  @override
+  String get diagnosticTitle => 'Діагностика';
 
   @override
   String partOf(int current, int total) {
@@ -672,10 +766,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get baselineTitle => 'Ваш стартовий рівень';
 
   @override
-  String get diagnosticComplete => 'Тест рівня пройдено';
+  String get diagnosticComplete => 'Діагностику завершено';
 
   @override
   String get priorityBlocker => 'Головне слабке місце';
+
+  @override
+  String get generatePlan => 'Створити мій 7-денний ШІ-план';
+
+  @override
+  String get planGenerated => 'Ваш 7-денний план готовий.';
 
   @override
   String get startingLevels =>
@@ -698,9 +798,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get recentSessions => 'Останні заняття';
-
-  @override
-  String get showMore => 'Показати більше';
 
   @override
   String get noSessions => 'Занять поки немає.';
@@ -783,6 +880,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Перевіряти відповіді за критеріями, коли модель недоступна.';
 
   @override
+  String get targetScore => 'Цільовий бал';
+
+  @override
   String get about => 'Про застосунок';
 
   @override
@@ -799,13 +899,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Бали — орієнтовні оцінки для навчання, а не офіційні результати TOEFL.';
 
   @override
-  String get retakeDiagnostic => 'Пройти тест рівня знову';
+  String get retakeDiagnostic => 'Пройти діагностику знову';
 
   @override
   String get resetProgress => 'Скинути прогрес';
 
   @override
-  String get resetConfirm => 'Видалити всі заняття, рівні й вашу програму?';
+  String get resetConfirm => 'Видалити всі заняття, рівні й план повторення?';
 
   @override
   String get resetAction => 'Скинути';
@@ -880,7 +980,8 @@ class AppLocalizationsUk extends AppLocalizations {
       'Прогрес зберігається й синхронізується між телефонами';
 
   @override
-  String get loginBenefitPlan => 'Програма під вас — аж до дня іспиту';
+  String get loginBenefitPlan =>
+      '7-денний план, що підлаштовується під ваші результати';
 
   @override
   String get loginBenefitAlerts => 'Сповіщення про нові вправи та уроки';
@@ -1341,7 +1442,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Перевіряємо граматику і структуру на цьому телефоні';
 
   @override
-  String get analysisStepPlan => 'Оновлюємо вашу програму';
+  String get analysisStepPlan => 'Оновлюємо ваш 7-денний план';
 
   @override
   String get analysisStepSave => 'Зберігаємо ваш результат';
@@ -1532,6 +1633,9 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get planTaskOnly => 'Лише вправа дня';
+
+  @override
   String examIn(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1618,7 +1722,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get badgeDiagnostic => 'Точка відліку';
 
   @override
-  String get badgeDiagnosticHint => 'Пройдіть тест рівня.';
+  String get badgeDiagnosticHint => 'Пройдіть діагностику.';
 
   @override
   String get badgeAllSkills => 'Усі навички';
@@ -1759,6 +1863,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get examDate => 'Дата іспиту';
 
   @override
+  String get examDateHint =>
+      'Не вказано. За два тижні до іспиту заняття переходять в інтенсивний режим.';
+
+  @override
+  String get examDateClear => 'Прибрати дату іспиту';
+
+  @override
   String get sessionLengthSetting => 'Звичайна тривалість заняття';
 
   @override
@@ -1827,220 +1938,4 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get welcomeBackTitle => 'З поверненням';
-
-  @override
-  String get diagnosticResumeBody =>
-      'Тест рівня на паузі. Ваші відповіді збережено: продовжте з того місця, де зупинилися.';
-
-  @override
-  String diagnosticProgress(int done, int total) {
-    return 'Виконано вправ: $done / $total';
-  }
-
-  @override
-  String get diagnosticResume => 'Продовжити тест';
-
-  @override
-  String get levelTestTitle => 'Тест рівня';
-
-  @override
-  String get levelTestStart => 'Почати тест';
-
-  @override
-  String minutesAbout(int minutes) {
-    return 'Близько $minutes хв';
-  }
-
-  @override
-  String get welcomeWhyLevel => 'Ваш рівень з кожної з чотирьох навичок';
-
-  @override
-  String get welcomeWhyProgram =>
-      'Програма, побудована довкола дати вашого іспиту';
-
-  @override
-  String get welcomeWhyUnique =>
-      'Тест, зібраний саме для вас: двох однакових немає';
-
-  @override
-  String get diagnosticPauseTitle => 'Поставити тест на паузу?';
-
-  @override
-  String get diagnosticPauseBody =>
-      'Ваші відповіді збережено. Ви продовжите з цієї вправи, з тими самими запитаннями.';
-
-  @override
-  String get diagnosticPauseStay => 'Продовжити';
-
-  @override
-  String get diagnosticPauseLeave => 'Пауза';
-
-  @override
-  String get buildMyProgram => 'Скласти мою програму';
-
-  @override
-  String get programFollowsAnalyses =>
-      'Ваші відповіді з письма й говоріння ще аналізуються. Програма врахує їх, щойно вони будуть готові.';
-
-  @override
-  String get goalDateTitle => 'Коли ваш іспит?';
-
-  @override
-  String get goalDateBody =>
-      'Програма веде зворотний відлік до цього дня: спочатку методика, а в останні тижні — повні пробні іспити.';
-
-  @override
-  String get goalDatePick => 'Вибрати дату';
-
-  @override
-  String goalInMonths(int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: 'Через $months місяця',
-      many: 'Через $months місяців',
-      few: 'Через $months місяці',
-      one: 'Через $months місяць',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get goalNoDate => 'Дати ще немає';
-
-  @override
-  String get goalNoDateHint =>
-      'Програма йде тиждень за тижнем. Додайте дату, коли запишетеся на іспит.';
-
-  @override
-  String get goalTargetTitle => 'Який бал вам потрібен?';
-
-  @override
-  String get goalTargetBody =>
-      'Дізнайтеся, який бал вимагає ваш університет чи роботодавець, і виберіть його.';
-
-  @override
-  String goalTargetEquivalent(String total, String cefr) {
-    return 'Близько $total / 120 • CEFR $cefr';
-  }
-
-  @override
-  String goalTargetToday(String band) {
-    return 'Ваш рівень сьогодні: $band';
-  }
-
-  @override
-  String get goalTimeTitle => 'Скільки часу на день?';
-
-  @override
-  String get goalTimeBody =>
-      'Виберіть навантаження, яке зможете тримати щодня. Його можна змінити перед кожним заняттям.';
-
-  @override
-  String get programCreate => 'Створити програму';
-
-  @override
-  String get programUpdate => 'Оновити програму';
-
-  @override
-  String get programBuildingResults => 'Вивчаємо ваші результати…';
-
-  @override
-  String get programBuildingWeeks => 'Плануємо ваші тижні…';
-
-  @override
-  String get programBuildingReady => 'Ваша програма готова';
-
-  @override
-  String get programTitle => 'Моя програма';
-
-  @override
-  String get programEdit => 'Змінити ціль';
-
-  @override
-  String get programThisWeek => 'Цей тиждень';
-
-  @override
-  String programWeekOf(int week, int total) {
-    return 'Тиждень $week з $total';
-  }
-
-  @override
-  String programFocus(String skill) {
-    return 'Фокус тижня: $skill';
-  }
-
-  @override
-  String get programUpcoming => 'Що далі';
-
-  @override
-  String get programCountdown => 'Днів до іспиту';
-
-  @override
-  String programExamOn(String date) {
-    return 'Іспит: $date';
-  }
-
-  @override
-  String get programOpenTitle => 'Ваша програма, тиждень за тижнем';
-
-  @override
-  String get programOpenBody =>
-      'Додайте дату іспиту, і програма почне зворотний відлік.';
-
-  @override
-  String get programTodayBand => 'Зараз';
-
-  @override
-  String get programGoalBand => 'Ціль';
-
-  @override
-  String programPace(String time) {
-    return '$time на день. Кожне заняття йде за планом дня.';
-  }
-
-  @override
-  String get programAmbitious =>
-      'Ціль амбітна для часу, що залишився. Займайтеся в рівному темпі або, якщо можна, перенесіть іспит.';
-
-  @override
-  String get programReached =>
-      'Ви вже на цільовому рівні. Програма допоможе втримати його й створити запас.';
-
-  @override
-  String get phaseFoundations => 'Основи';
-
-  @override
-  String get phaseStrengthening => 'Закріплення';
-
-  @override
-  String get phaseSimulation => 'Пробні іспити';
-
-  @override
-  String get phaseFinalStretch => 'Фінішна пряма';
-
-  @override
-  String get phaseFoundationsHint =>
-      'Короткі вправи з підказками з найслабших навичок, щоб опанувати методику.';
-
-  @override
-  String get phaseStrengtheningHint =>
-      'Довші вправи й розділи на час, із розбором ваших помилок.';
-
-  @override
-  String get phaseSimulationHint =>
-      'Умови іспиту: розділи на час і повний пробний тест щотижня.';
-
-  @override
-  String get phaseFinalStretchHint =>
-      'Легка регулярна практика, щоб прийти на іспит відпочилими й упевненими.';
-
-  @override
-  String get homeWeekDone => 'План на тиждень виконано';
-
-  @override
-  String get myGoal => 'Моя ціль';
 }

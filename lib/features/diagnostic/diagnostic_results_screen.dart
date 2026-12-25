@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
+import '../../domain/revision_plan.dart';
 import '../../domain/score_mapper.dart';
 import '../../services/analysis/analysis_models.dart';
 import '../../services/analysis/analysis_service.dart';
@@ -25,6 +26,8 @@ class DiagnosticResultsScreen extends ConsumerStatefulWidget {
 
 class _DiagnosticResultsScreenState
     extends ConsumerState<DiagnosticResultsScreen> {
+  bool _planReady = false;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -70,14 +73,11 @@ class _DiagnosticResultsScreenState
           ],
         ),
       ),
-      // The program is built now and follows the Writing and Speaking
-      // scores as they arrive.
       bottomNavigationBar: BottomActions(
         children: [
-          FilledButton.icon(
-            onPressed: () => context.push('/goal'),
-            icon: const Icon(Icons.route_outlined, size: 20),
-            label: Text(l.buildMyProgram),
+          OutlinedButton(
+            onPressed: () => context.go('/'),
+            child: Text(l.backToDashboard),
           ),
         ],
       ),
@@ -158,15 +158,27 @@ class _DiagnosticResultsScreenState
           const SizedBox(height: Space.md),
           Text(l.startingLevels, style: context.text.bodySmall),
           const SizedBox(height: Space.lg),
-          if (waiting) ...[
-            Text(
-              l.programFollowsAnalyses,
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+          FilledButton.icon(
+            // The plan needs every skill's score.
+            onPressed: _planReady || waiting
+                ? null
+                : () async {
+                    await ref
+                        .read(databaseProvider)
+                        .replacePlan(
+                          const RevisionPlanner().build(
+                            bands: bands,
+                            blockers: blockers,
+                          ),
+                        );
+                    if (!context.mounted) return;
+                    setState(() => _planReady = true);
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(l.planGenerated)));
+                  },
+            icon: Icon(_planReady ? Icons.check : Icons.auto_awesome, size: 20),
+            label: Text(_planReady ? l.planGenerated : l.generatePlan),
+          ),
         ],
       ),
     );

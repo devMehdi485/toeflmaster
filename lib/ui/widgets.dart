@@ -280,16 +280,12 @@ class RingProgress extends StatelessWidget {
     required this.center,
     this.size = 56,
     this.color,
-    this.track,
-    this.stroke = 6,
   });
 
   final double value;
   final Widget center;
   final double size;
   final Color? color;
-  final Color? track;
-  final double stroke;
 
   @override
   Widget build(BuildContext context) {
@@ -303,8 +299,7 @@ class RingProgress extends StatelessWidget {
           painter: _RingPainter(
             value: shown,
             color: color ?? context.brand.royal,
-            track: track ?? context.colors.surfaceContainer,
-            stroke: stroke,
+            track: context.colors.surfaceContainer,
           ),
           child: child,
         ),
@@ -868,27 +863,21 @@ class _HintToggleState extends State<HintToggle> {
 }
 
 /// Shows a confirmation before leaving a running exercise.
-Future<bool> confirmQuit(
-  BuildContext context, {
-  String? title,
-  String? body,
-  String? stay,
-  String? leave,
-}) async {
+Future<bool> confirmQuit(BuildContext context) async {
   final l = context.l10n;
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(title ?? l.quitTitle),
-      content: Text(body ?? l.quitBody),
+      title: Text(l.quitTitle),
+      content: Text(l.quitBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(c, false),
-          child: Text(stay ?? l.quitStay),
+          child: Text(l.quitStay),
         ),
         TextButton(
           onPressed: () => Navigator.pop(c, true),
-          child: Text(leave ?? l.quitLeave),
+          child: Text(l.quitLeave),
         ),
       ],
     ),

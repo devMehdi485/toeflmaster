@@ -17,8 +17,6 @@ class AppSettings {
     this.languageCode,
     this.userName = '',
     this.onboardingDone = false,
-    this.diagnosticCompleted = false,
-    this.programStart,
     this.wifiOnlyDownload = true,
     this.reminderMinutes = 19 * 60,
     this.ruleFallback = true,
@@ -36,18 +34,7 @@ class AppSettings {
   /// null follows the phone's language.
   final String? languageCode;
   final String userName;
-
-  /// The learner went through the diagnostic and confirmed their goal
-  /// (exam date, target, daily time): the app opens on the home screen.
   final bool onboardingDone;
-
-  /// The last diagnostic step was answered on this phone. Its Writing and
-  /// Speaking answers may still be analysed, so it may not be in the
-  /// history yet.
-  final bool diagnosticCompleted;
-
-  /// The day the program was made: when the goal was last confirmed.
-  final DateTime? programStart;
   final bool wifiOnlyDownload;
 
   /// Minutes after midnight for the daily study reminder.
@@ -82,8 +69,6 @@ class AppSettings {
     String? Function()? languageCode,
     String? userName,
     bool? onboardingDone,
-    bool? diagnosticCompleted,
-    DateTime? Function()? programStart,
     bool? wifiOnlyDownload,
     int? reminderMinutes,
     bool? ruleFallback,
@@ -100,8 +85,6 @@ class AppSettings {
     languageCode: languageCode == null ? this.languageCode : languageCode(),
     userName: userName ?? this.userName,
     onboardingDone: onboardingDone ?? this.onboardingDone,
-    diagnosticCompleted: diagnosticCompleted ?? this.diagnosticCompleted,
-    programStart: programStart == null ? this.programStart : programStart(),
     wifiOnlyDownload: wifiOnlyDownload ?? this.wifiOnlyDownload,
     reminderMinutes: reminderMinutes ?? this.reminderMinutes,
     ruleFallback: ruleFallback ?? this.ruleFallback,
@@ -124,8 +107,6 @@ class SettingsRepository {
   static const _lang = 'languageCode';
   static const _name = 'userName';
   static const _onboarding = 'onboardingDone';
-  static const _diagnosed = 'diagnosticCompleted';
-  static const _programStart = 'programStart';
   static const _wifi = 'wifiOnlyDownload';
   static const _reminder = 'reminderMinutes';
   static const _fallback = 'ruleFallback';
@@ -145,8 +126,6 @@ class SettingsRepository {
     languageCode: _prefs.getString(_lang),
     userName: _prefs.getString(_name) ?? '',
     onboardingDone: _prefs.getBool(_onboarding) ?? false,
-    diagnosticCompleted: _prefs.getBool(_diagnosed) ?? false,
-    programStart: DateTime.tryParse(_prefs.getString(_programStart) ?? ''),
     wifiOnlyDownload: _prefs.getBool(_wifi) ?? true,
     reminderMinutes: _prefs.getInt(_reminder) ?? 19 * 60,
     ruleFallback: _prefs.getBool(_fallback) ?? true,
@@ -174,8 +153,6 @@ class SettingsRepository {
     }
     await _prefs.setString(_name, s.userName);
     await _prefs.setBool(_onboarding, s.onboardingDone);
-    await _prefs.setBool(_diagnosed, s.diagnosticCompleted);
-    await _date(_programStart, s.programStart);
     await _prefs.setBool(_wifi, s.wifiOnlyDownload);
     await _prefs.setInt(_reminder, s.reminderMinutes);
     await _prefs.setBool(_fallback, s.ruleFallback);
@@ -186,15 +163,15 @@ class SettingsRepository {
     await _prefs.setBool(_music, s.music);
     await _prefs.setDouble(_musicVolume, s.musicVolume);
     await _prefs.setInt(_session, s.sessionMinutes);
-    await _date(_exam, s.examDate);
+    final exam = s.examDate;
+    if (exam == null) {
+      await _prefs.remove(_exam);
+    } else {
+      await _prefs.setString(
+        _exam,
+        DateTime(exam.year, exam.month, exam.day).toIso8601String(),
+      );
+    }
     await _prefs.setBool(_reminderOn, s.reminderOn);
   }
-
-  /// Stores a local date (no time), or removes the key.
-  Future<void> _date(String key, DateTime? d) => d == null
-      ? _prefs.remove(key)
-      : _prefs.setString(
-          key,
-          DateTime(d.year, d.month, d.day).toIso8601String(),
-        );
 }

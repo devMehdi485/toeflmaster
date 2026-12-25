@@ -2,7 +2,8 @@
 /// `build/screenshots/<language>/`. Used to check layouts (long German words,
 /// right-to-left Arabic) and attached to the translators' review sheets.
 ///
-///     SCREENSHOTS=1 flutter test test/screenshots
+///     SCREENSHOTS=1 flutter test test/screenshots \
+///       --dart-define=SHOW_UNREVIEWED_LANGUAGES=true
 ///
 /// SCREENSHOT_LANGS=fr,ar limits the languages. Needs the Noto fonts of a
 /// desktop Linux (fonts-noto-core, fonts-noto-cjk).
@@ -182,7 +183,6 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'languageCode': lang,
       'onboardingDone': onboarded,
-      'diagnosticCompleted': onboarded,
       'userName': 'Lina',
     });
     final prefs = await SharedPreferences.getInstance();
@@ -209,7 +209,7 @@ void main() {
   }
 
   final languages = [
-    for (final l in appLanguages)
+    for (final l in visibleLanguages(showUnreviewed: true))
       if (_only?.contains(l.code) ?? true) l.code,
   ];
 
