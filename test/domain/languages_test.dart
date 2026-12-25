@@ -4,7 +4,7 @@ import 'package:toefl_master/l10n/app_localizations.dart';
 import 'package:toefl_master/l10n/languages.dart';
 
 void main() {
-  final all = visibleLanguages(showUnreviewed: true);
+  final all = visibleLanguages();
 
   test('every listed language has its translation file, and vice versa', () {
     final generated = {
@@ -15,9 +15,10 @@ void main() {
     expect(appLanguages.map((l) => l.code).toSet(), containsAll(generated));
   });
 
-  test('only reviewed languages are offered by default', () {
+  test('every language is offered, reviewed or not', () {
     final shown = visibleLanguages().map((l) => l.code).toSet();
-    expect(shown, reviewedLanguages);
+    expect(shown, appLanguages.map((l) => l.code).toSet());
+    expect(shown, containsAll(reviewedLanguages));
   });
 
   test('the phone language picks the matching interface language', () {
@@ -35,7 +36,7 @@ void main() {
   });
 
   test('a hidden language is never picked from the phone settings', () {
-    final shown = visibleLanguages(showUnreviewed: false);
+    final shown = visibleLanguages(hidden: {'ja'});
     expect(resolveAppLocale([const Locale('ja')], shown), const Locale('en'));
   });
 

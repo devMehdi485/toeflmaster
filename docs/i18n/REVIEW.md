@@ -1,10 +1,11 @@
 # Reviewing a translation
 
-The app's interface is translated into 22 languages, but a language reaches
-learners only after a native speaker has reviewed it. The list is
-`reviewedLanguages` in `lib/l10n/languages.dart`; today it holds English and
-French. The other languages are written and pass every automatic check, but
-the language picker hides them.
+The app's interface is translated into 22 languages, and all of them are
+offered to learners. A native speaker's review comes on top of the automatic
+checks: the reviewed languages are listed in `reviewedLanguages` in
+`lib/l10n/languages.dart` (today English and French). A language with a
+serious mistake can be taken out of the picker until it is fixed: add its
+code to `hiddenLanguages` in the same file.
 
 This page is the workflow for one language. Examples use German (`de`).
 
@@ -17,13 +18,11 @@ python3 tool/l10n/review_sheet.py export de
 
 # Screenshots of the main screens in that language, to build/screenshots/de/.
 # Needs the Noto fonts (fonts-noto-core, fonts-noto-cjk).
-SCREENSHOTS=1 SCREENSHOT_LANGS=de flutter test test/screenshots \
-  --dart-define=SHOW_UNREVIEWED_LANGUAGES=true
+SCREENSHOTS=1 SCREENSHOT_LANGS=de flutter test test/screenshots
 ```
 
-For a review on a phone, build the app with
-`--dart-define=SHOW_UNREVIEWED_LANGUAGES=true`. All 22 languages then show up
-in the picker on the sign-in screen and in Settings.
+For a review on a phone, any build will do: all 22 languages show up in the
+picker on the sign-in screen and in Settings.
 
 Send the reviewer:
 
@@ -31,7 +30,7 @@ Send the reviewer:
 - the screenshots,
 - [GLOSSARY.md](GLOSSARY.md), the rules,
 - [glossary.csv](glossary.csv), the shared terms in every language,
-- and, if possible, the reviewer build.
+- and, if possible, the app on a phone.
 
 ## 2. Review (native speaker)
 
@@ -86,7 +85,7 @@ plural form missing, a string over its length budget. Fix it in the file and
 check with the reviewer. Read the comments column and settle every comment.
 Then render the screenshots again and look at them.
 
-## 4. Release the language
+## 4. Mark the language as reviewed
 
 Add the code to `reviewedLanguages` in `lib/l10n/languages.dart`:
 
@@ -94,7 +93,7 @@ Add the code to `reviewedLanguages` in `lib/l10n/languages.dart`:
 const reviewedLanguages = {'en', 'fr', 'de'};
 ```
 
-Then run `flutter test` and ship.
+Then run `flutter test`.
 
 ## Adding a language
 
