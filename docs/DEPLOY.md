@@ -150,6 +150,13 @@ flutter build apk --release --target-platform android-arm64 \
 L'APK doit toujours être signé avec la même clé : avec une autre clé, la
 connexion Google échoue et le téléphone refuse la mise à jour.
 
+- La clé tient dans deux fichiers, hors du dépôt Git :
+  `android/app/upload-keystore.jks` et `android/key.properties` (ses mots de
+  passe). Garde-en une copie en lieu sûr, et ne les publie jamais.
+- Pour compiler sur un autre ordinateur, copie ces deux fichiers aux mêmes
+  emplacements. Sans eux, l'APK est signé avec la clé de débogage de cet
+  ordinateur, et la connexion Google ne marche pas.
+
 ## 5. Plus tard
 
 - **Correction Writing et Speaking par le serveur.** Render n'a pas la
