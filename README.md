@@ -1,5 +1,7 @@
 # TOEFL MASTER
 
+[![CI](https://github.com/devMehdi485/toeflmaster/actions/workflows/ci.yml/badge.svg)](https://github.com/devMehdi485/toeflmaster/actions/workflows/ci.yml)
+
 An Android app to prepare for the TOEFL iBT in its 2026 format. It trains
 Reading, Listening, Writing and Speaking, adapts the difficulty to each
 learner, estimates a score on the 1–6 band scale with its 0–120 equivalent,
@@ -8,6 +10,17 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
 > TOEFL and TOEFL iBT are registered trademarks of ETS. TOEFL MASTER is an
 > independent educational app, not endorsed or approved by ETS. Scores in the
 > app are pedagogical estimates, not official scores.
+
+## Screenshots
+
+| Sign-in | Dashboard | Practice | Exercise |
+|---|---|---|---|
+| ![Sign-in](docs/screenshots/01_login.png) | ![Dashboard](docs/screenshots/03_home.png) | ![Practice](docs/screenshots/04_practice.png) | ![Complete the Words](docs/screenshots/08_complete_words.png) |
+| **Analysis** | **AI Coach** | **Session summary** | **Stats** |
+| ![Analysis](docs/screenshots/09_analysis.png) | ![AI Coach](docs/screenshots/05_coach.png) | ![Session summary](docs/screenshots/14_session_summary.png) | ![Stats](docs/screenshots/06_stats.png) |
+
+The screens are rendered by `test/screenshots` with a demo account:
+`SCREENSHOTS=1 SCREENSHOT_LANGS=en flutter test test/screenshots`.
 
 ## Features
 
@@ -78,7 +91,14 @@ and corrects Writing and Speaking with an AI coach that runs on the phone.
 
 ## Requirements
 
-- Flutter 3.50 or later (Dart 3.14).
+- Flutter 3.50 or later (Dart 3.14). The delivered version is built with
+  Flutter 3.50.3 (stable) and Dart 3.14.3.
+- To build for Android: JDK 21 and the Android SDK with platforms 36 and 37
+  (Android Studio installs both). The app compiles against API 37, targets
+  API 36 and needs API 30 at least; Gradle 9.5 and the Android Gradle plugin
+  9.3 come with the project's wrapper.
+- For the API: Python 3.13 and PostgreSQL 16 (see
+  [backend/README.md](backend/README.md)).
 - Android 11 (API 30) or later on an arm64 phone, which the on-device model
   runtime requires. 8 GB of RAM is recommended for Gemma 4 E4B.
 - For Speaking, the phone's speech recognition with the English offline pack.
@@ -104,23 +124,69 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000 \
 
 Push notifications turn on when `android/app/google-services.json` is added.
 
+### Configuration
+
+| Setting | Where | Default | Purpose |
+|---|---|---|---|
+| `API_BASE_URL` | `--dart-define` | none: the app runs alone, without account or sync | Address of the TOEFL MASTER API |
+| `GOOGLE_SERVER_CLIENT_ID` | `--dart-define` | none | Google OAuth **Web** client id, the audience the API checks |
+| `SHOW_UNREVIEWED_LANGUAGES` | `--dart-define` | `false` | Offer the 20 languages not reviewed yet |
+| `android/app/google-services.json` | file, not in Git | absent: no push | Firebase project for push notifications |
+| `android/key.properties` + keystore | files, not in Git | absent: debug signing | Release signing key (see [docs/DEPLOY.md](docs/DEPLOY.md)) |
+
+The app holds no secret: the API address and the Google client id are public.
+The API's own settings (database, JWT secret, Google client ids) are listed in
+[backend/README.md](backend/README.md).
+
+### Release build and install
+
+```sh
+flutter build apk --release --target-platform android-arm64 \
+  --dart-define=API_BASE_URL=https://toeflmaster-api.onrender.com \
+  --dart-define=GOOGLE_SERVER_CLIENT_ID=<web client id>
+adb install build/app/outputs/flutter-apk/app-release.apk
+```
+
+`flutter build appbundle` (same options) gives the `.aab` for the Play Store.
+Signing, the Android OAuth client and the server are covered step by step in
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
+### API
+
+The endpoints, payloads and errors are documented in [docs/API.md](docs/API.md),
+with the OpenAPI description in [docs/api/openapi.json](docs/api/openapi.json).
+
 To put the API online (Render for the server, Supabase for the database),
 follow [docs/DEPLOY.md](docs/DEPLOY.md) (in French).
 
 To offer every language, including those not reviewed yet (for reviewers),
 add `--dart-define=SHOW_UNREVIEWED_LANGUAGES=true`.
 
-Tests and analysis:
+### Tests
 
 ```sh
 flutter analyze
-flutter test
+flutter test                                    # unit and widget tests
+flutter test integration_test/app_test.dart -d flutter-tester   # full journey
+cd backend && .venv/bin/pytest                  # API, on PostgreSQL
 ```
+
+The integration test also runs on a phone or an emulator:
+`flutter test integration_test/app_test.dart -d <device id>`. GitHub Actions
+runs all of the above on each push and pull request
+([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+## Contributing
+
+Branches, commit messages (Conventional Commits) and the checks to run before
+a pull request are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project layout
 
 ```
 backend/      FastAPI + PostgreSQL API (accounts, sync, content, push)
+integration_test/  the full learner journey (integration_test package)
+test/         unit and widget tests, screen formats, screenshots
 lib/
   domain/     models, score mapping, adaptive engine, scoring, revision plan,
               daily session, gamification (XP, tiers, streak, badges)
@@ -139,7 +205,10 @@ assets/content/  question banks (JSON); practice_tests/ holds the imported tests
                  i18n/ the translated hints and explanations
 assets/audio/    recordings of the practice tests (Opus)
 assets/sounds/   interface sounds, generated by tool/audio/generate_sfx.py
-docs/            CONTENT_FORMAT.md: how to add your own questions;
+docs/            API.md and api/openapi.json: the API;
+                 DEPLOY.md: putting the API online and signing the app;
+                 CONTENT_FORMAT.md: how to add your own questions;
+                 screenshots/: the images above;
                  i18n/: translation rules, glossary and review workflow
                  v2/: what each V2 phase adds (PHASE1.md to PHASE4.md, …)
 tool/            importers for practice tests and Complete the Words text;
@@ -165,6 +234,4 @@ It needs `pdftotext` (poppler-utils) and `ffmpeg` with Opus.
 ## Not in this version
 
 - Payments: the plan comparison is shown, the paid plan is marked "coming soon".
-- Reminder notifications: the reminder time is saved but no notification is
-  sent yet.
 - Full-length mock tests.
