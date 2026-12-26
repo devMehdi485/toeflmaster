@@ -43,8 +43,8 @@ class ModelStatusView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
+        BadgeRow(
+          leading: [
             Container(
               width: 40,
               height: 40,
@@ -55,23 +55,21 @@ class ModelStatusView extends ConsumerWidget {
               child: Icon(Icons.memory, color: context.brand.royal),
             ),
             const SizedBox(width: Space.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${l.offlineCoach} • ${model.label(l)}',
-                    style: context.text.titleMedium,
-                  ),
-                  Text(
-                    l.modelSize((model.sizeBytes / 1e9).toStringAsFixed(1)),
-                    style: context.text.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-            pill,
           ],
+          label: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${l.offlineCoach} • ${model.label(l)}',
+                style: context.text.titleMedium,
+              ),
+              Text(
+                l.modelSize((model.sizeBytes / 1e9).toStringAsFixed(1)),
+                style: context.text.bodySmall,
+              ),
+            ],
+          ),
+          badges: [pill],
         ),
         if (state is ModelDownloading) ...[
           const SizedBox(height: Space.md),

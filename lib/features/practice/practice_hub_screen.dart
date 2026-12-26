@@ -141,8 +141,8 @@ class _SkillCard extends StatelessWidget {
               Space.lg,
               Space.sm,
             ),
-            child: Row(
-              children: [
+            child: BadgeRow(
+              leading: [
                 Container(
                   width: 40,
                   height: 40,
@@ -153,9 +153,9 @@ class _SkillCard extends StatelessWidget {
                   child: Icon(skill.icon, color: context.brand.royal),
                 ),
                 const SizedBox(width: Space.md),
-                Expanded(
-                  child: Text(skill.label(l), style: context.text.titleLarge),
-                ),
+              ],
+              label: Text(skill.label(l), style: context.text.titleLarge),
+              badges: [
                 Pill(label: l.levelOutOf5(level), outlined: true, mono: true),
                 const SizedBox(width: Space.xs),
                 Pill.royal(context, l.adaptive),

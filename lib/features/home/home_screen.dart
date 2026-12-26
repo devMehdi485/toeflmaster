@@ -174,18 +174,14 @@ class _ScoreCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.dualScore,
-                  style: context.text.labelLarge?.copyWith(
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                ),
+          BadgeRow(
+            label: Text(
+              l.dualScore,
+              style: context.text.labelLarge?.copyWith(
+                color: context.colors.onSurfaceVariant,
               ),
-              Pill.royal(context, l.pedagogicalEstimate),
-            ],
+            ),
+            badges: [Pill.royal(context, l.pedagogicalEstimate)],
           ),
           const SizedBox(height: Space.md),
           if (overall == null) ...[
@@ -198,17 +194,15 @@ class _ScoreCard extends ConsumerWidget {
           ] else ...[
             BandFigure(band: overall),
             const SizedBox(height: Space.xs),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l.approxTotal(ScoreMapper.formatTotal(overall)),
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
+            BadgeRow(
+              label: Text(
+                l.approxTotal(ScoreMapper.formatTotal(overall)),
+                style: context.text.bodyMedium?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
+              ),
+              badges: [
                 Pill(
                   label: l.cefrLevel(
                     ScoreMapper.cefr(overall).name.toUpperCase(),

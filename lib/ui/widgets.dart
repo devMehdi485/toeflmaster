@@ -112,6 +112,43 @@ class HeaderCard extends StatelessWidget {
 }
 
 /// Rounded status badge.
+/// A label that takes the free space, followed by badges. With large text
+/// on a narrow screen, the badges shrink to fit instead of pushing the row
+/// past the edge of the screen.
+class BadgeRow extends StatelessWidget {
+  const BadgeRow({
+    super.key,
+    required this.label,
+    required this.badges,
+    this.leading = const [],
+    this.maxBadgeShare = 0.6,
+  });
+
+  final Widget label;
+  final List<Widget> badges;
+  final List<Widget> leading;
+
+  /// The largest share of the row the badges may take.
+  final double maxBadgeShare;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Row(
+      children: [
+        ...leading,
+        Expanded(child: label),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: box.maxWidth * maxBadgeShare),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(mainAxisSize: MainAxisSize.min, children: badges),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class Pill extends StatelessWidget {
   const Pill({
     super.key,
